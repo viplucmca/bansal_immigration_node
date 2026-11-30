@@ -8,23 +8,29 @@ export default function AccreditationTicker() {
       <p className="text-center text-xs font-bold uppercase tracking-[0.16em] text-brand-800">
         Registered &amp; members of
       </p>
-      <div className="accreditation-wrap mt-5 overflow-hidden">
-        <ul className="accreditation-track flex w-max items-center gap-10 px-6">
+      <div className="accreditation-wrap accreditation-fade mt-5 overflow-hidden">
+        <ul className="accreditation-track flex w-max items-center gap-12 px-8">
           {row.map((logo, i) => (
-            <li
-              key={`${logo.id}-${i}`}
-              className="flex h-14 w-36 shrink-0 items-center justify-center rounded-xl border border-slate-100 bg-slate-50/80 px-3"
-            >
-              {logo.image ? (
+            <li key={`${logo.id}-${i}`} className="flex h-20 w-44 shrink-0 items-center justify-center sm:h-24 sm:w-52">
+              {logo.image?.endsWith('.svg') ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={logo.image}
+                  alt={i < HOME_PARTNER_MARKS.length ? logo.alt : ''}
+                  width={280}
+                  height={112}
+                  className="max-h-16 w-auto max-w-[11rem] object-contain sm:max-h-20 sm:max-w-[13rem]"
+                />
+              ) : logo.image ? (
                 <Image
                   src={logo.image}
                   alt={i < HOME_PARTNER_MARKS.length ? logo.alt : ''}
-                  width={144}
-                  height={56}
-                  className="max-h-12 w-auto object-contain"
+                  width={280}
+                  height={112}
+                  className="max-h-16 w-auto max-w-[11rem] object-contain sm:max-h-20 sm:max-w-[13rem]"
                 />
               ) : (
-                <span className="text-xs font-bold text-slate-800">{logo.label}</span>
+                <span className="text-base font-bold text-slate-800 sm:text-lg">{logo.label}</span>
               )}
             </li>
           ))}

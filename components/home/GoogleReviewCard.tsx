@@ -43,13 +43,11 @@ export default function GoogleReviewCard({ review, className = '' }: Props) {
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5" role="img" aria-label={`${review.rating} out of 5 stars`}>
             {Array.from({ length: review.rating }).map((_, i) => (
-              <Star key={i} className="w-[18px] h-[18px] text-amber-400 fill-amber-400" aria-hidden="true" />
+              <Star key={i} className="h-[18px] w-[18px] fill-amber-400 text-amber-400" aria-hidden="true" />
             ))}
+            <BadgeCheck className="h-5 w-5 text-[#1a73e8]" aria-hidden="true" />
           </div>
-          <div className="flex items-center gap-1.5 shrink-0">
-            <BadgeCheck className="w-5 h-5 text-[#1a73e8]" aria-hidden="true" />
-            <GoogleMark className="w-5 h-5" />
-          </div>
+          <GoogleMark className="h-5 w-5 shrink-0" />
         </div>
 
         <blockquote

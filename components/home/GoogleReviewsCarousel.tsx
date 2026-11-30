@@ -11,11 +11,12 @@ import { focusRing } from '@/components/ui/brand';
 const GOOGLE_SEARCH_LINK =
   'https://www.google.com/search?q=Bansal+Immigration+Consultants+reviews';
 
-const AUTO_MS = 4500;
+const AUTO_MS = 5000;
+const GAP_PX = 24;
 
 function slidesForCarousel(reviews: GoogleReview[]): GoogleReview[] {
   if (reviews.length === 0) return [];
-  if (reviews.length >= 6) return reviews;
+  if (reviews.length >= 8) return reviews;
   return [...reviews, ...reviews];
 }
 
@@ -26,15 +27,21 @@ function perViewForWidth(width: number): number {
   return 1;
 }
 
-export default function GoogleReviewsCarousel() {
+type Props = {
+  reviews?: GoogleReview[];
+  /** When set, hides the built-in heading (used on the home page). */
+  variant?: 'default' | 'home';
+};
+
+export default function GoogleReviewsCarousel({ reviews = CONFIRMED_GOOGLE_REVIEWS, variant = 'default' }: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(false);
   const [index, setIndex] = useState(0);
   const [perView, setPerView] = useState(1);
   const [paused, setPaused] = useState(false);
 
-  const slides = useMemo(() => slidesForCarousel(CONFIRMED_GOOGLE_REVIEWS), []);
-  const uniqueCount = CONFIRMED_GOOGLE_REVIEWS.length;
+  const slides = useMemo(() => slidesForCarousel(reviews), [reviews]);
+  const uniqueCount = reviews.length;
   const maxIndex = Math.max(0, slides.length - perView);
 
   const scrollToIndex = useCallback(
@@ -43,10 +50,10 @@ export default function GoogleReviewsCarousel() {
       if (!el) return;
       const card = el.querySelector<HTMLElement>('[data-review-card]');
       if (!card) return;
-      const step = card.offsetWidth + 24;
+      const step = card.offsetWidth + GAP_PX;
       el.scrollTo({ left: next * step, behavior });
     },
-    []
+    [],
   );
 
   const syncArrows = useCallback(() => {
@@ -54,16 +61,13 @@ export default function GoogleReviewsCarousel() {
     if (!el) return;
     const card = el.querySelector<HTMLElement>('[data-review-card]');
     if (!card) return;
-    const step = card.offsetWidth + 24;
+    const step = card.offsetWidth + GAP_PX;
     const i = Math.round(el.scrollLeft / step);
     setIndex(Math.min(i, maxIndex));
   }, [maxIndex]);
 
   useEffect(() => {
-    const update = () => {
-      const pv = perViewForWidth(window.innerWidth);
-      setPerView(pv);
-    };
+    const update = () => setPerView(perViewForWidth(window.innerWidth));
     update();
     window.addEventListener('resize', update);
     return () => window.removeEventListener('resize', update);
@@ -103,7 +107,8 @@ export default function GoogleReviewsCarousel() {
 
   const go = (dir: -1 | 1) => {
     setIndex((current) => {
-      const next = dir === 1 ? (current >= maxIndex ? 0 : current + 1) : current <= 0 ? maxIndex : current - 1;
+      const next =
+        dir === 1 ? (current >= maxIndex ? 0 : current + 1) : current <= 0 ? maxIndex : current - 1;
       scrollToIndex(next);
       return next;
     });
@@ -115,28 +120,33 @@ export default function GoogleReviewsCarousel() {
       : `${GOOGLE_RATING} on Google`;
 
   const canMove = maxIndex > 0;
+  const isHome = variant === 'home';
 
   return (
-    <div className="text-center">
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Google reviews</p>
-      <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-[2.5rem] font-medium text-slate-800 tracking-tight text-balance">
-        What our clients are saying
-      </h2>
-      <p className="mt-3 text-sm text-slate-600">
-        Rated{' '}
-        <a
-          href={GOOGLE_SEARCH_LINK}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`font-semibold text-brand-900 underline underline-offset-2 ${focusRing} rounded`}
-        >
-          {ratingLine}
-        </a>
-        . Reviews are from our public Google Business profile.
-      </p>
+    <div className={isHome ? '' : 'text-center'}>
+      {!isHome && (
+        <>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Google reviews</p>
+          <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-balance text-slate-800 sm:text-4xl lg:text-[2.5rem]">
+            What our clients are saying
+          </h2>
+          <p className="mt-3 text-sm text-slate-600">
+            Rated{' '}
+            <a
+              href={GOOGLE_SEARCH_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`font-semibold text-brand-900 underline underline-offset-2 ${focusRing} rounded`}
+            >
+              {ratingLine}
+            </a>
+            . Reviews are from our public Google Business profile.
+          </p>
+        </>
+      )}
 
       <div
-        className="relative mt-12 max-w-6xl mx-auto"
+        className={`relative ${isHome ? 'mt-8 sm:mt-10' : 'mx-auto mt-12 max-w-6xl'}`}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocusCapture={() => setPaused(true)}
@@ -150,17 +160,17 @@ export default function GoogleReviewsCarousel() {
               type="button"
               onClick={() => go(-1)}
               aria-label="Show previous reviews"
-              className={`absolute left-0 top-[108px] z-10 -translate-x-1/2 hidden md:flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-md hover:border-slate-300 hover:text-slate-900 ${focusRing}`}
+              className={`absolute left-0 top-[42%] z-10 flex h-10 w-10 -translate-x-1 sm:-translate-x-4 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-md hover:border-slate-300 hover:text-slate-900 sm:h-11 sm:w-11 ${focusRing}`}
             >
-              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={() => go(1)}
               aria-label="Show next reviews"
-              className={`absolute right-0 top-[108px] z-10 translate-x-1/2 hidden md:flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-md hover:border-slate-300 hover:text-slate-900 ${focusRing}`}
+              className={`absolute right-0 top-[42%] z-10 flex h-10 w-10 translate-x-1 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-md hover:border-slate-300 hover:text-slate-900 sm:h-11 sm:w-11 sm:translate-x-4 ${focusRing}`}
             >
-              <ChevronRight className="w-5 h-5" aria-hidden="true" />
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
           </>
         )}
@@ -171,20 +181,19 @@ export default function GoogleReviewsCarousel() {
           aria-live="polite"
           aria-roledescription="carousel"
           aria-label="Google client reviews"
-          className="flex gap-6 overflow-x-hidden scroll-smooth snap-x snap-mandatory pb-2 touch-pan-x"
+          className="flex touch-pan-x snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 pl-1 pr-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:px-10 [&::-webkit-scrollbar]:hidden"
         >
           {slides.map((review, i) => (
             <div
               key={`${review.id}-${i}`}
               data-review-card
-              className="snap-start shrink-0 w-[min(88vw,320px)] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4.5rem)/4)] lg:min-w-[240px] text-left"
+              className="w-[min(88vw,320px)] shrink-0 snap-start text-left sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4.5rem)/4)] lg:min-w-[252px]"
             >
               <GoogleReviewCard review={review} />
             </div>
           ))}
         </div>
       </div>
-
     </div>
   );
 }

@@ -305,6 +305,17 @@ body {
   animation-play-state: paused;
 }
 
+.accreditation-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .accreditation-track {
     animation: none;
