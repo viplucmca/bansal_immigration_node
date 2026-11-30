@@ -34,6 +34,10 @@ export const btnPrimaryLight = `inline-flex items-center justify-center gap-2 mi
 /** Ghost button that inherits the text colour of its section, so it works on light and dark backgrounds. */
 export const btnGhostDark = `inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-xl font-semibold text-inherit border border-current/35 hover:bg-current/10 transition-colors text-base ${focusRingDark}`;
 export const btnGhostLight = `inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-xl font-semibold text-brand-900 bg-white border border-slate-300 hover:border-brand-700 hover:bg-brand-50 transition-colors text-base ${focusRing}`;
+/** Homepage preview: amber primary, dark text. */
+export const btnAmber = `inline-flex items-center justify-center gap-2 min-h-12 px-7 rounded-[10px] border border-transparent text-base font-semibold text-[#3A2500] bg-[#F5A623] shadow-[0_1px_2px_rgba(13,42,75,.2)] transition hover:bg-[#E8961A] hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D2A4B]`;
+/** Homepage preview: navy outline that fills on hover. */
+export const btnOutlineHome = `inline-flex items-center justify-center gap-2 min-h-12 px-7 rounded-[10px] border-[1.5px] border-[#BFCCE0] bg-white text-base font-semibold text-[#0D2A4B] transition hover:border-[#0D2A4B] hover:bg-[#0D2A4B] hover:text-white motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D2A4B]`;
 
 /** Inline text link (on light backgrounds). */
 export const linkText = `font-bold text-brand-800 hover:text-brand-950 underline underline-offset-4 decoration-brand-600 decoration-2 rounded ${focusRing}`;
@@ -54,23 +58,33 @@ export function SectionHeader({
 }: {
   eyebrow?: string;
   title: string;
-  lede?: string;
+  lede?: React.ReactNode;
   align?: 'left' | 'center';
   dark?: boolean;
   as?: 'h1' | 'h2' | 'h3';
 }) {
   return (
-    <div className={`max-w-2xl ${align === 'center' ? 'mx-auto text-center' : ''}`}>
-
+    <div className={`max-w-3xl ${align === 'center' ? 'mx-auto text-center' : ''}`}>
+      {eyebrow && (
+        <p
+          className={`mb-3 flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.08em] ${
+            align === 'center' ? 'justify-center' : ''
+          } ${dark ? 'text-[#BCCBE0]' : 'text-[#12365F]'}`}
+        >
+          <span className="h-0.5 w-6 rounded-full bg-[#F5A623]" aria-hidden="true" />
+          {eyebrow}
+          <span className="h-0.5 w-6 rounded-full bg-[#F5A623]" aria-hidden="true" />
+        </p>
+      )}
       <Tag
-        className={`text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight ${
-          dark ? 'text-white' : 'text-brand-950'
+        className={`text-3xl sm:text-4xl font-bold tracking-tight leading-tight ${
+          dark ? 'text-white' : 'text-[#0D2A4B]'
         }`}
       >
         {title}
       </Tag>
       {lede && (
-        <p className={`mt-4 text-base sm:text-lg leading-relaxed ${dark ? 'text-slate-300' : 'text-slate-600'}`}>
+        <p className={`mt-3 text-base sm:text-lg leading-relaxed ${dark ? 'text-[#BCCBE0]' : 'text-[#5B6B80]'}`}>
           {lede}
         </p>
       )}

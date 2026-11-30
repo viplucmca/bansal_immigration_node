@@ -11,7 +11,7 @@ export const HOME_TEAM_AGENTS: HomeTeamAgent[] = [
   },
   {
     name: 'Vipul Goyal',
-    title: 'Managing Director',
+    title: 'Registered Migration Agent · Managing Director',
     marn: '2418571',
     languages: 'English, Hindi',
     profileHref: '/team/vipul-goyal',

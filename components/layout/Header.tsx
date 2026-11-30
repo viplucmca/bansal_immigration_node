@@ -451,7 +451,7 @@ export default function Header() {
               </a>
               <Link
                 href="/book-an-appointment"
-                className={`hidden sm:inline-flex items-center justify-center min-h-12 px-5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm whitespace-nowrap shadow-sm transition-colors motion-reduce:transition-none ${focus}`}
+                className={`hidden sm:inline-flex items-center justify-center min-h-12 px-5 rounded-[10px] bg-[#F5A623] text-sm font-semibold whitespace-nowrap text-[#3A2500] shadow-sm transition hover:bg-[#E8961A] motion-reduce:transition-none ${focus}`}
               >
                 Book a Consultation
               </Link>

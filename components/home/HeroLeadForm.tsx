@@ -2,10 +2,10 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Phone } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import PhoneField from '@/components/forms/PhoneField';
 import { TurnstileField, useTurnstileSiteKey } from '@/components/forms/TurnstileField';
-import { btnPrimaryLight, fieldInput, fieldLabel, focusRing } from '@/components/ui/brand';
+import { btnAmber, fieldInput, fieldLabel, focusRing } from '@/components/ui/brand';
 import { trackEvent } from '@/lib/analytics/events';
 
 const HELP_OPTIONS = [
@@ -24,14 +24,12 @@ type Props = {
   location?: 'hero' | 'footer_final' | 'urgent_panel';
   /** Hide “Book an appointment online” under the hero form (home handoff layout). */
   showAppointmentFooter?: boolean;
-  hideSubmitIcon?: boolean;
 };
 
 export default function HeroLeadForm({
   embedded = false,
   location = 'hero',
   showAppointmentFooter = true,
-  hideSubmitIcon = false,
 }: Props) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -210,9 +208,8 @@ export default function HeroLeadForm({
 
         <TurnstileField resetKey={turnstileKey} onToken={setTurnstileToken} />
 
-        <button type="submit" disabled={loading} className={`${btnPrimaryLight} w-full disabled:opacity-60`}>
+        <button type="submit" disabled={loading} className={`${btnAmber} w-full disabled:opacity-60`}>
           {loading ? 'Sending...' : 'Request a call back'}
-          {!loading && !hideSubmitIcon && <Phone className="w-4 h-4" aria-hidden="true" />}
         </button>
       </div>
 

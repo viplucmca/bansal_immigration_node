@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Calendar, Phone } from 'lucide-react';
+import { btnAmber } from '@/components/ui/brand';
 import { CONTACT } from '@/lib/nav';
 
 export default function StickyMobileBar() {
@@ -25,7 +26,7 @@ export default function StickyMobileBar() {
       <div className="grid grid-cols-2 gap-2 p-2">
         <Link
           href="/book-an-appointment"
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-700 px-3 text-sm font-bold text-white hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+          className={`${btnAmber} w-full px-3 text-sm`}
         >
           <Calendar className="w-4 h-4" aria-hidden="true" />
           Book a Consultation
