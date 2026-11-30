@@ -235,7 +235,7 @@ export default async function HomePage() {
           </ul>
 
           <div className="mt-12">
-            <h3 className="text-base font-bold text-slate-900">Most searched visas</h3>
+            <h3 className="text-base font-bold text-brand-950">Most searched visas</h3>
             <ul className="mt-4 flex flex-wrap gap-2.5">
               {popularVisas.map((v) => (
                 <li key={v.href}>

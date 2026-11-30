@@ -64,7 +64,7 @@ export function SectionHeader({
 
       <Tag
         className={`text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight ${
-          dark ? 'text-white' : 'text-brand-900'
+          dark ? 'text-white' : 'text-brand-950'
         }`}
       >
         {title}

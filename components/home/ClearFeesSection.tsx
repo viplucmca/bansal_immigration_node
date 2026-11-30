@@ -6,7 +6,7 @@ export default function ClearFeesSection() {
     <section id="clear-fees" className="py-16 lg:py-24 bg-slate-50/80 border-y border-slate-200/70 scroll-mt-24">
       <div className={container}>
         <div className="max-w-3xl">
-          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
+          <h2 className="text-3xl font-extrabold tracking-tight text-brand-950 sm:text-4xl">
             Know the Cost Before You Commit
           </h2>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">

@@ -29,7 +29,7 @@ export default function HeroProofStrip() {
             <li key={p.title} className="flex items-start gap-3">
               <p.icon className="mt-0.5 h-6 w-6 shrink-0 text-brand-800 stroke-[1.5]" aria-hidden="true" />
               <div className="min-w-0">
-                <h3 className="text-base font-bold text-slate-900">{p.title}</h3>
+                <h3 className="text-base font-bold text-brand-950">{p.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{p.line}</p>
               </div>
             </li>
