@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import type { HomeFaq } from '@/lib/data/homeFaqs';
 
 export default function HomeFaqAccordion({ faqs }: { faqs: HomeFaq[] }) {
@@ -12,48 +12,51 @@ export default function HomeFaqAccordion({ faqs }: { faqs: HomeFaq[] }) {
   };
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {faqs.map((faq, idx) => {
         const isOpen = openIdx === idx;
         const panelId = `home-faq-panel-${idx}`;
         return (
           <div
             key={faq.question}
-            className={`rounded-2xl border bg-white transition-colors ${
-              isOpen ? 'border-brand-300 shadow-sm' : 'border-slate-200 hover:border-brand-200'
-            }`}
+            className="overflow-hidden rounded-xl border border-slate-200 bg-white"
           >
             <h3>
               <button
+                type="button"
                 onClick={() => toggle(idx)}
-                className="w-full min-h-14 py-4 px-5 sm:px-6 text-left flex items-center justify-between gap-4 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+                className="flex w-full min-h-14 items-center justify-between gap-4 rounded-xl px-5 py-4 text-left sm:px-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
               >
-                <span className="font-bold text-slate-900 text-base sm:text-lg leading-snug">
+                <span className="text-base font-bold leading-snug text-brand-950 sm:text-lg">
                   {faq.question}
                 </span>
                 <span
-                  className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center transition-colors ${
-                    isOpen ? 'bg-brand-700 text-white' : 'bg-brand-50 text-brand-900'
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
+                    isOpen ? 'bg-brand-800 text-white' : 'bg-brand-50 text-brand-800'
                   }`}
                 >
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-200 motion-reduce:transition-none ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
-                    aria-hidden="true"
-                  />
+                  {isOpen ? (
+                    <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                  )}
                 </span>
               </button>
             </h3>
-            <div
-              id={panelId}
-              hidden={!isOpen}
-              className="px-5 sm:px-6 pb-6 text-slate-600 text-base leading-relaxed"
-            >
-              <p>{faq.answer}</p>
-            </div>
+            {isOpen ? (
+              <div
+                id={panelId}
+                className="px-5 pb-5 text-base leading-relaxed text-slate-600 sm:px-6 sm:pb-6"
+              >
+                <p>{faq.answer}</p>
+              </div>
+            ) : (
+              <div id={panelId} hidden>
+                <p>{faq.answer}</p>
+              </div>
+            )}
           </div>
         );
       })}

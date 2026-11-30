@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import {
   PHONE_COUNTRIES,
   cleanDigits,
@@ -8,7 +9,29 @@ import {
   countryByIso,
   formatNational,
   guessIsoFromBrowser,
+  type PhoneCountry,
 } from '@/components/forms/phoneData';
+
+function CountryFlag({ iso, className = '' }: { iso: string; className?: string }) {
+  const code = iso.toLowerCase();
+  return (
+    <span
+      className={`inline-flex w-6 h-4 shrink-0 overflow-hidden rounded-sm border border-slate-200/80 bg-slate-100 ${className}`}
+      aria-hidden="true"
+    >
+      <img
+        src={`https://flagcdn.com/w40/${code}.png`}
+        srcSet={`https://flagcdn.com/w80/${code}.png 2x`}
+        width={24}
+        height={16}
+        alt=""
+        className="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+      />
+    </span>
+  );
+}
 
 interface PhoneFieldProps {
   /** Dial code held by the parent form, e.g. "+61". */
@@ -83,13 +106,32 @@ export default function PhoneField({
     );
   }, [digits, country]);
 
-  const handleCountry = (e: React.ChangeEvent<HTMLSelectElement>) => {
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const pickerRef = useRef<HTMLDivElement>(null);
+
+  const pickCountry = (c: PhoneCountry) => {
     touched.current = true;
-    const c = countryByIso(e.target.value);
     setIso(c.iso);
     onDialChange(c.dial);
     onValueChange(formatNational(cleanDigits(value, c), c));
+    setPickerOpen(false);
   };
+
+  useEffect(() => {
+    if (!pickerOpen) return;
+    const onPointer = (e: MouseEvent) => {
+      if (pickerRef.current && !pickerRef.current.contains(e.target as Node)) setPickerOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPickerOpen(false);
+    };
+    document.addEventListener('mousedown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [pickerOpen]);
 
   const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     onValueChange(formatNational(cleanDigits(e.target.value, country), country));
@@ -97,18 +139,49 @@ export default function PhoneField({
 
   return (
     <div className="flex gap-2">
-      <select
-        value={iso}
-        onChange={handleCountry}
-        aria-label="Country code"
-        className={`shrink-0 cursor-pointer ${selectClassName}`}
-      >
-        {PHONE_COUNTRIES.map((c) => (
-          <option key={c.iso} value={c.iso}>
-            {c.flag} {c.iso} {c.dial}
-          </option>
-        ))}
-      </select>
+      <div ref={pickerRef} className="relative shrink-0">
+        <button
+          type="button"
+          aria-label={`Country code, ${country.name} ${country.dial}`}
+          aria-expanded={pickerOpen}
+          aria-haspopup="listbox"
+          onClick={() => setPickerOpen((o) => !o)}
+          className={`inline-flex items-center gap-2 pr-8 cursor-pointer relative ${selectClassName}`}
+        >
+          <CountryFlag iso={country.iso} />
+          <span className="text-sm font-semibold text-slate-900 tabular-nums">{country.dial}</span>
+          <ChevronDown
+            aria-hidden="true"
+            className={`absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 transition-transform motion-reduce:transition-none ${pickerOpen ? 'rotate-180' : ''}`}
+          />
+        </button>
+        {pickerOpen && (
+          <ul
+            role="listbox"
+            aria-label="Country code"
+            className="absolute left-0 top-full z-50 mt-1 max-h-56 w-64 overflow-y-auto rounded-xl border border-slate-200 bg-white py-1 shadow-xl"
+          >
+            {PHONE_COUNTRIES.map((c) => {
+              const selected = c.iso === iso;
+              return (
+                <li key={c.iso} role="option" aria-selected={selected}>
+                  <button
+                    type="button"
+                    onClick={() => pickCountry(c)}
+                    className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm transition-colors motion-reduce:transition-none ${
+                      selected ? 'bg-brand-50 text-brand-900 font-semibold' : 'text-slate-800 hover:bg-slate-50'
+                    }`}
+                  >
+                    <CountryFlag iso={c.iso} />
+                    <span className="min-w-0 flex-1 truncate">{c.name}</span>
+                    <span className="shrink-0 text-slate-600 tabular-nums font-medium">{c.dial}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
       <input
         ref={inputRef}
         id={id}

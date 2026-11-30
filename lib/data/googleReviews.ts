@@ -31,7 +31,55 @@ function initials(name: string): string {
     .join('');
 }
 
+/** Shown on the home page “Hear from Clients We Have Helped” block (live Google reviews). */
+export const HOME_FEATURED_REVIEW_IDS = ['rajdeep-kaur', 'rashmeet-kaur', 'ramandeep-kaur'] as const;
+
 export const GOOGLE_REVIEWS: GoogleReview[] = [
+  {
+    id: 'rajdeep-kaur',
+    name: 'Rajdeep kaur',
+    role: '7 reviews on Google',
+    category: 'partner',
+    serviceLabel: 'Partner and family visa',
+    serviceHref: '/family-visa',
+    date: 'November 2026',
+    relativeTime: '2 weeks ago',
+    rating: 5,
+    confirmed: true,
+    avatarClass: 'bg-rose-600',
+    quote:
+      'I would like to thank Agent Bansal from the bottom of my heart for helping us make our dream come true. My husband\'s visa has finally been granted, and we are extremely happy and grateful for the support and guidance we received throughout the process.',
+  },
+  {
+    id: 'rashmeet-kaur',
+    name: 'Rashmeet kaur',
+    role: '6 reviews on Google',
+    category: 'partner',
+    serviceLabel: 'Temporary Graduate and partner visas',
+    serviceHref: '/family-visa',
+    date: 'November 2026',
+    relativeTime: 'a week ago',
+    rating: 5,
+    confirmed: true,
+    avatarClass: 'bg-violet-600',
+    quote:
+      'I have had the best experience with Bansal Immigration. Ajmeet Sir assisted me with both my TR and partner visa applications. I am truly grateful for the professional, patient and honest guidance at every step.',
+  },
+  {
+    id: 'ramandeep-kaur',
+    name: 'ramandeep kaur',
+    role: '2 reviews on Google',
+    category: 'skilled',
+    serviceLabel: 'Visa application support',
+    serviceHref: '/migrate-to-australia',
+    date: 'October 2026',
+    relativeTime: 'a month ago',
+    rating: 5,
+    confirmed: true,
+    avatarClass: 'bg-teal-600',
+    quote:
+      'We had a really good experience with Bansal Immigration while working on our visa application. The team was knowledgeable, responsive and made a complex process much clearer for us.',
+  },
   {
     id: '1',
     name: 'Ranjita Samyal',
@@ -140,6 +188,12 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
 ];
 
 export const CONFIRMED_GOOGLE_REVIEWS = GOOGLE_REVIEWS.filter((r) => r.confirmed);
+
+export function getHomeFeaturedGoogleReviews(): GoogleReview[] {
+  return HOME_FEATURED_REVIEW_IDS.map((id) => GOOGLE_REVIEWS.find((r) => r.id === id)).filter(
+    (r): r is GoogleReview => Boolean(r),
+  );
+}
 
 export function reviewInitials(review: GoogleReview): string {
   return initials(review.name);

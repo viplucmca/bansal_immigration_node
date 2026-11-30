@@ -22,9 +22,17 @@ const HELP_OPTIONS = [
 type Props = {
   embedded?: boolean;
   location?: 'hero' | 'footer_final' | 'urgent_panel';
+  /** Hide “Book an appointment online” under the hero form (home handoff layout). */
+  showAppointmentFooter?: boolean;
+  hideSubmitIcon?: boolean;
 };
 
-export default function HeroLeadForm({ embedded = false, location = 'hero' }: Props) {
+export default function HeroLeadForm({
+  embedded = false,
+  location = 'hero',
+  showAppointmentFooter = true,
+  hideSubmitIcon = false,
+}: Props) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [dial, setDial] = useState('+61');
@@ -104,7 +112,7 @@ export default function HeroLeadForm({ embedded = false, location = 'hero' }: Pr
     <form
       onSubmit={submit}
       noValidate
-      className={embedded ? 'space-y-4' : 'rounded-2xl bg-white border border-slate-200 shadow-xl p-6 sm:p-8'}
+      className={embedded ? '' : 'rounded-2xl bg-white border border-slate-200 shadow-xl p-6 sm:p-8'}
       aria-labelledby={embedded ? undefined : 'hero-form-title'}
     >
       {!embedded && (
@@ -116,7 +124,7 @@ export default function HeroLeadForm({ embedded = false, location = 'hero' }: Pr
         </>
       )}
 
-      <div className="mt-6 space-y-4">
+      <div className={`space-y-4 ${embedded ? '' : 'mt-6'}`}>
         <div>
           <label htmlFor="hero-name" className={fieldLabel}>
             Full name <span className="text-red-700" aria-hidden="true">*</span>
@@ -167,7 +175,7 @@ export default function HeroLeadForm({ embedded = false, location = 'hero' }: Pr
 
         <div>
           <label htmlFor="hero-help" className={fieldLabel}>
-            I need help with
+            I need help with <span className="text-red-700" aria-hidden="true">*</span>
           </label>
           <select
             id="hero-help"
@@ -204,7 +212,7 @@ export default function HeroLeadForm({ embedded = false, location = 'hero' }: Pr
 
         <button type="submit" disabled={loading} className={`${btnPrimaryLight} w-full disabled:opacity-60`}>
           {loading ? 'Sending...' : 'Request a call back'}
-          {!loading && <Phone className="w-4 h-4" aria-hidden="true" />}
+          {!loading && !hideSubmitIcon && <Phone className="w-4 h-4" aria-hidden="true" />}
         </button>
       </div>
 
@@ -215,7 +223,7 @@ export default function HeroLeadForm({ embedded = false, location = 'hero' }: Pr
         </Link>
         .
       </p>
-      {!embedded && (
+      {!embedded && showAppointmentFooter && (
         <p className="mt-3 pt-3 border-t border-slate-100 text-sm text-slate-600">
           Prefer to choose a time?{' '}
           <Link href="/book-an-appointment" className={`font-bold text-brand-800 hover:text-brand-950 inline-flex items-center gap-1 rounded ${focusRing}`}>

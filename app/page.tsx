@@ -9,7 +9,6 @@ import {
   Award,
   Calendar,
   ArrowRight,
-  ShieldCheck,
   MapPin,
   Calculator,
   Search,
@@ -24,16 +23,19 @@ import HomeFaqAccordion from "@/components/home/HomeFaqAccordion";
 import ServicePathwayCard from "@/components/home/ServicePathwayCard";
 import HomeLatestNews from "@/components/home/HomeLatestNews";
 import HeroLeadForm from "@/components/home/HeroLeadForm";
+import TeamAgentCard from "@/components/home/TeamAgentCard";
+import HomeFinalCta from "@/components/home/HomeFinalCta";
 import HeroProofStrip from "@/components/home/HeroProofStrip";
 import PartnerLogosMarquee from "@/components/home/PartnerLogosMarquee";
 import UrgentVisaPanel from "@/components/home/UrgentVisaPanel";
 import WhyChooseSection from "@/components/home/WhyChooseSection";
 import ClearFeesSection from "@/components/home/ClearFeesSection";
 import ClickToLoadVideo from "@/components/home/ClickToLoadVideo";
-import GoogleReviewsCarousel from "@/components/home/GoogleReviewsCarousel";
+import HearFromClientsSection from "@/components/home/HearFromClientsSection";
 import JsonLd from "@/components/seo/JsonLd";
 import {
   container,
+  homeSurfaceBg,
   card,
   cardHover,
   btnPrimaryLight,
@@ -43,6 +45,7 @@ import {
   IconTile,
 } from "@/components/ui/brand";
 import { HOME_PATHWAYS } from "@/lib/data/homePathways";
+import { HOME_TEAM_AGENTS } from "@/lib/data/homeTeam";
 import { getHomeFaqs } from "@/lib/home/faqs";
 import { getSuccessStories } from "@/lib/db";
 import { buildHomeSchema } from "@/lib/seo/homeSchema";
@@ -53,28 +56,37 @@ import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT, GOOGLE_PROFILE_URL } from "@/lib/si
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Registered Migration Agents Australia | Bansal Immigration",
+  title: {
+    absolute: "Registered Migration Agents Australia | Bansal Immigration",
+  },
   description:
-    "Book an appointment with OMARA-registered migration agents. Clear advice on skilled, student, partner and employer visas, in person, by phone or video.",
+    "Book an appointment with OMARA-registered migration agents. Clear advice on skilled, student, partner and employer visas, in person, by phone or video",
   alternates: {
-    canonical: "https://www.bansalimmigration.com.au/",
+    canonical: "https://bansalimmigration.com.au/",
   },
   openGraph: {
     title: "Book a Registered Migration Agent",
     description:
-      "Plain English visa advice from OMARA registered migration agents. Book in person, by phone or by video.",
-    url: "https://www.bansalimmigration.com.au/",
+      "Plain-English visa advice from OMARA-registered migration agents. Book in person, by phone or by video.",
+    url: "https://bansalimmigration.com.au/",
     siteName: "Bansal Immigration",
     locale: "en_AU",
     type: "website",
-    images: [{ url: "/img/logo/logo-og.jpg", width: 1200, height: 630, alt: "Bansal Immigration" }],
+    images: [
+      {
+        url: "/img/og/home-1200x630.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Registered migration agents in Melbourne and Adelaide",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Book a Registered Migration Agent",
     description:
-      "Plain English visa advice from OMARA registered migration agents. Book in person, by phone or by video.",
-    images: ["/img/logo/logo-og.jpg"],
+      "Plain-English visa advice from OMARA-registered migration agents. Book in person, by phone or by video.",
+    images: ["/img/og/home-1200x630.jpg"],
   },
 };
 
@@ -95,15 +107,15 @@ const popularVisas = [
 
 const processSteps = [
   {
-    heading: "Book consultation",
+    heading: "Step 1: Book Consultation",
     desc: "Book online in about two minutes, or request a call back. The fee for your appointment type is shown before you confirm.",
   },
   {
-    heading: "Expert advice",
+    heading: "Step 2: Expert Advice",
     desc: "A registered migration agent goes through your situation, the visas that may fit, the evidence you would need and any risks. You decide what to do next, with no obligation to sign anything on the day.",
   },
   {
-    heading: "Commence your PR pathway",
+    heading: "Step 3: Commence Your PR Pathway",
     desc: "If you decide to go ahead, we agree the scope, our fees and what we need from you in a written service agreement, then start preparing your application.",
   },
 ];
@@ -114,15 +126,6 @@ const usefulTools = [
   { title: "Regional Postcode Checker", desc: "See if a postcode is regional for extra points.", href: "/postcode-checker", icon: MapPin },
   { title: "Student Visa Financial Calculator", desc: "Estimate the funds needed for a Subclass 500 visa.", href: "/study-australia/student-visa-financial-calculator", icon: GraduationCap },
   { title: "Victorian Points Test", desc: "Check your fit for Victorian state nomination.", href: "/migrate-to-australia/victorian-points-test", icon: Award },
-];
-
-const expertTeam = [
-  { name: "Arun Bansal", title: "Director and Registered Migration Agent", marn: "2418466", profileHref: "/team/arun-bansal", image: "/img/team/arun-bansal.avif" },
-  { name: "Vipul Goyal", title: "Managing Director and Migration Consultant", marn: "2418571", profileHref: "/team/vipul-goyal", image: "/img/team/vipul-goyal.avif" },
-  { name: "Mamta Puri", title: "Registered Migration Agent", marn: "2418481", profileHref: "/team/mamta-puri", image: "/img/team/mamta-puri.avif" },
-  { name: "Shubam Kumar", title: "Registered Migration Agent", marn: "2619683", profileHref: "/team/shubam-kumar", image: "/img/team/shubam-kumar.svg" },
-  { name: "Shaveena", title: "Registered Migration Agent", marn: "2619533", profileHref: "/team/shaveena", image: "/img/team/shaveena.svg" },
-  { name: "Celesty Parmar", title: "Registered Migration Agent", marn: "2619664", profileHref: "/team/celesty-parmar", image: "/img/team/celesty-parmar.svg" },
 ];
 
 function storiesToVideos(
@@ -181,35 +184,40 @@ export default async function HomePage() {
       <JsonLd data={jsonLd} />
 
       {/* 1. HERO with call-back form */}
-      <section id="top" className="bg-brand-50 text-slate-900 border-b border-slate-200 scroll-mt-20">
-        <div className={`${container} pt-12 pb-24 lg:pt-16 lg:pb-32`}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+      <section
+        id="top"
+        className={`relative scroll-mt-20 overflow-hidden ${homeSurfaceBg} pb-10 text-slate-700 sm:pb-12 lg:pb-14`}
+      >
+        <div className={`${container} relative z-10 pt-10 pb-0 lg:pt-14`}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
             <div className="lg:col-span-7">
-              <p className="text-sm font-bold uppercase tracking-wide text-brand-800">OMARA registered migration agents</p>
-              <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-brand-900">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-800 sm:text-sm">
+                OMARA-registered migration agents
+              </p>
+              <h1 className="mt-3 text-4xl font-extrabold leading-[1.08] tracking-tight text-brand-950 sm:text-5xl lg:text-6xl">
                 Registered Migration Agents for Your Australian Visa
               </h1>
-              <p className="mt-6 text-lg leading-relaxed text-slate-600 max-w-xl">
-                Get clear, honest advice on your skilled, student, partner or employer visa from OMARA registered migration
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
+                Get clear, honest advice on your skilled, student, partner or employer visa from OMARA-registered migration
                 agents. From first question to final decision, we guide you through each step of your visa pathway.
               </p>
-              <p className="mt-3 text-sm font-semibold text-slate-700">English · Hindi · Punjabi</p>
-              <Link href="/book-an-appointment" className={`${btnPrimaryLight} mt-6`}>
+              <Link href="/book-an-appointment" className={`${btnPrimaryLight} mt-8`}>
                 <Calendar className="w-5 h-5" aria-hidden="true" />
                 Book a Consultation
               </Link>
-              <p className="mt-3 text-xs text-slate-500">Takes about two minutes. You see the fee before you confirm.</p>
             </div>
 
             <div className="lg:col-span-5">
-              <HeroLeadForm />
+              <HeroLeadForm showAppointmentFooter={false} />
             </div>
           </div>
         </div>
       </section>
 
-      <HeroProofStrip />
-      <PartnerLogosMarquee />
+      <>
+        <HeroProofStrip />
+        <PartnerLogosMarquee />
+      </>
 
       {/* 3. WHAT DO YOU NEED HELP WITH */}
       <section id="pathways" className="pt-20 pb-16 lg:pt-28 lg:pb-24 scroll-mt-20">
@@ -218,11 +226,13 @@ export default async function HomePage() {
             title="Your path to Australia starts here"
             lede="Choose the area closest to your situation. Each page explains who can apply, the steps involved and how we can help."
           />
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <ul className="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6 items-stretch">
             {HOME_PATHWAYS.map((p) => (
-              <ServicePathwayCard key={p.title} item={p} />
+              <li key={p.title} className="min-h-0 h-full">
+                <ServicePathwayCard item={p} />
+              </li>
             ))}
-          </div>
+          </ul>
 
           <div className="mt-12">
             <h3 className="text-base font-bold text-slate-900">Most searched visas</h3>
@@ -245,24 +255,36 @@ export default async function HomePage() {
       <UrgentVisaPanel />
 
       {/* 4. HOW IT WORKS */}
-      <section className="py-16 lg:py-24 bg-slate-50 border-y border-slate-200/70">
+      <section className="border-y border-slate-200/70 bg-white py-16 lg:py-24">
         <div className={container}>
           <SectionHeader
-            title="Start your visa journey in three simple steps"
+            title="Start Your Visa Journey in Three Simple Steps"
             lede="Three clear steps, so you always know what happens next."
           />
-          <ol className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 relative">
-            <div aria-hidden="true" className="hidden md:block absolute top-6 left-[8%] right-[8%] h-px bg-brand-200" />
+          <ol className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-6 lg:gap-8">
             {processSteps.map((step, idx) => (
-              <li key={step.heading} className="relative">
-                <div className="relative z-10 w-12 h-12 rounded-full bg-brand-700 text-white font-extrabold text-lg flex items-center justify-center ring-8 ring-slate-50">
+              <li
+                key={step.heading}
+                className={`${card} flex h-full flex-col rounded-2xl border-slate-200 p-6 sm:p-7 lg:p-8`}
+              >
+                <span className="sr-only">Step {idx + 1}</span>
+                <span
+                  aria-hidden="true"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-700 text-lg font-extrabold text-white"
+                >
                   {idx + 1}
-                </div>
-                <h3 className="mt-5 text-lg font-bold text-slate-900">{step.heading}</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed max-w-sm">{step.desc}</p>
+                </span>
+                <h3 className="mt-5 text-base font-bold text-brand-900 sm:text-lg">{step.heading}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600 sm:text-[0.9375rem]">{step.desc}</p>
               </li>
             ))}
           </ol>
+          <div className="mt-10 flex justify-center sm:mt-12">
+            <Link href="/book-an-appointment" className={btnPrimaryLight}>
+              <Calendar className="h-5 w-5" aria-hidden="true" />
+              Book a Consultation
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -270,12 +292,10 @@ export default async function HomePage() {
       <ClearFeesSection />
 
       {/* 5. GOOGLE REVIEWS and VIDEO STORIES */}
-      <section className="py-16 lg:py-24 bg-[#f4f4f4] border-y border-slate-200/80">
-        <div className={container}>
-          <GoogleReviewsCarousel />
-
-          {videoStories.length > 0 && (
-            <div className="mt-20 pt-16 border-t border-slate-300/60">
+      <section className="border-y border-slate-200/80 bg-white py-16 lg:py-24">
+        <HearFromClientsSection />
+        {videoStories.length > 0 && (
+          <div className={`${container} mt-20 border-t border-slate-200 pt-16`}>
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
                 <SectionHeader title="Watch client stories" />
                 <RatingLine className="self-start" />
@@ -299,9 +319,8 @@ export default async function HomePage() {
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               </div>
-            </div>
-          )}
-        </div>
+          </div>
+        )}
       </section>
 
       {/* 6. TOOLS */}
@@ -336,45 +355,24 @@ export default async function HomePage() {
       <HomeLatestNews />
 
       {/* 7. TEAM */}
-      <section className="py-16 lg:py-24">
+      <section className="bg-white py-16 lg:py-24">
         <div className={container}>
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-            <SectionHeader
-              title="Meet our registered migration agents"
-              lede="Our agents work under the Migration Agents Code of Conduct. Read each profile and check their registration on the OMARA register."
-            />
+          <SectionHeader
+            title="Meet our registered migration agents"
+            lede="Our agents work under the Migration Agents Code of Conduct. Read each profile and check their registration on the OMARA register."
+          />
+          <ul className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {HOME_TEAM_AGENTS.map((agent) => (
+              <li key={agent.profileHref} className="h-full">
+                <TeamAgentCard agent={agent} />
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 flex justify-center">
             <Link href="/team" className={btnGhostLight}>
               Meet the whole team
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-          </div>
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {expertTeam.map((agent) => (
-              <Link key={agent.name} href={agent.profileHref} className={`group ${card} ${cardHover} overflow-hidden flex flex-col ${focusRing}`}>
-                <div className="relative aspect-[4/5] bg-brand-50 overflow-hidden">
-                  <Image
-                    src={agent.image}
-                    alt={`${agent.name}, ${agent.title}`}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
-                  />
-                </div>
-                <div className="p-5 flex-1 flex flex-col">
-                  <h3 className="text-lg font-bold text-slate-900">{agent.name}</h3>
-                  <p className="mt-1 text-sm text-slate-600">{agent.title}</p>
-                  {agent.marn && (
-                    <p className="mt-3 inline-flex self-start items-center gap-1.5 text-xs font-bold text-brand-900 bg-brand-50 border border-brand-100 rounded-full px-2.5 py-1">
-                      <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                      MARN {agent.marn}
-                    </p>
-                  )}
-                  <span className="mt-4 pt-4 border-t border-slate-100 inline-flex items-center gap-1.5 text-sm font-bold text-brand-800 group-hover:text-brand-950">
-                    View {agent.name.split(" ")[0]}’s profile
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
-                  </span>
-                </div>
-              </Link>
-            ))}
           </div>
         </div>
       </section>
@@ -455,25 +453,26 @@ export default async function HomePage() {
       </section>
 
       {/* 9. FAQ */}
-      <section className="py-16 lg:py-24">
+      <section className="bg-slate-50 py-16 lg:py-24">
         <div className={container}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-            <div className="lg:col-span-4">
-              <SectionHeader title="Frequently asked questions" lede="Straight answers to the questions we hear most." />
-              <p className="mt-6 text-sm text-slate-600">
-                Still have a question?{" "}
-                <Link href="/contact" className={`font-bold text-brand-800 underline underline-offset-4 decoration-brand-600 decoration-2 rounded ${focusRing}`}>
-                  Send us an enquiry
-                </Link>
-                .
-              </p>
-            </div>
-            <div className="lg:col-span-8">
-              <HomeFaqAccordion faqs={faqs} />
-            </div>
+          <SectionHeader title="Frequently asked questions" />
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            Straight answers to the questions we hear most. Still have a question?{" "}
+            <Link
+              href="/contact"
+              className={`font-semibold text-brand-800 underline underline-offset-4 decoration-brand-600 decoration-2 ${focusRing}`}
+            >
+              Send us an enquiry
+            </Link>
+            .
+          </p>
+          <div className="mt-10">
+            <HomeFaqAccordion faqs={faqs} />
           </div>
         </div>
       </section>
+
+      <HomeFinalCta />
     </div>
   );
 }

@@ -308,7 +308,7 @@ export default function Header() {
   const triggerCls = (active: boolean, open: boolean) =>
     `inline-flex items-center gap-1 min-h-12 px-3 rounded-lg text-[15px] font-semibold whitespace-nowrap transition-colors motion-reduce:transition-none ${focus} ${
       active || open ? 'text-brand-900 bg-brand-50' : 'text-slate-800 hover:text-brand-900 hover:bg-slate-50'
-    } ${active ? 'underline decoration-brand-600 decoration-2 underline-offset-8' : ''}`;
+    }`;
 
   const group = VISA_GROUPS[activeGroup];
 
@@ -336,28 +336,25 @@ export default function Header() {
         Skip to main content
       </a>
       <div className="sticky top-0 z-50">
-        <div className="bg-brand-950 text-white text-sm border-b border-brand-900/50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
-            <p className="font-semibold">
-              <span className="text-brand-300">Urgent:</span> Visa refused or deadline approaching?
-            </p>
-            <a
-              href={CONTACT.phoneHref}
-              className={`inline-flex items-center gap-1.5 font-bold underline underline-offset-2 decoration-brand-400 hover:text-brand-200 rounded ${focusDark}`}
-            >
-              <Phone aria-hidden="true" className="w-3.5 h-3.5" />
-              Call {CONTACT.phone}
-            </a>
-          </div>
-        </div>
-        <header ref={headerRef} className="bg-white border-b border-slate-200 shadow-xs">
+        <p className="bg-brand-950 px-4 py-2 text-center text-sm font-semibold text-white">
+          Visa refused or deadline approaching?{' '}
+          <a
+            href={CONTACT.phoneHref}
+            className={`inline-flex items-center gap-1.5 font-bold text-gold-400 underline underline-offset-2 decoration-gold-500/70 hover:text-gold-300 rounded ${focusDark}`}
+            data-analytics-event="phone_click"
+            data-analytics-location="urgent_bar"
+          >
+            <Phone aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+            Call {CONTACT.phone}
+          </a>
+        </p>
+        <header ref={headerRef} className="border-b border-slate-200 bg-white shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-[72px] gap-3">
+          <div className="flex items-center justify-between h-[64px] gap-3">
             <Link href="/" className={`shrink-0 rounded-lg ${focus}`} aria-label="Bansal Immigration Consultants home">
               {logoImg}
             </Link>
 
-            {/* Desktop nav */}
             <nav className="hidden lg:flex items-center gap-1 flex-1 justify-center" aria-label="Primary">
               <Link
                 href="/"
@@ -446,6 +443,8 @@ export default function Header() {
                 href={CONTACT.phoneHref}
                 aria-label={`Call ${CONTACT.phone}`}
                 className={`hidden lg:inline-flex items-center gap-2 min-h-12 px-3 rounded-lg text-sm font-bold text-brand-900 hover:bg-slate-50 whitespace-nowrap ${focus}`}
+                data-analytics-event="phone_click"
+                data-analytics-location="header"
               >
                 <Phone aria-hidden="true" className="w-4 h-4" />
                 <span className="hidden xl:inline">{CONTACT.phone}</span>
@@ -686,7 +685,7 @@ export default function Header() {
                 href="/"
                 onClick={closeAll}
                 aria-current={pathname === '/' ? 'page' : undefined}
-                className={`flex items-center min-h-12 px-1 py-2 text-base font-bold text-brand-950 ${focus} ${pathname === '/' ? 'underline decoration-brand-600 decoration-2 underline-offset-8' : ''}`}
+                className={`flex items-center min-h-12 rounded-lg px-3 py-2 text-base font-bold text-brand-950 ${focus} ${pathname === '/' ? 'bg-brand-50 text-brand-900' : ''}`}
               >
                 Home
               </Link>

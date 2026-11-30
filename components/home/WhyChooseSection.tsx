@@ -1,13 +1,22 @@
 import Link from 'next/link';
-import { container, SectionHeader, card, cardHover, focusRing } from '@/components/ui/brand';
+import { FileText, Globe, Scale, ShieldCheck, type LucideIcon } from 'lucide-react';
+import { btnPrimaryLight, container, focusRing, SectionHeader } from '@/components/ui/brand';
 
-const CARDS = [
+const CARDS: {
+  title: string;
+  text: string;
+  href: string;
+  link: string;
+  external: boolean;
+  icon: LucideIcon;
+}[] = [
   {
     title: 'Registered migration agents',
     text: 'Every adviser is on the OMARA register with a MARN you can check before you book.',
     href: 'https://portal.mara.gov.au/search-the-register-of-migration-agents/',
     link: 'Check the register',
     external: true,
+    icon: ShieldCheck,
   },
   {
     title: 'Advice in your language',
@@ -15,6 +24,7 @@ const CARDS = [
     href: '/team',
     link: 'Meet the team',
     external: false,
+    icon: Globe,
   },
   {
     title: 'Honest about your chances',
@@ -22,6 +32,7 @@ const CARDS = [
     href: '/about',
     link: 'How we work',
     external: false,
+    icon: Scale,
   },
   {
     title: 'Fees in writing',
@@ -29,51 +40,54 @@ const CARDS = [
     href: '#clear-fees',
     link: 'See our fees',
     external: false,
+    icon: FileText,
   },
-  {
-    title: 'Melbourne and Adelaide',
-    text: 'Meet in person, or by phone or video. Two offices in Australia.',
-    href: '#offices',
-    link: 'Our offices',
-    external: false,
-  },
-] as const;
+];
 
 export default function WhyChooseSection() {
   return (
-    <section className="py-16 lg:py-24 bg-white border-t border-slate-200/70">
+    <section className="border-t border-slate-200/70 bg-slate-100 py-16 lg:py-24">
       <div className={container}>
-        <SectionHeader
-          title="Why clients choose Bansal Immigration"
-          lede="Straight advice from registered migration agents, in plain English and in your language."
-        />
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {CARDS.map((c) => (
-            <article key={c.title} className={`${card} ${cardHover} p-6`}>
-              <h3 className="text-lg font-bold text-slate-900 leading-snug">{c.title}</h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">{c.text}</p>
-              {c.external ? (
-                <a
-                  href={c.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`mt-4 inline-block text-sm font-bold text-brand-800 underline underline-offset-2 rounded ${focusRing}`}
-                >
-                  {c.link}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              ) : (
-                <Link href={c.href} className={`mt-4 inline-block text-sm font-bold text-brand-800 underline underline-offset-2 rounded ${focusRing}`}>
-                  {c.link}
-                </Link>
-              )}
-            </article>
-          ))}
-        </div>
-        <div className="mt-10">
-          <Link href="/book-an-appointment" className={`inline-flex items-center min-h-12 px-6 rounded-xl font-bold text-white bg-brand-700 hover:bg-brand-800 ${focusRing}`}>
-            Book a Consultation
-          </Link>
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_4px_24px_-8px_rgba(15,23,42,0.12)] sm:p-8 lg:p-10">
+          <SectionHeader
+            title="Why clients choose Bansal Immigration"
+            lede="Straight advice from registered migration agents, in plain English and in your language."
+          />
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-6">
+            {CARDS.map((c) => (
+              <article
+                key={c.title}
+                className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 lg:p-8"
+              >
+                <c.icon className="h-7 w-7 shrink-0 text-brand-400 stroke-[1.5]" aria-hidden="true" />
+                <h3 className="mt-4 text-base font-bold leading-snug text-slate-900 sm:text-lg">{c.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{c.text}</p>
+                {c.external ? (
+                  <a
+                    href={c.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`mt-5 inline-block text-sm font-bold text-brand-800 underline underline-offset-2 decoration-brand-600/70 hover:text-brand-950 rounded ${focusRing}`}
+                  >
+                    {c.link}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <Link
+                    href={c.href}
+                    className={`mt-5 inline-block text-sm font-bold text-brand-800 underline underline-offset-2 decoration-brand-600/70 hover:text-brand-950 rounded ${focusRing}`}
+                  >
+                    {c.link}
+                  </Link>
+                )}
+              </article>
+            ))}
+          </div>
+          <div className="mt-10 flex justify-center sm:mt-12">
+            <Link href="/book-an-appointment" className={`${btnPrimaryLight} rounded-full px-8`}>
+              Book a Consultation
+            </Link>
+          </div>
         </div>
       </div>
     </section>

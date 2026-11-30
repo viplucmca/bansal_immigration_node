@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { homeSurfaceBg } from '@/components/ui/brand';
 
 /** Placeholder partners until final logo files are on the server (6 items). */
 const DUMMY_PARTNERS = [
@@ -45,9 +46,12 @@ export default function PartnerLogosMarquee() {
   const row = [...DUMMY_PARTNERS, ...DUMMY_PARTNERS];
 
   return (
-    <section aria-label="Accreditations and partners" className="bg-slate-50 border-y border-slate-200/80 py-8">
-      <p className="text-center text-xs font-bold uppercase tracking-[0.14em] text-slate-500 px-4">
-        Accreditations and partners
+    <section
+      aria-label="Accreditations and memberships"
+      className={`border-b border-slate-200/70 ${homeSurfaceBg} pb-10 pt-4 sm:pb-12 sm:pt-6`}
+    >
+      <p className="px-4 text-center text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
+        Accreditations and memberships
       </p>
       <div className="accreditation-wrap mt-6 overflow-hidden">
         <ul className="accreditation-track flex w-max items-center gap-8 px-6">

@@ -16,12 +16,11 @@ import {
   CtaBand,
   FaqList,
 } from '@/components/ui/brand';
+import { GOOGLE_PROFILE_URL } from '@/lib/siteConfig';
 
 const TITLE = 'Bansal Immigration Reviews | Client Testimonials';
 const DESCRIPTION =
   'Read Google reviews from clients of Bansal Immigration in Melbourne and Adelaide, grouped by visa type. Then book a consultation.';
-const GOOGLE_REVIEW_LINK = 'https://g.page/r/bansal-immigration-reviews';
-const GOOGLE_SEARCH_LINK = 'https://www.google.com/search?q=Bansal+Immigration+Consultants+reviews';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -85,7 +84,7 @@ export default function TestimonialsPage() {
               Book a Consultation
             </Link>
             <a
-              href={GOOGLE_SEARCH_LINK}
+              href={GOOGLE_PROFILE_URL ?? '#'}
               target="_blank"
               rel="noopener noreferrer"
               className={`${btnGhostDark} w-full sm:w-auto`}
@@ -159,7 +158,7 @@ export default function TestimonialsPage() {
               />
             </div>
             <a
-              href={GOOGLE_REVIEW_LINK}
+              href={GOOGLE_PROFILE_URL ?? '#'}
               target="_blank"
               rel="noopener noreferrer"
               className={`${btnPrimaryLight} mt-8 w-full sm:w-auto`}

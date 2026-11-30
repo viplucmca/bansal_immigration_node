@@ -12,6 +12,8 @@ import { ArrowRight, ChevronDown, Phone, Calendar } from 'lucide-react';
 
 /* ---------- Class tokens ---------- */
 export const container = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
+/** Cool off-white behind home hero, trust strip, and accreditations. */
+export const homeSurfaceBg = 'bg-home-surface';
 export const containerNarrow = 'max-w-4xl mx-auto px-4 sm:px-6 lg:px-8';
 export const sectionY = 'py-16 lg:py-24';
 

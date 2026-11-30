@@ -7,7 +7,7 @@ export const GOOGLE_RATING = '4.8';
 export const GOOGLE_REVIEW_COUNT: number | null = 1142;
 /** Opens the Google listing so visitors can read every review. */
 export const GOOGLE_PROFILE_URL: string | null =
-  'https://www.google.com/maps/search/?api=1&query=Bansal+Immigration+Consultants+Level+8+278+Collins+Street+Melbourne+VIC+3000';
+  'https://share.google/r1GRy3xC64rfFg2gL';
 
 /**
  * Name and MARN of the registered agent who reviewed the skilled migration pages,

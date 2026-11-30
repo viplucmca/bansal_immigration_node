@@ -17,6 +17,8 @@
   --color-gold-300: #fde047;
   --color-gold-400: #facc15;
   --color-gold-500: #eab308;
+  /* Home hero + trust strip wash (staging.bansallawyers.com.au) */
+  --color-home-surface: #f0f5fa;
 }
 
 :root {

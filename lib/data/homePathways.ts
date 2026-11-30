@@ -18,6 +18,7 @@ export const HOME_PATHWAYS: ServicePathway[] = [
     href: '/migrate-to-australia',
     icon: Briefcase,
     image: '/img/homepage-1280.webp',
+    tint: 'bg-[#e7edf8]',
   },
   {
     title: 'Partner and family visas',
@@ -25,6 +26,7 @@ export const HOME_PATHWAYS: ServicePathway[] = [
     href: '/family-visa',
     icon: Heart,
     image: '/img/homepage-480.webp',
+    tint: 'bg-[#f4e8ef]',
   },
   {
     title: 'Student and graduate visas',
@@ -32,6 +34,7 @@ export const HOME_PATHWAYS: ServicePathway[] = [
     href: '/study-australia',
     icon: GraduationCap,
     image: '/img/homepage-768.webp',
+    tint: 'bg-[#e4f3f5]',
   },
   {
     title: 'Employer-sponsored visas',
@@ -39,6 +42,7 @@ export const HOME_PATHWAYS: ServicePathway[] = [
     href: '/employer-sponsored',
     icon: Building,
     image: '/img/employer-sponosred-hero.webp',
+    tint: 'bg-[#f3efe8]',
   },
   {
     title: 'Visitor visas',
@@ -46,6 +50,7 @@ export const HOME_PATHWAYS: ServicePathway[] = [
     href: '/visitor-visa',
     icon: Plane,
     image: '/img/homepage-480.webp',
+    tint: 'bg-[#e7edf8]',
   },
   {
     title: 'Skills assessments',
@@ -53,6 +58,7 @@ export const HOME_PATHWAYS: ServicePathway[] = [
     href: '/occupation-finder',
     icon: Award,
     image: '/img/homepage-768.webp',
+    tint: 'bg-[#eef1f4]',
   },
   {
     title: 'Citizenship',
@@ -60,6 +66,7 @@ export const HOME_PATHWAYS: ServicePathway[] = [
     href: '/citizenship',
     icon: Flag,
     image: '/img/evidence-of-citizenship-hero.webp',
+    tint: 'bg-[#e7f1ea]',
   },
   {
     title: 'Refused or cancelled visas',
@@ -67,5 +74,6 @@ export const HOME_PATHWAYS: ServicePathway[] = [
     href: '/appeals',
     icon: Scale,
     image: '/img/employer-sponosred-hero.webp',
+    tint: 'bg-[#f6eaee]',
   },
 ];
