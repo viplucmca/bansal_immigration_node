@@ -14,7 +14,7 @@ const URGENT_HELP_OPTIONS = [
   'Something else urgent',
 ];
 
-const btnUrgent = `inline-flex w-full items-center justify-center gap-2 min-h-12 px-6 rounded-xl font-bold text-white bg-red-700 hover:bg-red-800 shadow-sm transition-colors text-base ${focusRing}`;
+const btnUrgent = `inline-flex w-full items-center justify-center gap-2 min-h-12 px-6 rounded-xl font-bold text-white bg-[#c9184a] hover:bg-[#b01542] shadow-sm transition-colors text-base ${focusRing}`;
 
 export default function UrgentCallbackForm() {
   const [name, setName] = useState('');
@@ -83,7 +83,7 @@ export default function UrgentCallbackForm() {
       <div className="space-y-4">
         <div>
           <label htmlFor="urgent-name" className={fieldLabel}>
-            Full name <span className="text-red-700" aria-hidden="true">*</span>
+            Full name <span className="text-[#c9184a]" aria-hidden="true">*</span>
           </label>
           <input
             id="urgent-name"
@@ -99,7 +99,7 @@ export default function UrgentCallbackForm() {
 
         <div>
           <label htmlFor="urgent-email" className={fieldLabel}>
-            Email address <span className="text-red-700" aria-hidden="true">*</span>
+            Email address <span className="text-[#c9184a]" aria-hidden="true">*</span>
           </label>
           <input
             id="urgent-email"
@@ -115,7 +115,7 @@ export default function UrgentCallbackForm() {
 
         <div>
           <label htmlFor="urgent-phone" className={fieldLabel}>
-            Phone number <span className="text-red-700" aria-hidden="true">*</span>
+            Phone number <span className="text-[#c9184a]" aria-hidden="true">*</span>
           </label>
           <PhoneField
             id="urgent-phone"
@@ -144,7 +144,7 @@ export default function UrgentCallbackForm() {
 
         <div>
           <label htmlFor="urgent-help" className={fieldLabel}>
-            I need help with <span className="text-red-700" aria-hidden="true">*</span>
+            I need help with <span className="text-[#c9184a]" aria-hidden="true">*</span>
           </label>
           <select
             id="urgent-help"
