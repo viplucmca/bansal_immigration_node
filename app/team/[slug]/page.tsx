@@ -22,9 +22,10 @@ import {
   ArrowLabel,
   focusRing,
 } from '@/components/ui/brand';
+import { ORG_ID, SITE_ORIGIN } from '@/lib/site/offices';
 import { PROFILES, PROFILE_SLUGS, omaraUrl } from './profiles';
 
-const SITE = 'https://www.bansalimmigration.com.au';
+const SITE = SITE_ORIGIN;
 
 export function generateStaticParams() {
   return PROFILE_SLUGS.map((slug) => ({ slug }));
@@ -58,11 +59,21 @@ export default async function ProfilePage({ params }: { params: Promise<{ slug: 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': `${SITE}/team/${p.slug}/#person`,
     name: p.name,
     jobTitle: p.role,
     url: `${SITE}/team/${p.slug}`,
     image: `${SITE}${p.image}`,
-    worksFor: { '@type': 'Organization', name: 'Bansal Immigration Consultants', url: SITE },
+    worksFor: { '@id': ORG_ID },
+    ...(p.marn
+      ? {
+          identifier: {
+            '@type': 'PropertyValue',
+            name: 'MARN',
+            value: p.marn,
+          },
+        }
+      : {}),
   };
 
   return (

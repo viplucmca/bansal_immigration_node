@@ -43,6 +43,11 @@ office_src = os.path.join(ROOT, "img", "team", "team-bansal-1280.jpg")
 office_dest = os.path.join(ROOT, "img", "offices", "melbourne-office.webp")
 print("melbourne", under(office_src, office_dest, (1200, 800), 180 * 1024))
 
+adelaide_src = os.path.join(ROOT, "img", "homepage-768.webp")
+adelaide_dest = os.path.join(ROOT, "img", "offices", "adelaide-office.webp")
+if os.path.isfile(adelaide_src):
+    print("adelaide", under(adelaide_src, adelaide_dest, (1200, 800), 180 * 1024))
+
 os.makedirs(os.path.join(ROOT, "img", "og"), exist_ok=True)
 canvas = Image.new("RGB", (1200, 630), "#172554")
 logo = Image.open(os.path.join(ROOT, "img", "logo.png")).convert("RGBA")

@@ -48,7 +48,7 @@ function officeSchema(office: (typeof OFFICES)[number]) {
       longitude: office.longitude,
     },
     openingHoursSpecification: openingHours(),
-    areaServed: { '@type': 'City', name: office.locality },
+    areaServed: [{ '@type': 'City', name: office.locality }],
     knowsLanguage: ['en', 'hi', 'pa'],
     hasMap: office.hasMap,
   };

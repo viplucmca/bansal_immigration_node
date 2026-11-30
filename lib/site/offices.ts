@@ -1,7 +1,7 @@
 /** Office facts shared by homepage, schema, and nav. */
 export const SITE_ORIGIN = 'https://www.bansalimmigration.com.au';
 
-export const ORG_ID = `${SITE_ORIGIN}#organization`;
+export const ORG_ID = `${SITE_ORIGIN}/#organization`;
 export const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
 export const MELBOURNE_OFFICE_ID = `${SITE_ORIGIN}/#melbourne-office`;
 export const ADELAIDE_OFFICE_ID = `${SITE_ORIGIN}/#adelaide-office`;
@@ -47,7 +47,7 @@ export const OFFICES: OfficeRecord[] = [
     latitude: -37.8169,
     longitude: 144.9655,
     hasMap: 'https://maps.google.com/?q=Level+8%2F278+Collins+St%2C+Melbourne+VIC+3000',
-    image: '/img/homepage-1280.webp',
+    image: '/img/offices/melbourne-office.webp',
     directionsEvent: 'melbourne',
   },
   {
@@ -68,7 +68,7 @@ export const OFFICES: OfficeRecord[] = [
     latitude: -34.9287,
     longitude: 138.6012,
     hasMap: 'https://maps.google.com/?q=Unit+5%2C+55+Gawler+Pl%2C+Adelaide+SA+5000',
-    image: '/img/homepage-768.webp',
+    image: '/img/offices/adelaide-office.webp',
     directionsEvent: 'adelaide',
   },
 ];

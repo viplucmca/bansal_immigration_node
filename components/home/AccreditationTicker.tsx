@@ -1,26 +1,31 @@
-const LOGOS = [
-  { src: '/img/registered_partner_logos/mia-logo.png', alt: 'Migration Institute of Australia' },
-  { src: '/img/registered_partner_logos/ICEF_logo.svg', alt: 'ICEF' },
-  { src: '/img/registered_partner_logos/IELTS_Trusted Partner.jpeg', alt: 'IELTS Trusted Partner' },
-  { src: '/img/registered_partner_logos/ISANA-Logo.png', alt: 'ISANA' },
-  { src: '/img/registered_partner_logos/MA-Logo.png', alt: 'Migration Alliance' },
-  { src: '/img/registered_partner_logos/ECA-GROUP.png', alt: 'ECA' },
-  { src: '/img/registered_partner_logos/ACAP-202211222220-ACAP40Years-FinalLogo.webp', alt: 'ACAP' },
-  { src: '/img/registered_partner_logos/southern-cross-university.png', alt: 'Southern Cross University' },
-  { src: '/img/registered_partner_logos/logo-up-education.svg', alt: 'UP Education' },
-];
+import Image from 'next/image';
+import { HOME_PARTNER_MARKS } from '@/lib/data/partnerLogos';
 
 export default function AccreditationTicker() {
-  const row = [...LOGOS, ...LOGOS];
+  const row = [...HOME_PARTNER_MARKS, ...HOME_PARTNER_MARKS];
   return (
-    <section aria-label="Accreditations and education partners" className="border-y border-slate-200 bg-white py-8">
-      <p className="text-center text-xs font-bold uppercase tracking-[0.16em] text-brand-800">Accreditations and partners</p>
+    <section aria-label="Registered and members of" className="border-y border-slate-200 bg-white py-8">
+      <p className="text-center text-xs font-bold uppercase tracking-[0.16em] text-brand-800">
+        Registered &amp; members of
+      </p>
       <div className="accreditation-wrap mt-5 overflow-hidden">
         <ul className="accreditation-track flex w-max items-center gap-10 px-6">
           {row.map((logo, i) => (
-            <li key={`${logo.src}-${i}`} className="flex h-14 w-36 shrink-0 items-center justify-center">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={logo.src} alt={i < LOGOS.length ? logo.alt : ''} width={144} height={56} className="max-h-12 w-auto object-contain" />
+            <li
+              key={`${logo.id}-${i}`}
+              className="flex h-14 w-36 shrink-0 items-center justify-center rounded-xl border border-slate-100 bg-slate-50/80 px-3"
+            >
+              {logo.image ? (
+                <Image
+                  src={logo.image}
+                  alt={i < HOME_PARTNER_MARKS.length ? logo.alt : ''}
+                  width={144}
+                  height={56}
+                  className="max-h-12 w-auto object-contain"
+                />
+              ) : (
+                <span className="text-xs font-bold text-slate-800">{logo.label}</span>
+              )}
             </li>
           ))}
         </ul>

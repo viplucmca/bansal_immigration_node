@@ -49,7 +49,7 @@ import { HOME_TEAM_AGENTS } from "@/lib/data/homeTeam";
 import { getHomeFaqs } from "@/lib/home/faqs";
 import { getSuccessStories } from "@/lib/db";
 import { buildHomeSchema } from "@/lib/seo/homeSchema";
-import { OFFICES } from "@/lib/site/offices";
+import { OFFICES, SITE_ORIGIN } from "@/lib/site/offices";
 import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT, GOOGLE_PROFILE_URL } from "@/lib/siteConfig";
 
 /** FAQs, news and success stories come from MySQL — refresh on each request. */
@@ -62,13 +62,13 @@ export const metadata: Metadata = {
   description:
     "Book an appointment with OMARA-registered migration agents. Clear advice on skilled, student, partner and employer visas, in person, by phone or video",
   alternates: {
-    canonical: "https://bansalimmigration.com.au/",
+    canonical: `${SITE_ORIGIN}/`,
   },
   openGraph: {
     title: "Book a Registered Migration Agent",
     description:
       "Plain-English visa advice from OMARA-registered migration agents. Book in person, by phone or by video.",
-    url: "https://bansalimmigration.com.au/",
+    url: `${SITE_ORIGIN}/`,
     siteName: "Bansal Immigration",
     locale: "en_AU",
     type: "website",
