@@ -30,21 +30,13 @@ export default function PartnerLogosMarquee() {
 
   return (
     <section
-      aria-labelledby="home-accreditations-heading"
-      className={`border-b border-slate-200/70 ${homeSurfaceBg} pb-10 pt-8 sm:pb-12 sm:pt-10`}
+      aria-label="Accreditations and memberships"
+      className={`border-b border-slate-200/70 ${homeSurfaceBg} pb-10 pt-4 sm:pb-12 sm:pt-6`}
     >
-      <div className="mx-auto max-w-4xl px-4 text-center">
-        <h2 id="home-accreditations-heading" className="text-2xl font-bold text-brand-950 sm:text-3xl">
-          Registered &amp; Members Of
-        </h2>
-        <p className="mt-3 text-base text-slate-600 sm:text-lg">
-          Bansal Immigration is proud to be associated with leading industry bodies.
-        </p>
-      </div>
-      <p className="mt-8 px-4 text-center text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
+      <p className="px-4 text-center text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
         Accreditations and memberships
       </p>
-      <div className="accreditation-wrap mt-5 overflow-hidden" tabIndex={0}>
+      <div className="accreditation-wrap mt-6 overflow-hidden" tabIndex={0}>
         <ul className="accreditation-track flex w-max items-center gap-8 px-6">
           {row.map((partner, i) => (
             <PartnerMark key={`${partner.id}-${i}`} partner={partner} duplicated={i >= HOME_PARTNER_MARKS.length} />
