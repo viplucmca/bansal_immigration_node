@@ -27,7 +27,7 @@ import {
   X,
 } from 'lucide-react';
 import { COMPANY, CONTACT, TOOLS, VISA_GROUPS } from '@/lib/nav';
-import { homePreviewShellEnabled } from '@/lib/site/homePreviewShell';
+import { homePreviewShellEnabled, previewGoldHeaderCta } from '@/lib/site/homePreviewShell';
 import MobileActionBar from '@/components/layout/MobileActionBar';
 import type { NavLink } from '@/lib/nav';
 
@@ -307,6 +307,7 @@ export default function Header() {
   const aboutActive = ABOUT_LINKS.some((l) => isActive(pathname, l.href));
 
   const isHome = homePreviewShellEnabled(pathname);
+  const goldHeaderCta = previewGoldHeaderCta(pathname);
 
   const triggerCls = (active: boolean, open: boolean) =>
     isHome
@@ -317,9 +318,9 @@ export default function Header() {
 
   const group = VISA_GROUPS[activeGroup];
 
-  const headerCtaCls = `hidden sm:inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm whitespace-nowrap shadow-sm transition-colors motion-reduce:transition-none ${
-    isHome ? focusDark : focus
-  }`;
+  const headerCtaCls = goldHeaderCta
+    ? 'hidden sm:inline-flex hp-btn-primary'
+    : `hidden sm:inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm whitespace-nowrap shadow-sm transition-colors motion-reduce:transition-none ${focus}`;
 
   const onRailKey = (e: React.KeyboardEvent, i: number) => {
     const n = VISA_GROUPS.length;
@@ -344,7 +345,7 @@ export default function Header() {
       >
         Skip to main content
       </a>
-      <div className={`sticky top-0 z-50 ${isHome ? 'hp-shell' : ''}`}>
+      <div className={`sticky top-0 z-50 ${isHome || goldHeaderCta ? 'hp-shell' : ''}`}>
         {isHome ? (
           <div className="hp-util">
             <div className="hp-wrap flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2 text-center">
@@ -469,6 +470,7 @@ export default function Header() {
             <div className="flex items-center gap-2 sm:gap-3">
               <Link href="/book-an-appointment" className={headerCtaCls}>
                 Book a Consultation
+                {goldHeaderCta ? <ArrowRight aria-hidden="true" className="hp-go w-4 h-4" /> : null}
               </Link>
               <button
                 ref={hamburgerRef}
@@ -803,7 +805,11 @@ export default function Header() {
             </div>
           </div>
 
-          <div className={`shrink-0 border-t border-slate-200 bg-white px-4 sm:px-6 py-4 grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 pb-[max(1rem,env(safe-area-inset-bottom))] ${isHome ? 'hp-shell' : ''}`}>
+          <div
+            className={`shrink-0 border-t border-slate-200 bg-white px-4 sm:px-6 py-4 grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 pb-[max(1rem,env(safe-area-inset-bottom))] ${
+              isHome || goldHeaderCta ? 'hp-shell' : ''
+            }`}
+          >
             <a
               href={CONTACT.phoneHref}
               className={
@@ -818,11 +824,14 @@ export default function Header() {
             <Link
               href="/book-an-appointment"
               onClick={closeAll}
-              className={`inline-flex items-center justify-center min-h-12 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-base ${
-                isHome ? focusDark : focus
-              }`}
+              className={
+                goldHeaderCta
+                  ? 'hp-btn-primary !px-4 !text-base'
+                  : `inline-flex items-center justify-center min-h-12 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-base ${focus}`
+              }
             >
               Book a Consultation
+              {goldHeaderCta ? <ArrowRight aria-hidden="true" className="hp-go w-4 h-4" /> : null}
             </Link>
           </div>
         </div>
