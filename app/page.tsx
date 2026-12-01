@@ -38,45 +38,13 @@ import { HOME_TEAM_AGENTS } from "@/lib/data/homeTeam";
 import { getHomeFaqs } from "@/lib/home/faqs";
 import { getPaginatedBlogs, getSuccessStories, type BlogRecord } from "@/lib/db";
 import { buildHomeSchema } from "@/lib/seo/homeSchema";
-import { OFFICES, SITE_ORIGIN } from "@/lib/site/offices";
+import { buildHomePageMetadata, HOME_PAGE_SEO } from "@/lib/seo/homePageSeo";
+import { OFFICES } from "@/lib/site/offices";
 
 /** FAQs, news and success stories come from MySQL — refresh on each request. */
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Registered Migration Agents Australia | Bansal Immigration",
-  },
-  description:
-    "Book an appointment with OMARA-registered migration agents. Clear advice on skilled, student, partner and employer visas, in person, by phone or video",
-  alternates: {
-    canonical: `${SITE_ORIGIN}/`,
-  },
-  openGraph: {
-    title: "Book a Registered Migration Agent",
-    description:
-      "Plain-English visa advice from OMARA-registered migration agents. Book in person, by phone or by video.",
-    url: `${SITE_ORIGIN}/`,
-    siteName: "Bansal Immigration",
-    locale: "en_AU",
-    type: "website",
-    images: [
-      {
-        url: "/img/og/home-1200x630.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Registered migration agents in Melbourne and Adelaide",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Book a Registered Migration Agent",
-    description:
-      "Plain-English visa advice from OMARA-registered migration agents. Book in person, by phone or by video.",
-    images: ["/img/og/home-1200x630.jpg"],
-  },
-};
+export const metadata: Metadata = buildHomePageMetadata();
 
 /* ---------------- content ---------------- */
 
@@ -144,8 +112,7 @@ const usefulTools: { title: string; desc: string; href: string; icon: LucideIcon
   },
 ];
 
-const CLIENT_STORY_BLURB =
-  "A short look at the situation and how the process worked. Results differ for every case.";
+const CLIENT_STORY_BLURB = HOME_PAGE_SEO.videoObjectDefaultDescription;
 
 function storiesToVideos(stories: Awaited<ReturnType<typeof getSuccessStories>>) {
   return stories
@@ -173,18 +140,20 @@ async function safeGetHomeBlogs(): Promise<BlogRecord[]> {
 /* ---------------- page ---------------- */
 
 export default async function HomePage() {
-  const [faqs, successStories, blogs] = await Promise.all([
+  const [faqsRaw, successStories, blogs] = await Promise.all([
     getHomeFaqs(),
     getSuccessStories(),
     safeGetHomeBlogs(),
   ]);
+  const schemaFaqs = faqsRaw.slice(0, HOME_PAGE_SEO.schemaFaqLimit);
   const videoStories = storiesToVideos(successStories);
   const schemaVideos = videoStories.map((v) => ({
     title: v.title,
     youtubeId: v.id,
     uploadDate: v.uploadDate ?? undefined,
+    description: v.blurb,
   }));
-  const jsonLd = buildHomeSchema(faqs, schemaVideos);
+  const jsonLd = buildHomeSchema(schemaFaqs, schemaVideos);
   const hasNews = blogs.length > 0;
 
   return (
@@ -201,7 +170,7 @@ export default async function HomePage() {
                 <ShieldCheck className="h-5 w-5 shrink-0 text-[var(--hp-navy)]" aria-hidden="true" />
                 OMARA-registered migration agents
               </span>
-              <h1>Registered Migration Agents for Your Australian Visa</h1>
+              <h1>{HOME_PAGE_SEO.h1}</h1>
               <p className="hp-lead">
                 Get clear, honest advice on your skilled, student, partner or employer visa from OMARA-registered migration
                 agents. From first question to final decision, we guide you through each step of your visa pathway.
@@ -493,7 +462,7 @@ export default async function HomePage() {
               </>
             }
           />
-          <HomeFaqAccordion faqs={faqs} />
+          <HomeFaqAccordion faqs={faqsRaw} />
         </div>
       </section>
 

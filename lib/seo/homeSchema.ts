@@ -67,6 +67,7 @@ function videoObjects(videos: HomeVideoSchema[]) {
   }));
 }
 
+/** JSON-LD blocks: Organization, WebSite, two ProfessionalService offices, FAQPage, VideoObject (preview SEO panel). */
 export function buildHomeSchema(faqs: HomeFaq[], videos: HomeVideoSchema[] = []) {
   const organization = {
     '@context': 'https://schema.org',
