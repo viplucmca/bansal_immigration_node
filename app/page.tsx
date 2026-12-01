@@ -17,7 +17,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import OfficeStatus from "@/components/home/OfficeStatus";
-import HomeFaqAccordion from "@/components/home/HomeFaqAccordion";
+import HomeFaqServer from "@/components/home/HomeFaqServer";
 import ServicePathwayCard from "@/components/home/ServicePathwayCard";
 import HomeLatestNews from "@/components/home/HomeLatestNews";
 import HeroLeadForm from "@/components/home/HeroLeadForm";
@@ -462,7 +462,7 @@ export default async function HomePage() {
               </>
             }
           />
-          <HomeFaqAccordion faqs={faqsRaw} />
+          <HomeFaqServer faqs={faqsRaw} />
         </div>
       </section>
 

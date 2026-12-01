@@ -5,7 +5,12 @@ import { latestYouTube } from '@/lib/home/latestVideos';
 const YOUTUBE_CHANNEL = 'https://www.youtube.com/@bansalimmigrationconsultants';
 
 export default async function HomePodcastSpotlight() {
-  const [episode] = await latestYouTube(1);
+  let episode;
+  try {
+    [episode] = await latestYouTube(1);
+  } catch {
+    return null;
+  }
   if (!episode) return null;
 
   const summary =
