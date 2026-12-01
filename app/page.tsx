@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import {
   ArrowRight,
   CalendarCheck,
@@ -17,11 +18,12 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import OfficeHoursBadge from "@/components/home/OfficeHoursBadge";
-import HomeFaqServer from "@/components/home/HomeFaqServer";
 import HomeScrollRevealClient from "@/components/home/HomeScrollRevealClient";
 import ServicePathwayCard from "@/components/home/ServicePathwayCard";
 import HomeLatestNews from "@/components/home/HomeLatestNews";
-import HeroLeadForm from "@/components/home/HeroLeadForm";
+import HomeHeroLeadForm from "@/components/home/HomeHeroLeadForm";
+import HomeFaqSection from "@/components/home/HomeFaqSection";
+import HomeJsonLd from "@/components/home/HomeJsonLd";
 import TeamAgentCard from "@/components/home/TeamAgentCard";
 import HomeFinalCta from "@/components/home/HomeFinalCta";
 import HeroProofStrip from "@/components/home/HeroProofStrip";
@@ -31,13 +33,10 @@ import WhyChooseSection from "@/components/home/WhyChooseSection";
 import ClearFeesSection from "@/components/home/ClearFeesSection";
 import ClickToLoadVideo from "@/components/home/ClickToLoadVideo";
 import HearFromClientsSection from "@/components/home/HearFromClientsSection";
-import JsonLd from "@/components/seo/JsonLd";
 import { homeContainer, SectionHeader } from "@/components/ui/brand";
 import { HOME_PATHWAYS } from "@/lib/data/homePathways";
 import { HOME_TEAM_AGENTS } from "@/lib/data/homeTeam";
-import { getHomeFaqs } from "@/lib/home/faqs";
 import { getPaginatedBlogs, getSuccessStories, type BlogRecord } from "@/lib/db";
-import { buildHomeSchema } from "@/lib/seo/homeSchema";
 import { buildHomePageMetadata, HOME_PAGE_SEO } from "@/lib/seo/homePageSeo";
 import { OFFICES } from "@/lib/site/offices";
 
@@ -140,32 +139,15 @@ async function safeGetHomeBlogs(): Promise<BlogRecord[]> {
 /* ---------------- page ---------------- */
 
 export default async function HomePage() {
-  const [faqsRaw, successStories, blogs] = await Promise.all([
-    getHomeFaqs(),
-    getSuccessStories(),
-    safeGetHomeBlogs(),
-  ]);
-  const schemaFaqs = faqsRaw.slice(0, HOME_PAGE_SEO.schemaFaqLimit);
+  const [successStories, blogs] = await Promise.all([getSuccessStories(), safeGetHomeBlogs()]);
   const videoStories = storiesToVideos(successStories);
-  const schemaVideos = videoStories.map((v) => ({
-    title: v.title,
-    youtubeId: v.id,
-    uploadDate: v.uploadDate ?? undefined,
-    description: v.blurb,
-  }));
-  let jsonLd: ReturnType<typeof buildHomeSchema> = [];
-  try {
-    jsonLd = buildHomeSchema(schemaFaqs, schemaVideos);
-    JSON.stringify(jsonLd);
-  } catch (schemaError) {
-    console.warn("Homepage JSON-LD skipped:", schemaError);
-    jsonLd = [];
-  }
   const hasNews = blogs.length > 0;
 
   return (
     <div className="home-preview">
-      <JsonLd data={jsonLd} />
+      <Suspense fallback={null}>
+        <HomeJsonLd />
+      </Suspense>
       <HomeScrollRevealClient />
 
       {/* 1. HERO with call-back form */}
@@ -195,7 +177,7 @@ export default async function HomePage() {
             </div>
 
             <div id="hero-lead" className="hp-fcard">
-              <HeroLeadForm preview showAppointmentFooter />
+              <HomeHeroLeadForm />
             </div>
           </div>
         </div>
@@ -451,27 +433,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 9. FAQ */}
-      <section className={`hp-sec ${hasNews ? "hp-sec-alt" : ""}`}>
-        <div className={homeContainer}>
-          <SectionHeader
-            preview
-            align="center"
-            eyebrow="FAQs"
-            title="Frequently asked questions"
-            lede={
-              <>
-                Straight answers to the questions we hear most. Still have a question?{" "}
-                <Link href="/contact" className="hp-tlink inline">
-                  Send us an enquiry
-                </Link>
-                .
-              </>
-            }
-          />
-          <HomeFaqServer faqs={faqsRaw} />
-        </div>
-      </section>
+      <Suspense fallback={null}>
+        <HomeFaqSection altBg={hasNews} />
+      </Suspense>
 
       <HomeFinalCta />
     </div>

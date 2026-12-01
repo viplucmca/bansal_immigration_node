@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Phone } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { homeContainer } from '@/components/ui/brand';
 import { CONTACT } from '@/lib/nav';
 
@@ -22,7 +22,6 @@ export default function HomeFinalCta() {
             data-analytics-event="phone_click"
             data-analytics-location="final_cta"
           >
-            <Phone className="h-5 w-5" aria-hidden="true" />
             Call {CONTACT.phone}
           </a>
         </div>
