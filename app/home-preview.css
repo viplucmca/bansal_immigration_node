@@ -1885,27 +1885,6 @@
     box-shadow var(--hp-t-base);
 }
 
-.home-preview .hp-fq-static {
-  padding-bottom: 4px;
-}
-
-.home-preview .hp-fq-static .hp-fq-q {
-  margin: 0;
-  padding: 16px 24px 8px;
-  font-size: 18px;
-  line-height: 28px;
-  font-weight: 600;
-  color: var(--hp-navy);
-}
-
-@media (max-width: 600px) {
-  .home-preview .hp-fq-static .hp-fq-q {
-    padding: 14px 18px 6px;
-    font-size: 16px;
-    line-height: 24px;
-  }
-}
-
 .home-preview .hp-fq:hover {
   border-color: var(--hp-blue);
 }

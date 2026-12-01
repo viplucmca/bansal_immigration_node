@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { getHomeFaqs } from '@/lib/home/faqs';
 import { homeContainer, SectionHeader } from '@/components/ui/brand';
-import HomeFaqServer from '@/components/home/HomeFaqServer';
+import HomeFaqAccordion from '@/components/home/HomeFaqAccordion';
 
 export default async function HomeFaqSection({ altBg = false }: { altBg?: boolean }) {
   const faqsRaw = await getHomeFaqs();
@@ -24,7 +24,7 @@ export default async function HomeFaqSection({ altBg = false }: { altBg?: boolea
             </>
           }
         />
-        <HomeFaqServer faqs={faqsRaw} />
+        <HomeFaqAccordion faqs={faqsRaw} />
       </div>
     </section>
   );
