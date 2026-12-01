@@ -1,30 +1,34 @@
 import Link from 'next/link';
-import HeroLeadForm from '@/components/home/HeroLeadForm';
-import { btnAmber, container } from '@/components/ui/brand';
+import { ArrowRight, Phone } from 'lucide-react';
+import { homeContainer } from '@/components/ui/brand';
+import { CONTACT } from '@/lib/nav';
 
-/** Closing band: navy, centred, with the same callback card as the hero. */
 export default function HomeFinalCta() {
   return (
-    <section
-      id="final-callback"
-      className="relative overflow-hidden bg-[linear-gradient(135deg,#0D2A4B,#12365F)] py-16 text-center text-[#BCCBE0] lg:py-24"
-    >
-      <div className={`${container} relative`}>
-        <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Ready to talk about your visa?</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-lg leading-8">
+    <section id="final-callback" className="hp-final relative overflow-hidden">
+      <div className={`${homeContainer} relative`}>
+        <h2>Ready to talk about your visa?</h2>
+        <p className="hp-lead">
           Tell us where you are now and where you want to be. We will explain your options in plain English.
         </p>
-        <div className="mt-8 flex justify-center">
-          <Link href="/book-an-appointment" className={btnAmber}>
+        <div className="hp-btnrow hp-final-actions flex flex-wrap items-center justify-center gap-4">
+          <Link href="/book-an-appointment" className="hp-btn-primary">
             Book a Consultation
+            <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
           </Link>
+          <a
+            href={CONTACT.phoneHref}
+            className="hp-btn-light"
+            data-analytics-event="phone_click"
+            data-analytics-location="final_cta"
+          >
+            <Phone className="h-5 w-5" aria-hidden="true" />
+            Call {CONTACT.phone}
+          </a>
         </div>
-        <div className="mx-auto mt-12 max-w-xl text-left">
-          <HeroLeadForm location="footer_final" showAppointmentFooter />
-        </div>
-        <p className="mx-auto mt-8 max-w-3xl text-sm leading-5">
-          Visa outcomes are decided by the Department of Home Affairs. Information on this site is general and does not replace
-          personal advice.
+        <p className="fine">
+          Visa outcomes are decided by the Department of Home Affairs. Information on this site is general and does not
+          replace personal advice.
         </p>
       </div>
     </section>

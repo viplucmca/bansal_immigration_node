@@ -1,6 +1,9 @@
 import { Award, ShieldCheck, Users } from 'lucide-react';
+import type { LucideProps } from 'lucide-react';
 import type { ElementType } from 'react';
-import { container } from '@/components/ui/brand';
+import { homeContainer } from '@/components/ui/brand';
+
+const iconProps: LucideProps = { strokeWidth: 2, 'aria-hidden': true };
 
 const PROOF: { title: string; line: string; icon: ElementType }[] = [
   {
@@ -22,20 +25,17 @@ const PROOF: { title: string; line: string; icon: ElementType }[] = [
 
 export default function HeroProofStrip() {
   return (
-    <section aria-label="Why you can trust us" className="relative z-10 -mt-14">
-      <div className={container}>
-        <ul className="grid grid-cols-1 overflow-hidden rounded-2xl border border-[#D9E3F0] bg-white shadow-[0_20px_48px_-16px_rgba(16,38,64,.4)] md:grid-cols-3">
+    <section aria-label="Why you can trust us" className="hp-proofbar">
+      <div className={homeContainer}>
+        <ul className="hp-proof">
           {PROOF.map((p) => (
-            <li
-              key={p.title}
-              className="flex items-center gap-4 border-b border-[#D9E3F0] px-6 py-5 last:border-b-0 md:border-b-0 md:border-r md:px-8 md:py-6 md:last:border-r-0"
-            >
-              <span className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-2xl border border-[#1D5FA6]/20 bg-[#E3EDF9] text-[#1D5FA6]">
-                <p.icon className="h-7 w-7" aria-hidden="true" />
+            <li key={p.title}>
+              <span className="hp-tile" aria-hidden="true">
+                <p.icon {...iconProps} />
               </span>
               <div className="min-w-0">
-                <h3 className="text-lg font-bold leading-6 text-[#0D2A4B]">{p.title}</h3>
-                <p className="mt-1 text-sm leading-5 text-[#5B6B80]">{p.line}</p>
+                <strong>{p.title}</strong>
+                <span className="d">{p.line}</span>
               </div>
             </li>
           ))}

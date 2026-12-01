@@ -305,10 +305,14 @@ export default function Header() {
   const toolsActive = TOOLS.some((l) => isActive(pathname, l.href));
   const aboutActive = ABOUT_LINKS.some((l) => isActive(pathname, l.href));
 
+  const isHome = pathname === '/';
+
   const triggerCls = (active: boolean, open: boolean) =>
-    `inline-flex items-center gap-1 min-h-12 px-3 rounded-lg text-[15px] font-semibold whitespace-nowrap transition-colors motion-reduce:transition-none ${focus} ${
-      active || open ? 'text-brand-900 bg-brand-50' : 'text-slate-800 hover:text-brand-900 hover:bg-slate-50'
-    }`;
+    isHome
+      ? 'hp-nav-link'
+      : `inline-flex items-center gap-1 min-h-12 px-3 rounded-lg text-[15px] font-semibold whitespace-nowrap transition-colors motion-reduce:transition-none ${focus} ${
+          active || open ? 'text-brand-900 bg-brand-50' : 'text-slate-800 hover:text-brand-900 hover:bg-slate-50'
+        }`;
 
   const group = VISA_GROUPS[activeGroup];
 
@@ -335,30 +339,65 @@ export default function Header() {
       >
         Skip to main content
       </a>
-      <div className="sticky top-0 z-50">
-        <p className="bg-brand-950 px-4 py-2 text-center text-sm font-semibold text-white">
-          Visa refused or deadline approaching?{' '}
-          <a
-            href={CONTACT.phoneHref}
-            className={`inline-flex items-center gap-1.5 font-bold text-gold-400 underline underline-offset-2 decoration-gold-500/70 hover:text-gold-300 rounded ${focusDark}`}
-            data-analytics-event="phone_click"
-            data-analytics-location="urgent_bar"
-          >
-            <Phone aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-            Call {CONTACT.phone}
-          </a>
-        </p>
-        <header ref={headerRef} className="border-b border-slate-200 bg-white shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-[64px] gap-3">
+      <div className={`sticky top-0 z-50 ${isHome ? 'hp-shell' : ''}`}>
+        {isHome ? (
+          <div className="hp-util">
+            <div className="hp-wrap flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2 text-center">
+              <span>Visa refused or deadline approaching?</span>
+              <span className="hp-dot hidden sm:inline-block" aria-hidden="true" />
+              <a
+                href={CONTACT.phoneHref}
+                data-analytics-event="phone_click"
+                data-analytics-location="urgent_bar"
+              >
+                <Phone aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--hp-gold)]" />
+                Call {CONTACT.phone}
+              </a>
+            </div>
+          </div>
+        ) : (
+          <p className="bg-brand-950 px-4 py-2 text-center text-sm font-semibold text-white">
+            Visa refused or deadline approaching?{' '}
+            <a
+              href={CONTACT.phoneHref}
+              className={`inline-flex items-center gap-1.5 font-bold text-gold-400 underline underline-offset-2 decoration-gold-500/70 hover:text-gold-300 rounded ${focusDark}`}
+              data-analytics-event="phone_click"
+              data-analytics-location="urgent_bar"
+            >
+              <Phone aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+              Call {CONTACT.phone}
+            </a>
+          </p>
+        )}
+        <header
+          ref={headerRef}
+          className={isHome ? 'hp-hdr relative z-10' : 'border-b border-slate-200 bg-white shadow-xs'}
+        >
+        <div className={isHome ? 'hp-wrap' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'}>
+          <div className={`flex items-center justify-between gap-3 ${isHome ? 'min-h-[72px] lg:min-h-[80px]' : 'h-[64px]'}`}>
             <Link href="/" className={`shrink-0 rounded-lg ${focus}`} aria-label="Bansal Immigration Consultants home">
-              {logoImg}
+              {isHome ? (
+                <Image
+                  src="/img/logo/logo_transparent.png"
+                  alt="Bansal Immigration Consultants"
+                  width={196}
+                  height={70}
+                  priority
+                  className="h-12 sm:h-14 w-auto object-contain"
+                />
+              ) : (
+                logoImg
+              )}
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-1 flex-1 justify-center" aria-label="Primary">
+            <nav
+              className={`hidden lg:flex items-center flex-1 justify-center ${isHome ? 'gap-6' : 'gap-1'}`}
+              aria-label="Primary"
+            >
               <Link
                 href="/"
                 aria-current={pathname === '/' ? 'page' : undefined}
+                data-active={isHome && pathname === '/' ? 'true' : undefined}
                 className={triggerCls(pathname === '/', false)}
               >
                 Home
@@ -369,6 +408,8 @@ export default function Header() {
                   aria-expanded={openMenu === 'visa'}
                   aria-controls="menu-visa"
                   aria-haspopup="true"
+                  data-active={isHome && visaActive ? 'true' : undefined}
+                  data-open={isHome && openMenu === 'visa' ? 'true' : undefined}
                   onClick={() => toggle('visa')}
                   className={triggerCls(visaActive, openMenu === 'visa')}
                 >
@@ -383,6 +424,8 @@ export default function Header() {
                   aria-expanded={openMenu === 'tools'}
                   aria-controls="menu-tools"
                   aria-haspopup="true"
+                  data-active={isHome && toolsActive ? 'true' : undefined}
+                  data-open={isHome && openMenu === 'tools' ? 'true' : undefined}
                   onClick={() => toggle('tools')}
                   className={triggerCls(toolsActive, openMenu === 'tools')}
                 >
@@ -397,6 +440,8 @@ export default function Header() {
                   aria-expanded={openMenu === 'about'}
                   aria-controls="menu-about"
                   aria-haspopup="true"
+                  data-active={isHome && aboutActive ? 'true' : undefined}
+                  data-open={isHome && openMenu === 'about' ? 'true' : undefined}
                   onClick={() => toggle('about')}
                   className={triggerCls(aboutActive, openMenu === 'about')}
                 >
@@ -408,6 +453,7 @@ export default function Header() {
               <Link
                 href="/contact"
                 aria-current={isActive(pathname, '/contact') ? 'page' : undefined}
+                data-active={isHome && isActive(pathname, '/contact') ? 'true' : undefined}
                 className={triggerCls(isActive(pathname, '/contact'), false)}
               >
                 Contact
@@ -415,45 +461,54 @@ export default function Header() {
             </nav>
 
             {/* Right side */}
-            <div className="flex items-center gap-2">
-              <div className="relative hidden lg:block">
-                <button
-                  type="button"
-                  aria-label="Search the site"
-                  aria-expanded={searchOpen}
-                  aria-controls="site-search-panel"
-                  onClick={() => {
-                    setOpenMenu(null);
-                    setSearchOpen((s) => !s);
-                  }}
-                  className={`inline-flex items-center justify-center w-12 h-12 rounded-lg text-slate-800 hover:bg-slate-50 ${focus}`}
-                >
-                  <Search aria-hidden="true" className="w-5 h-5" />
-                </button>
-                {searchOpen && (
-                  <div
-                    id="site-search-panel"
-                    className="absolute right-0 top-full mt-2 w-[24rem] bg-white rounded-2xl border border-slate-200 shadow-xl p-3"
-                  >
-                    <SearchBox autoFocus onNavigate={closeAll} />
+            <div className="flex items-center gap-2 sm:gap-3">
+              {!isHome && (
+                <>
+                  <div className="relative hidden lg:block">
+                    <button
+                      type="button"
+                      aria-label="Search the site"
+                      aria-expanded={searchOpen}
+                      aria-controls="site-search-panel"
+                      onClick={() => {
+                        setOpenMenu(null);
+                        setSearchOpen((s) => !s);
+                      }}
+                      className={`inline-flex items-center justify-center w-11 h-11 rounded-lg text-slate-800 hover:bg-slate-50 ${focus}`}
+                    >
+                      <Search aria-hidden="true" className="w-5 h-5" />
+                    </button>
+                    {searchOpen && (
+                      <div
+                        id="site-search-panel"
+                        className="absolute right-0 top-full mt-2 w-[24rem] bg-white rounded-2xl border border-slate-200 shadow-xl p-3"
+                      >
+                        <SearchBox autoFocus onNavigate={closeAll} />
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-              <a
-                href={CONTACT.phoneHref}
-                aria-label={`Call ${CONTACT.phone}`}
-                className={`hidden lg:inline-flex items-center gap-2 min-h-12 px-3 rounded-lg text-sm font-bold text-brand-900 hover:bg-slate-50 whitespace-nowrap ${focus}`}
-                data-analytics-event="phone_click"
-                data-analytics-location="header"
-              >
-                <Phone aria-hidden="true" className="w-4 h-4" />
-                <span className="hidden xl:inline">{CONTACT.phone}</span>
-              </a>
+                  <a
+                    href={CONTACT.phoneHref}
+                    aria-label={`Call ${CONTACT.phone}`}
+                    className={`hidden lg:inline-flex items-center gap-2 min-h-12 px-3 rounded-lg text-sm font-bold whitespace-nowrap text-brand-900 hover:bg-slate-50 ${focus}`}
+                    data-analytics-event="phone_click"
+                    data-analytics-location="header"
+                  >
+                    <Phone aria-hidden="true" className="w-4 h-4" />
+                    <span className="hidden xl:inline">{CONTACT.phone}</span>
+                  </a>
+                </>
+              )}
               <Link
                 href="/book-an-appointment"
-                className={`hidden sm:inline-flex items-center justify-center min-h-12 px-5 rounded-[10px] bg-[#F5A623] text-sm font-semibold whitespace-nowrap text-[#3A2500] shadow-sm transition hover:bg-[#E8961A] motion-reduce:transition-none ${focus}`}
+                className={
+                  isHome
+                    ? 'hidden sm:inline-flex hp-btn-primary'
+                    : `hidden sm:inline-flex items-center justify-center min-h-12 px-5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm whitespace-nowrap shadow-sm transition-colors motion-reduce:transition-none ${focus}`
+                }
               >
                 Book a Consultation
+                {isHome && <ArrowRight aria-hidden="true" className="hp-go w-4 h-4" />}
               </Link>
               <button
                 ref={hamburgerRef}
@@ -462,7 +517,9 @@ export default function Header() {
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-drawer"
                 onClick={() => setMobileOpen(true)}
-                className={`lg:hidden inline-flex items-center justify-center w-12 h-12 rounded-lg text-brand-900 hover:bg-slate-50 ${focus}`}
+                className={`lg:hidden inline-flex items-center justify-center w-12 h-12 rounded-lg ${
+                  isHome ? 'text-[var(--hp-navy)] hover:bg-[var(--hp-off)]' : 'text-brand-900 hover:bg-slate-50'
+                } ${focus}`}
               >
                 <Menu aria-hidden="true" className="w-6 h-6" />
               </button>
@@ -786,10 +843,14 @@ export default function Header() {
             </div>
           </div>
 
-          <div className="shrink-0 border-t border-slate-200 bg-white px-4 sm:px-6 py-4 grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <div className={`shrink-0 border-t border-slate-200 bg-white px-4 sm:px-6 py-4 grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 pb-[max(1rem,env(safe-area-inset-bottom))] ${isHome ? 'hp-shell' : ''}`}>
             <a
               href={CONTACT.phoneHref}
-              className={`inline-flex items-center justify-center gap-2 min-h-12 px-4 rounded-xl border border-slate-300 text-brand-900 font-bold text-base hover:bg-brand-50 ${focus}`}
+              className={
+                isHome
+                  ? `inline-flex items-center justify-center gap-2 min-h-12 px-4 rounded-[10px] border-[1.5px] border-[var(--hp-line-strong)] text-[var(--hp-navy)] font-semibold text-base hover:bg-[var(--hp-navy)] hover:text-white transition-colors ${focus}`
+                  : `inline-flex items-center justify-center gap-2 min-h-12 px-4 rounded-xl border border-slate-300 text-brand-900 font-bold text-base hover:bg-brand-50 ${focus}`
+              }
             >
               <Phone aria-hidden="true" className="w-5 h-5" />
               Call us
@@ -797,7 +858,11 @@ export default function Header() {
             <Link
               href="/book-an-appointment"
               onClick={closeAll}
-              className={`inline-flex items-center justify-center min-h-12 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-base ${focus}`}
+              className={
+                isHome
+                  ? 'hp-btn-primary !px-4 !text-base'
+                  : `inline-flex items-center justify-center min-h-12 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-base ${focus}`
+              }
             >
               Book a Consultation
             </Link>

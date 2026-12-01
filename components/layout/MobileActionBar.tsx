@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Calendar, Phone } from 'lucide-react';
 import { btnPrimaryLight, focusRing } from '@/components/ui/brand';
 
@@ -8,6 +9,10 @@ const WHATSAPP =
   process.env.NEXT_PUBLIC_WHATSAPP_URL || 'https://wa.me/61396021330';
 
 export default function MobileActionBar() {
+  const pathname = usePathname();
+  // Homepage uses StickyMobileBar (which hides while hero form is visible and uses preview styling).
+  if (pathname === '/') return null;
+
   return (
     <div
       className="fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden shadow-[0_-8px_24px_rgba(15,23,42,0.08)]"

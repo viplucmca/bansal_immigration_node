@@ -41,11 +41,16 @@ export default function OfficeStatus({ timeZone }: { timeZone: string }) {
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${
-        text.open ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-slate-600'
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
+        text.open
+          ? 'border-[#1d5fa6]/25 bg-[#e3edf9] text-[#0d2a4b]'
+          : 'border-[#d9e3f0] bg-[#f3f4f6] text-[#5b6b80]'
       }`}
     >
-      <span aria-hidden="true" className={`h-2 w-2 rounded-full ${text.open ? 'bg-emerald-500' : 'bg-slate-400'}`} />
+      <span
+        aria-hidden="true"
+        className={`h-2 w-2 rounded-full ${text.open ? 'bg-[#1d5fa6]' : 'bg-[#66768d]'}`}
+      />
       {text.label}
     </span>
   );

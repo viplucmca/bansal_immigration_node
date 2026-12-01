@@ -2,8 +2,6 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { PlayCircle } from 'lucide-react';
-import { focusRing } from '@/components/ui/brand';
 import { trackEvent } from '@/lib/analytics/events';
 
 type Props = {
@@ -12,13 +10,13 @@ type Props = {
   href?: string;
 };
 
-/** Item J — click-to-load YouTube embed (no iframe until play). */
+/** Click-to-load YouTube embed styled after Bansal-Homepage-Preview.html (.thumb + .play). */
 export default function ClickToLoadVideo({ youtubeId, title, href }: Props) {
   const [active, setActive] = useState(false);
 
   if (active) {
     return (
-      <div className="relative aspect-video rounded-2xl overflow-hidden border border-slate-200 bg-black">
+      <div className="relative aspect-video w-full overflow-hidden bg-black">
         <iframe
           title={title}
           src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1`}
@@ -33,11 +31,12 @@ export default function ClickToLoadVideo({ youtubeId, title, href }: Props) {
   return (
     <button
       type="button"
-      className={`group relative block w-full aspect-video rounded-2xl overflow-hidden border border-slate-200 text-left ${focusRing}`}
+      className="hp-thumb group text-left"
       onClick={() => {
         trackEvent('video_play', { video_title: title, location: 'homepage' });
         setActive(true);
       }}
+      aria-label={`Play video: ${title}`}
       data-analytics-event="video_play"
       data-analytics-title={title}
     >
@@ -46,16 +45,19 @@ export default function ClickToLoadVideo({ youtubeId, title, href }: Props) {
         alt=""
         fill
         sizes="(max-width: 640px) 100vw, 33vw"
-        className="object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
+        className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
         unoptimized
       />
-      <span className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/35 transition-colors">
-        <PlayCircle className="w-14 h-14 text-white drop-shadow-lg" aria-hidden="true" />
+      <span className="hp-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <polygon points="6 3 20 12 6 21 6 3" />
+        </svg>
       </span>
-      <span className="sr-only">Play video: {title}</span>
-      {href && <span className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
-        <span className="text-sm font-semibold text-white line-clamp-2">{title}</span>
-      </span>}
+      {href && (
+        <span className="absolute bottom-0 left-0 right-0 z-[2] bg-gradient-to-t from-black/70 to-transparent p-3">
+          <span className="line-clamp-2 text-sm font-semibold text-white">{title}</span>
+        </span>
+      )}
     </button>
   );
 }

@@ -20,7 +20,12 @@ function slidesForCarousel(reviews: GoogleReview[]): GoogleReview[] {
   return [...reviews, ...reviews];
 }
 
-function perViewForWidth(width: number): number {
+function perViewForWidth(width: number, isHome: boolean): number {
+  if (isHome) {
+    if (width >= 1024) return 3;
+    if (width >= 640) return 2;
+    return 1;
+  }
   if (width >= 1280) return 4;
   if (width >= 1024) return 3;
   if (width >= 640) return 2;
@@ -29,11 +34,12 @@ function perViewForWidth(width: number): number {
 
 type Props = {
   reviews?: GoogleReview[];
-  /** When set, hides the built-in heading (used on the home page). */
+  /** When set, uses homepage preview 3-column card layout & hides built-in heading. */
   variant?: 'default' | 'home';
 };
 
 export default function GoogleReviewsCarousel({ reviews = CONFIRMED_GOOGLE_REVIEWS, variant = 'default' }: Props) {
+  const isHome = variant === 'home';
   const trackRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(false);
   const [index, setIndex] = useState(0);
@@ -67,11 +73,11 @@ export default function GoogleReviewsCarousel({ reviews = CONFIRMED_GOOGLE_REVIE
   }, [maxIndex]);
 
   useEffect(() => {
-    const update = () => setPerView(perViewForWidth(window.innerWidth));
+    const update = () => setPerView(perViewForWidth(window.innerWidth, isHome));
     update();
     window.addEventListener('resize', update);
     return () => window.removeEventListener('resize', update);
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
     const cap = Math.max(0, slides.length - perView);
@@ -120,7 +126,6 @@ export default function GoogleReviewsCarousel({ reviews = CONFIRMED_GOOGLE_REVIE
       : `${GOOGLE_RATING} on Google`;
 
   const canMove = maxIndex > 0;
-  const isHome = variant === 'home';
 
   return (
     <div className={isHome ? '' : 'text-center'}>
@@ -146,7 +151,7 @@ export default function GoogleReviewsCarousel({ reviews = CONFIRMED_GOOGLE_REVIE
       )}
 
       <div
-        className={`relative ${isHome ? 'mt-8 sm:mt-10' : 'mx-auto mt-12 max-w-6xl'}`}
+        className={`relative ${isHome ? '' : 'mx-auto mt-12 max-w-6xl'}`}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocusCapture={() => setPaused(true)}
@@ -160,7 +165,11 @@ export default function GoogleReviewsCarousel({ reviews = CONFIRMED_GOOGLE_REVIE
               type="button"
               onClick={() => go(-1)}
               aria-label="Show previous reviews"
-              className={`absolute left-0 top-[42%] z-10 flex h-10 w-10 -translate-x-1 sm:-translate-x-4 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-md hover:border-slate-300 hover:text-slate-900 sm:h-11 sm:w-11 ${focusRing}`}
+              className={
+                isHome
+                  ? 'hp-carousel-btn absolute left-0 top-1/2 z-10 -translate-x-1 -translate-y-1/2 sm:-translate-x-3'
+                  : `absolute left-0 top-[42%] z-10 flex h-10 w-10 -translate-x-1 sm:-translate-x-4 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-md hover:border-slate-300 hover:text-slate-900 sm:h-11 sm:w-11 ${focusRing}`
+              }
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -168,7 +177,11 @@ export default function GoogleReviewsCarousel({ reviews = CONFIRMED_GOOGLE_REVIE
               type="button"
               onClick={() => go(1)}
               aria-label="Show next reviews"
-              className={`absolute right-0 top-[42%] z-10 flex h-10 w-10 translate-x-1 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-md hover:border-slate-300 hover:text-slate-900 sm:h-11 sm:w-11 sm:translate-x-4 ${focusRing}`}
+              className={
+                isHome
+                  ? 'hp-carousel-btn absolute right-0 top-1/2 z-10 translate-x-1 -translate-y-1/2 sm:translate-x-3'
+                  : `absolute right-0 top-[42%] z-10 flex h-10 w-10 translate-x-1 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-md hover:border-slate-300 hover:text-slate-900 sm:h-11 sm:w-11 sm:translate-x-4 ${focusRing}`
+              }
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -181,15 +194,21 @@ export default function GoogleReviewsCarousel({ reviews = CONFIRMED_GOOGLE_REVIE
           aria-live="polite"
           aria-roledescription="carousel"
           aria-label="Google client reviews"
-          className="flex touch-pan-x snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 pl-1 pr-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:px-10 [&::-webkit-scrollbar]:hidden"
+          className={`flex items-stretch touch-pan-x snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 pl-1 pr-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+            isHome ? 'sm:px-8' : 'sm:px-10'
+          }`}
         >
           {slides.map((review, i) => (
             <div
               key={`${review.id}-${i}`}
               data-review-card
-              className="w-[min(88vw,320px)] shrink-0 snap-start text-left sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4.5rem)/4)] lg:min-w-[252px]"
+              className={
+                isHome
+                  ? 'w-[min(88vw,360px)] shrink-0 snap-start text-left sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]'
+                  : 'w-[min(88vw,320px)] shrink-0 snap-start text-left sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4.5rem)/4)] lg:min-w-[252px]'
+              }
             >
-              <GoogleReviewCard review={review} />
+              <GoogleReviewCard review={review} preview={isHome} />
             </div>
           ))}
         </div>

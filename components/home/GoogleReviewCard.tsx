@@ -31,11 +31,50 @@ function GoogleMark({ className = '' }: { className?: string }) {
 type Props = {
   review: GoogleReview;
   className?: string;
+  /** Homepage preview card chrome (.hp-card.hp-rv). */
+  preview?: boolean;
 };
 
-export default function GoogleReviewCard({ review, className = '' }: Props) {
+export default function GoogleReviewCard({ review, className = '', preview = false }: Props) {
   const [expanded, setExpanded] = useState(false);
-  const clamped = review.quote.length > 160 && !expanded;
+  const clamped = review.quote.length > 180 && !expanded;
+
+  if (preview) {
+    return (
+      <article className={`hp-card hp-rv min-w-0 ${className}`}>
+        <div className="flex items-center justify-between gap-2">
+          <div className="hp-stars" role="img" aria-label={`${review.rating} out of 5 stars`}>
+            {Array.from({ length: review.rating }).map((_, i) => (
+              <Star key={i} aria-hidden="true" />
+            ))}
+          </div>
+          <GoogleMark className="h-5 w-5 shrink-0" />
+        </div>
+
+        <blockquote className={clamped ? 'line-clamp-5' : ''}>{review.quote}</blockquote>
+
+        {review.quote.length > 180 && (
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            className="hp-tlink self-start text-sm"
+          >
+            {expanded ? 'Show less' : 'Read more'}
+          </button>
+        )}
+
+        <footer>
+          <span className="hp-av" aria-hidden="true">
+            {reviewInitials(review)}
+          </span>
+          <div className="min-w-0">
+            <strong className="truncate">{review.name}</strong>
+            <span>{review.relativeTime}</span>
+          </div>
+        </footer>
+      </article>
+    );
+  }
 
   return (
     <article className={`flex flex-col min-w-0 ${className}`}>
@@ -58,7 +97,7 @@ export default function GoogleReviewCard({ review, className = '' }: Props) {
           {review.quote}
         </blockquote>
 
-        {review.quote.length > 160 && (
+        {review.quote.length > 180 && (
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}

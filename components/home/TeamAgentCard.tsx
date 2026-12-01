@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { btnOutlineHome, focusRing } from '@/components/ui/brand';
+import { ArrowRight, Languages, ShieldCheck } from 'lucide-react';
 
 export type HomeTeamAgent = {
   name: string;
@@ -11,32 +11,47 @@ export type HomeTeamAgent = {
   image: string;
 };
 
+function agentInitials(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 1).toUpperCase();
+  return `${parts[0][0] ?? ''}${parts[parts.length - 1][0] ?? ''}`.toUpperCase();
+}
+
 export default function TeamAgentCard({ agent }: { agent: HomeTeamAgent }) {
   const firstName = agent.name.split(' ')[0];
-  const svg = agent.image.endsWith('.svg');
+  const isPlaceholder = agent.image.endsWith('.svg');
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#D9E3F0] bg-white text-center shadow-[0_1px_2px_rgba(16,38,64,.06)]">
-      <div className="relative aspect-[4/3.2] overflow-hidden bg-[#F3F4F6]">
-        <Image
-          src={agent.image}
-          alt={`${agent.name}, Registered Migration Agent`}
-          fill
-          sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
-          className={svg ? 'object-contain object-bottom p-4' : 'object-cover object-top transition duration-500 hover:scale-[1.04] motion-reduce:transition-none'}
-        />
+    <article className="hp-card hp-agent">
+      <div className="hp-ph">
+        {isPlaceholder ? (
+          <div className="hp-nop" role="img" aria-label={`${agent.name}, ${agent.title}`}>
+            <b>{agentInitials(agent.name)}</b>
+          </div>
+        ) : (
+          <Image
+            src={agent.image}
+            alt={`${agent.name}, ${agent.title}`}
+            width={400}
+            height={340}
+            sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
+          />
+        )}
       </div>
-      <div className="flex flex-1 flex-col items-center gap-2 px-6 py-6">
-        <h3 className="text-xl font-semibold text-[#0D2A4B]">{agent.name}</h3>
-        <p className="text-sm leading-5 text-[#5B6B80]">{agent.title}</p>
-        <p className="inline-flex items-center rounded-full border border-[#1D5FA6]/20 bg-[#E3EDF9] px-3 py-1 text-sm font-semibold text-[#0D2A4B]">
+      <div className="hp-ab">
+        <h3>{agent.name}</h3>
+        <p className="hp-role">{agent.title}</p>
+        <span className="hp-marn">
+          <ShieldCheck className="h-4 w-4 text-[var(--hp-navy)]" aria-hidden="true" />
           MARN {agent.marn}
+        </span>
+        <p className="hp-lang">
+          <Languages className="h-4 w-4 shrink-0 text-[var(--hp-blue)]" aria-hidden="true" />
+          <span>{agent.languages}</span>
         </p>
-        <p className="text-sm leading-5 text-[#5B6B80]">
-          <span className="font-semibold text-[#33445C]">Languages:</span> {agent.languages}
-        </p>
-        <Link href={agent.profileHref} className={`${btnOutlineHome} mt-4 min-h-11 px-4 text-sm ${focusRing}`}>
+        <Link href={agent.profileHref} className="hp-btn-outline mt-4">
           View {firstName}&apos;s profile
+          <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
         </Link>
       </div>
     </article>

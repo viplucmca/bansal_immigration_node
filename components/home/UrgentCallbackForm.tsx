@@ -2,9 +2,9 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import PhoneField from '@/components/forms/PhoneField';
 import { TurnstileField, useTurnstileSiteKey } from '@/components/forms/TurnstileField';
-import { fieldInput, fieldLabel, focusRing } from '@/components/ui/brand';
 import { trackEvent } from '@/lib/analytics/events';
 
 const URGENT_HELP_OPTIONS = [
@@ -13,8 +13,6 @@ const URGENT_HELP_OPTIONS = [
   'Cancellation notice (NOICC)',
   'Something else urgent',
 ];
-
-const btnUrgent = `inline-flex w-full items-center justify-center gap-2 min-h-12 px-6 rounded-xl font-bold text-white bg-[#c9184a] hover:bg-[#b01542] shadow-sm transition-colors text-base ${focusRing}`;
 
 export default function UrgentCallbackForm() {
   const [name, setName] = useState('');
@@ -79,12 +77,10 @@ export default function UrgentCallbackForm() {
   };
 
   return (
-    <form onSubmit={submit} noValidate className="rounded-2xl bg-white border border-slate-200/80 shadow-lg p-6 sm:p-8">
+    <form onSubmit={submit} noValidate>
       <div className="space-y-4">
         <div>
-          <label htmlFor="urgent-name" className={fieldLabel}>
-            Full name <span className="text-[#c9184a]" aria-hidden="true">*</span>
-          </label>
+          <label htmlFor="urgent-name">Full name</label>
           <input
             id="urgent-name"
             type="text"
@@ -92,15 +88,13 @@ export default function UrgentCallbackForm() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className={fieldInput}
+            className="w-full"
             placeholder="Your name"
           />
         </div>
 
         <div>
-          <label htmlFor="urgent-email" className={fieldLabel}>
-            Email address <span className="text-[#c9184a]" aria-hidden="true">*</span>
-          </label>
+          <label htmlFor="urgent-email">Email address</label>
           <input
             id="urgent-email"
             type="email"
@@ -108,15 +102,13 @@ export default function UrgentCallbackForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className={fieldInput}
+            className="w-full"
             placeholder="you@example.com"
           />
         </div>
 
         <div>
-          <label htmlFor="urgent-phone" className={fieldLabel}>
-            Phone number <span className="text-[#c9184a]" aria-hidden="true">*</span>
-          </label>
+          <label htmlFor="urgent-phone">Phone number</label>
           <PhoneField
             id="urgent-phone"
             required
@@ -124,34 +116,32 @@ export default function UrgentCallbackForm() {
             onDialChange={setDial}
             value={phone}
             onValueChange={setPhone}
-            selectClassName={`${fieldInput} !w-auto`}
-            inputClassName={fieldInput}
+            selectClassName="hp-phone-btn !w-auto"
+            inputClassName="w-full flex-1"
           />
         </div>
 
         <div>
-          <label htmlFor="urgent-decision-date" className={fieldLabel}>
-            Date on your decision letter <span className="font-normal text-slate-500">(optional)</span>
+          <label htmlFor="urgent-decision-date">
+            Date on your decision letter <span className="font-normal text-[var(--hp-muted)]">(optional)</span>
           </label>
           <input
             id="urgent-decision-date"
             type="date"
             value={decisionDate}
             onChange={(e) => setDecisionDate(e.target.value)}
-            className={fieldInput}
+            className="w-full"
           />
         </div>
 
         <div>
-          <label htmlFor="urgent-help" className={fieldLabel}>
-            I need help with <span className="text-[#c9184a]" aria-hidden="true">*</span>
-          </label>
+          <label htmlFor="urgent-help">I need help with</label>
           <select
             id="urgent-help"
             required
             value={help}
             onChange={(e) => setHelp(e.target.value)}
-            className={`${fieldInput} cursor-pointer`}
+            className="w-full cursor-pointer"
           >
             {URGENT_HELP_OPTIONS.map((o) => (
               <option key={o} value={o}>
@@ -173,24 +163,22 @@ export default function UrgentCallbackForm() {
         />
 
         {error && (
-          <p role="alert" className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-800">
+          <p role="alert" className="hp-ferr">
             {error}
           </p>
         )}
 
         <TurnstileField resetKey={turnstileKey} onToken={setTurnstileToken} />
 
-        <button type="submit" disabled={loading} className={`${btnUrgent} disabled:opacity-60`}>
+        <button type="submit" disabled={loading} className="hp-btn-primary w-full disabled:opacity-60">
           {loading ? 'Sending...' : 'Request an urgent call back'}
+          {!loading && <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />}
         </button>
       </div>
 
-      <p className="mt-4 text-xs text-slate-500 leading-relaxed">
+      <p className="hp-priv">
         We use your details only to contact you about your enquiry. See our{' '}
-        <Link href="/privacy-policy" className="underline underline-offset-2 hover:text-slate-800">
-          privacy policy
-        </Link>
-        . Sent to our staff with an URGENT label.
+        <Link href="/privacy-policy">privacy policy</Link>. Sent to our staff with an URGENT label.
       </p>
     </form>
   );

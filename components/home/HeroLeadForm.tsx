@@ -2,10 +2,10 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Phone } from 'lucide-react';
 import PhoneField from '@/components/forms/PhoneField';
 import { TurnstileField, useTurnstileSiteKey } from '@/components/forms/TurnstileField';
-import { btnAmber, fieldInput, fieldLabel, focusRing } from '@/components/ui/brand';
+import { btnPrimaryLight, fieldInput, fieldLabel, focusRing } from '@/components/ui/brand';
 import { trackEvent } from '@/lib/analytics/events';
 
 const HELP_OPTIONS = [
@@ -24,12 +24,17 @@ type Props = {
   location?: 'hero' | 'footer_final' | 'urgent_panel';
   /** Hide “Book an appointment online” under the hero form (home handoff layout). */
   showAppointmentFooter?: boolean;
+  hideSubmitIcon?: boolean;
+  /** Homepage preview: gold submit + fcard field chrome (parent supplies `.hp-fcard`). */
+  preview?: boolean;
 };
 
 export default function HeroLeadForm({
   embedded = false,
   location = 'hero',
   showAppointmentFooter = true,
+  hideSubmitIcon = false,
+  preview = false,
 }: Props) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -94,92 +99,120 @@ export default function HeroLeadForm({
 
   if (done && !embedded) {
     return (
-      <div className="rounded-2xl bg-white border border-slate-200 shadow-xl p-7 sm:p-8 text-center" role="status">
-        <div className="w-14 h-14 mx-auto rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center">
+      <div
+        className={
+          preview
+            ? 'text-center py-4'
+            : 'rounded-2xl bg-white border border-slate-200 shadow-xl p-7 sm:p-8 text-center'
+        }
+        role="status"
+      >
+        <div
+          className={
+            preview
+              ? 'hp-tile mx-auto rounded-full'
+              : 'w-14 h-14 mx-auto rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center'
+          }
+        >
           <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
         </div>
-        <h2 className="mt-4 text-2xl font-extrabold text-brand-900">Thank you, {name.split(' ')[0] || 'we have it'}</h2>
-        <p className="mt-2 text-slate-600 leading-relaxed">
+        <h2 className={preview ? 'mt-4' : 'mt-4 text-2xl font-extrabold text-brand-900'}>
+          Thank you, {name.split(' ')[0] || 'we have it'}
+        </h2>
+        <p className="mt-2 text-[var(--hp-muted,theme(colors.slate.600))] leading-relaxed">
           A member of our team will call you on {dial} {phone}. Our hours are Monday to Friday, 9:30 am to 6:00 pm.
         </p>
       </div>
     );
   }
 
+  const reqMark = preview ? null : (
+    <span className="text-red-700" aria-hidden="true"> *</span>
+  );
+
   return (
     <form
       onSubmit={submit}
       noValidate
-      className={embedded ? '' : 'rounded-2xl bg-white border border-slate-200 shadow-xl p-6 sm:p-8'}
+      className={
+        embedded || preview
+          ? ''
+          : 'rounded-2xl bg-white border border-slate-200 shadow-xl p-6 sm:p-8'
+      }
       aria-labelledby={embedded ? undefined : 'hero-form-title'}
     >
       {!embedded && (
         <>
-          <h2 id="hero-form-title" className="text-2xl font-extrabold tracking-tight text-slate-900">
+          <h2
+            id="hero-form-title"
+            className={preview ? undefined : 'text-2xl font-extrabold tracking-tight text-slate-900'}
+          >
             Request a call back
           </h2>
-          <p className="mt-1.5 text-sm text-slate-600">Tell us how to reach you. We reply within one business day.</p>
+          <p className={preview ? 'hp-fsub' : 'mt-1.5 text-sm text-slate-600'}>
+            Tell us how to reach you. We reply within one business day.
+          </p>
         </>
       )}
 
       <div className={`space-y-4 ${embedded ? '' : 'mt-6'}`}>
         <div>
-          <label htmlFor="hero-name" className={fieldLabel}>
-            Full name <span className="text-red-700" aria-hidden="true">*</span>
+          <label htmlFor={`hero-name-${location}`} className={preview ? undefined : fieldLabel}>
+            Full name {reqMark}
           </label>
           <input
-            id="hero-name"
+            id={`hero-name-${location}`}
             type="text"
             autoComplete="name"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className={fieldInput}
+            className={preview ? 'w-full' : fieldInput}
             placeholder="Your name"
           />
         </div>
 
         <div>
-          <label htmlFor="hero-email" className={fieldLabel}>
-            Email address <span className="text-red-700" aria-hidden="true">*</span>
+          <label htmlFor={`hero-email-${location}`} className={preview ? undefined : fieldLabel}>
+            Email address {reqMark}
           </label>
           <input
-            id="hero-email"
+            id={`hero-email-${location}`}
             type="email"
             autoComplete="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className={fieldInput}
+            className={preview ? 'w-full' : fieldInput}
             placeholder="you@example.com"
           />
         </div>
 
         <div>
-          <label htmlFor="hero-phone" className={fieldLabel}>
-            Phone number <span className="text-red-700" aria-hidden="true">*</span>
+          <label htmlFor={`hero-phone-${location}`} className={preview ? undefined : fieldLabel}>
+            Phone number {reqMark}
           </label>
           <PhoneField
-            id="hero-phone"
+            id={`hero-phone-${location}`}
             required
             dial={dial}
             onDialChange={setDial}
             value={phone}
             onValueChange={setPhone}
-            selectClassName={`${fieldInput} !w-auto`}
-            inputClassName={fieldInput}
+            selectClassName={preview ? 'hp-phone-btn !w-auto' : `${fieldInput} !w-auto`}
+            inputClassName={preview ? 'w-full flex-1' : fieldInput}
           />
         </div>
 
         <div>
-          <label htmlFor="hero-help" className={fieldLabel}>
-            I need help with <span className="text-red-700" aria-hidden="true">*</span>
+          <label htmlFor={`hero-help-${location}`} className={preview ? undefined : fieldLabel}>
+            I need help with {reqMark}
           </label>
           <select
-            id="hero-help"
+            id={`hero-help-${location}`}
             value={help}
             onChange={(e) => setHelp(e.target.value)}
-            className={`${fieldInput} cursor-pointer`}
+            className={preview ? 'w-full cursor-pointer' : `${fieldInput} cursor-pointer`}
           >
             {HELP_OPTIONS.map((o) => (
               <option key={o} value={o}>
@@ -201,30 +234,59 @@ export default function HeroLeadForm({
         />
 
         {error && (
-          <p role="alert" className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-800">
+          <p
+            role="alert"
+            className={
+              preview
+                ? 'hp-ferr'
+                : 'rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-800'
+            }
+          >
             {error}
           </p>
         )}
 
         <TurnstileField resetKey={turnstileKey} onToken={setTurnstileToken} />
 
-        <button type="submit" disabled={loading} className={`${btnAmber} w-full disabled:opacity-60`}>
+        <button
+          type="submit"
+          disabled={loading}
+          className={`${preview ? 'hp-btn-primary' : btnPrimaryLight} w-full disabled:opacity-60`}
+        >
           {loading ? 'Sending...' : 'Request a call back'}
+          {!loading && preview && <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />}
+          {!loading && !preview && !hideSubmitIcon && <Phone className="w-4 h-4" aria-hidden="true" />}
         </button>
       </div>
 
-      <p className="mt-4 text-xs text-slate-500 leading-relaxed">
+      <p className={preview ? 'hp-priv' : 'mt-4 text-xs text-slate-500 leading-relaxed'}>
         We use your details only to contact you about your enquiry. See our{' '}
-        <Link href="/privacy-policy" className="underline underline-offset-2 hover:text-slate-800">
+        <Link
+          href="/privacy-policy"
+          className={preview ? undefined : 'underline underline-offset-2 hover:text-slate-800'}
+        >
           privacy policy
         </Link>
         .
       </p>
       {!embedded && showAppointmentFooter && (
-        <p className="mt-3 pt-3 border-t border-slate-100 text-sm text-slate-600">
+        <p
+          className={
+            preview
+              ? 'mt-4 pt-4 border-t border-[var(--hp-line)] text-sm text-[var(--hp-muted)] flex flex-wrap items-center gap-2'
+              : 'mt-3 pt-3 border-t border-slate-100 text-sm text-slate-600'
+          }
+        >
           Prefer to choose a time?{' '}
-          <Link href="/book-an-appointment" className={`font-bold text-brand-800 hover:text-brand-950 inline-flex items-center gap-1 rounded ${focusRing}`}>
-            Book an appointment online <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          <Link
+            href="/book-an-appointment"
+            className={
+              preview
+                ? 'hp-tlink'
+                : `font-bold text-brand-800 hover:text-brand-950 inline-flex items-center gap-1 rounded ${focusRing}`
+            }
+          >
+            Book an appointment online <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </p>
       )}

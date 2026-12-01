@@ -1,58 +1,90 @@
 import Link from 'next/link';
-import { ClipboardCheck, Phone } from 'lucide-react';
-import { btnAmber, btnOutlineHome, container, SectionHeader } from '@/components/ui/brand';
+import { ArrowRight } from 'lucide-react';
+import { homeContainer, SectionHeader } from '@/components/ui/brand';
+
+const COL_FREE = 'Free Initial Assessment';
+const COL_PAID = 'Detailed Consultation';
+
+const FEE_ROWS: { label: string; free: string; paid: string; fees?: boolean }[] = [
+  { label: 'Consultation fee', free: '$0', paid: '$150', fees: true },
+  { label: 'Duration', free: '10 minutes', paid: '30 minutes' },
+  { label: 'Profile assessment', free: 'Initial overview', paid: 'Detailed assessment' },
+  { label: 'Visa options', free: 'General guidance', paid: 'Personalised advice' },
+  { label: 'Complex matters', free: 'Not included', paid: 'In-depth discussion' },
+];
 
 export default function ClearFeesSection() {
   return (
-    <section id="clear-fees" className="scroll-mt-24 bg-[#F3F4F6] py-16 lg:py-24">
-      <div className={container}>
+    <section id="clear-fees" className="hp-sec hp-sec-alt scroll-mt-24">
+      <div className={homeContainer}>
         <SectionHeader
+          preview
           align="center"
           eyebrow="Clear fees"
           title="Know the Cost Before You Commit"
-          lede="No surprises. You know what each step costs before you commit."
+          lede="Choose the right consultation for your migration needs."
         />
 
-        <div className="mx-auto mt-12 grid max-w-[880px] grid-cols-1 gap-6 md:grid-cols-2">
-          <article className="relative rounded-2xl border border-[#D9E3F0] bg-white px-8 py-10 text-center shadow-[0_1px_2px_rgba(16,38,64,.06)]">
-            <span className="absolute right-4 top-4 rounded-full border border-[#1D5FA6]/20 bg-[#E3EDF9] px-3 py-1 text-xs font-bold tracking-wide text-[#0D2A4B]">
-              FREE
-            </span>
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#1D5FA6]/20 bg-[#E3EDF9] text-[#1D5FA6]">
-              <ClipboardCheck className="h-7 w-7" aria-hidden="true" />
-            </span>
-            <h3 className="mt-4 text-xl font-semibold text-[#0D2A4B]">Free initial assessment</h3>
-            <p className="mt-2 text-5xl font-bold tracking-tight text-[#0D2A4B]">$0</p>
-            <p className="mt-3 text-base leading-6 text-[#5B6B80]">
-              A free 10-minute assessment is available for clients already in Australia.
-            </p>
-          </article>
-          <article className="relative rounded-2xl border border-[#D9E3F0] bg-white px-8 py-10 text-center shadow-[0_1px_2px_rgba(16,38,64,.06)]">
-            <span className="absolute right-4 top-4 rounded-full border border-[#1D5FA6]/20 bg-[#E3EDF9] px-3 py-1 text-xs font-bold tracking-wide text-[#0D2A4B]">
-              30 MIN
-            </span>
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#1D5FA6]/20 bg-[#E3EDF9] text-[#1D5FA6]">
-              <Phone className="h-7 w-7" aria-hidden="true" />
-            </span>
-            <h3 className="mt-4 text-xl font-semibold text-[#0D2A4B]">Urgent Consultation</h3>
-            <p className="mt-2 text-5xl font-bold tracking-tight text-[#0D2A4B]">$150</p>
-            <p className="mt-3 text-base leading-6 text-[#5B6B80]">
-              A 30-minute appointment with a registered migration agent.
-            </p>
-          </article>
+        <div className="hp-ftable" role="table" aria-label="Consultation fees compared">
+          <span className="hp-ftable-rec">RECOMMENDED</span>
+
+          <div className="hp-ftable-fh" role="row">
+            <div className="hp-ftable-c0" role="columnheader">
+              What&apos;s included
+            </div>
+            <div className="hp-ftable-c1" role="columnheader">
+              {COL_FREE}
+            </div>
+            <div className="hp-ftable-c2" role="columnheader">
+              {COL_PAID}
+            </div>
+          </div>
+
+          {FEE_ROWS.map((row) => (
+            <div
+              key={row.label}
+              className={row.fees ? 'hp-ftable-fr hp-ftable-fr-top' : 'hp-ftable-fr'}
+              role="row"
+            >
+              <div className="hp-ftable-c0" role="rowheader">
+                {row.label}
+              </div>
+              <div className="hp-ftable-c1" role="cell" data-l={COL_FREE}>
+                {row.free}
+              </div>
+              <div className="hp-ftable-c2" role="cell" data-l={COL_PAID}>
+                {row.paid}
+              </div>
+            </div>
+          ))}
+
+          <div className="hp-ftable-fr hp-ftable-fb" role="row">
+            <div className="hp-ftable-c0" aria-hidden="true" />
+            <div className="hp-ftable-c1">
+              <Link href="/book-an-appointment" className="hp-btn-outline hp-ftable-btn">
+                Book Free Assessment
+                <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="hp-ftable-c2">
+              <Link href="/book-an-appointment" className="hp-btn-primary hp-ftable-btn">
+                Book Consultation
+                <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
         </div>
 
-        <p className="mx-auto mt-6 max-w-3xl text-center text-sm leading-5 text-[#5B6B80]">
-          Fees for visa applications depend on the visa and your situation, so we quote after your consultation. Government visa
-          charges are separate.
+        <p className="hp-fineprint mx-auto max-w-2xl">
+          Free assessments are available to clients already in Australia.
+          <br />
+          Visa application fees and government charges are separate.
         </p>
 
-        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Link href="/book-an-appointment" className={btnAmber}>
-            Book a Consultation
-          </Link>
-          <Link href="/terms-conditions" className={btnOutlineHome}>
+        <div className="hp-after mt-4">
+          <Link href="/terms-conditions" className="hp-tlink">
             Read our consumer guide
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

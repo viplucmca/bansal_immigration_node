@@ -26,13 +26,8 @@ export default function PartnerLogosMarquee() {
   const row = [...HOME_PARTNER_MARKS, ...HOME_PARTNER_MARKS];
 
   return (
-    <section
-      aria-label="Accreditations and memberships"
-      className="border-b border-slate-200/80 bg-white pb-12 pt-5 sm:pb-14 sm:pt-7"
-    >
-      <p className="px-4 text-center text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
-        Accreditations and memberships
-      </p>
+    <section aria-label="Accreditations and memberships" className="hp-accr">
+      <p className="lab px-4">Accreditations and memberships</p>
       <div
         className="accreditation-wrap accreditation-fade mt-7 overflow-hidden sm:mt-8"
         tabIndex={0}
