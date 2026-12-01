@@ -15,8 +15,10 @@ function formatBlogDate(dateStr?: string | null): string | null {
   }).format(d);
 }
 
-function formatCategoryLabel(cat?: string | null): string {
-  if (!cat || !cat.trim()) return 'Update';
+function formatCategoryLabel(cat: unknown): string {
+  // The homepage only stores a display label here. A numeric category id must not be treated as text.
+  if (typeof cat !== 'string') return 'Update';
+  if (!cat.trim() || /^\d+$/.test(cat.trim())) return 'Update';
   return cat
     .replace(/[-_]+/g, ' ')
     .replace(/\b\w/g, (c) => c.toUpperCase());
