@@ -16,8 +16,9 @@ import {
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
-import OfficeStatus from "@/components/home/OfficeStatus";
+import OfficeHoursBadge from "@/components/home/OfficeHoursBadge";
 import HomeFaqServer from "@/components/home/HomeFaqServer";
+import HomeScrollRevealClient from "@/components/home/HomeScrollRevealClient";
 import ServicePathwayCard from "@/components/home/ServicePathwayCard";
 import HomeLatestNews from "@/components/home/HomeLatestNews";
 import HeroLeadForm from "@/components/home/HeroLeadForm";
@@ -30,7 +31,6 @@ import WhyChooseSection from "@/components/home/WhyChooseSection";
 import ClearFeesSection from "@/components/home/ClearFeesSection";
 import ClickToLoadVideo from "@/components/home/ClickToLoadVideo";
 import HearFromClientsSection from "@/components/home/HearFromClientsSection";
-import HomeScrollReveal from "@/components/home/HomeScrollReveal";
 import JsonLd from "@/components/seo/JsonLd";
 import { homeContainer, SectionHeader } from "@/components/ui/brand";
 import { HOME_PATHWAYS } from "@/lib/data/homePathways";
@@ -153,13 +153,20 @@ export default async function HomePage() {
     uploadDate: v.uploadDate ?? undefined,
     description: v.blurb,
   }));
-  const jsonLd = buildHomeSchema(schemaFaqs, schemaVideos);
+  let jsonLd: ReturnType<typeof buildHomeSchema> = [];
+  try {
+    jsonLd = buildHomeSchema(schemaFaqs, schemaVideos);
+    JSON.stringify(jsonLd);
+  } catch (schemaError) {
+    console.warn("Homepage JSON-LD skipped:", schemaError);
+    jsonLd = [];
+  }
   const hasNews = blogs.length > 0;
 
   return (
     <div className="home-preview">
       <JsonLd data={jsonLd} />
-      <HomeScrollReveal />
+      <HomeScrollRevealClient />
 
       {/* 1. HERO with call-back form */}
       <section id="top" className="hp-hero scroll-mt-20">
@@ -378,7 +385,7 @@ export default async function HomePage() {
                 <div className="hp-off-body">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <h3>{o.name}</h3>
-                    <OfficeStatus timeZone={o.timeZone} />
+                    <OfficeHoursBadge timeZone={o.timeZone} />
                   </div>
                   <ul>
                     <li>

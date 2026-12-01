@@ -1,7 +1,6 @@
 import { ArrowRight, Star } from 'lucide-react';
 import { homeContainer, SectionHeader } from '@/components/ui/brand';
-import GoogleReviewsCarousel from '@/components/home/GoogleReviewsCarousel';
-import { CONFIRMED_GOOGLE_REVIEWS } from '@/lib/data/googleReviews';
+import HomeReviewsCarousel from '@/components/home/HomeReviewsCarousel';
 import { GOOGLE_PROFILE_URL, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '@/lib/siteConfig';
 
 export default function HearFromClientsSection() {
@@ -20,7 +19,7 @@ export default function HearFromClientsSection() {
         </span>
       </p>
 
-      <GoogleReviewsCarousel reviews={CONFIRMED_GOOGLE_REVIEWS} variant="home" />
+      <HomeReviewsCarousel />
 
       {GOOGLE_PROFILE_URL && (
         <div className="hp-after">
