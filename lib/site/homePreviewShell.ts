@@ -1,12 +1,18 @@
 /**
- * Preview header/footer chrome on `/` only where it is safe to render.
- * Staging builds use NEXT_PUBLIC_SITE_ENV !== 'production' (noindex) — preview
- * layout chrome is disabled there to avoid Linux SSR failures on the heavy home route.
+ * Preview header/chrome on `/` and `/about` — matches Bansal-Homepage-Preview (gold CTA, nav, util bar).
+ * Staging homepage only: shell off by default (heavy SSR). Override with NEXT_PUBLIC_HOME_PREVIEW_SHELL.
  */
 export function homePreviewShellEnabled(pathname: string): boolean {
+  if (pathname === '/about') return true;
   if (pathname !== '/') return false;
   const forced = process.env.NEXT_PUBLIC_HOME_PREVIEW_SHELL;
   if (forced === '1') return true;
   if (forced === '0') return false;
-  return process.env.NEXT_PUBLIC_SITE_ENV === 'production';
+  if (process.env.NEXT_PUBLIC_SITE_ENV === 'staging') return false;
+  return true;
+}
+
+/** Navy preview footer (`.ft`) on all public routes — styling only; header gating unchanged. */
+export function previewFooterEnabled(pathname: string): boolean {
+  return !pathname.startsWith('/admin');
 }

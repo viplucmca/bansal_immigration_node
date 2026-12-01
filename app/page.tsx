@@ -9,15 +9,13 @@ import {
   FileCheck2,
   Landmark,
   ListChecks,
-  Mail,
   MapPin,
   MessageCircle,
-  Phone,
   Search,
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
-import OfficeHoursBadge from "@/components/home/OfficeHoursBadge";
+import HomeOfficesSection from "@/components/home/HomeOfficesSection";
 import HomeScrollRevealClient from "@/components/home/HomeScrollRevealClient";
 import ServicePathwayCard from "@/components/home/ServicePathwayCard";
 import HomeLatestNews from "@/components/home/HomeLatestNews";
@@ -38,8 +36,6 @@ import { HOME_PATHWAYS } from "@/lib/data/homePathways";
 import { HOME_TEAM_AGENTS } from "@/lib/data/homeTeam";
 import { getPaginatedBlogs, getSuccessStories, type BlogRecord } from "@/lib/db";
 import { buildHomePageMetadata, HOME_PAGE_SEO } from "@/lib/seo/homePageSeo";
-import { OFFICES } from "@/lib/site/offices";
-
 /** FAQs, news and success stories come from MySQL — refresh on each request. */
 export const dynamic = "force-dynamic";
 
@@ -221,8 +217,10 @@ export default async function HomePage() {
 
       <UrgentVisaPanel />
 
+      <ClearFeesSection />
+
       {/* 4. HOW IT WORKS */}
-      <section className="hp-sec hp-sec-alt">
+      <section className="hp-sec">
         <div className={homeContainer}>
           <SectionHeader
             preview
@@ -256,7 +254,6 @@ export default async function HomePage() {
       </section>
 
       <WhyChooseSection />
-      <ClearFeesSection />
 
       {/* 5. GOOGLE REVIEWS and VIDEO STORIES */}
       <section className="hp-sec">
@@ -351,87 +348,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 8. OFFICES */}
-      <section id="offices" className={`hp-sec ${hasNews ? "" : "hp-sec-alt"} scroll-mt-20`}>
-        <div className={homeContainer}>
-          <SectionHeader
-            preview
-            align="center"
-            eyebrow="Our offices"
-            title="Visit our Melbourne and Adelaide offices"
-            lede="Meet us in person, or by phone or video. Monday to Friday, 9:30 am to 6:00 pm. Please book before you visit so an adviser can confirm availability."
-          />
-          <div className="mx-auto grid max-w-[1040px] grid-cols-1 gap-6 md:grid-cols-2">
-            {OFFICES.map((o) => (
-              <article key={o.name} className="hp-card hp-off">
-                <div className="hp-off-body">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <h3>{o.name}</h3>
-                    <OfficeHoursBadge timeZone={o.timeZone} />
-                  </div>
-                  <ul>
-                    <li>
-                      <MapPin aria-hidden="true" />
-                      <span>{o.address}</span>
-                    </li>
-                    <li>
-                      <Phone aria-hidden="true" />
-                      <a
-                        href={`tel:${o.tel}`}
-                        className="hp-ot"
-                        data-analytics-event="phone_click"
-                        data-analytics-location="offices"
-                      >
-                        {o.phone}
-                      </a>
-                    </li>
-                    <li>
-                      <Mail aria-hidden="true" />
-                      <a
-                        href={`mailto:${o.email}`}
-                        className="hp-ot break-all"
-                        data-analytics-event="email_click"
-                        data-analytics-location="offices"
-                      >
-                        {o.email}
-                      </a>
-                    </li>
-                    <li>
-                      <Clock aria-hidden="true" />
-                      <span>Monday to Friday, 9:30 am to 6:00 pm</span>
-                    </li>
-                  </ul>
-                  <a
-                    href={o.hasMap}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hp-btn-outline mt-2 self-start"
-                    data-analytics-event="directions_click"
-                    data-analytics-location={o.directionsEvent}
-                  >
-                    Get directions
-                    <span className="sr-only"> to the {o.name} (opens in a new tab)</span>
-                    <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
-                  </a>
-                </div>
-                <div className="mt-auto h-56 border-t border-[var(--hp-line)] bg-[var(--hp-off)]">
-                  <iframe
-                    title={`Map of the ${o.name}`}
-                    src={`https://www.google.com/maps?q=${encodeURIComponent(o.mapQuery)}&output=embed`}
-                    className="h-full w-full border-0"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                </div>
-              </article>
-            ))}
-          </div>
-          <p className="hp-fineprint">
-            Please book before you visit so an adviser can confirm availability. In-person, phone and video appointments are
-            available.
-          </p>
-        </div>
-      </section>
+      <HomeOfficesSection altBg={!hasNews} />
 
       <Suspense fallback={null}>
         <HomeFaqSection altBg={hasNews} />
