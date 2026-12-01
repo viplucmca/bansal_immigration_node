@@ -37,7 +37,8 @@ type Props = {
 
 export default function GoogleReviewCard({ review, className = '', preview = false }: Props) {
   const [expanded, setExpanded] = useState(false);
-  const clamped = review.quote.length > 180 && !expanded;
+  const quote = review.quote ?? '';
+  const clamped = quote.length > 180 && !expanded;
 
   if (preview) {
     return (
@@ -51,9 +52,9 @@ export default function GoogleReviewCard({ review, className = '', preview = fal
           <GoogleMark className="h-5 w-5 shrink-0" />
         </div>
 
-        <blockquote className={clamped ? 'line-clamp-5' : ''}>{review.quote}</blockquote>
+        <blockquote className={clamped ? 'line-clamp-5' : ''}>{quote}</blockquote>
 
-        {review.quote.length > 180 && (
+        {quote.length > 180 && (
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}

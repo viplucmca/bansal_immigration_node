@@ -75,7 +75,7 @@ export function SectionHeader({
           </div>
         ) : null}
         <Tag className="hp-h2">{title}</Tag>
-        {lede ? <p className="hp-lede">{lede}</p> : null}
+        {lede ? <div className="hp-lede">{lede}</div> : null}
       </div>
     );
   }

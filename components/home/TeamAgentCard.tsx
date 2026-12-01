@@ -35,6 +35,7 @@ export default function TeamAgentCard({ agent }: { agent: HomeTeamAgent }) {
             width={400}
             height={340}
             sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
+            unoptimized
           />
         )}
       </div>
