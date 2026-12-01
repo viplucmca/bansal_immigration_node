@@ -27,6 +27,7 @@ import {
   X,
 } from 'lucide-react';
 import { COMPANY, CONTACT, TOOLS, VISA_GROUPS } from '@/lib/nav';
+import { homePreviewShellEnabled } from '@/lib/site/homePreviewShell';
 import MobileActionBar from '@/components/layout/MobileActionBar';
 import type { NavLink } from '@/lib/nav';
 
@@ -305,7 +306,7 @@ export default function Header() {
   const toolsActive = TOOLS.some((l) => isActive(pathname, l.href));
   const aboutActive = ABOUT_LINKS.some((l) => isActive(pathname, l.href));
 
-  const isHome = pathname === '/';
+  const isHome = homePreviewShellEnabled(pathname);
 
   const triggerCls = (active: boolean, open: boolean) =>
     isHome

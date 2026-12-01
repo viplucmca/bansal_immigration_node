@@ -8,6 +8,7 @@ import { ArrowRight, Mail, Phone, Clock, ShieldCheck, ChevronDown } from 'lucide
 import { COMPANY, CONTACT, LEGAL, TOOLS, VISA_GROUPS } from '@/lib/nav';
 import type { NavLink } from '@/lib/nav';
 import { SOCIAL_ICONS } from '@/components/layout/socialIcons';
+import { homePreviewShellEnabled } from '@/lib/site/homePreviewShell';
 
 const MARNS = ['2418466', '2418571', '2418481', '2619683', '2619533', '2619664'];
 const OMARA = 'https://portal.mara.gov.au/search-the-register-of-migration-agents/';
@@ -60,7 +61,7 @@ function Column({
 
 export default function Footer() {
   const pathname = usePathname();
-  const isHome = pathname === '/';
+  const isHome = homePreviewShellEnabled(pathname);
   const [iasHtml, setIasHtml] = useState<{ href: string; src: string } | null>(null);
   // Visa list: open on larger screens, folded on phones (open by default so it works without JavaScript).
   const [wide, setWide] = useState(true);
