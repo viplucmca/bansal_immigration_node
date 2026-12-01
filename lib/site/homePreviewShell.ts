@@ -12,6 +12,11 @@ export function homePreviewShellEnabled(pathname: string): boolean {
   return true;
 }
 
+/** Amber header “Book a Consultation” (preview `.btn-primary`) on preview-aligned routes. */
+export function previewGoldHeaderCta(pathname: string): boolean {
+  return pathname === '/' || pathname === '/about' || pathname === '/team';
+}
+
 /** Navy preview footer (`.ft`) on all public routes — styling only; header gating unchanged. */
 export function previewFooterEnabled(pathname: string): boolean {
   return !pathname.startsWith('/admin');
