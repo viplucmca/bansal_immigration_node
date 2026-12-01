@@ -146,9 +146,6 @@
   padding: 32px;
 }
 
-.about-preview .ap-glance:hover {
-  transform: none;
-}
 
 .about-preview .ap-glance h3 {
   font-size: 24px;
@@ -280,9 +277,56 @@
   gap: 12px;
 }
 
-.about-preview .ap-val .hp-tile {
+.about-preview .ap-val .hp-tile,
+.about-preview .ap-why .hp-tile {
   width: 48px;
   height: 48px;
+}
+
+.about-preview .ap-val .hp-tile svg,
+.about-preview .ap-why .hp-tile svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Inner-page cards: border + icon on hover/focus, no lift (preview .glance / .chk-card). */
+.about-preview .hp-card.ap-glance:hover,
+.about-preview .hp-card.ap-glance:focus-visible,
+.about-preview .hp-card.ap-chk-card:hover,
+.about-preview .hp-card.ap-chk-card:focus-visible,
+.about-preview .hp-card.ap-val:hover,
+.about-preview .hp-card.ap-val:focus-visible,
+.about-preview .hp-card.ap-why:hover,
+.about-preview .hp-card.ap-why:focus-visible,
+.about-preview .hp-card.ap-stepx:hover,
+.about-preview .hp-card.ap-stepx:focus-visible,
+.about-preview .hp-card.hp-rv:hover,
+.about-preview .hp-card.hp-rv:focus-visible,
+.about-preview .hp-card.hp-off:hover,
+.about-preview .hp-card.hp-off:focus-visible {
+  border-color: var(--hp-blue);
+  box-shadow: var(--hp-shadow-2);
+  transform: none;
+}
+
+.about-preview .hp-card.ap-val:hover .hp-tile,
+.about-preview .hp-card.ap-val:focus-visible .hp-tile,
+.about-preview .hp-card.ap-why:hover .hp-tile,
+.about-preview .hp-card.ap-why:focus-visible .hp-tile,
+.about-preview .hp-card.ap-stepx:hover .hp-tile,
+.about-preview .hp-card.ap-stepx:focus-visible .hp-tile {
+  background: var(--hp-blue);
+  border-color: var(--hp-blue);
+  color: #ffffff;
+}
+
+.about-preview .hp-card.ap-val:hover .hp-tile svg,
+.about-preview .hp-card.ap-val:focus-visible .hp-tile svg,
+.about-preview .hp-card.ap-why:hover .hp-tile svg,
+.about-preview .hp-card.ap-why:focus-visible .hp-tile svg,
+.about-preview .hp-card.ap-stepx:hover .hp-tile svg,
+.about-preview .hp-card.ap-stepx:focus-visible .hp-tile svg {
+  fill: rgba(255, 255, 255, 0.2);
 }
 
 .about-preview .ap-val h3 {
@@ -333,9 +377,6 @@
   overflow: hidden;
 }
 
-.about-preview .ap-chk-card:hover {
-  transform: none;
-}
 
 .about-preview .ap-omara-band {
   margin: 0;
@@ -409,7 +450,19 @@
 .about-preview .ap-stepx .hp-tile {
   width: 64px;
   height: 64px;
+  margin: 0 auto;
   border-radius: 50%;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--hp-blue) 22%, #ffffff);
+}
+
+.about-preview .ap-stepx .hp-tile svg {
+  width: 30px;
+  height: 30px;
+}
+
+.about-preview .hp-card.ap-stepx:hover .hp-tile,
+.about-preview .hp-card.ap-stepx:focus-visible .hp-tile {
+  box-shadow: 0 0 0 1px var(--hp-blue);
 }
 
 .about-preview .ap-stepx h3 {

@@ -401,8 +401,34 @@
   padding: 32px;
 }
 
-.team-preview .tp-chk-card:hover {
+/* Inner-page cards: border on hover/focus, no lift (matches About preview). */
+.team-preview .hp-card.tp-chk-card:hover,
+.team-preview .hp-card.tp-chk-card:focus-visible,
+.team-preview .hp-card.tp-stepx:hover,
+.team-preview .hp-card.tp-stepx:focus-visible,
+.team-preview .hp-card.tp-lc:hover,
+.team-preview .hp-card.tp-lc:focus-visible,
+.team-preview .hp-card.hp-off:hover,
+.team-preview .hp-card.hp-off:focus-visible {
+  border-color: var(--hp-blue);
+  box-shadow: var(--hp-shadow-2);
   transform: none;
+}
+
+.team-preview .hp-card.tp-stepx:hover .hp-tile,
+.team-preview .hp-card.tp-stepx:focus-visible .hp-tile,
+.team-preview .hp-card.tp-lc:hover .hp-tile,
+.team-preview .hp-card.tp-lc:focus-visible .hp-tile {
+  background: var(--hp-blue);
+  border-color: var(--hp-blue);
+  color: #ffffff;
+}
+
+.team-preview .hp-card.tp-stepx:hover .hp-tile svg,
+.team-preview .hp-card.tp-stepx:focus-visible .hp-tile svg,
+.team-preview .hp-card.tp-lc:hover .hp-tile svg,
+.team-preview .hp-card.tp-lc:focus-visible .hp-tile svg {
+  fill: rgba(255, 255, 255, 0.2);
 }
 
 .team-preview .tp-chk-card h3 {
@@ -513,7 +539,19 @@
 .team-preview .tp-stepx .hp-tile {
   width: 64px;
   height: 64px;
+  margin: 0 auto;
   border-radius: 50%;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--hp-blue) 22%, #ffffff);
+}
+
+.team-preview .tp-stepx .hp-tile svg {
+  width: 30px;
+  height: 30px;
+}
+
+.team-preview .hp-card.tp-stepx:hover .hp-tile,
+.team-preview .hp-card.tp-stepx:focus-visible .hp-tile {
+  box-shadow: 0 0 0 1px var(--hp-blue);
 }
 
 .team-preview .tp-stepx h3 {

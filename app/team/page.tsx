@@ -1,20 +1,11 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  Check,
-  Clock,
-  ExternalLink,
-  Mail,
-  MapPin,
-  Phone,
-  ShieldCheck,
-} from 'lucide-react';
+import { ArrowRight, Check, Clock, ExternalLink, ShieldCheck } from 'lucide-react';
+import OfficeLocationCards from '@/components/offices/OfficeLocationCards';
 import TeamDirectory from '@/components/team/TeamDirectory';
 import TeamFaqAccordion from '@/components/team/TeamFaqAccordion';
 import TeamProofStrip from '@/components/team/TeamProofStrip';
-import OfficeHoursBadge from '@/components/home/OfficeHoursBadge';
 import { homeContainer, SectionHeader } from '@/components/ui/brand';
 import {
   TEAM_LANGUAGE_CARDS,
@@ -23,7 +14,6 @@ import {
   TEAM_PROCESS_STEPS,
   TEAM_REGULATION_TICKS,
 } from '@/lib/data/teamPageContent';
-import { OFFICES } from '@/lib/site/offices';
 import { CONTACT } from '@/lib/nav';
 
 import '../team-preview.css';
@@ -229,71 +219,7 @@ export default function TeamPage() {
             title="Where You Can Meet Our Agents"
             lede="Meet your agent the way that suits you. Visit an office near you, or book a phone or video appointment from anywhere."
           />
-          <div className="mx-auto grid max-w-[1040px] grid-cols-1 gap-6 md:grid-cols-2 mt-12">
-            {OFFICES.map((o) => (
-              <article key={o.id} className="hp-card hp-off">
-                <div className="hp-off-body">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <h3>{o.id === 'melbourne' ? 'Melbourne office' : 'Adelaide office'}</h3>
-                    <OfficeHoursBadge timeZone={o.timeZone} />
-                  </div>
-                  <ul>
-                    <li>
-                      <MapPin aria-hidden="true" />
-                      <span>{o.address}</span>
-                    </li>
-                    <li>
-                      <Phone aria-hidden="true" />
-                      <a
-                        href={`tel:${o.tel}`}
-                        className="hp-ot"
-                        data-analytics-event="phone_click"
-                        data-analytics-location="team_offices"
-                      >
-                        {o.phone}
-                      </a>
-                    </li>
-                    <li>
-                      <Mail aria-hidden="true" />
-                      <a
-                        href={`mailto:${o.email}`}
-                        className="hp-ot break-all"
-                        data-analytics-event="email_click"
-                        data-analytics-location="team_offices"
-                      >
-                        {o.email}
-                      </a>
-                    </li>
-                    <li>
-                      <Clock aria-hidden="true" />
-                      <span>Monday to Friday, 9:30 am to 6:00 pm</span>
-                    </li>
-                  </ul>
-                  <a
-                    href={o.hasMap}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hp-btn-outline mt-2 self-start"
-                    data-analytics-event="directions_click"
-                    data-analytics-location={o.directionsEvent}
-                  >
-                    Get directions
-                    <span className="sr-only"> to the {o.name} (opens in a new tab)</span>
-                    <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
-                  </a>
-                </div>
-                <div className="mt-auto h-56 border-t border-[var(--hp-line)] bg-[var(--hp-off)]">
-                  <iframe
-                    title={`Map of the ${o.name}`}
-                    src={`https://maps.google.com/maps?q=${encodeURIComponent(o.mapQuery)}&output=embed`}
-                    className="h-full w-full border-0"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                </div>
-              </article>
-            ))}
-          </div>
+          <OfficeLocationCards analyticsLocation="team_offices" />
         </div>
       </section>
 
