@@ -5,32 +5,25 @@ import {
   ArrowRight,
   Building2,
   Check,
-  Clock,
   ExternalLink,
-  Mail,
-  MapPin,
-  Phone,
   ShieldCheck,
-  Star,
 } from 'lucide-react';
 import AboutFaqAccordion from '@/components/about/AboutFaqAccordion';
 import AboutJsonLd from '@/components/about/AboutJsonLd';
+import AboutOfficesSection from '@/components/about/AboutOfficesSection';
 import ServicePathwayCard from '@/components/home/ServicePathwayCard';
+import HearFromClientsSection from '@/components/home/HearFromClientsSection';
 import HeroProofStrip from '@/components/home/HeroProofStrip';
-import OfficeHoursBadge from '@/components/home/OfficeHoursBadge';
 import { homeContainer, SectionHeader } from '@/components/ui/brand';
 import {
-  ABOUT_BIZ,
   ABOUT_GLANCE,
   ABOUT_PATHWAYS,
   ABOUT_PROCESS_STEPS,
   ABOUT_REGULATION_TICKS,
-  ABOUT_REVIEWS,
   ABOUT_VALUES,
   ABOUT_WHY_CHOOSE,
 } from '@/lib/data/aboutPageContent';
 import { buildAboutPageMetadata, ABOUT_PAGE_SEO } from '@/lib/seo/aboutPageSeo';
-import { OFFICES } from '@/lib/site/offices';
 import { CONTACT } from '@/lib/nav';
 import { omaraUrl } from '@/app/team/[slug]/profiles';
 
@@ -334,148 +327,13 @@ export default function AboutPage() {
       </section>
 
       <section className="hp-sec hp-sec-alt scroll-mt-20" id="testimonials">
-        <div className={homeContainer}>
-          <SectionHeader
-            preview
-            align="center"
-            eyebrow="Client reviews"
-            title="Client Reviews: What Our Clients Say"
-          />
-          <p className="hp-rate">
-            <span className="hp-stars" aria-hidden="true">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <Star key={i} className="fill-current" />
-              ))}
-            </span>
-            <span>Rated 4.9 out of 5 on Google from 1,000+ reviews.</span>
-          </p>
-          <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 list-none p-0">
-            {ABOUT_REVIEWS.map((rev) => (
-              <li key={rev.name}>
-                <article className="hp-card hp-rv flex h-full flex-col">
-                  <span className="hp-stars mb-3" aria-hidden="true">
-                    {[0, 1, 2, 3, 4].map((i) => (
-                      <Star key={i} className="fill-current" />
-                    ))}
-                  </span>
-                  <blockquote className="flex-1">{rev.text}</blockquote>
-                  <footer>
-                    <span className="hp-av" aria-hidden="true">
-                      {rev.initials}
-                    </span>
-                    <div>
-                      <strong>{rev.name}</strong>
-                      <span>{rev.service}</span>
-                    </div>
-                  </footer>
-                </article>
-              </li>
-            ))}
-          </ul>
-          <div className="hp-after">
-            <Link href="/testimonials" className="hp-btn-primary">
-              Read all reviews
-              <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
-            </Link>
-            <Link href="/success-stories" className="hp-btn-outline">
-              See client stories
-              <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
-            </Link>
-          </div>
-          <p className="hp-fineprint">Every case is different. Past results do not guarantee future outcomes.</p>
-        </div>
+        <HearFromClientsSection title="Client Reviews: What Our Clients Say" />
+        <p className={`${homeContainer} hp-fineprint`}>
+          Every case is different. Past results do not guarantee future outcomes.
+        </p>
       </section>
 
-      <section className="hp-sec scroll-mt-20" id="offices">
-        <div className={homeContainer}>
-          <SectionHeader
-            preview
-            align="center"
-            eyebrow="Our offices"
-            title="Visit Our Migration Offices"
-            lede="Meet your agent in person, or by phone or video from anywhere. Monday to Friday, 9:30 am to 6:00 pm. Please book before you visit so an adviser is free to see you."
-          />
-          <div className="mx-auto grid max-w-[1040px] grid-cols-1 gap-6 md:grid-cols-2 mt-12">
-            {OFFICES.map((o) => (
-              <article key={o.id} className="hp-card hp-off">
-                <div className="hp-off-body">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <h3>{o.id === 'melbourne' ? 'Melbourne office' : 'Adelaide office'}</h3>
-                    <OfficeHoursBadge timeZone={o.timeZone} />
-                  </div>
-                  <ul>
-                    <li>
-                      <MapPin aria-hidden="true" />
-                      <span>{o.address}</span>
-                    </li>
-                    <li>
-                      <Phone aria-hidden="true" />
-                      <a
-                        href={`tel:${o.tel}`}
-                        className="hp-ot"
-                        data-analytics-event="phone_click"
-                        data-analytics-location="about_offices"
-                      >
-                        {o.phone}
-                      </a>
-                    </li>
-                    <li>
-                      <Mail aria-hidden="true" />
-                      <a
-                        href={`mailto:${o.email}`}
-                        className="hp-ot break-all"
-                        data-analytics-event="email_click"
-                        data-analytics-location="about_offices"
-                      >
-                        {o.email}
-                      </a>
-                    </li>
-                    <li>
-                      <Clock aria-hidden="true" />
-                      <span>Monday to Friday, 9:30 am to 6:00 pm</span>
-                    </li>
-                  </ul>
-                  <a
-                    href={o.hasMap}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hp-btn-outline mt-2 self-start"
-                    data-analytics-event="directions_click"
-                    data-analytics-location={o.directionsEvent}
-                  >
-                    Get directions
-                    <span className="sr-only"> to the {o.name} (opens in a new tab)</span>
-                    <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
-                  </a>
-                </div>
-                <div className="mt-auto h-56 border-t border-[var(--hp-line)] bg-[var(--hp-off)]">
-                  <iframe
-                    title={`Map of the ${o.name}`}
-                    src={`https://maps.google.com/maps?q=${encodeURIComponent(o.mapQuery)}&output=embed`}
-                    className="h-full w-full border-0"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                </div>
-              </article>
-            ))}
-          </div>
-          <dl className="ap-biz">
-            {ABOUT_BIZ.map((row) => (
-              <div key={row.label}>
-                <dt>{row.label}</dt>
-                <dd>
-                  {'href' in row && row.href ? (
-                    <a href={row.href}>{row.value}</a>
-                  ) : (
-                    row.value
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <AboutOfficesSection />
 
       <section className="hp-sec hp-sec-alt scroll-mt-20" id="faq">
         <div className={homeContainer}>
