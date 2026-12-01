@@ -5,10 +5,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowRight, Calendar, Phone } from 'lucide-react';
 import { CONTACT } from '@/lib/nav';
+import { homePreviewShellEnabled } from '@/lib/site/homePreviewShell';
 
 export default function StickyMobileBar() {
   const pathname = usePathname();
-  const isHome = pathname === '/';
+  const isHome = homePreviewShellEnabled(pathname);
   const [covered, setCovered] = useState(false);
 
   useEffect(() => {
