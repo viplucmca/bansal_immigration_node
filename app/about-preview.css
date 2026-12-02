@@ -373,28 +373,28 @@
 }
 
 .about-preview .ap-chk-card {
-  padding: 0;
+  padding: 0 32px 32px;
   overflow: hidden;
 }
 
-
 .about-preview .ap-omara-band {
-  margin: 0;
+  margin: 0 -32px 24px;
   padding: 24px;
   background: #0f2a42;
   display: flex;
   justify-content: center;
 }
 
-.about-preview .ap-omara-band img {
+.about-preview .ap-omara-band .ap-omara {
   width: 100%;
   max-width: 300px;
   height: auto;
   display: block;
+  object-fit: contain;
 }
 
 .about-preview .ap-chk-body {
-  padding: 0 32px 32px;
+  padding: 0;
 }
 
 .about-preview .ap-chk-body h3 {
@@ -591,7 +591,12 @@
     grid-template-columns: 1fr;
   }
 
-  .about-preview .ap-chk-body {
+  .about-preview .ap-chk-card {
     padding: 0 24px 24px;
+  }
+
+  .about-preview .ap-omara-band {
+    margin-left: -24px;
+    margin-right: -24px;
   }
 }
