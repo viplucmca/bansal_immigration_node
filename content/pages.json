@@ -995,7 +995,7 @@
        ],
        [
         "Cost",
-        "AUD 5,750 for the main applicant"
+        "AUD 5,750 for the main applicant. AUD 7,250 if you lodge in Australia on or after 28 November 2026"
        ],
        [
         "Processing Time",
@@ -1223,8 +1223,29 @@
         "Additional applicant, under 18",
         "AUD 1,450",
         "Each extra applicant under 18"
+       ],
+       [
+        "Onshore application charge",
+        "AUD 1,500",
+        "Each person included in the application. Added to the first instalment when the main applicant is in Australia. Applies to an application lodged on or after 28 November 2026."
        ]
       ]
+     },
+     {
+      "t": "p",
+      "x": "From 28 November 2026, an onshore application charge of AUD 1,500 for each person is added to the first instalment of the visa application charge and is paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. It applies where the application is made on or after that date and the main applicant is in Australia. A family member included in the application pays the charge even if that family member is outside Australia. An application lodged before 28 November 2026 keeps the visa application charge that applied on the day it was lodged."
+     },
+     {
+      "t": "p",
+      "x": "Eligible Pacific Island and Timor-Leste passport holders are exempt from the onshore application charge."
+     },
+     {
+      "t": "p",
+      "x": "Where the charge applies, the main applicant pays a first instalment of AUD 7,250. That is the base charge of AUD 5,750 plus AUD 1,500."
+     },
+     {
+      "t": "p",
+      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
      },
      {
       "t": "p",
@@ -1365,7 +1386,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/migrate-to-australia/post-study-work-visa-subclass-485": {
   "path": "/migrate-to-australia/post-study-work-visa-subclass-485",
@@ -1421,7 +1442,7 @@
        ],
        [
         "Cost",
-        "AUD 5,750 for the main applicant"
+        "AUD 5,750 for the main applicant. AUD 7,250 if you lodge in Australia on or after 28 November 2026"
        ],
        [
         "Processing Time",
@@ -1648,8 +1669,29 @@
         "Additional applicant, under 18",
         "AUD 1,450",
         "Each extra applicant under 18"
+       ],
+       [
+        "Onshore application charge",
+        "AUD 1,500",
+        "Each person included in the application. Added to the first instalment when the main applicant is in Australia. Applies to an application lodged on or after 28 November 2026."
        ]
       ]
+     },
+     {
+      "t": "p",
+      "x": "From 28 November 2026, an onshore application charge of AUD 1,500 for each person is added to the first instalment of the visa application charge and is paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. It applies where the application is made on or after that date and the main applicant is in Australia. A family member included in the application pays the charge even if that family member is outside Australia. An application lodged before 28 November 2026 keeps the visa application charge that applied on the day it was lodged."
+     },
+     {
+      "t": "p",
+      "x": "Eligible Pacific Island and Timor-Leste passport holders are exempt from the onshore application charge."
+     },
+     {
+      "t": "p",
+      "x": "Where the charge applies, the main applicant pays a first instalment of AUD 7,250. That is the base charge of AUD 5,750 plus AUD 1,500."
+     },
+     {
+      "t": "p",
+      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
      },
      {
       "t": "p",
@@ -1698,7 +1740,8 @@
    "title": "Talk to a registered migration agent",
    "text": "Book a consultation or call +61 3 9602 1330."
   },
-  "form": false
+  "form": false,
+  "updated": "2026-12-01"
  },
  "/migrate-to-australia/skilled-independent-visa-subclass-189": {
   "path": "/migrate-to-australia/skilled-independent-visa-subclass-189",
@@ -9809,6 +9852,10 @@
      },
      {
       "t": "p",
+      "x": "**Onshore application charge.** From 28 November 2026, certain visas lodged while the main applicant is in Australia include an onshore application charge of AUD 1,500 for each person. It is added to the first instalment of the visa application charge and paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. It covers the Student visa (subclass 500), the Student Guardian visa (subclass 590), the Temporary Graduate visa (subclass 485), the onshore Partner visa (subclasses 820 and 801), and the onshore child, orphan relative, dependent child, aged parent, contributory aged parent, remaining relative, carer and aged dependent relative visas. Employer-sponsored visas, points-tested skilled visas, and applications lodged outside Australia are outside this charge. Eligible Pacific Island and Timor-Leste passport holders are exempt. On the Student visa, an eligible ASEAN citizen is exempt, and so is an applicant enrolled in an ELICOS or a non-award course."
+     },
+     {
+      "t": "p",
       "x": "**Other costs.** Budget for health examinations, police certificates, document translations and, for parent visas, private health insurance and the Assurance of Support. Our professional fees are separate and set out in a written agreement."
      },
      {
@@ -9861,7 +9908,7 @@
    "text": "Tell us your situation and we will explain the options, the costs and the wait."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/partner-provisional-visa-subclass-309": {
   "path": "/family-visa/partner-provisional-visa-subclass-309",
@@ -10151,6 +10198,10 @@
      {
       "t": "p",
       "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries and Timor-Leste may pay a lower charge."
+     },
+     {
+      "t": "p",
+      "x": "This visa is lodged while the applicant is outside Australia. The onshore application charge of AUD 1,500, for certain visas lodged in Australia on or after 28 November 2026, is not payable on this application."
      }
     ]
    },
@@ -10283,7 +10334,7 @@
    "text": "Let us assess your eligibility and guide you through the partner visa process. Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/partner-permanent-visa-subclass-100": {
   "path": "/family-visa/partner-permanent-visa-subclass-100",
@@ -10549,6 +10600,10 @@
      {
       "t": "p",
       "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries and Timor-Leste may pay a lower charge."
+     },
+     {
+      "t": "p",
+      "x": "The subclass 100 visa is the second stage of an application made outside Australia. The onshore application charge, for certain visas lodged in Australia on or after 28 November 2026, is not payable at this stage."
      }
     ]
    },
@@ -10650,7 +10705,7 @@
    "text": "Let us assess your eligibility and guide you through the partner visa process. Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/partner-provisional-visa-subclass-820": {
   "path": "/family-visa/partner-provisional-visa-subclass-820",
@@ -10706,7 +10761,7 @@
        ],
        [
         "Cost",
-        "AUD 11,710 for the main applicant"
+        "AUD 11,710 for the main applicant. AUD 13,210 if you lodge in Australia on or after 28 November 2026"
        ],
        [
         "Processing Time",
@@ -10924,16 +10979,37 @@
         "Additional applicant, under 18",
         "AUD 2,935",
         "Each extra applicant under 18"
+       ],
+       [
+        "Onshore application charge",
+        "AUD 1,500",
+        "Each person included in the application. Added to the first instalment when the main applicant is in Australia. Applies to an application lodged on or after 28 November 2026."
        ]
       ]
      },
      {
       "t": "p",
-      "x": "If you still hold a Prospective Marriage visa (subclass 300), you marry your partner, and you apply for the subclass 820 and 801 visas before the subclass 300 visa ends, you pay a lower charge. The current base charge for that application is AUD 1,955. Each additional applicant aged 18 or over is AUD 980. Each additional applicant under 18 is AUD 485."
+      "x": "From 28 November 2026, an onshore application charge of AUD 1,500 for each person is added to the first instalment of the visa application charge and is paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. It applies where the application is made on or after that date and the main applicant is in Australia. A family member included in the application pays the charge even if that family member is outside Australia. An application lodged before 28 November 2026 keeps the visa application charge that applied on the day it was lodged."
      },
      {
       "t": "p",
-      "x": "A person who already holds a Dependent Child visa (subclass 445) can have a nil visa application charge for the partner visa."
+      "x": "Eligible Pacific Island and Timor-Leste passport holders are exempt from the onshore application charge."
+     },
+     {
+      "t": "p",
+      "x": "Where the charge applies, the main applicant pays a first instalment of AUD 13,210 for the combined subclass 820 and 801 application. That is the base charge of AUD 11,710 plus AUD 1,500. The onshore application charge is not charged again when the Department assesses the subclass 801 visa."
+     },
+     {
+      "t": "p",
+      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
+     },
+     {
+      "t": "p",
+      "x": "If you still hold a Prospective Marriage visa (subclass 300), you marry your partner, and you apply for the subclass 820 and 801 visas before the subclass 300 visa ends, you pay a lower charge. The current base charge for that application is AUD 1,955. Each additional applicant aged 18 or over is AUD 980. Each additional applicant under 18 is AUD 485. Where you lodge that application in Australia on or after 28 November 2026, add the onshore application charge of AUD 1,500 for each person to that first instalment, unless an exemption applies."
+     },
+     {
+      "t": "p",
+      "x": "A person who already holds a Dependent Child visa (subclass 445) can have a nil visa application charge for the partner visa. Check the Visa Pricing Estimator for whether the onshore application charge is payable for that person."
      },
      {
       "t": "p",
@@ -11049,7 +11125,7 @@
    "text": "Let us assess your eligibility and guide you through the partner visa process. Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/partner-permanent-visa-subclass-801": {
   "path": "/family-visa/partner-permanent-visa-subclass-801",
@@ -11105,7 +11181,7 @@
        ],
        [
         "Cost",
-        "No extra base charge if you already applied for the 820"
+        "No extra base charge if you already applied for the 820. Any onshore application charge was paid at that lodgement"
        ],
        [
         "Processing Time",
@@ -11292,7 +11368,19 @@
      },
      {
       "t": "p",
-      "x": "If you still hold a Prospective Marriage visa (subclass 300), you marry your partner, and you apply for the subclass 820 and 801 visas before the subclass 300 visa ends, you pay a lower charge. The current base charge for that application is AUD 1,955. Each additional applicant aged 18 or over is AUD 980. Each additional applicant under 18 is AUD 485."
+      "x": "If you lodged the combined subclass 820 and 801 application in Australia on or after 28 November 2026, the onshore application charge of AUD 1,500 for each person was included in that first instalment. It is not charged again when the Department assesses the subclass 801 visa."
+     },
+     {
+      "t": "p",
+      "x": "Eligible Pacific Island and Timor-Leste passport holders are exempt from the onshore application charge."
+     },
+     {
+      "t": "p",
+      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
+     },
+     {
+      "t": "p",
+      "x": "If you still hold a Prospective Marriage visa (subclass 300), you marry your partner, and you apply for the subclass 820 and 801 visas before the subclass 300 visa ends, you pay a lower charge. The current base charge for that application is AUD 1,955. Each additional applicant aged 18 or over is AUD 980. Each additional applicant under 18 is AUD 485. Where you lodge that application in Australia on or after 28 November 2026, add the onshore application charge of AUD 1,500 for each person to that first instalment, unless an exemption applies."
      },
      {
       "t": "p",
@@ -11402,7 +11490,7 @@
    "text": "Let us assess your eligibility and guide you through the partner visa process. Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/prospective-marriage-visa-subclass-300": {
   "path": "/family-visa/prospective-marriage-visa-subclass-300",
@@ -11679,6 +11767,10 @@
      {
       "t": "p",
       "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries and Timor-Leste may pay a lower charge."
+     },
+     {
+      "t": "p",
+      "x": "A subclass 300 application is lodged outside Australia, so the onshore application charge is not payable on this visa. The charge can apply later if you lodge a subclass 820 visa in Australia on or after 28 November 2026. The [subclass 820 page](/family-visa/partner-provisional-visa-subclass-820) sets out that amount."
      }
     ]
    },
@@ -11786,7 +11878,7 @@
    "text": "Let us assess your eligibility and guide you through the partner visa process. Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/contributory-parent-visa-subclass-143": {
   "path": "/family-visa/contributory-parent-visa-subclass-143",
@@ -12090,6 +12182,10 @@
      {
       "t": "p",
       "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries, Timor-Leste and ASEAN countries pay less for some visas."
+     },
+     {
+      "t": "p",
+      "x": "This visa is lodged while the applicant is outside Australia. The onshore application charge of AUD 1,500, for certain visas lodged in Australia on or after 28 November 2026, is not payable on this application."
      }
     ]
    },
@@ -12200,7 +12296,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/parent-visa-subclass-103": {
   "path": "/family-visa/parent-visa-subclass-103",
@@ -12502,6 +12598,10 @@
      {
       "t": "p",
       "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries, Timor-Leste and ASEAN countries pay less for some visas."
+     },
+     {
+      "t": "p",
+      "x": "This visa is lodged while the applicant is outside Australia. The onshore application charge of AUD 1,500, for certain visas lodged in Australia on or after 28 November 2026, is not payable on this application."
      }
     ]
    },
@@ -12609,7 +12709,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/contributory-aged-parent-temporary-visa-subclass-884": {
   "path": "/family-visa/contributory-aged-parent-temporary-visa-subclass-884",
@@ -12665,7 +12765,7 @@
        ],
        [
         "Cost",
-        "AUD 6,300 first, then AUD 29,130"
+        "AUD 6,300 first, then AUD 29,130. Add AUD 1,500 per person to the first instalment if you lodge in Australia on or after 28 November 2026"
        ],
        [
         "Processing Time",
@@ -12687,7 +12787,7 @@
     "blocks": [
      {
       "t": "p",
-      "x": "Subclass 884 is a temporary visa for aged parents of settled Australian citizens, permanent residents, or eligible New Zealand citizens. It allows a stay of up to two years and is a direct pathway to the permanent Subclass 864 visa. Applicants must be in Australia at the time of application and meet specific criteria, including being of pension age and satisfying the balance-of-family test. For a single applicant, the first charge is AUD 6,300 and the second charge is AUD 29,130. Other family members pay extra. The queue is usually shorter than the non-contributory parent visa, but it can still take years. You can import a paper application into ImmiAccount."
+      "x": "Subclass 884 is a temporary visa for aged parents of settled Australian citizens, permanent residents, or eligible New Zealand citizens. It allows a stay of up to two years and is a direct pathway to the permanent Subclass 864 visa. Applicants must be in Australia at the time of application and meet specific criteria, including being of pension age and satisfying the balance-of-family test. For a single applicant, the first charge is AUD 6,300 and the second charge is AUD 29,130. From 28 November 2026, an application lodged in Australia also includes the onshore application charge of AUD 1,500 for each person on the first instalment. Other family members pay extra. The queue is usually shorter than the non-contributory parent visa, but it can still take years. You can import a paper application into ImmiAccount."
      }
     ]
    },
@@ -12901,8 +13001,33 @@
         "Second charge, most applicants",
         "AUD 29,130",
         "Paid before the visa is granted"
+       ],
+       [
+        "Onshore application charge",
+        "AUD 1,500",
+        "Each person included in the application. Added to the first instalment only, when the main applicant is in Australia. Applies to an application lodged on or after 28 November 2026. The second instalment is unchanged."
        ]
       ]
+     },
+     {
+      "t": "p",
+      "x": "From 28 November 2026, an onshore application charge of AUD 1,500 for each person is added to the first instalment of the visa application charge and is paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. It applies where the application is made on or after that date and the main applicant is in Australia. A family member included in the application pays the charge even if that family member is outside Australia. An application lodged before 28 November 2026 keeps the visa application charge that applied on the day it was lodged."
+     },
+     {
+      "t": "p",
+      "x": "Eligible Pacific Island and Timor-Leste passport holders are exempt from the onshore application charge."
+     },
+     {
+      "t": "p",
+      "x": "The onshore application charge is added to the first instalment only."
+     },
+     {
+      "t": "p",
+      "x": "Where the charge applies, the main applicant’s first instalment is AUD 7,800. That is the first charge of AUD 6,300 plus AUD 1,500. The second instalment is unchanged."
+     },
+     {
+      "t": "p",
+      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
      },
      {
       "t": "p",
@@ -13018,7 +13143,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/contributory-aged-parent-visa-subclass-864": {
   "path": "/family-visa/contributory-aged-parent-visa-subclass-864",
@@ -13074,7 +13199,7 @@
        ],
        [
         "Cost",
-        "AUD 6,300 first, then AUD 43,600"
+        "AUD 6,300 first, then AUD 43,600. Add AUD 1,500 per person to the first instalment if you lodge in Australia on or after 28 November 2026"
        ],
        [
         "Processing Time",
@@ -13096,7 +13221,7 @@
     "blocks": [
      {
       "t": "p",
-      "x": "Subclass 864 grants permanent residency to eligible aged parents already in Australia at lodgement and decision. Applicants must be of Australian pension age, satisfy the Balance of Family test, and be sponsored by a settled child. You can import a paper application into ImmiAccount. For most single applicants who have not held a subclass 884 visa, the first charge is AUD 6,300 and the second charge is AUD 43,600. Health checks, police certificates, biometrics, and an Assurance of Support are extra. Demand exceeds annual places, so processing is queued and lengthy. If granted, you can live, work, and study indefinitely, enrol in Medicare, sponsor family, and travel for 5 years on the initial travel facility, with a pathway to citizenship if eligible."
+      "x": "Subclass 864 grants permanent residency to eligible aged parents already in Australia at lodgement and decision. Applicants must be of Australian pension age, satisfy the Balance of Family test, and be sponsored by a settled child. You can import a paper application into ImmiAccount. For most single applicants who have not held a subclass 884 visa, the first charge is AUD 6,300 and the second charge is AUD 43,600. From 28 November 2026, an application lodged in Australia also includes the onshore application charge of AUD 1,500 for each person on the first instalment. Health checks, police certificates, biometrics, and an Assurance of Support are extra. Demand exceeds annual places, so processing is queued and lengthy. If granted, you can live, work, and study indefinitely, enrol in Medicare, sponsor family, and travel for 5 years on the initial travel facility, with a pathway to citizenship if eligible."
      }
     ]
    },
@@ -13314,8 +13439,33 @@
         "Second charge, most main applicants",
         "AUD 43,600",
         "Paid before the visa is granted"
+       ],
+       [
+        "Onshore application charge",
+        "AUD 1,500",
+        "Each person included in the application. Added to the first instalment only, when the main applicant is in Australia. Applies to an application lodged on or after 28 November 2026. The second instalment is unchanged."
        ]
       ]
+     },
+     {
+      "t": "p",
+      "x": "From 28 November 2026, an onshore application charge of AUD 1,500 for each person is added to the first instalment of the visa application charge and is paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. It applies where the application is made on or after that date and the main applicant is in Australia. A family member included in the application pays the charge even if that family member is outside Australia. An application lodged before 28 November 2026 keeps the visa application charge that applied on the day it was lodged."
+     },
+     {
+      "t": "p",
+      "x": "Eligible Pacific Island and Timor-Leste passport holders are exempt from the onshore application charge."
+     },
+     {
+      "t": "p",
+      "x": "The onshore application charge is added to the first instalment only."
+     },
+     {
+      "t": "p",
+      "x": "Where the charge applies, the main applicant’s first instalment is AUD 7,800. That is the first charge of AUD 6,300 plus AUD 1,500. The second instalment is unchanged. A later subclass 864 application by a person who already holds a subclass 884 visa can have a different first charge. Add AUD 1,500 to the first instalment that applies, and check the estimator."
+     },
+     {
+      "t": "p",
+      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
      },
      {
       "t": "p",
@@ -13431,7 +13581,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/contributory-parent-temporary-visa-subclass-173": {
   "path": "/family-visa/contributory-parent-temporary-visa-subclass-173",
@@ -13737,6 +13887,10 @@
      {
       "t": "p",
       "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries, Timor-Leste and ASEAN countries pay less for some visas."
+     },
+     {
+      "t": "p",
+      "x": "This visa is lodged while the applicant is outside Australia. The onshore application charge of AUD 1,500, for certain visas lodged in Australia on or after 28 November 2026, is not payable on this application."
      }
     ]
    },
@@ -13844,7 +13998,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/aged-parent-visa-subclass-804": {
   "path": "/family-visa/aged-parent-visa-subclass-804",
@@ -13900,7 +14054,7 @@
        ],
        [
         "Cost",
-        "AUD 6,600 first charge"
+        "AUD 6,600 first charge, plus AUD 1,500 per person if you lodge in Australia on or after 28 November 2026"
        ],
        [
         "Processing Time",
@@ -13922,7 +14076,7 @@
     "blocks": [
      {
       "t": "p",
-      "x": "Subclass 804 lets eligible aged parents stay in Australia permanently if they apply onshore, meet the Balance of Family test, and are sponsored by a settled child. For a single applicant, the first charge is AUD 6,600 and the second charge is AUD 2,065. Health checks, police certificates, biometrics, and an Assurance of Support are extra. Due to limited annual places and high demand, applications are placed in a queue and processing can span decades. If granted, you can live, work, and study indefinitely, enrol in Medicare, sponsor eligible family members, travel for 5 years on the initial travel facility, and later apply for Australian citizenship if eligible."
+      "x": "Subclass 804 lets eligible aged parents stay in Australia permanently if they apply onshore, meet the Balance of Family test, and are sponsored by a settled child. For a single applicant, the first charge is AUD 6,600 and the second charge is AUD 2,065. From 28 November 2026, an application lodged in Australia also includes the onshore application charge of AUD 1,500 for each person on the first instalment. Health checks, police certificates, biometrics, and an Assurance of Support are extra. Due to limited annual places and high demand, applications are placed in a queue and processing can span decades. If granted, you can live, work, and study indefinitely, enrol in Medicare, sponsor eligible family members, travel for 5 years on the initial travel facility, and later apply for Australian citizenship if eligible."
      }
     ]
    },
@@ -14136,8 +14290,33 @@
         "Second charge",
         "AUD 2,065",
         "For each person on the application, paid before the visa is granted"
+       ],
+       [
+        "Onshore application charge",
+        "AUD 1,500",
+        "Each person included in the application. Added to the first instalment only, when the main applicant is in Australia. Applies to an application lodged on or after 28 November 2026. The second instalment is unchanged."
        ]
       ]
+     },
+     {
+      "t": "p",
+      "x": "From 28 November 2026, an onshore application charge of AUD 1,500 for each person is added to the first instalment of the visa application charge and is paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. It applies where the application is made on or after that date and the main applicant is in Australia. A family member included in the application pays the charge even if that family member is outside Australia. An application lodged before 28 November 2026 keeps the visa application charge that applied on the day it was lodged."
+     },
+     {
+      "t": "p",
+      "x": "Eligible Pacific Island and Timor-Leste passport holders are exempt from the onshore application charge."
+     },
+     {
+      "t": "p",
+      "x": "The onshore application charge is added to the first instalment only."
+     },
+     {
+      "t": "p",
+      "x": "Where the charge applies, the main applicant’s first instalment is AUD 8,100. That is the first charge of AUD 6,600 plus AUD 1,500. The second instalment is unchanged."
+     },
+     {
+      "t": "p",
+      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
      },
      {
       "t": "p",
@@ -14250,7 +14429,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/sponsored-parent-temporary-visa-subclass-870": {
   "path": "/family-visa/sponsored-parent-temporary-visa-subclass-870",
@@ -14822,6 +15001,10 @@
      {
       "t": "p",
       "x": "Each brother or sister who is not a dependent of the main child usually lodges their own application and pays a base charge."
+     },
+     {
+      "t": "p",
+      "x": "This visa is lodged while the applicant is outside Australia. The onshore application charge of AUD 1,500, for certain visas lodged in Australia on or after 28 November 2026, is not payable on this application."
      }
     ]
    },
@@ -15024,7 +15207,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/child-visa-subclass-802": {
   "path": "/family-visa/child-visa-subclass-802",
@@ -15182,8 +15365,29 @@
         "Additional applicant, under 18",
         "AUD 1,015",
         "Each extra applicant under 18"
+       ],
+       [
+        "Onshore application charge",
+        "AUD 1,500",
+        "Each person included in the application. Added to the first instalment when the main applicant is in Australia. Applies to an application lodged on or after 28 November 2026."
        ]
       ]
+     },
+     {
+      "t": "p",
+      "x": "From 28 November 2026, an onshore application charge of AUD 1,500 for each person is added to the first instalment of the visa application charge and is paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. It applies where the application is made on or after that date and the main applicant is in Australia. A family member included in the application pays the charge even if that family member is outside Australia. An application lodged before 28 November 2026 keeps the visa application charge that applied on the day it was lodged."
+     },
+     {
+      "t": "p",
+      "x": "Eligible Pacific Island and Timor-Leste passport holders are exempt from the onshore application charge."
+     },
+     {
+      "t": "p",
+      "x": "Where the charge applies, add AUD 1,500 for each person to the base charge in the table. For the main applicant, the first instalment is AUD 5,540."
+     },
+     {
+      "t": "p",
+      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
      },
      {
       "t": "p",
@@ -15376,7 +15580,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/adoption-visa": {
   "path": "/family-visa/adoption-visa",
@@ -15828,6 +16032,30 @@
     ]
    },
    {
+    "id": "costs",
+    "name": "Costs",
+    "kind": "prose",
+    "h2": "Visa application charge",
+    "blocks": [
+     {
+      "t": "p",
+      "x": "A subclass 445 visa can be lodged in Australia or outside Australia. From 28 November 2026, an onshore application charge of AUD 1,500 for each person is added to the first instalment when the main applicant is in Australia. It is paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. A family member included in the application pays the charge even if that family member is outside Australia. An application lodged before 28 November 2026 keeps the visa application charge that applied on the day it was lodged. An application lodged while the main applicant is outside Australia does not include this charge."
+     },
+     {
+      "t": "p",
+      "x": "Eligible Pacific Island and Timor-Leste passport holders are exempt from the onshore application charge."
+     },
+     {
+      "t": "p",
+      "x": "The base visa application charge for subclass 445 depends on the application. This page does not quote a base amount."
+     },
+     {
+      "t": "p",
+      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
+     }
+    ]
+   },
+   {
     "id": "445-eligibility",
     "name": "Eligibility detail",
     "kind": "prose",
@@ -15983,7 +16211,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/new-zealand-citizen-family-relationship-visa-subclass-461": {
   "path": "/family-visa/new-zealand-citizen-family-relationship-visa-subclass-461",
@@ -16516,6 +16744,10 @@
      {
       "t": "p",
       "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries, Timor-Leste and ASEAN countries pay less for some visas."
+     },
+     {
+      "t": "p",
+      "x": "This visa is lodged while the applicant is outside Australia. The onshore application charge of AUD 1,500, for certain visas lodged in Australia on or after 28 November 2026, is not payable on this application."
      }
     ]
    },
@@ -16719,7 +16951,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/remaining-relative-visa-subclass-835": {
   "path": "/family-visa/remaining-relative-visa-subclass-835",
@@ -16865,8 +17097,29 @@
         "Additional applicant, under 18",
         "AUD 1,655",
         "Each extra applicant under 18"
+       ],
+       [
+        "Onshore application charge",
+        "AUD 1,500",
+        "Each person included in the application. Added to the first instalment when the main applicant is in Australia. Applies to an application lodged on or after 28 November 2026."
        ]
       ]
+     },
+     {
+      "t": "p",
+      "x": "From 28 November 2026, an onshore application charge of AUD 1,500 for each person is added to the first instalment of the visa application charge and is paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. It applies where the application is made on or after that date and the main applicant is in Australia. A family member included in the application pays the charge even if that family member is outside Australia. An application lodged before 28 November 2026 keeps the visa application charge that applied on the day it was lodged."
+     },
+     {
+      "t": "p",
+      "x": "Eligible Pacific Island and Timor-Leste passport holders are exempt from the onshore application charge."
+     },
+     {
+      "t": "p",
+      "x": "Where the charge applies, add AUD 1,500 for each person to the base charge in the table. For the main applicant, the first instalment is AUD 8,100."
+     },
+     {
+      "t": "p",
+      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
      },
      {
       "t": "p",
@@ -17042,7 +17295,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/orphan-relative-visa-117": {
   "path": "/family-visa/orphan-relative-visa-117",
@@ -17191,6 +17444,10 @@
      {
       "t": "p",
       "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries, Timor-Leste and ASEAN countries pay less for some visas."
+     },
+     {
+      "t": "p",
+      "x": "This visa is lodged while the applicant is outside Australia. The onshore application charge of AUD 1,500, for certain visas lodged in Australia on or after 28 November 2026, is not payable on this application."
      }
     ]
    },
@@ -17371,7 +17628,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/orphan-relative-visa-837": {
   "path": "/family-visa/orphan-relative-visa-837",
@@ -17514,8 +17771,29 @@
         "Additional applicant, under 18",
         "AUD 625",
         "Each extra applicant under 18"
+       ],
+       [
+        "Onshore application charge",
+        "AUD 1,500",
+        "Each person included in the application. Added to the first instalment when the main applicant is in Australia. Applies to an application lodged on or after 28 November 2026."
        ]
       ]
+     },
+     {
+      "t": "p",
+      "x": "From 28 November 2026, an onshore application charge of AUD 1,500 for each person is added to the first instalment of the visa application charge and is paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. It applies where the application is made on or after that date and the main applicant is in Australia. A family member included in the application pays the charge even if that family member is outside Australia. An application lodged before 28 November 2026 keeps the visa application charge that applied on the day it was lodged."
+     },
+     {
+      "t": "p",
+      "x": "Eligible Pacific Island and Timor-Leste passport holders are exempt from the onshore application charge."
+     },
+     {
+      "t": "p",
+      "x": "Where the charge applies, add AUD 1,500 for each person to the base charge in the table. For the main applicant, the first instalment is AUD 3,975."
+     },
+     {
+      "t": "p",
+      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
      },
      {
       "t": "p",
@@ -17703,7 +17981,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/carer-visa-offshore-subclass-116": {
   "path": "/family-visa/carer-visa-offshore-subclass-116",
@@ -17855,6 +18133,10 @@
      {
       "t": "p",
       "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries, Timor-Leste and ASEAN countries pay less for some visas."
+     },
+     {
+      "t": "p",
+      "x": "This visa is lodged while the applicant is outside Australia. The onshore application charge of AUD 1,500, for certain visas lodged in Australia on or after 28 November 2026, is not payable on this application."
      }
     ]
    },
@@ -18043,7 +18325,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/carer-visa-onshore-subclass-836": {
   "path": "/family-visa/carer-visa-onshore-subclass-836",
@@ -18186,8 +18468,29 @@
         "Additional applicant, under 18",
         "AUD 680",
         "Each extra applicant under 18"
+       ],
+       [
+        "Onshore application charge",
+        "AUD 1,500",
+        "Each person included in the application. Added to the first instalment when the main applicant is in Australia. Applies to an application lodged on or after 28 November 2026."
        ]
       ]
+     },
+     {
+      "t": "p",
+      "x": "From 28 November 2026, an onshore application charge of AUD 1,500 for each person is added to the first instalment of the visa application charge and is paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. It applies where the application is made on or after that date and the main applicant is in Australia. A family member included in the application pays the charge even if that family member is outside Australia. An application lodged before 28 November 2026 keeps the visa application charge that applied on the day it was lodged."
+     },
+     {
+      "t": "p",
+      "x": "Eligible Pacific Island and Timor-Leste passport holders are exempt from the onshore application charge."
+     },
+     {
+      "t": "p",
+      "x": "Where the charge applies, add AUD 1,500 for each person to the base charge in the table. For the main applicant, the first instalment is AUD 4,220."
+     },
+     {
+      "t": "p",
+      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
      },
      {
       "t": "p",
@@ -18403,7 +18706,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/aged-dependent-114": {
   "path": "/family-visa/aged-dependent-114",
@@ -18974,6 +19277,10 @@
      {
       "t": "p",
       "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries, Timor-Leste and ASEAN countries pay less for some visas."
+     },
+     {
+      "t": "p",
+      "x": "This visa is lodged while the applicant is outside Australia. The onshore application charge of AUD 1,500, for certain visas lodged in Australia on or after 28 November 2026, is not payable on this application."
      }
     ]
    }
@@ -18984,7 +19291,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/aged-dependent-onshore-838": {
   "path": "/family-visa/aged-dependent-onshore-838",
@@ -19199,8 +19506,29 @@
         "Additional applicant, under 18",
         "AUD 1,655",
         "Each extra applicant under 18"
+       ],
+       [
+        "Onshore application charge",
+        "AUD 1,500",
+        "Each person included in the application. Added to the first instalment when the main applicant is in Australia. Applies to an application lodged on or after 28 November 2026."
        ]
       ]
+     },
+     {
+      "t": "p",
+      "x": "From 28 November 2026, an onshore application charge of AUD 1,500 for each person is added to the first instalment of the visa application charge and is paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. It applies where the application is made on or after that date and the main applicant is in Australia. A family member included in the application pays the charge even if that family member is outside Australia. An application lodged before 28 November 2026 keeps the visa application charge that applied on the day it was lodged."
+     },
+     {
+      "t": "p",
+      "x": "Eligible Pacific Island and Timor-Leste passport holders are exempt from the onshore application charge."
+     },
+     {
+      "t": "p",
+      "x": "Where the charge applies, add AUD 1,500 for each person to the base charge in the table. For the main applicant, the first instalment is AUD 8,100."
+     },
+     {
+      "t": "p",
+      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
      },
      {
       "t": "p",
@@ -19312,7 +19640,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/family-visa/cost-for-contributory-visas": {
   "path": "/family-visa/cost-for-contributory-visas",
@@ -31843,7 +32171,7 @@
        ],
        [
         "Cost",
-        "Additional applicant charges apply"
+        "Additional applicant charges apply, plus AUD 1,500 per person if the main applicant lodges in Australia on or after 28 November 2026"
        ],
        [
         "Processing Time",
@@ -32079,8 +32407,29 @@
         "ELICOS or non-award, applicant under 18",
         "AUD 410",
         "Additional applicant charge"
+       ],
+       [
+        "Onshore application charge",
+        "AUD 1,500",
+        "Each person on a schools, vocational education, higher education or postgraduate research application, when the main applicant is in Australia. An application lodged on or after 28 November 2026. An applicant enrolled in ELICOS or a non-award course, an eligible ASEAN citizen, or an eligible Pacific Island or Timor-Leste passport holder does not pay this charge."
        ]
       ]
+     },
+     {
+      "t": "p",
+      "x": "From 28 November 2026, an onshore application charge of AUD 1,500 for each person is added to the first instalment of the visa application charge and is paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. It applies where the application is made on or after that date and the main applicant is in Australia. A family member included in the application pays the charge even if that family member is outside Australia. An application lodged before 28 November 2026 keeps the visa application charge that applied on the day it was lodged."
+     },
+     {
+      "t": "p",
+      "x": "The additional applicant charges in the table still apply. Where the onshore application charge applies, add AUD 1,500 for each person included in the application. On the Student visa (subclass 500), an eligible ASEAN citizen is exempt from the onshore application charge, and so is an applicant enrolled in an ELICOS or a non-award course. Eligible Pacific Island and Timor-Leste passport holders are also exempt."
+     },
+     {
+      "t": "p",
+      "x": "A family member who lodges a separate Student visa while outside Australia does not pay the onshore application charge on that separate application."
+     },
+     {
+      "t": "p",
+      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
      },
      {
       "t": "p",
@@ -32196,7 +32545,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/study-australia/student-visa-extension": {
   "path": "/study-australia/student-visa-extension",
@@ -32252,7 +32601,7 @@
        ],
        [
         "Cost",
-        "Same charge as a new student visa"
+        "Same charge as a new Student visa, including the onshore application charge if you lodge in Australia on or after 28 November 2026"
        ],
        [
         "Processing Time",
@@ -32459,6 +32808,22 @@
     "blocks": [
      {
       "t": "p",
+      "x": "From 28 November 2026, an onshore application charge of AUD 1,500 for each person is added to the first instalment of the visa application charge and is paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. It applies where the application is made on or after that date and the main applicant is in Australia. A family member included in the application pays the charge even if that family member is outside Australia. An application lodged before 28 November 2026 keeps the visa application charge that applied on the day it was lodged."
+     },
+     {
+      "t": "p",
+      "x": "On the Student visa (subclass 500), an eligible ASEAN citizen is exempt from the onshore application charge, and so is an applicant enrolled in an ELICOS or a non-award course. Eligible Pacific Island and Timor-Leste passport holders are also exempt. Where the charge applies, the main applicant on a schools, vocational education, higher education or postgraduate research application pays a first instalment of AUD 4,000. That is the base charge of AUD 2,500 plus AUD 1,500. An ELICOS or non-award application keeps its base charge of AUD 2,050."
+     },
+     {
+      "t": "p",
+      "x": "A further Student visa is a new application, so the charge is worked out again at that lodgement."
+     },
+     {
+      "t": "p",
+      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
+     },
+     {
+      "t": "p",
       "x": "A further student visa is a new application. You pay the current student visa charge for your education sector. For most sectors the base charge is AUD 2,500. For ELICOS or a non-award course it is AUD 2,050."
      },
      {
@@ -32504,7 +32869,8 @@
    "title": "Talk to a registered migration agent",
    "text": "Book a consultation or call +61 3 9602 1330."
   },
-  "form": false
+  "form": false,
+  "updated": "2026-12-01"
  },
  "/study-australia/student-guardian-visa-590": {
   "path": "/study-australia/student-guardian-visa-590",
@@ -32560,7 +32926,7 @@
        ],
        [
         "Cost",
-        "AUD 2,500 for the main applicant"
+        "AUD 2,500 for the main applicant. AUD 4,000 if you lodge in Australia on or after 28 November 2026"
        ],
        [
         "Processing Time",
@@ -32582,7 +32948,7 @@
     "blocks": [
      {
       "t": "p",
-      "x": "Subclass 590 is a temporary visa linked to the student’s course duration or until the student turns 18, whichever comes first. It can be applied for onshore or offshore via ImmiAccount. Costs start from AUD 2,000 (use the Visa Pricing Estimator for an indication), with a reduced charge from 22 March 2025 for eligible Pacific Island and Timor-Leste citizens. Processing times vary; check the visa processing time guide. With this visa, you can live in Australia to provide accommodation, welfare, and day-to-day support for the student. Work and study rights are generally not granted (limited study may be possible; no work unless exceptional circumstances)."
+      "x": "Subclass 590 is a temporary visa linked to the student’s course duration or until the student turns 18, whichever comes first. It can be applied for onshore or offshore via ImmiAccount. The base visa application charge is AUD 2,500. From 28 November 2026, the main applicant pays AUD 4,000 where the onshore application charge applies. Use the Visa Pricing Estimator for the total. A reduced charge has applied from 22 March 2025 for eligible Pacific Island and Timor-Leste citizens. Processing times vary; check the visa processing time guide. With this visa, you can live in Australia to provide accommodation, welfare, and day-to-day support for the student. Work and study rights are generally not granted (limited study may be possible; no work unless exceptional circumstances)."
      }
     ]
    },
@@ -32782,8 +33148,29 @@
         "Applicant under 18",
         "AUD 500",
         "Each additional applicant under 18"
+       ],
+       [
+        "Onshore application charge",
+        "AUD 1,500",
+        "Each person included in the application. Added to the first instalment when the main applicant is in Australia. Applies to an application lodged on or after 28 November 2026."
        ]
       ]
+     },
+     {
+      "t": "p",
+      "x": "From 28 November 2026, an onshore application charge of AUD 1,500 for each person is added to the first instalment of the visa application charge and is paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. It applies where the application is made on or after that date and the main applicant is in Australia. A family member included in the application pays the charge even if that family member is outside Australia. An application lodged before 28 November 2026 keeps the visa application charge that applied on the day it was lodged."
+     },
+     {
+      "t": "p",
+      "x": "Eligible Pacific Island and Timor-Leste passport holders are exempt from the onshore application charge."
+     },
+     {
+      "t": "p",
+      "x": "Where the charge applies, the main applicant pays a first instalment of AUD 4,000. That is the base charge of AUD 2,500 plus AUD 1,500. The ASEAN and ELICOS exemptions apply to the Student visa (subclass 500), not to this visa."
+     },
+     {
+      "t": "p",
+      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
      },
      {
       "t": "p",
@@ -32895,7 +33282,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": false,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/study-australia/student-visa-subclass-500": {
   "path": "/study-australia/student-visa-subclass-500",
@@ -32963,7 +33350,7 @@
        ],
        [
         "Cost",
-        "AUD 2,500 for most students. Some sectors and passports pay less"
+        "AUD 2,500 for most students. AUD 4,000 for most students who lodge in Australia on or after 28 November 2026. ELICOS, non-award and some passports pay less"
        ],
        [
         "Work",
@@ -33125,8 +33512,25 @@
         "Foreign Affairs, Defence, or secondary exchange",
         "Nil",
         "No base charge for these sectors"
+       ],
+       [
+        "Onshore application charge",
+        "AUD 1,500",
+        "Each person on a schools, vocational education, higher education or postgraduate research application, when the main applicant is in Australia. An application lodged on or after 28 November 2026. An applicant enrolled in ELICOS or a non-award course, an eligible ASEAN citizen, or an eligible Pacific Island or Timor-Leste passport holder does not pay this charge."
        ]
       ]
+     },
+     {
+      "t": "p",
+      "x": "From 28 November 2026, an onshore application charge of AUD 1,500 for each person is added to the first instalment of the visa application charge and is paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. It applies where the application is made on or after that date and the main applicant is in Australia. A family member included in the application pays the charge even if that family member is outside Australia. An application lodged before 28 November 2026 keeps the visa application charge that applied on the day it was lodged."
+     },
+     {
+      "t": "p",
+      "x": "On the Student visa (subclass 500), an eligible ASEAN citizen is exempt from the onshore application charge, and so is an applicant enrolled in an ELICOS or a non-award course. Eligible Pacific Island and Timor-Leste passport holders are also exempt. Where the charge applies, the main applicant on a schools, vocational education, higher education or postgraduate research application pays a first instalment of AUD 4,000. That is the base charge of AUD 2,500 plus AUD 1,500. An ELICOS or non-award application keeps the base charge in the table."
+     },
+     {
+      "t": "p",
+      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
      },
      {
       "t": "p",
@@ -33269,7 +33673,7 @@
    "text": "Bring your offer, English result and a sketch of your funds. We will tell you what is missing before you lodge."
   },
   "form": true,
-  "updated": "2026-11-18"
+  "updated": "2026-12-01"
  },
  "/study-australia/student-visa-journey": {
   "path": "/study-australia/student-visa-journey",
@@ -33482,8 +33886,25 @@
         "Foreign Affairs, Defence, or secondary exchange",
         "Nil",
         "No base charge for these sectors"
+       ],
+       [
+        "Onshore application charge",
+        "AUD 1,500",
+        "Each person on a schools, vocational education, higher education or postgraduate research application, when the main applicant is in Australia. An application lodged on or after 28 November 2026. An applicant enrolled in ELICOS or a non-award course, an eligible ASEAN citizen, or an eligible Pacific Island or Timor-Leste passport holder does not pay this charge."
        ]
       ]
+     },
+     {
+      "t": "p",
+      "x": "From 28 November 2026, an onshore application charge of AUD 1,500 for each person is added to the first instalment of the visa application charge and is paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. It applies where the application is made on or after that date and the main applicant is in Australia. A family member included in the application pays the charge even if that family member is outside Australia. An application lodged before 28 November 2026 keeps the visa application charge that applied on the day it was lodged."
+     },
+     {
+      "t": "p",
+      "x": "On the Student visa (subclass 500), an eligible ASEAN citizen is exempt from the onshore application charge, and so is an applicant enrolled in an ELICOS or a non-award course. Eligible Pacific Island and Timor-Leste passport holders are also exempt. Where the charge applies, the main applicant on a schools, vocational education, higher education or postgraduate research application pays a first instalment of AUD 4,000. That is the base charge of AUD 2,500 plus AUD 1,500. An ELICOS or non-award application keeps the base charge in the table."
+     },
+     {
+      "t": "p",
+      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
      },
      {
       "t": "p",
@@ -33532,7 +33953,8 @@
    "title": "Talk to a registered migration agent",
    "text": "Book a consultation or call +61 3 9602 1330."
   },
-  "form": false
+  "form": false,
+  "updated": "2026-12-01"
  },
  "/study-australia/our-affiliations": {
   "path": "/study-australia/our-affiliations",
@@ -41253,7 +41675,7 @@
        ],
        [
         "Cost",
-        "AUD 2,265 for this second stream. A first 485 visa is AUD 5,750"
+        "AUD 2,265 for this second stream, or AUD 3,765 if you lodge in Australia on or after 28 November 2026. A first 485 visa is AUD 5,750, or AUD 7,250 if lodged in Australia on or after that date"
        ],
        [
         "Processing Time",
@@ -41487,8 +41909,29 @@
         "First Temporary Graduate visa (485)",
         "AUD 5,750",
         "Post-Higher Education Work or Post-Vocational Education Work stream. This is a different application."
+       ],
+       [
+        "Onshore application charge",
+        "AUD 1,500",
+        "Each person included in the application. Added to the first instalment when the main applicant is in Australia. Applies to an application lodged on or after 28 November 2026."
        ]
       ]
+     },
+     {
+      "t": "p",
+      "x": "From 28 November 2026, an onshore application charge of AUD 1,500 for each person is added to the first instalment of the visa application charge and is paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. It applies where the application is made on or after that date and the main applicant is in Australia. A family member included in the application pays the charge even if that family member is outside Australia. An application lodged before 28 November 2026 keeps the visa application charge that applied on the day it was lodged."
+     },
+     {
+      "t": "p",
+      "x": "Eligible Pacific Island and Timor-Leste passport holders are exempt from the onshore application charge."
+     },
+     {
+      "t": "p",
+      "x": "Where the charge applies, the main applicant on the Second Post-Higher Education Work stream pays a first instalment of AUD 3,765. That is the base charge of AUD 2,265 plus AUD 1,500. A first Temporary Graduate visa stays at the base charge of AUD 5,750, or AUD 7,250 where the onshore application charge applies."
+     },
+     {
+      "t": "p",
+      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
      },
      {
       "t": "p",
@@ -41533,7 +41976,8 @@
    "title": "Talk to a registered migration agent",
    "text": "Book a consultation or call +61 3 9602 1330."
   },
-  "form": true
+  "form": true,
+  "updated": "2026-12-01"
  },
  "/migrate-to-australia/national-innovation-visa-858": {
   "path": "/migrate-to-australia/national-innovation-visa-858",
