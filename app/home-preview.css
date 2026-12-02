@@ -2127,23 +2127,30 @@
   opacity: 0.9;
 }
 
-/* ===== Scroll Reveal (minimal, matches preview) ===== */
-.hp-js .home-preview [data-hp-rvl]:not([data-hp-rvl-in]) {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 420ms var(--hp-ease),
-    transform 420ms var(--hp-ease);
-  transition-delay: calc(var(--hp-rvl-delay, 0) * 1ms);
+/* ===== Scroll reveal (CSS view timeline — no JS, hydration-safe) ===== */
+@keyframes hp-scroll-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-.hp-js .home-preview [data-hp-rvl][data-hp-rvl-in] {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 420ms var(--hp-ease),
-    transform 420ms var(--hp-ease);
-  transition-delay: calc(var(--hp-rvl-delay, 0) * 1ms);
+@supports (animation-timeline: view()) {
+  .home-preview .hp-shd,
+  .home-preview .hp-shd-left,
+  .home-preview .hp-sec > .hp-wrap > ul > li > .hp-card,
+  .home-preview .hp-pop,
+  .home-preview .hp-urg,
+  .home-preview .hp-fq,
+  .home-preview .hp-rate {
+    animation: hp-scroll-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 22%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2156,8 +2163,7 @@
   .home-preview .hp-card,
   .home-preview .hp-svc,
   .home-preview .hp-chip,
-  .home-preview .hp-agent .hp-ph img,
-  .hp-js .home-preview [data-hp-rvl] {
+  .home-preview .hp-agent .hp-ph img {
     transition: none !important;
     animation: none !important;
   }
@@ -2166,10 +2172,6 @@
   .home-preview .hp-btn-outline:hover,
   .home-preview .hp-btn-light:hover,
   .home-preview .hp-chip:hover {
-    transform: none;
-  }
-  .hp-js .home-preview [data-hp-rvl] {
-    opacity: 1;
     transform: none;
   }
 }

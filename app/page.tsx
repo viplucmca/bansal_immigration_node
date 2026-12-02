@@ -16,7 +16,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import HomeOfficesSection from "@/components/home/HomeOfficesSection";
-import HomeScrollRevealClient from "@/components/home/HomeScrollRevealClient";
 import ServicePathwayCard from "@/components/home/ServicePathwayCard";
 import HomeLatestNews from "@/components/home/HomeLatestNews";
 import HomeHeroLeadForm from "@/components/home/HomeHeroLeadForm";
@@ -144,8 +143,6 @@ export default async function HomePage() {
       <Suspense fallback={null}>
         <HomeJsonLd />
       </Suspense>
-      <HomeScrollRevealClient />
-
       {/* 1. HERO with call-back form */}
       <section id="top" className="hp-hero scroll-mt-20">
         <div className={`${homeContainer} relative z-10`}>
