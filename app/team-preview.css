@@ -139,8 +139,11 @@
   padding: 0;
 }
 
-.team-preview .tp-agent:hover {
-  transform: translateY(-3px);
+.team-preview .hp-card.tp-agent:hover,
+.team-preview .hp-card.tp-agent:focus-visible {
+  border-color: var(--hp-blue);
+  box-shadow: var(--hp-shadow-2);
+  transform: none;
 }
 
 .team-preview .tp-agent .tp-agent-ph {
@@ -220,6 +223,13 @@
   color: var(--hp-navy);
   font-size: 14px;
   font-weight: 600;
+}
+
+.team-preview .tp-agent-marn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--hp-navy);
+  flex: none;
 }
 
 .team-preview .tp-agent-qline {
@@ -399,6 +409,18 @@
 
 .team-preview .tp-chk-card {
   padding: 32px;
+}
+
+.team-preview .tp-chk-card .tp-chk-cta {
+  margin-top: 24px;
+  width: 100%;
+  display: inline-flex;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.team-preview .tp-off-cards {
+  margin-top: 0;
 }
 
 /* Inner-page cards: border on hover/focus, no lift (matches About preview). */

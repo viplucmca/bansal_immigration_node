@@ -34,14 +34,6 @@ export const HOME_TEAM_AGENTS: HomeTeamAgent[] = [
     image: '/img/team/shubam-kumar.svg',
   },
   {
-    name: 'Shaveena',
-    title: 'Registered Migration Agent',
-    marn: '2619533',
-    languages: 'English, Hindi, Punjabi',
-    profileHref: '/team/shaveena',
-    image: '/img/team/shaveena.svg',
-  },
-  {
     name: 'Celesty Parmar',
     title: 'Registered Migration Agent',
     marn: '2619664',

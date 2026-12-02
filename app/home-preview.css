@@ -826,14 +826,75 @@
 
   .home-preview .hp-svc:hover .hp-tile,
   .home-preview .hp-svc:focus-visible .hp-tile {
-    background: var(--hp-gold);
-    border-color: var(--hp-gold);
-    color: var(--hp-navy);
+    background: var(--hp-blue);
+    border-color: var(--hp-blue);
+    color: #ffffff;
   }
 
   .home-preview .hp-svc:hover .hp-tile svg,
   .home-preview .hp-svc:focus-visible .hp-tile svg {
-    fill: color-mix(in srgb, var(--hp-gold) 42%, transparent);
+    fill: rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Visa pathways grid — preview `.grid.g4` */
+.home-preview .hp-svc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  align-items: stretch;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (max-width: 1023px) {
+  .home-preview .hp-svc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .home-preview .hp-svc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* How it works — preview `.grid.g3` */
+.home-preview .hp-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (max-width: 1023px) {
+  .home-preview .hp-steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Homepage team roster — preview `.grid.g3` */
+.home-preview .hp-team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (max-width: 1023px) {
+  .home-preview .hp-team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .home-preview .hp-team-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1835,11 +1896,6 @@
   color: var(--hp-muted);
 }
 
-.home-preview .hp-agent .hp-ab > .hp-btn-outline {
-  margin-top: auto;
-  padding-top: 0;
-}
-
 /* ===== 13. Offices ===== */
 .home-preview .hp-off {
   display: flex;
@@ -2071,18 +2127,30 @@
   opacity: 0.9;
 }
 
-/* ===== Scroll Reveal (minimal, matches preview) ===== */
-.hp-js .home-preview .hp-rvl {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 420ms var(--hp-ease),
-    transform 420ms var(--hp-ease);
+/* ===== Scroll reveal (CSS view timeline — no JS, hydration-safe) ===== */
+@keyframes hp-scroll-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-.hp-js .home-preview .hp-rvl.in {
-  opacity: 1;
-  transform: none;
+@supports (animation-timeline: view()) {
+  .home-preview .hp-shd,
+  .home-preview .hp-shd-left,
+  .home-preview .hp-sec > .hp-wrap > ul > li > .hp-card,
+  .home-preview .hp-pop,
+  .home-preview .hp-urg,
+  .home-preview .hp-fq,
+  .home-preview .hp-rate {
+    animation: hp-scroll-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 22%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2095,8 +2163,7 @@
   .home-preview .hp-card,
   .home-preview .hp-svc,
   .home-preview .hp-chip,
-  .home-preview .hp-agent .hp-ph img,
-  .hp-js .home-preview .hp-rvl {
+  .home-preview .hp-agent .hp-ph img {
     transition: none !important;
     animation: none !important;
   }
@@ -2105,10 +2172,6 @@
   .home-preview .hp-btn-outline:hover,
   .home-preview .hp-btn-light:hover,
   .home-preview .hp-chip:hover {
-    transform: none;
-  }
-  .hp-js .home-preview .hp-rvl {
-    opacity: 1;
     transform: none;
   }
 }
