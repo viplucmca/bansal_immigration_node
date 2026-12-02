@@ -1,6 +1,6 @@
 import { ABOUT_FAQS } from '@/lib/data/aboutPageContent';
 import { ABOUT_PAGE_SEO } from '@/lib/seo/aboutPageSeo';
-import { ORG_ID, SITE_ORIGIN } from '@/lib/site/offices';
+import { ORG_ID, SITE_ORIGIN, WEBSITE_ID } from '@/lib/site/offices';
 import { ORG_SOCIAL_URLS } from '@/lib/site/social';
 
 /** JSON-LD: AboutPage, Organization, BreadcrumbList, FAQPage (About Us preview). */
@@ -24,7 +24,7 @@ export function buildAboutSchema() {
     name: ABOUT_PAGE_SEO.openGraphTitle,
     description: ABOUT_PAGE_SEO.description,
     inLanguage: 'en-AU',
-    isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+    isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': ORG_ID },
     primaryImageOfPage: {
       '@type': 'ImageObject',
