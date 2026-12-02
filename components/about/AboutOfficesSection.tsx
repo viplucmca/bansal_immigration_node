@@ -13,7 +13,7 @@ export default function AboutOfficesSection() {
           title="Visit Our Migration Offices"
           lede="Meet your agent in person, or by phone or video from anywhere. Monday to Friday, 9:30 am to 6:00 pm. Please book before you visit so an adviser is free to see you."
         />
-        <OfficeLocationCards analyticsLocation="about_offices" />
+        <OfficeLocationCards analyticsLocation="about_offices" gridClassName="ap-off-cards" />
         <dl className="ap-biz">
           {ABOUT_BIZ.map((row) => (
             <div key={row.label}>

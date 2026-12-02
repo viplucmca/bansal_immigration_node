@@ -233,7 +233,7 @@
 
 .about-preview .ap-mission {
   max-width: 900px;
-  margin: 0 auto;
+  margin: 0 auto 80px;
   padding: 40px;
   text-align: left;
   background: #fff;
@@ -277,16 +277,53 @@
   gap: 12px;
 }
 
-.about-preview .ap-val .hp-tile,
-.about-preview .ap-why .hp-tile {
+.about-preview .ap-val .hp-tile {
   width: 48px;
   height: 48px;
 }
 
-.about-preview .ap-val .hp-tile svg,
-.about-preview .ap-why .hp-tile svg {
+.about-preview .ap-val .hp-tile svg {
   width: 26px;
   height: 26px;
+}
+
+/* Visa services grid — preview `.grid.g4` (gap 24, 4 → 2 → 1 columns) */
+.about-preview .ap-svc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  align-items: stretch;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.about-preview .ap-val-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Service cards: default icon hover is blue (preview), not gold (homepage) */
+@media (hover: hover) {
+  .about-preview .hp-svc:hover .hp-tile,
+  .about-preview .hp-svc:focus-visible .hp-tile {
+    background: var(--hp-blue);
+    border-color: var(--hp-blue);
+    color: #ffffff;
+  }
+
+  .about-preview .hp-svc:hover .hp-tile svg,
+  .about-preview .hp-svc:focus-visible .hp-tile svg {
+    fill: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.about-preview .ap-off-cards {
+  margin-top: 0;
 }
 
 /* Inner-page cards: border + icon on hover/focus, no lift (preview .glance / .chk-card). */
@@ -372,29 +409,35 @@
   flex: none;
 }
 
+/* Registration check card — tokens from Bansal-About-Us-Preview.html .chk-card:has(.omara-band) */
 .about-preview .ap-chk-card {
-  padding: 0;
+  --ap-chk-pad: 32px;
+  padding: 0 var(--ap-chk-pad) var(--ap-chk-pad);
   overflow: hidden;
+  background: #fff;
 }
 
-
 .about-preview .ap-omara-band {
-  margin: 0;
+  margin: 0 calc(-1 * var(--ap-chk-pad)) 24px;
   padding: 24px;
   background: #0f2a42;
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
-.about-preview .ap-omara-band img {
+.about-preview .ap-omara-band .ap-omara {
   width: 100%;
   max-width: 300px;
   height: auto;
+  margin: 0;
+  border-radius: 0;
   display: block;
+  object-fit: contain;
 }
 
 .about-preview .ap-chk-body {
-  padding: 0 32px 32px;
+  padding: 0;
 }
 
 .about-preview .ap-chk-body h3 {
@@ -530,7 +573,12 @@
     gap: 48px;
   }
 
-  .about-preview .ap-why-grid {
+  .about-preview .ap-why-grid,
+  .about-preview .ap-svc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-preview .ap-val-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -549,8 +597,14 @@
 
 @media (max-width: 600px) {
   .about-preview .ap-why-grid,
+  .about-preview .ap-svc-grid,
+  .about-preview .ap-val-grid,
   .about-preview .ap-steps5 {
     grid-template-columns: 1fr;
+  }
+
+  .about-preview .ap-mission {
+    margin-bottom: 48px;
   }
 
   .about-preview .ap-glance dl > div {
@@ -591,7 +645,7 @@
     grid-template-columns: 1fr;
   }
 
-  .about-preview .ap-chk-body {
-    padding: 0 24px 24px;
+  .about-preview .ap-chk-card {
+    --ap-chk-pad: 24px;
   }
 }

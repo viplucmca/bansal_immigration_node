@@ -12,7 +12,7 @@ export default function AboutFaqAccordion() {
   };
 
   return (
-    <div className="hp-faqs max-w-3xl mx-auto">
+    <div className="hp-faqs">
       {ABOUT_FAQS.map((faq, idx) => {
         const isOpen = openIdx === idx;
         const panelId = `about-faq-panel-${idx}`;
