@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { ExternalLink, ShieldCheck } from 'lucide-react';
 import { TEAM_AGENTS } from '@/lib/data/teamAgents';
 
@@ -9,7 +8,7 @@ function isPlaceholderPhoto(src: string) {
 
 export default function TeamDirectory() {
   return (
-    <ul className="tp-agent-grid mt-12" id="agrid">
+    <ul className="tp-agent-grid" id="agrid">
       {TEAM_AGENTS.map((agent) => (
         <li key={agent.id} className="h-full">
           <article className="hp-card tp-agent h-full">
@@ -31,11 +30,7 @@ export default function TeamDirectory() {
               )}
             </div>
             <div className="tp-agent-body">
-              <h3>
-                <Link href={`/team/${agent.id}`} className="text-inherit no-underline hover:text-[var(--hp-blue)]">
-                  {agent.name}
-                </Link>
-              </h3>
+              <h3>{agent.name}</h3>
               <p className="tp-agent-role">{agent.roleLabel}</p>
               <span className="tp-agent-marn">
                 <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -61,14 +56,11 @@ export default function TeamDirectory() {
                 </ul>
               ) : null}
               <div className="tp-agent-actions">
-                <Link href={`/team/${agent.id}`} className="hp-tlink text-sm">
-                  View full profile
-                </Link>
                 <a
                   href={agent.marnUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hp-tlink text-sm"
+                  className="hp-tlink"
                 >
                   Check on the OMARA register
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />

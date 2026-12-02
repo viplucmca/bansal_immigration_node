@@ -141,7 +141,7 @@ export default function TeamPage() {
             title="Migration Agents Who Speak Your Language"
             lede="Get visa advice in the language you are most comfortable with. Choose an agent who speaks English, Hindi, Punjabi or Gujarati."
           />
-          <ul className="tp-lang-grid mt-12">
+          <ul className="tp-lang-grid">
             {TEAM_LANGUAGE_CARDS.map((card) => (
               <li key={card.language} className="h-full">
                 <article className="hp-card tp-lc h-full">
@@ -200,7 +200,12 @@ export default function TeamPage() {
                   </li>
                 ))}
               </ul>
-              <a href={OMARA} target="_blank" rel="noopener noreferrer" className="hp-btn-primary mt-6 inline-flex">
+              <a
+                href={OMARA}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hp-btn-primary tp-chk-cta"
+              >
                 Search the OMARA register
                 <ExternalLink className="h-5 w-5" aria-hidden="true" />
                 <span className="sr-only"> (opens in a new tab)</span>
@@ -219,7 +224,7 @@ export default function TeamPage() {
             title="Where You Can Meet Our Agents"
             lede="Meet your agent the way that suits you. Visit an office near you, or book a phone or video appointment from anywhere."
           />
-          <OfficeLocationCards analyticsLocation="team_offices" />
+          <OfficeLocationCards analyticsLocation="team_offices" gridClassName="tp-off-cards" />
         </div>
       </section>
 
@@ -232,7 +237,7 @@ export default function TeamPage() {
             title="How We Work with You, Step by Step"
             lede="Every client follows the same five steps. You will always know where your case stands."
           />
-          <ul className="tp-steps5 mt-12">
+          <ul className="tp-steps5">
             {TEAM_PROCESS_STEPS.map((st) => (
               <li key={st.step}>
                 <article className="hp-card tp-stepx h-full">
@@ -258,9 +263,7 @@ export default function TeamPage() {
             title="Frequently asked questions"
             lede="Straight answers about our team."
           />
-          <div className="mt-12">
-            <TeamFaqAccordion />
-          </div>
+          <TeamFaqAccordion />
         </div>
       </section>
 

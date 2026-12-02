@@ -222,6 +222,13 @@
   font-weight: 600;
 }
 
+.team-preview .tp-agent-marn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--hp-navy);
+  flex: none;
+}
+
 .team-preview .tp-agent-qline {
   font-size: 14px;
   line-height: 20px;
@@ -399,6 +406,18 @@
 
 .team-preview .tp-chk-card {
   padding: 32px;
+}
+
+.team-preview .tp-chk-card .tp-chk-cta {
+  margin-top: 24px;
+  width: 100%;
+  display: inline-flex;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.team-preview .tp-off-cards {
+  margin-top: 0;
 }
 
 /* Inner-page cards: border on hover/focus, no lift (matches About preview). */
