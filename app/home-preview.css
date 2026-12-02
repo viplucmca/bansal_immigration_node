@@ -2128,17 +2128,22 @@
 }
 
 /* ===== Scroll Reveal (minimal, matches preview) ===== */
-.hp-js .home-preview .hp-rvl {
+.hp-js .home-preview [data-hp-rvl]:not([data-hp-rvl-in]) {
   opacity: 0;
   transform: translateY(16px);
   transition:
     opacity 420ms var(--hp-ease),
     transform 420ms var(--hp-ease);
+  transition-delay: calc(var(--hp-rvl-delay, 0) * 1ms);
 }
 
-.hp-js .home-preview .hp-rvl.in {
+.hp-js .home-preview [data-hp-rvl][data-hp-rvl-in] {
   opacity: 1;
   transform: none;
+  transition:
+    opacity 420ms var(--hp-ease),
+    transform 420ms var(--hp-ease);
+  transition-delay: calc(var(--hp-rvl-delay, 0) * 1ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2152,7 +2157,7 @@
   .home-preview .hp-svc,
   .home-preview .hp-chip,
   .home-preview .hp-agent .hp-ph img,
-  .hp-js .home-preview .hp-rvl {
+  .hp-js .home-preview [data-hp-rvl] {
     transition: none !important;
     animation: none !important;
   }
@@ -2163,7 +2168,7 @@
   .home-preview .hp-chip:hover {
     transform: none;
   }
-  .hp-js .home-preview .hp-rvl {
+  .hp-js .home-preview [data-hp-rvl] {
     opacity: 1;
     transform: none;
   }
