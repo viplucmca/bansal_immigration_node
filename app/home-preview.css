@@ -826,14 +826,75 @@
 
   .home-preview .hp-svc:hover .hp-tile,
   .home-preview .hp-svc:focus-visible .hp-tile {
-    background: var(--hp-gold);
-    border-color: var(--hp-gold);
-    color: var(--hp-navy);
+    background: var(--hp-blue);
+    border-color: var(--hp-blue);
+    color: #ffffff;
   }
 
   .home-preview .hp-svc:hover .hp-tile svg,
   .home-preview .hp-svc:focus-visible .hp-tile svg {
-    fill: color-mix(in srgb, var(--hp-gold) 42%, transparent);
+    fill: rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Visa pathways grid — preview `.grid.g4` */
+.home-preview .hp-svc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  align-items: stretch;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (max-width: 1023px) {
+  .home-preview .hp-svc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .home-preview .hp-svc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* How it works — preview `.grid.g3` */
+.home-preview .hp-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (max-width: 1023px) {
+  .home-preview .hp-steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Homepage team roster — preview `.grid.g3` */
+.home-preview .hp-team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (max-width: 1023px) {
+  .home-preview .hp-team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .home-preview .hp-team-grid {
+    grid-template-columns: 1fr;
   }
 }
 

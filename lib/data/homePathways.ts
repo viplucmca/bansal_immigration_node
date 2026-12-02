@@ -1,12 +1,12 @@
 import {
-  Award,
-  Briefcase,
   Building,
+  FileCheck,
   Flag,
   GraduationCap,
   Heart,
+  LifeBuoy,
   Plane,
-  Scale,
+  Target,
 } from 'lucide-react';
 import type { ServicePathway } from '@/components/home/ServicePathwayCard';
 
@@ -16,7 +16,7 @@ export const HOME_PATHWAYS: ServicePathway[] = [
     title: 'Skilled migration visas',
     desc: 'Subclass 189, 190 and 491, points testing and state nomination.',
     href: '/migrate-to-australia',
-    icon: Briefcase,
+    icon: Target,
     image: '/img/services/skilled-640.webp',
     tint: 'bg-[#e7edf8]',
   },
@@ -56,7 +56,7 @@ export const HOME_PATHWAYS: ServicePathway[] = [
     title: 'Skills assessments',
     desc: 'Find the right assessing authority for your occupation.',
     href: '/occupation-finder',
-    icon: Award,
+    icon: FileCheck,
     image: '/img/services/skills-640.webp',
     tint: 'bg-[#eef1f4]',
   },
@@ -72,7 +72,7 @@ export const HOME_PATHWAYS: ServicePathway[] = [
     title: 'Refused or cancelled visas',
     desc: 'Review rights, strict deadlines and your next options. Call us as soon as you can.',
     href: '/appeals',
-    icon: Scale,
+    icon: LifeBuoy,
     image: '/img/services/appeals-640.webp',
     tint: 'bg-[#f6eaee]',
   },

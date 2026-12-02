@@ -192,9 +192,9 @@ export default async function HomePage() {
             title="Your Path to Australia Starts Here"
             lede="Choose the area closest to your situation. Each page explains who can apply, the steps involved and how we can help."
           />
-          <ul className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="hp-svc-grid">
             {HOME_PATHWAYS.map((p) => (
-              <li key={p.title} className="min-h-0 h-full">
+              <li key={p.title} className="h-full">
                 <ServicePathwayCard item={p} />
               </li>
             ))}
@@ -229,7 +229,7 @@ export default async function HomePage() {
             title="Start Your Visa Journey in Three Simple Steps"
             lede="Three clear steps, so you always know what happens next."
           />
-          <ol className="hp-steps grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <ol className="hp-steps hp-steps-grid">
             {processSteps.map((step, idx) => (
               <li key={step.heading} className="hp-card hp-step h-full">
                 <span className="sr-only">Step {idx + 1}</span>
@@ -332,7 +332,7 @@ export default async function HomePage() {
             title="Meet our registered migration agents"
             lede="Our agents work under the Migration Agents Code of Conduct. Read each profile and check their registration on the OMARA register."
           />
-          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="hp-team-grid">
             {HOME_TEAM_AGENTS.map((agent) => (
               <li key={agent.profileHref} className="h-full">
                 <TeamAgentCard agent={agent} />
