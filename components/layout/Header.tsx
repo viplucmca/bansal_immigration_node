@@ -27,6 +27,7 @@ import {
   X,
 } from 'lucide-react';
 import { COMPANY, CONTACT, TOOLS, VISA_GROUPS } from '@/lib/nav';
+import { homePreviewShellEnabled, previewGoldHeaderCta } from '@/lib/site/homePreviewShell';
 import MobileActionBar from '@/components/layout/MobileActionBar';
 import type { NavLink } from '@/lib/nav';
 
@@ -305,7 +306,8 @@ export default function Header() {
   const toolsActive = TOOLS.some((l) => isActive(pathname, l.href));
   const aboutActive = ABOUT_LINKS.some((l) => isActive(pathname, l.href));
 
-  const isHome = pathname === '/';
+  const isHome = homePreviewShellEnabled(pathname);
+  const goldHeaderCta = previewGoldHeaderCta(pathname);
 
   const triggerCls = (active: boolean, open: boolean) =>
     isHome
@@ -315,6 +317,10 @@ export default function Header() {
         }`;
 
   const group = VISA_GROUPS[activeGroup];
+
+  const headerCtaCls = goldHeaderCta
+    ? 'hidden sm:inline-flex hp-btn-primary'
+    : `hidden sm:inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm whitespace-nowrap shadow-sm transition-colors motion-reduce:transition-none ${focus}`;
 
   const onRailKey = (e: React.KeyboardEvent, i: number) => {
     const n = VISA_GROUPS.length;
@@ -339,7 +345,7 @@ export default function Header() {
       >
         Skip to main content
       </a>
-      <div className={`sticky top-0 z-50 ${isHome ? 'hp-shell' : ''}`}>
+      <div className={`sticky top-0 z-50 ${isHome || goldHeaderCta ? 'hp-shell' : ''}`}>
         {isHome ? (
           <div className="hp-util">
             <div className="hp-wrap flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2 text-center">
@@ -462,53 +468,9 @@ export default function Header() {
 
             {/* Right side */}
             <div className="flex items-center gap-2 sm:gap-3">
-              {!isHome && (
-                <>
-                  <div className="relative hidden lg:block">
-                    <button
-                      type="button"
-                      aria-label="Search the site"
-                      aria-expanded={searchOpen}
-                      aria-controls="site-search-panel"
-                      onClick={() => {
-                        setOpenMenu(null);
-                        setSearchOpen((s) => !s);
-                      }}
-                      className={`inline-flex items-center justify-center w-11 h-11 rounded-lg text-slate-800 hover:bg-slate-50 ${focus}`}
-                    >
-                      <Search aria-hidden="true" className="w-5 h-5" />
-                    </button>
-                    {searchOpen && (
-                      <div
-                        id="site-search-panel"
-                        className="absolute right-0 top-full mt-2 w-[24rem] bg-white rounded-2xl border border-slate-200 shadow-xl p-3"
-                      >
-                        <SearchBox autoFocus onNavigate={closeAll} />
-                      </div>
-                    )}
-                  </div>
-                  <a
-                    href={CONTACT.phoneHref}
-                    aria-label={`Call ${CONTACT.phone}`}
-                    className={`hidden lg:inline-flex items-center gap-2 min-h-12 px-3 rounded-lg text-sm font-bold whitespace-nowrap text-brand-900 hover:bg-slate-50 ${focus}`}
-                    data-analytics-event="phone_click"
-                    data-analytics-location="header"
-                  >
-                    <Phone aria-hidden="true" className="w-4 h-4" />
-                    <span className="hidden xl:inline">{CONTACT.phone}</span>
-                  </a>
-                </>
-              )}
-              <Link
-                href="/book-an-appointment"
-                className={
-                  isHome
-                    ? 'hidden sm:inline-flex hp-btn-primary'
-                    : `hidden sm:inline-flex items-center justify-center min-h-12 px-5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm whitespace-nowrap shadow-sm transition-colors motion-reduce:transition-none ${focus}`
-                }
-              >
+              <Link href="/book-an-appointment" className={headerCtaCls}>
                 Book a Consultation
-                {isHome && <ArrowRight aria-hidden="true" className="hp-go w-4 h-4" />}
+                {goldHeaderCta ? <ArrowRight aria-hidden="true" className="hp-go w-4 h-4" /> : null}
               </Link>
               <button
                 ref={hamburgerRef}
@@ -843,7 +805,11 @@ export default function Header() {
             </div>
           </div>
 
-          <div className={`shrink-0 border-t border-slate-200 bg-white px-4 sm:px-6 py-4 grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 pb-[max(1rem,env(safe-area-inset-bottom))] ${isHome ? 'hp-shell' : ''}`}>
+          <div
+            className={`shrink-0 border-t border-slate-200 bg-white px-4 sm:px-6 py-4 grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 pb-[max(1rem,env(safe-area-inset-bottom))] ${
+              isHome || goldHeaderCta ? 'hp-shell' : ''
+            }`}
+          >
             <a
               href={CONTACT.phoneHref}
               className={
@@ -859,12 +825,13 @@ export default function Header() {
               href="/book-an-appointment"
               onClick={closeAll}
               className={
-                isHome
+                goldHeaderCta
                   ? 'hp-btn-primary !px-4 !text-base'
                   : `inline-flex items-center justify-center min-h-12 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-base ${focus}`
               }
             >
               Book a Consultation
+              {goldHeaderCta ? <ArrowRight aria-hidden="true" className="hp-go w-4 h-4" /> : null}
             </Link>
           </div>
         </div>

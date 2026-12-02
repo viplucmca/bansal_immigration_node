@@ -44,6 +44,7 @@ export async function latestYouTube(limit = 3): Promise<HomeVideo[]> {
   try {
     const res = await fetch('https://www.youtube.com/feeds/videos.xml?channel_id=UC50igq1FkF8fNjsPqLvgNzA', {
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(8_000),
     });
     if (!res.ok) return FALLBACK.slice(0, limit);
     const xml = await res.text();

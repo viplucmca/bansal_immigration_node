@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import {
   ArrowRight,
   CalendarCheck,
@@ -8,19 +9,18 @@ import {
   FileCheck2,
   Landmark,
   ListChecks,
-  Mail,
   MapPin,
   MessageCircle,
-  Phone,
   Search,
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
-import OfficeStatus from "@/components/home/OfficeStatus";
-import HomeFaqAccordion from "@/components/home/HomeFaqAccordion";
+import HomeOfficesSection from "@/components/home/HomeOfficesSection";
 import ServicePathwayCard from "@/components/home/ServicePathwayCard";
 import HomeLatestNews from "@/components/home/HomeLatestNews";
-import HeroLeadForm from "@/components/home/HeroLeadForm";
+import HomeHeroLeadForm from "@/components/home/HomeHeroLeadForm";
+import HomeFaqSection from "@/components/home/HomeFaqSection";
+import HomeJsonLd from "@/components/home/HomeJsonLd";
 import TeamAgentCard from "@/components/home/TeamAgentCard";
 import HomeFinalCta from "@/components/home/HomeFinalCta";
 import HeroProofStrip from "@/components/home/HeroProofStrip";
@@ -30,17 +30,11 @@ import WhyChooseSection from "@/components/home/WhyChooseSection";
 import ClearFeesSection from "@/components/home/ClearFeesSection";
 import ClickToLoadVideo from "@/components/home/ClickToLoadVideo";
 import HearFromClientsSection from "@/components/home/HearFromClientsSection";
-import HomeScrollReveal from "@/components/home/HomeScrollReveal";
-import JsonLd from "@/components/seo/JsonLd";
 import { homeContainer, SectionHeader } from "@/components/ui/brand";
 import { HOME_PATHWAYS } from "@/lib/data/homePathways";
 import { HOME_TEAM_AGENTS } from "@/lib/data/homeTeam";
-import { getHomeFaqs } from "@/lib/home/faqs";
 import { getPaginatedBlogs, getSuccessStories, type BlogRecord } from "@/lib/db";
-import { buildHomeSchema } from "@/lib/seo/homeSchema";
 import { buildHomePageMetadata, HOME_PAGE_SEO } from "@/lib/seo/homePageSeo";
-import { OFFICES } from "@/lib/site/offices";
-
 /** FAQs, news and success stories come from MySQL — refresh on each request. */
 export const dynamic = "force-dynamic";
 
@@ -140,27 +134,15 @@ async function safeGetHomeBlogs(): Promise<BlogRecord[]> {
 /* ---------------- page ---------------- */
 
 export default async function HomePage() {
-  const [faqsRaw, successStories, blogs] = await Promise.all([
-    getHomeFaqs(),
-    getSuccessStories(),
-    safeGetHomeBlogs(),
-  ]);
-  const schemaFaqs = faqsRaw.slice(0, HOME_PAGE_SEO.schemaFaqLimit);
+  const [successStories, blogs] = await Promise.all([getSuccessStories(), safeGetHomeBlogs()]);
   const videoStories = storiesToVideos(successStories);
-  const schemaVideos = videoStories.map((v) => ({
-    title: v.title,
-    youtubeId: v.id,
-    uploadDate: v.uploadDate ?? undefined,
-    description: v.blurb,
-  }));
-  const jsonLd = buildHomeSchema(schemaFaqs, schemaVideos);
   const hasNews = blogs.length > 0;
 
   return (
     <div className="home-preview">
-      <JsonLd data={jsonLd} />
-      <HomeScrollReveal />
-
+      <Suspense fallback={null}>
+        <HomeJsonLd />
+      </Suspense>
       {/* 1. HERO with call-back form */}
       <section id="top" className="hp-hero scroll-mt-20">
         <div className={`${homeContainer} relative z-10`}>
@@ -188,7 +170,7 @@ export default async function HomePage() {
             </div>
 
             <div id="hero-lead" className="hp-fcard">
-              <HeroLeadForm preview showAppointmentFooter />
+              <HomeHeroLeadForm />
             </div>
           </div>
         </div>
@@ -207,9 +189,9 @@ export default async function HomePage() {
             title="Your Path to Australia Starts Here"
             lede="Choose the area closest to your situation. Each page explains who can apply, the steps involved and how we can help."
           />
-          <ul className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="hp-svc-grid">
             {HOME_PATHWAYS.map((p) => (
-              <li key={p.title} className="min-h-0 h-full">
+              <li key={p.title} className="h-full">
                 <ServicePathwayCard item={p} />
               </li>
             ))}
@@ -232,8 +214,10 @@ export default async function HomePage() {
 
       <UrgentVisaPanel />
 
+      <ClearFeesSection />
+
       {/* 4. HOW IT WORKS */}
-      <section className="hp-sec hp-sec-alt">
+      <section className="hp-sec">
         <div className={homeContainer}>
           <SectionHeader
             preview
@@ -242,7 +226,7 @@ export default async function HomePage() {
             title="Start Your Visa Journey in Three Simple Steps"
             lede="Three clear steps, so you always know what happens next."
           />
-          <ol className="hp-steps grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <ol className="hp-steps hp-steps-grid">
             {processSteps.map((step, idx) => (
               <li key={step.heading} className="hp-card hp-step h-full">
                 <span className="sr-only">Step {idx + 1}</span>
@@ -267,7 +251,6 @@ export default async function HomePage() {
       </section>
 
       <WhyChooseSection />
-      <ClearFeesSection />
 
       {/* 5. GOOGLE REVIEWS and VIDEO STORIES */}
       <section className="hp-sec">
@@ -346,7 +329,7 @@ export default async function HomePage() {
             title="Meet our registered migration agents"
             lede="Our agents work under the Migration Agents Code of Conduct. Read each profile and check their registration on the OMARA register."
           />
-          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="hp-team-grid">
             {HOME_TEAM_AGENTS.map((agent) => (
               <li key={agent.profileHref} className="h-full">
                 <TeamAgentCard agent={agent} />
@@ -362,109 +345,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 8. OFFICES */}
-      <section id="offices" className={`hp-sec ${hasNews ? "" : "hp-sec-alt"} scroll-mt-20`}>
-        <div className={homeContainer}>
-          <SectionHeader
-            preview
-            align="center"
-            eyebrow="Our offices"
-            title="Visit our Melbourne and Adelaide offices"
-            lede="Meet us in person, or by phone or video. Monday to Friday, 9:30 am to 6:00 pm. Please book before you visit so an adviser can confirm availability."
-          />
-          <div className="mx-auto grid max-w-[1040px] grid-cols-1 gap-6 md:grid-cols-2">
-            {OFFICES.map((o) => (
-              <article key={o.name} className="hp-card hp-off">
-                <div className="hp-off-body">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <h3>{o.name}</h3>
-                    <OfficeStatus timeZone={o.timeZone} />
-                  </div>
-                  <ul>
-                    <li>
-                      <MapPin aria-hidden="true" />
-                      <span>{o.address}</span>
-                    </li>
-                    <li>
-                      <Phone aria-hidden="true" />
-                      <a
-                        href={`tel:${o.tel}`}
-                        className="hp-ot"
-                        data-analytics-event="phone_click"
-                        data-analytics-location="offices"
-                      >
-                        {o.phone}
-                      </a>
-                    </li>
-                    <li>
-                      <Mail aria-hidden="true" />
-                      <a
-                        href={`mailto:${o.email}`}
-                        className="hp-ot break-all"
-                        data-analytics-event="email_click"
-                        data-analytics-location="offices"
-                      >
-                        {o.email}
-                      </a>
-                    </li>
-                    <li>
-                      <Clock aria-hidden="true" />
-                      <span>Monday to Friday, 9:30 am to 6:00 pm</span>
-                    </li>
-                  </ul>
-                  <a
-                    href={o.hasMap}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hp-btn-outline mt-2 self-start"
-                    data-analytics-event="directions_click"
-                    data-analytics-location={o.directionsEvent}
-                  >
-                    Get directions
-                    <span className="sr-only"> to the {o.name} (opens in a new tab)</span>
-                    <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
-                  </a>
-                </div>
-                <div className="mt-auto h-56 border-t border-[var(--hp-line)] bg-[var(--hp-off)]">
-                  <iframe
-                    title={`Map of the ${o.name}`}
-                    src={`https://www.google.com/maps?q=${encodeURIComponent(o.mapQuery)}&output=embed`}
-                    className="h-full w-full border-0"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                </div>
-              </article>
-            ))}
-          </div>
-          <p className="hp-fineprint">
-            Please book before you visit so an adviser can confirm availability. In-person, phone and video appointments are
-            available.
-          </p>
-        </div>
-      </section>
+      <HomeOfficesSection altBg={!hasNews} />
 
-      {/* 9. FAQ */}
-      <section className={`hp-sec ${hasNews ? "hp-sec-alt" : ""}`}>
-        <div className={homeContainer}>
-          <SectionHeader
-            preview
-            align="center"
-            eyebrow="FAQs"
-            title="Frequently asked questions"
-            lede={
-              <>
-                Straight answers to the questions we hear most. Still have a question?{" "}
-                <Link href="/contact" className="hp-tlink inline">
-                  Send us an enquiry
-                </Link>
-                .
-              </>
-            }
-          />
-          <HomeFaqAccordion faqs={faqsRaw} />
-        </div>
-      </section>
+      <Suspense fallback={null}>
+        <HomeFaqSection altBg={hasNews} />
+      </Suspense>
 
       <HomeFinalCta />
     </div>

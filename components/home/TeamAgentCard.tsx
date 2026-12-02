@@ -1,6 +1,5 @@
-import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Languages, ShieldCheck } from 'lucide-react';
+import { Languages, ShieldCheck } from 'lucide-react';
 
 export type HomeTeamAgent = {
   name: string;
@@ -18,7 +17,6 @@ function agentInitials(name: string): string {
 }
 
 export default function TeamAgentCard({ agent }: { agent: HomeTeamAgent }) {
-  const firstName = agent.name.split(' ')[0];
   const isPlaceholder = agent.image.endsWith('.svg');
 
   return (
@@ -35,6 +33,7 @@ export default function TeamAgentCard({ agent }: { agent: HomeTeamAgent }) {
             width={400}
             height={340}
             sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
+            unoptimized
           />
         )}
       </div>
@@ -49,10 +48,6 @@ export default function TeamAgentCard({ agent }: { agent: HomeTeamAgent }) {
           <Languages className="h-4 w-4 shrink-0 text-[var(--hp-blue)]" aria-hidden="true" />
           <span>{agent.languages}</span>
         </p>
-        <Link href={agent.profileHref} className="hp-btn-outline mt-4">
-          View {firstName}&apos;s profile
-          <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
-        </Link>
       </div>
     </article>
   );

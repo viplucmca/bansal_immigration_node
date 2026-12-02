@@ -17,7 +17,7 @@ export default function HomeFaqAccordion({ faqs }: { faqs: HomeFaq[] }) {
         const isOpen = openIdx === idx;
         const panelId = `home-faq-panel-${idx}`;
         return (
-          <div key={faq.question} className="hp-fq">
+          <div key={`${idx}-${faq.question}`} className="hp-fq">
             <h3>
               <button
                 type="button"

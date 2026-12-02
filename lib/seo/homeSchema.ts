@@ -61,7 +61,7 @@ function videoObjects(videos: HomeVideoSchema[]) {
     name: v.title,
     description: v.description || v.title,
     thumbnailUrl: `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`,
-    uploadDate: v.uploadDate || undefined,
+    uploadDate: v.uploadDate && !Number.isNaN(Date.parse(v.uploadDate)) ? v.uploadDate : undefined,
     embedUrl: `https://www.youtube.com/embed/${v.youtubeId}`,
     publisher: { '@id': ORG_ID },
   }));

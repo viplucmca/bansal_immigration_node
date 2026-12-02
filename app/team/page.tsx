@@ -1,305 +1,254 @@
-import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
-import {
-  ShieldCheck,
-  ArrowRight,
-  ExternalLink,
-  CheckCircle2,
-  Scale,
-  Users,
-  GraduationCap,
-  Briefcase,
-  Heart,
-  Building,
-  Clock,
-  MapPin,
-  Phone,
-} from 'lucide-react';
+import { ArrowRight, Check, Clock, ExternalLink, ShieldCheck } from 'lucide-react';
+import OfficeLocationCards from '@/components/offices/OfficeLocationCards';
 import TeamDirectory from '@/components/team/TeamDirectory';
 import TeamFaqAccordion from '@/components/team/TeamFaqAccordion';
-import Breadcrumbs from '@/components/common/Breadcrumbs';
+import TeamJsonLd from '@/components/team/TeamJsonLd';
+import TeamProofStrip from '@/components/team/TeamProofStrip';
+import { homeContainer, SectionHeader } from '@/components/ui/brand';
 import {
-  container,
-  sectionY,
-  card,
-  cardPad,
-  cardHover,
-  btnPrimaryDark,
-  btnPrimaryLight,
-  btnGhostDark,
-  focusRing,
-  SectionHeader,
-  IconTile,
-  PageHero,
-  CtaBand,
-} from '@/components/ui/brand';
+  TEAM_LANGUAGE_CARDS,
+  TEAM_MARNS,
+  TEAM_PAGE_SEO,
+  TEAM_PROCESS_STEPS,
+  TEAM_REGULATION_TICKS,
+} from '@/lib/data/teamPageContent';
+import { CONTACT } from '@/lib/nav';
+import { buildTeamPageMetadata } from '@/lib/seo/teamPageSeo';
 
-export const metadata: Metadata = {
-  title: 'Our Migration Agents in Melbourne | Bansal Immigration',
-  description:
-    'Meet the registered migration agents and consultants at Bansal Immigration in Melbourne and Adelaide. See each person’s focus, languages and MARN.',
-  alternates: {
-    canonical: 'https://www.bansalimmigration.com.au/team',
-  },
-  openGraph: {
-    title: 'Our Migration Agents in Melbourne | Bansal Immigration',
-    description:
-      'Meet the registered migration agents and consultants at Bansal Immigration in Melbourne and Adelaide. See each person’s focus, languages and MARN.',
-    images: ['/img/team/team-bansal-960.jpg'],
-    type: 'website',
-    url: 'https://www.bansalimmigration.com.au/team',
-  },
-};
+import '../team-preview.css';
 
-const whoToAsk = [
-  { situation: 'Skilled PR, points and state nomination', person: 'Arun Bansal', href: '/team/arun-bansal', icon: Briefcase },
-  { situation: 'Visa refused, cancellation notice or tribunal review', person: 'Arun Bansal', href: '/team/arun-bansal', icon: Scale },
-  { situation: 'Employer sponsorship or regional employer visa', person: 'Vipul Goyal', href: '/team/vipul-goyal', icon: Building },
-  { situation: 'South Australia nomination or DAMA', person: 'Vipul Goyal', href: '/team/vipul-goyal', icon: MapPin },
-  { situation: 'Partner, parent or family visa', person: 'Mamta Puri', href: '/team/mamta-puri', icon: Heart },
-  { situation: 'Student visa, graduate visa or skills assessment', person: 'Celesty Parmar', href: '/team/celesty-parmar', icon: GraduationCap },
-];
+const OMARA = 'https://portal.mara.gov.au/search-the-register-of-migration-agents/';
 
-const credentials = [
-  { title: 'Registered agents', desc: 'Registered with OMARA. MARN shown for every agent.' },
-  { title: 'Migration law training', desc: 'Qualifications are listed on each profile. Check the MARN on the OMARA register.' },
-  { title: 'Melbourne and Adelaide', desc: 'Meet in person, or by phone or video.' },
-  { title: 'Code of Conduct', desc: 'Our agents are bound by the Migration Agents Code of Conduct.' },
-];
-
-const workingMethodology = [
-  { step: '01', title: 'Enquiry', desc: 'Share your goals and your current visa.', icon: Users },
-  { step: '02', title: 'Consultation', desc: 'Your adviser explains your options, evidence and risks.', icon: ShieldCheck },
-  { step: '03', title: 'Written agreement', desc: 'Scope and fees are agreed in writing.', icon: Scale },
-  { step: '04', title: 'Preparation and lodgement', desc: 'We prepare the application work agreed and respond to Department requests.', icon: CheckCircle2 },
-  { step: '05', title: 'Updates', desc: 'We tell you about requests, deadlines and decisions as they happen.', icon: Clock },
-];
-
-// JSON-LD structured data for team
-const teamStructuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'AboutPage',
-  name: 'Our Migration Agents in Melbourne | Bansal Immigration',
-  url: 'https://www.bansalimmigration.com.au/team',
-  mainEntity: {
-    '@type': 'LegalService',
-    name: 'Bansal Immigration Consultants',
-    url: 'https://www.bansalimmigration.com.au',
-    telephone: '+61-3-9602-1330',
-    email: 'info@bansalimmigration.com.au',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Level 8/278 Collins St',
-      addressLocality: 'Melbourne',
-      addressRegion: 'VIC',
-      postalCode: '3000',
-      addressCountry: 'AU',
-    },
-    employee: [
-      {
-        '@type': 'Person',
-        name: 'Arun Bansal',
-        jobTitle: 'Director and Registered Migration Agent',
-        identifier: 'MARN: 2418466',
-      },
-      {
-        '@type': 'Person',
-        name: 'Vipul Goyal',
-        jobTitle: 'Managing Director and Migration Consultant',
-        identifier: 'MARN: 2418571',
-      },
-      {
-        '@type': 'Person',
-        name: 'Mamta Puri',
-        jobTitle: 'Registered Migration Agent',
-        identifier: 'MARN: 2418481',
-      },
-      {
-        '@type': 'Person',
-        name: 'Shubam Kumar',
-        jobTitle: 'Registered Migration Agent',
-        identifier: 'MARN: 2619683',
-      },
-      {
-        '@type': 'Person',
-        name: 'Shaveena',
-        jobTitle: 'Registered Migration Agent',
-        identifier: 'MARN: 2619533',
-      },
-      {
-        '@type': 'Person',
-        name: 'Vijay Patel',
-        jobTitle: 'Registered Migration Agent',
-      },
-      {
-        '@type': 'Person',
-        name: 'Celesty Parmar',
-        jobTitle: 'Registered Migration Agent',
-        identifier: 'MARN: 2619664',
-      },
-    ],
-  },
-};
+export const metadata = buildTeamPageMetadata();
 
 export default function TeamPage() {
   return (
-    <div className="bg-white">
-      <div className="border-b border-slate-100 bg-white">
-        <Breadcrumbs items={[{ label: 'Our Team' }]} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" />
-      </div>
+    <div className="team-preview home-preview">
+      <TeamJsonLd />
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(teamStructuredData) }}
-      />
+      <nav className="tp-crumbs" aria-label="Breadcrumb">
+        <div className={homeContainer}>
+          <ol>
+            <li>
+              <Link href="/">Home</Link>
+            </li>
+            <li>
+              <span aria-current="page">Our Team</span>
+            </li>
+          </ol>
+        </div>
+      </nav>
 
-      <PageHero
-        badge="Registered migration agents, Melbourne and Adelaide"
-        badgeIcon={<ShieldCheck className="w-4 h-4" aria-hidden="true" />}
-        title="Meet Our Migration Team in Melbourne and Adelaide"
-        intro="Our registered migration agents and consultants help individuals, families and employers with Australian visas. Read each profile, check their registration on the official register and book with the person who suits your situation."
-        actions={
-          <>
-            <Link href="/book-an-appointment" className={btnPrimaryDark}>
-              Book a Consultation
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-            <Link href="/about" className={btnGhostDark}>
-              See what we cover
-            </Link>
-          </>
-        }
-        below={
-          <ul className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {credentials.map((c) => (
-              <li key={c.title} className="rounded-2xl border border-slate-200 bg-white shadow-sm p-5">
-                <p className="text-base font-bold text-brand-900">{c.title}</p>
-                <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{c.desc}</p>
-              </li>
-            ))}
-          </ul>
-        }
-      />
-
-      <section id="directory" className={`${sectionY} bg-white scroll-mt-24`}>
-        <div className={container}>
-          <SectionHeader title="Our team" lede="Read each profile and check their registration on the official register." />
-          <div className="mt-12">
-            <TeamDirectory />
+      <section className="hp-hero tp-hero-pg scroll-mt-20">
+        <div className={`${homeContainer} relative z-10`}>
+          <div className="hp-hero-grid">
+            <div>
+              <span className="hp-badge">
+                <ShieldCheck className="h-5 w-5 shrink-0 text-[var(--hp-navy)]" aria-hidden="true" />
+                OMARA-registered migration agents
+              </span>
+              <h1>{TEAM_PAGE_SEO.h1}</h1>
+              <p className="hp-lead">{TEAM_PAGE_SEO.heroLead}</p>
+              <div className="hp-btnrow mt-8 flex flex-wrap gap-4">
+                <Link href="/book-an-appointment" className="hp-btn-primary">
+                  Book a Consultation
+                  <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+            <div className="tp-heroimg">
+              <Image
+                src="/img/team/team-bansal-960.jpg"
+                alt="The Bansal Immigration team of registered migration agents"
+                width={960}
+                height={720}
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="h-full w-full object-cover"
+                priority
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="who-to-ask" className={`${sectionY} bg-slate-50 scroll-mt-24`}>
-        <div className={container}>
-          <SectionHeader title="Not sure who to book with?" lede="Match your situation to a person." />
-          <ul className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {whoToAsk.map((item) => (
-              <li key={item.situation} className="flex">
-                <Link
-                  href={item.href}
-                  className={`group ${card} ${cardHover} p-5 w-full flex items-start gap-4 ${focusRing}`}
-                >
-                  <IconTile icon={item.icon} />
-                  <span className="flex-1">
-                    <span className="block text-base font-bold text-slate-900 leading-snug">{item.situation}</span>
-                    <span className="mt-1 block text-sm text-slate-600">
-                      Best first contact: <strong className="text-slate-900">{item.person}</strong>
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 text-slate-600">
-            Still unsure? Book a consultation and we will match you with the right person.
-          </p>
+      <TeamProofStrip />
+
+      <section className="hp-sec scroll-mt-24" id="directory">
+        <div className={homeContainer}>
+          <SectionHeader
+            preview
+            align="center"
+            eyebrow="Our agents"
+            title="Registered Migration Agents at Bansal Immigration"
+            lede="See who helps with which visas, which languages they speak and where they work. Check every registration on the official register."
+          />
+          <TeamDirectory />
         </div>
       </section>
 
-      <section id="registered" className={`${sectionY} bg-white scroll-mt-24`}>
-        <div className={container}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-7">
-              <SectionHeader
-                eyebrow="Consumer protection"
-                title="Why it matters that your adviser is registered"
-                lede="In Australia, giving immigration assistance without being a registered migration agent (or a lawyer) is an offence. Registered agents must follow the Migration Agents Code of Conduct, keep professional indemnity insurance, complete annual continuing professional development and handle client money through a client trust account."
-              />
-              <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-700">
-                {[
-                  'Migration Agents Code of Conduct',
-                  'Professional indemnity insurance',
-                  'Annual continuing professional development',
-                  'Client trust account for client money',
-                ].map((t) => (
-                  <li key={t} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-5 h-5 mt-0.5 shrink-0 text-brand-700" aria-hidden="true" />
-                    <span>{t}</span>
+      <section className="hp-sec hp-sec-alt scroll-mt-24" id="languages">
+        <div className={homeContainer}>
+          <SectionHeader
+            preview
+            align="center"
+            eyebrow="Languages"
+            title="Migration Agents Who Speak Your Language"
+            lede="Get visa advice in the language you are most comfortable with. Choose an agent who speaks English, Hindi, Punjabi or Gujarati."
+          />
+          <ul className="tp-lang-grid">
+            {TEAM_LANGUAGE_CARDS.map((card) => (
+              <li key={card.language} className="h-full">
+                <article className="hp-card tp-lc h-full">
+                  <span className="hp-tile" aria-hidden="true">
+                    <card.icon strokeWidth={2} />
+                  </span>
+                  <h3>{card.language}</h3>
+                  <p>{card.agents}</p>
+                </article>
+              </li>
+            ))}
+          </ul>
+          <div className="hp-after">
+            <Link href="/book-an-appointment" className="hp-btn-primary">
+              Book a Consultation
+              <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="hp-sec scroll-mt-24" id="registered">
+        <div className={homeContainer}>
+          <div className="tp-two">
+            <div>
+              <h2 className="tp-lh">Why it matters that your adviser is registered</h2>
+              <p className="tp-body">
+                In Australia, giving immigration assistance without being a registered migration agent (or a lawyer) is
+                an offence. Registered agents must follow the Migration Agents Code of Conduct, keep professional
+                indemnity insurance, complete annual continuing professional development and handle client money through
+                a client trust account.
+              </p>
+              <ul className="tp-ticks">
+                {TEAM_REGULATION_TICKS.map((tick) => (
+                  <li key={tick}>
+                    <span className="tp-tk" aria-hidden="true">
+                      <Check className="h-3.5 w-3.5" strokeWidth={2.6} />
+                    </span>
+                    <span>{tick}</span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className={`lg:col-span-5 ${card} ${cardPad} bg-brand-50 border-brand-100`}>
-              <h3 className="text-xl font-bold text-slate-900">Check us yourself</h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Search the OMARA register with the MARN shown on each profile.
-              </p>
-              <ul className="mt-5 space-y-2 text-sm font-bold text-slate-900">
-                <li>Arun Bansal: MARN 2418466</li>
-                <li>Vipul Goyal: MARN 2418571</li>
-                <li>Mamta Puri: MARN 2418481</li>
-                <li>Celesty Parmar: MARN 2619664</li>
-                <li>Shubam Kumar: MARN 2619683</li>
-                <li>Shaveena: MARN 2619533</li>
+            <aside className="hp-card tp-chk-card">
+              <h3>Check us yourself</h3>
+              <ol>
+                <li>Copy the MARN shown on the agent&apos;s card.</li>
+                <li>Open the OMARA register.</li>
+                <li>Search the MARN and confirm the status reads Registered.</li>
+              </ol>
+              <ul className="tp-marns">
+                {TEAM_MARNS.map((row) => (
+                  <li key={row.name}>
+                    {row.name}
+                    <span>MARN {row.marn}</span>
+                  </li>
+                ))}
               </ul>
               <a
-                href="https://portal.mara.gov.au/search-the-register-of-migration-agents/"
+                href={OMARA}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${btnPrimaryLight} mt-6 w-full`}
+                className="hp-btn-primary tp-chk-cta"
               >
                 Search the OMARA register
-                <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                <ExternalLink className="h-5 w-5" aria-hidden="true" />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
 
-      <section id="how-we-work" className={`${sectionY} bg-slate-50 scroll-mt-24`}>
-        <div className={container}>
-          <SectionHeader eyebrow="How we work" title="How the team works with you" lede="Five steps from your first enquiry to your decision." />
-          <ol className="mt-12 grid grid-cols-1 lg:grid-cols-5 gap-5">
-            {workingMethodology.map((item) => (
-              <li key={item.step} className={`${card} ${cardPad} flex flex-col`}>
-                <div className="flex items-center justify-between">
-                  <IconTile icon={item.icon} />
-                  <span className="text-sm font-extrabold text-brand-700" aria-label={`Step ${item.step}`}>{item.step}</span>
-                </div>
-                <h3 className="mt-5 text-lg font-bold text-slate-900 leading-snug">{item.title}</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+      <section className="hp-sec hp-sec-alt scroll-mt-24" id="offices">
+        <div className={homeContainer}>
+          <SectionHeader
+            preview
+            align="center"
+            eyebrow="Our offices"
+            title="Where You Can Meet Our Agents"
+            lede="Meet your agent the way that suits you. Visit an office near you, or book a phone or video appointment from anywhere."
+          />
+          <OfficeLocationCards analyticsLocation="team_offices" gridClassName="tp-off-cards" />
+        </div>
+      </section>
+
+      <section className="hp-sec scroll-mt-24" id="how-we-work">
+        <div className={homeContainer}>
+          <SectionHeader
+            preview
+            align="center"
+            eyebrow="How it works"
+            title="How We Work with You, Step by Step"
+            lede="Every client follows the same five steps. You will always know where your case stands."
+          />
+          <ul className="tp-steps5">
+            {TEAM_PROCESS_STEPS.map((st) => (
+              <li key={st.step}>
+                <article className="hp-card tp-stepx h-full">
+                  <span className="tp-step-n">{st.step}</span>
+                  <span className="hp-tile" aria-hidden="true">
+                    <st.icon strokeWidth={2} />
+                  </span>
+                  <h3>{st.title}</h3>
+                  <p>{st.desc}</p>
+                </article>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
-      <section id="faq" className={`${sectionY} bg-white scroll-mt-24`}>
-        <div className={container}>
-          <SectionHeader eyebrow="FAQs" title="Frequently asked questions" lede="Straight answers about our team." />
-          <div className="mt-12 max-w-3xl">
-            <TeamFaqAccordion />
+      <section className="hp-sec hp-sec-alt scroll-mt-24" id="faq">
+        <div className={homeContainer}>
+          <SectionHeader
+            preview
+            align="center"
+            eyebrow="FAQs"
+            title="Frequently asked questions"
+            lede="Straight answers about our team."
+          />
+          <TeamFaqAccordion />
+        </div>
+      </section>
+
+      <section className="hp-final scroll-mt-24">
+        <div className={homeContainer}>
+          <h2>Book a consultation with a registered agent</h2>
+          <p className="hp-lead">
+            Choose your agent or let us match you. Appointments are in person, by phone or by video.
+          </p>
+          <div className="hp-btnrow hp-final-actions flex flex-wrap items-center justify-center gap-4">
+            <Link href="/book-an-appointment" className="hp-btn-primary">
+              Book a Consultation
+              <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
+            </Link>
+            <a
+              href={CONTACT.phoneHref}
+              className="hp-btn-light"
+              data-analytics-event="phone_click"
+              data-analytics-location="team_final_cta"
+            >
+              Call {CONTACT.phone}
+            </a>
           </div>
+          <p className="fine">
+            Visa outcomes are decided by the Department of Home Affairs. Information on this site is general and does
+            not replace personal advice.
+          </p>
         </div>
       </section>
-
-      <CtaBand
-        title="Book a consultation with a registered agent"
-        text="Choose your agent or let us match you. Appointments are in person, by phone or by video."
-        disclaimer="Information on this page is general. Visa decisions are made by the Department of Home Affairs."
-      />
     </div>
   );
 }

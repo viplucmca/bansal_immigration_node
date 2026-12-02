@@ -27,11 +27,7 @@ export default function PartnerLogosMarquee() {
 
   return (
     <section aria-label="Accreditations and memberships" className="hp-accr">
-      <p className="lab px-4">Accreditations and memberships</p>
-      <div
-        className="accreditation-wrap accreditation-fade mt-7 overflow-hidden sm:mt-8"
-        tabIndex={0}
-      >
+      <div className="accreditation-wrap accreditation-fade overflow-hidden" tabIndex={0}>
         <ul className="accreditation-track flex w-max items-center gap-14 px-10 sm:gap-20 sm:px-14 md:gap-24">
           {row.map((partner, i) => (
             <PartnerMark key={`${partner.id}-${i}`} partner={partner} duplicated={i >= HOME_PARTNER_MARKS.length} />
