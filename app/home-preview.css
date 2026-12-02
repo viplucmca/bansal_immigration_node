@@ -1896,11 +1896,6 @@
   color: var(--hp-muted);
 }
 
-.home-preview .hp-agent .hp-ab > .hp-btn-outline {
-  margin-top: auto;
-  padding-top: 0;
-}
-
 /* ===== 13. Offices ===== */
 .home-preview .hp-off {
   display: flex;
