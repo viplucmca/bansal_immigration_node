@@ -80,7 +80,12 @@
 }
 
 .team-preview .tp-proofbar .hp-proof li {
+  align-items: flex-start;
   padding: 24px;
+}
+
+.team-preview .tp-proofbar .hp-proof strong {
+  min-height: 48px;
 }
 
 @media (max-width: 1023px) {
