@@ -372,23 +372,29 @@
   flex: none;
 }
 
+/* Registration check card — tokens from Bansal-About-Us-Preview.html .chk-card:has(.omara-band) */
 .about-preview .ap-chk-card {
-  padding: 0 32px 32px;
+  --ap-chk-pad: 32px;
+  padding: 0 var(--ap-chk-pad) var(--ap-chk-pad);
   overflow: hidden;
+  background: #fff;
 }
 
 .about-preview .ap-omara-band {
-  margin: 0 -32px 24px;
+  margin: 0 calc(-1 * var(--ap-chk-pad)) 24px;
   padding: 24px;
   background: #0f2a42;
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
 .about-preview .ap-omara-band .ap-omara {
   width: 100%;
   max-width: 300px;
   height: auto;
+  margin: 0;
+  border-radius: 0;
   display: block;
   object-fit: contain;
 }
@@ -592,11 +598,6 @@
   }
 
   .about-preview .ap-chk-card {
-    padding: 0 24px 24px;
-  }
-
-  .about-preview .ap-omara-band {
-    margin-left: -24px;
-    margin-right: -24px;
+    --ap-chk-pad: 24px;
   }
 }

@@ -234,12 +234,13 @@ export default function AboutPage() {
             <aside className="hp-card ap-chk-card">
               <div className="ap-omara-band">
                 <Image
-                  src="/img/registered_partner_logos/omara-logo-inline.svg"
+                  src="/img/registered_partner_logos/omara-logo-dark-band.jpg"
                   alt="OMARA: Office of the Migration Agents Registration Authority"
                   width={300}
                   height={98}
                   className="ap-omara"
-                  sizes="300px"
+                  sizes="(max-width: 600px) 90vw, 300px"
+                  unoptimized
                 />
               </div>
               <div className="ap-chk-body">
