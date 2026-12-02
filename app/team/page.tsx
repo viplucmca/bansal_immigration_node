@@ -96,10 +96,6 @@ export default function TeamPage() {
                   Book a Consultation
                   <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
                 </Link>
-                <Link href="#directory" className="hp-btn-light">
-                  See our agents
-                  <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
-                </Link>
               </div>
             </div>
             <div className="tp-heroimg">
