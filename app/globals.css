@@ -326,20 +326,18 @@ body {
   }
 }
 
-/* Client route changes: gentle section-style enter (see PageTransition). */
+/* Client route changes: cross-fade only (see PageTransition). */
 @keyframes page-transition-in {
   from {
     opacity: 0;
-    transform: translateY(16px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
 .page-transition {
-  animation: page-transition-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: page-transition-in 240ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

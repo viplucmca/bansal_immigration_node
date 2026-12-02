@@ -1,29 +1,23 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 
 type Props = {
   children: React.ReactNode;
 };
 
 /**
- * Soft section-like enter + scroll-to-top on client navigations (preview sites).
+ * Fade between routes after an instant scroll reset (no smooth-scroll “section” effect).
  */
 export default function PageTransition({ children }: Props) {
   const pathname = usePathname();
 
-  useEffect(() => {
-    const reduced =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (reduced) {
-      window.scrollTo(0, 0);
-      return;
-    }
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  useLayoutEffect(() => {
+    if (typeof window === 'undefined') return;
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
   }, [pathname]);
 
   const isAdmin = pathname.startsWith('/admin');
