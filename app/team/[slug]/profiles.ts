@@ -484,54 +484,6 @@ export const PROFILES: Record<string, Profile> = {
       },
     ],
   },
-  'shaveena': {
-    slug: 'shaveena',
-    first: 'Shaveena',
-    name: 'Shaveena',
-    h1: 'Shaveena, Registered Migration Agent',
-    role: 'Registered Migration Agent',
-    marn: '2619533',
-    seoTitle: 'Shaveena, Migration Agent (MARN 2619533) | Melbourne',
-    seoDescription:
-      'Shaveena is a registered migration agent (MARN 2619533) at Bansal Immigration in Melbourne.',
-    keywords: ['Shaveena migration agent', 'registered migration agent Melbourne', 'MARN 2619533'],
-    line: 'Shaveena is a registered migration agent (MARN 2619533) at Bansal Immigration Consultants in Melbourne.',
-    image: '/img/team/shaveena.svg',
-    facts: [
-      { label: 'Role', value: 'Registered Migration Agent' },
-      { label: 'Registration', value: 'MARN 2619533, registered with the Office of the Migration Agents Registration Authority (OMARA)' },
-      { label: 'Office', value: 'Melbourne' },
-      { label: 'Languages', value: 'English, Hindi, Punjabi' },
-    ],
-    helps: [
-      'People who want to talk through an Australian visa with a registered migration agent.',
-    ],
-    experience: [
-      'Shaveena is a registered migration agent (MARN 2619533) at Bansal Immigration. You can check her registration on the OMARA register before you book.',
-    ],
-    qualifications: ['Registered migration agent, MARN 2619533 (OMARA)'],
-    registrationNote:
-      'Shaveena is registered with OMARA, so she has to follow the Code of Conduct for registered migration agents. You can read the Code of Conduct and our Consumer Guide before you book a consultation.',
-    registrationLinks: [
-      {
-        href: 'https://www.legislation.gov.au/F2021L01856/2026-04-01/2026-04-01/text/original/pdf',
-        label: 'Code of Conduct',
-      },
-      { href: '/consumer_guide_english.pdf', label: 'Consumer Guide' },
-    ],
-    areas: [{ name: 'Book a consultation', href: '/book-an-appointment' }],
-    bookText: 'Meet Shaveena in Melbourne, or by phone or video.',
-    faqs: [
-      {
-        q: 'Is Shaveena a registered migration agent?',
-        a: 'Yes. Her MARN is 2619533. You can check it on the OMARA register.',
-      },
-      {
-        q: 'Can Shaveena guarantee my visa?',
-        a: 'No. The Department of Home Affairs decides.',
-      },
-    ],
-  },
 };
 
 export const PROFILE_SLUGS = Object.keys(PROFILES);

@@ -56,7 +56,6 @@ export const TEAM_MARNS = [
   { name: 'Vipul Goyal', marn: '2418571' },
   { name: 'Mamta Puri', marn: '2418481' },
   { name: 'Shubam Kumar', marn: '2619683' },
-  { name: 'Shaveena', marn: '2619533' },
   { name: 'Celesty Parmar', marn: '2619664' },
 ] as const;
 
@@ -69,17 +68,17 @@ export type TeamLanguageCard = {
 export const TEAM_LANGUAGE_CARDS: TeamLanguageCard[] = [
   {
     language: 'English',
-    agents: 'Arun Bansal, Vipul Goyal, Mamta Puri, Shubam Kumar, Shaveena, Celesty Parmar',
+    agents: 'Arun Bansal, Vipul Goyal, Mamta Puri, Shubam Kumar, Celesty Parmar',
     icon: Languages,
   },
   {
     language: 'Hindi',
-    agents: 'Arun Bansal, Vipul Goyal, Mamta Puri, Shubam Kumar, Shaveena, Celesty Parmar',
+    agents: 'Arun Bansal, Vipul Goyal, Mamta Puri, Shubam Kumar, Celesty Parmar',
     icon: Languages,
   },
   {
     language: 'Punjabi',
-    agents: 'Arun Bansal, Shubam Kumar, Shaveena',
+    agents: 'Arun Bansal, Shubam Kumar',
     icon: Languages,
   },
   {
