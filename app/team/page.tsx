@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Check, Clock, ExternalLink, ShieldCheck } from 'lucide-react';
 import OfficeLocationCards from '@/components/offices/OfficeLocationCards';
 import TeamDirectory from '@/components/team/TeamDirectory';
 import TeamFaqAccordion from '@/components/team/TeamFaqAccordion';
+import TeamJsonLd from '@/components/team/TeamJsonLd';
 import TeamProofStrip from '@/components/team/TeamProofStrip';
 import { homeContainer, SectionHeader } from '@/components/ui/brand';
 import {
@@ -15,58 +15,18 @@ import {
   TEAM_REGULATION_TICKS,
 } from '@/lib/data/teamPageContent';
 import { CONTACT } from '@/lib/nav';
+import { buildTeamPageMetadata } from '@/lib/seo/teamPageSeo';
 
 import '../team-preview.css';
 
 const OMARA = 'https://portal.mara.gov.au/search-the-register-of-migration-agents/';
 
-export const metadata: Metadata = {
-  title: TEAM_PAGE_SEO.title,
-  description: TEAM_PAGE_SEO.description,
-  alternates: {
-    canonical: TEAM_PAGE_SEO.canonical,
-  },
-  openGraph: {
-    title: TEAM_PAGE_SEO.ogTitle,
-    description: TEAM_PAGE_SEO.ogDescription,
-    images: ['/img/team/team-bansal-1200x630.jpg', '/img/team/team-bansal-960.jpg'],
-    type: 'website',
-    url: TEAM_PAGE_SEO.canonical,
-  },
-};
-
-const teamStructuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'AboutPage',
-  name: TEAM_PAGE_SEO.title,
-  url: TEAM_PAGE_SEO.canonical,
-  mainEntity: {
-    '@type': 'LegalService',
-    name: 'Bansal Immigration Consultants',
-    url: 'https://www.bansalimmigration.com.au',
-    telephone: '+61-3-9602-1330',
-    email: 'info@bansalimmigration.com.au',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Level 8/278 Collins St',
-      addressLocality: 'Melbourne',
-      addressRegion: 'VIC',
-      postalCode: '3000',
-      addressCountry: 'AU',
-    },
-    employee: TEAM_MARNS.map((row) => ({
-      '@type': 'Person',
-      name: row.name,
-      jobTitle: 'Registered Migration Agent',
-      identifier: `MARN: ${row.marn}`,
-    })),
-  },
-};
+export const metadata = buildTeamPageMetadata();
 
 export default function TeamPage() {
   return (
     <div className="team-preview home-preview">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(teamStructuredData) }} />
+      <TeamJsonLd />
 
       <nav className="tp-crumbs" aria-label="Breadcrumb">
         <div className={homeContainer}>

@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import { SITE_ORIGIN } from '@/lib/site/offices';
 
-/** About page SEO — synced with Bansal-About-Us-Preview.html `PAGE` object. */
+/**
+ * About page SEO — synced with Bansal-About-Us-Preview.html `PAGE` object (SEO tags panel).
+ * Schema: AboutPage, Organization, BreadcrumbList, FAQPage via `AboutJsonLd`.
+ */
 export const ABOUT_PAGE_SEO = {
   title: 'About Us | Registered Migration Agents Australia | Bansal',
   description:

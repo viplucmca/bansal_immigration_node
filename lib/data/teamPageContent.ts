@@ -9,17 +9,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 
-export const TEAM_PAGE_SEO = {
-  title: 'Meet Our Registered Migration Agents | Bansal Immigration',
-  description:
-    "Choose your migration agent. See each OMARA-registered agent's MARN, languages and visa focus, then book online, by phone or by video.",
-  h1: 'Meet the Migration Agents Behind Your Visa Advice',
-  heroLead:
-    "Every adviser at Bansal Immigration is a registered migration agent. See each person's MARN, languages and visa focus, check their registration on the OMARA register, and choose the agent who suits your situation.",
-  ogTitle: 'Meet Our Registered Migration Agents',
-  ogDescription: "Check each agent's MARN, languages and visa focus, then book with the right person.",
-  canonical: 'https://www.bansalimmigration.com.au/team',
-} as const;
+export { TEAM_PAGE_SEO } from '@/lib/seo/teamPageSeo';
 
 export const TEAM_PROOF: { title: string; line: string; icon: LucideIcon }[] = [
   {
