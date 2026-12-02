@@ -9,11 +9,14 @@ type AnalyticsLocation = 'offices' | 'about_offices' | 'team_offices';
 
 type Props = {
   analyticsLocation: AnalyticsLocation;
+  gridClassName?: string;
 };
 
-export default function OfficeLocationCards({ analyticsLocation }: Props) {
+export default function OfficeLocationCards({ analyticsLocation, gridClassName }: Props) {
   return (
-    <div className="mx-auto mt-12 grid max-w-[960px] grid-cols-1 gap-6 md:grid-cols-2">
+    <div
+      className={`mx-auto mt-12 grid max-w-[960px] grid-cols-1 gap-6 md:grid-cols-2${gridClassName ? ` ${gridClassName}` : ''}`}
+    >
       {OFFICES.map((o) => (
         <article key={o.id} className="hp-card hp-off hp-off--stacked h-full">
           <h3>{officeTitle(o.id)}</h3>

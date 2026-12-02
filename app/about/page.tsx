@@ -138,7 +138,7 @@ export default function AboutPage() {
             title="Why Choose Bansal Immigration"
             lede="Six reasons clients tell us they chose to work with us."
           />
-          <ul className="ap-why-grid list-none p-0 m-0 mt-12">
+          <ul className="ap-why-grid list-none p-0 m-0">
             {ABOUT_WHY_CHOOSE.map((item) => (
               <li key={item.title}>
                 <article className="hp-card ap-why h-full">
@@ -164,7 +164,7 @@ export default function AboutPage() {
       <section className="hp-sec scroll-mt-20" id="mission-and-vision">
         <div className={homeContainer}>
           <SectionHeader preview align="center" eyebrow="What we stand for" title="Our Mission and Vision" />
-          <div className="ap-mission mt-12">
+          <div className="ap-mission">
             <p className="ap-lab">Our mission</p>
             <p className="ap-big">
               To give clear, lawful and honest advice about Australian migration, so you can make decisions with a
@@ -193,7 +193,7 @@ export default function AboutPage() {
             title="Our Values"
             lede="The principles behind every piece of advice we give."
           />
-          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 list-none p-0 m-0 mt-12">
+          <ul className="ap-val-grid">
             {ABOUT_VALUES.map((val) => (
               <li key={val.title}>
                 <article className="hp-card ap-val h-full">
@@ -286,7 +286,7 @@ export default function AboutPage() {
             title="Australian Visa Services We Can Help With"
             lede="Pick the area closest to your situation."
           />
-          <ul className="mt-12 grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4 list-none p-0">
+          <ul className="ap-svc-grid">
             {ABOUT_PATHWAYS.map((p) => (
               <li key={p.href} className="h-full">
                 <ServicePathwayCard item={p} />
@@ -305,7 +305,7 @@ export default function AboutPage() {
             title="How Our Visa Process Works, Step by Step"
             lede="Every client follows the same five steps. You will always know where your case stands."
           />
-          <ul className="ap-steps5 list-none p-0 m-0 mt-12">
+          <ul className="ap-steps5 list-none p-0 m-0">
             {ABOUT_PROCESS_STEPS.map((st) => (
               <li key={st.step}>
                 <article className="hp-card ap-stepx h-full">
@@ -346,9 +346,7 @@ export default function AboutPage() {
             title="Frequently Asked Questions About Our Migration Agents"
             lede="Straight answers about Bansal Immigration."
           />
-          <div className="mt-12">
-            <AboutFaqAccordion />
-          </div>
+          <AboutFaqAccordion />
         </div>
       </section>
 
