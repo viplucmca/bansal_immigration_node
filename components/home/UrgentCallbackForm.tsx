@@ -112,6 +112,7 @@ export default function UrgentCallbackForm() {
           <PhoneField
             id="urgent-phone"
             required
+            autoDetect={false}
             dial={dial}
             onDialChange={setDial}
             value={phone}

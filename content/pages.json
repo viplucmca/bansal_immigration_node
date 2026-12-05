@@ -950,443 +950,1898 @@
   "keywords": [
    "subclass 485 eligibility",
    "485 visa requirements",
+   "485 post-vocational education work",
    "485 visa age limit",
    "apply for 485 visa after study",
-   "graduate visa Melbourne",
-   "485 visa documents"
+   "485 visa documents",
+   "MLTSSL 485 skills assessment"
   ],
-  "pageType": "Visa subpage. This page covers the visa overview and eligibility",
+  "pageType": "Visa subpage. Post-Vocational Education Work stream.",
   "seo": {
-   "title": "Temporary Graduate Visa In Australia | Bansal Immigration",
-   "description": "Allows international students to live, work, and study in Australia after completing their studies. It’s a popular post-study visa providing valuable work.",
+   "title": "Subclass 485 Vocational Visa 2026: Post-Vocational Guide | Bansal Immigration",
+   "description": "Diploma or trade graduate? See 485 Post-Vocational visa rules, the AUD $7,250 onshore cost, skills assessment, English scores, family rules and how to apply.",
    "h1": "Temporary Graduate Visa Subclass 485-Vocational"
   },
   "hero": {
-   "badge": "",
+   "badge": "Graduate visa",
    "h1": "Temporary Graduate Visa Subclass 485-Vocational",
    "intro": [
-    "Allows international students to live, work, and study in Australia after completing their studies. It’s a popular post-study visa providing valuable work experience and a pathway to permanent residency."
+    "The Temporary Graduate Visa (Subclass 485) Post-Vocational Education Work stream lets eligible international students live, work and study in Australia after finishing an Australian associate degree, diploma or trade qualification. It gives you practical work experience, time to build your skills and room to plan your next visa."
    ],
    "buttons": [
     {
      "label": "Book a Consultation",
      "href": "/book-an-appointment"
+    },
+    {
+     "label": "Check eligibility",
+     "href": "#eligibility"
     }
    ],
-   "phone": true
+   "phone": true,
+   "solo": true
   },
   "sections": [
    {
-    "id": "key-facts-box",
-    "name": "Key facts box",
-    "kind": "keyfacts",
-    "h2": "Key facts",
+    "id": "at-a-glance",
+    "name": "At a glance",
+    "kind": "prose",
+    "h2": "",
+    "callout": true,
+    "centered": false,
+    "alt": false,
+    "blocks": [
+     {
+      "t": "quote",
+      "label": "big",
+      "x": "This visa is generally available for up to 18 months. Your Australian qualification must be closely related to an occupation on the Medium and Long-term Strategic Skills List (MLTSSL). You also need to meet the skills assessment, English, study and other visa rules."
+     }
+    ]
+   },
+   {
+    "id": "key-visa-information",
+    "name": "Key Visa Information",
+    "kind": "prose",
+    "h2": "Key Visa Information",
+    "centered": true,
+    "alt": true,
     "blocks": [
      {
       "t": "table",
+      "label": "cols2",
       "head": [
-       "Fact",
-       "Detail"
+       "Visa detail",
+       "Information"
       ],
       "rows": [
        [
-        "Duration",
+        "Visa subclass",
+        "Temporary Graduate Visa (Subclass 485)"
+       ],
+       [
+        "Stream",
+        "Post-Vocational Education Work"
+       ],
+       [
+        "Visa type",
         "Temporary"
        ],
        [
-        "Cost",
-        "AUD 5,750 for the main applicant. AUD 7,250 if you lodge in Australia on or after 28 November 2026"
+        "Standard stay",
+        "Up to 18 months from grant"
        ],
        [
-        "Processing Time",
-        "No set time. Check the Department's guide"
+        "Hong Kong and BN(O) passport holders",
+        "Up to 5 years, subject to eligibility"
        ],
        [
-        "Pathway",
-        "Pathway to Permanent Residence"
+        "Age",
+        "35 or under (under 50 for eligible Hong Kong and BN(O) passport holders)"
+       ],
+       [
+        "Qualification",
+        "Associate degree, diploma or trade qualification"
+       ],
+       [
+        "Occupation",
+        "Must be on the MLTSSL and closely related to your qualification"
+       ],
+       [
+        "Skills assessment",
+        "Required. You must have applied before you lodge."
+       ],
+       [
+        "Australian study requirement",
+        "At least 92 weeks of registered study over at least 16 calendar months"
+       ],
+       [
+        "Where to apply",
+        "You must be in Australia"
+       ],
+       [
+        "Deadline",
+        "Course completed within the 6 months before you apply"
+       ],
+       [
+        "Main applicant total charge",
+        "AUD $7,250 (AUD $5,750 base charge plus AUD $1,500 Onshore Application Charge, where payable)"
+       ],
+       [
+        "Permanent residency",
+        "No automatic entitlement"
        ]
       ]
+     },
+     {
+      "t": "note",
+      "x": "All charges and eligibility rules are the ones in force when you apply.",
+      "narrow": true
      }
-    ]
+    ],
+    "headingLayout": "shd"
    },
    {
     "id": "overview",
     "name": "Overview",
     "kind": "prose",
     "h2": "Overview",
+    "centered": true,
+    "alt": false,
     "blocks": [
      {
       "t": "p",
-      "x": "The **Temporary Graduate Visa (Subclass 485)** is a temporary visa for international students who have recently graduated from an Australian educational institution. This visa allows you to live, work, and study in Australia temporarily after completing your studies, providing valuable Australian work experience and a potential pathway to permanent residence."
+      "x": "The Temporary Graduate Visa (Subclass 485) is a temporary visa for international students who recently finished their studies in Australia.",
+      "narrow": true
      },
      {
       "t": "p",
-      "x": "The Subclass 485 offers **three distinct streams** to suit different qualifications and circumstances:"
-     },
-     {
-      "t": "ul",
-      "items": [
-       {
-        "x": "**Post-Vocational Education Work stream**: For graduates with an associate degree, diploma, or trade qualification that is closely related to an occupation on the Medium and Long-term Strategic Skills List. The stay is up to 18 months."
-       },
-       {
-        "x": "**Post-Higher Education Work Stream**: For graduates with bachelor's degrees or higher from Australian institutions (2-3 years depending on qualification)"
-       },
-       {
-        "x": "**Second Post-Higher Education Work Stream**: For previous Subclass 485 holders who studied in regional Australia (additional 1-2 years)"
-       }
-      ]
+      "x": "The Post-Vocational Education Work stream is for graduates with an eligible associate degree, diploma or trade qualification closely related to an occupation on the MLTSSL. It lets you stay up to 18 months to work, build your career and explore other migration options.",
+      "narrow": true
      },
      {
       "t": "p",
-      "x": "**Special provision:** Hong Kong SAR and British National (Overseas) passport holders may stay for 5 years under eligible streams, providing extended opportunities to gain Australian work experience."
-     }
-    ]
-   },
-   {
-    "id": "eligibility",
-    "name": "Eligibility",
-    "kind": "prose",
-    "h2": "Do You Have What It Takes?",
-    "blocks": [
-     {
-      "t": "ul",
-      "items": [
-       {
-        "x": "Must have recently graduated from an Australian educational institution with eligible qualification"
-       },
-       {
-        "x": "Be in Australia when you apply, hold an eligible visa, and have held a student visa in the last 6 months"
-       },
-       {
-        "x": "Meet Australian study requirement (at least 2 years study in Australia in CRICOS-registered course)"
-       },
-       {
-        "x": "Apply within 6 months of course completion date"
-       },
-       {
-        "x": "Be 35 or under when you apply. You can be under 50 if you use a masters by research or a doctoral degree to meet the study requirement, or if you hold a Hong Kong or British National (Overseas) passport."
-       },
-       {
-        "x": "Hold adequate health insurance, such as Overseas Visitor Health Cover. Meet the Temporary Graduate English requirement. For IELTS, that is an overall score of 6.5, with at least 5.5 in each part. This is higher than Competent English."
-       },
-       {
-        "x": "Meet health and character requirements"
-       },
-       {
-        "x": "For the Post-Vocational Education Work stream: nominate an occupation on the Medium and Long-term Strategic Skills List and include a skills assessment for that occupation"
-       },
-       {
-        "x": "For Second stream: previously held Subclass 485 and studied/lived in regional Australia"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "benefits",
-    "name": "Benefits",
-    "kind": "prose",
-    "h2": "Why Choose This Path?",
-    "blocks": [
-     {
-      "t": "ul",
-      "items": [
-       {
-        "x": "Gain Australian work experience to increase points for permanent residence applications"
-       },
-       {
-        "x": "Work unlimited hours for any employer in any occupation across Australia"
-       },
-       {
-        "x": "Bring family members - include spouse/partner and dependent children in application"
-       },
-       {
-        "x": "Study further in Australia without restrictions on course type or duration"
-       },
-       {
-        "x": "Travel freely in and out of Australia during visa validity period"
-       },
-       {
-        "x": "Pathway to permanent residence through skilled migration programs (subclass 189, 190, 491)"
-       },
-       {
-        "x": "No sponsorship required - complete freedom to choose employers and change jobs Extended stay for Hong Kong/BN(O) passport holders, up to 5 years in eligible streams. Regional opportunities, second visa option for regional graduates (additional 1-2 years). Build professional networks and establish career in Australian job market."
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "how-to-apply",
-    "name": "How to apply",
-    "kind": "prose",
-    "h2": "Your Roadmap to Success",
-    "blocks": [
-     {
-      "t": "ol",
-      "items": [
-       {
-        "x": "Complete your Australian qualification and receive completion letter from institution"
-       },
-       {
-        "x": "Check eligibility. Confirm your qualification, the Australian study requirement, and that you are 35 or under, unless an age exception applies."
-       },
-       {
-        "x": "Obtain skills assessment (Post-Vocational stream only) from relevant assessing authority for nominated occupation"
-       },
-       {
-        "x": "Complete an English test. For IELTS, you need an overall score of 6.5, with at least 5.5 in each part, or the equivalent result on an accepted test."
-       },
-       {
-        "x": "Arrange health insurance - obtain Overseas Visitor Health Cover (OVHC) for visa duration Lodge visa application within 6 months of course completion date through ImmiAccount"
-       },
-       {
-        "x": "Complete health examinations with approved panel physicians and provide police certificates Upload all supporting documents - qualification certificates, transcripts, CoE, health insurance, English test results"
-       },
-       {
-        "x": "Receive visa grant notification and commence work/further study in Australia"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "duration",
-    "name": "Visa duration",
-    "kind": "prose",
-    "h2": "Visa Duration",
-    "blocks": [
-     {
-      "t": "ul",
-      "items": [
-       {
-        "x": "**Initial Duration.** Temporary"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "pathways",
-    "name": "Visa pathways",
-    "kind": "prose",
-    "h2": "Visa Pathways",
-    "blocks": [
-     {
-      "t": "h3",
-      "x": "Pathway to Permanent Residence"
+      "label": "streams-lede",
+      "x": "The Subclass 485 has three streams, depending on your qualification and circumstances:"
      },
      {
-      "t": "p",
-      "x": "Subclass 485 visa holders can use Australian work experience gained during this visa to apply for permanent residence through skilled migration programs (Subclass 189, 190, 491). Australian work experience adds significant points to skilled visa applications. Many graduates successfully transition to permanent residence after 1-3 years of skilled employment, improved English scores, and meeting state nomination requirements. This visa is specifically designed as a bridge to permanent residence."
-     }
-    ]
-   },
-   {
-    "id": "processing-times",
-    "name": "Processing times",
-    "kind": "prose",
-    "h2": "Processing times",
-    "blocks": [
+      "t": "cards",
+      "label": "streams",
+      "items": [
+       {
+        "x": "Post-Vocational Education Work stream",
+        "c": [
+         "For eligible graduates with associate degrees, diplomas or trade qualifications relevant to occupations on the MLTSSL. The standard stay is up to 18 months."
+        ],
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/></svg>",
+        "label": "on"
+       },
+       {
+        "x": "Post-Higher Education Work stream",
+        "c": [
+         "For eligible graduates with Australian bachelor's degrees or higher. The stay generally ranges from two to three years, depending on the qualification."
+        ],
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/><circle cx=\"12\" cy=\"8\" r=\"6\"/></svg>",
+        "label": ""
+       },
+       {
+        "x": "Second Post-Higher Education Work stream",
+        "c": [
+         "For eligible previous Post-Higher Education Work stream holders who meet the regional study and residence rules. It may add one or two years."
+        ],
+        "icon": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z\"/></svg>",
+        "label": ""
+       },
+       {
+        "x": "Special provision",
+        "c": [
+         "Hong Kong SAR and British National (Overseas) passport holders may qualify for a stay of up to 5 years under eligible streams."
+        ],
+        "icon": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/></svg>",
+        "label": ""
+       }
+      ]
+     },
      {
-      "t": "p",
-      "x": "There is no set processing time. Use the Department of Home Affairs [visa processing time guide](https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times). It shows how long recent applications took. It is a guide only, not a promise for your application."
+      "t": "quote",
+      "label": "callout",
+      "x": "This page covers the Post-Vocational Education Work stream. Graduates with a university degree should read our [Temporary Graduate Visa Subclass 485 Higher Education page](/migrate-to-australia/post-study-work-visa-subclass-485). You can also read the Department of Home Affairs' [Post-Vocational Education Work stream requirements](https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-vocational-education-work) before you prepare an application."
      }
-    ]
+    ],
+    "headingLayout": "shd"
    },
    {
-    "id": "costs",
-    "name": "Costs",
+    "id": "which-stream",
+    "name": "Which 485 stream is yours?",
     "kind": "prose",
-    "h2": "Visa application charge",
+    "h2": "Which 485 stream is yours?",
+    "centered": true,
+    "alt": true,
     "blocks": [
      {
       "t": "table",
+      "label": "cols3",
       "head": [
-       "Item",
-       "Amount",
-       "What it covers"
+       "Feature",
+       "Post-Vocational Education Work",
+       "Post-Higher Education Work"
       ],
       "rows": [
        [
-        "Base application charge",
-        "AUD 5,750",
-        "Post-Vocational Education Work stream"
+        "Qualification",
+        "Associate degree, diploma or trade qualification",
+        "Bachelor's degree or higher"
        ],
        [
-        "Additional applicant, 18 or over",
-        "AUD 2,875",
-        "Each extra applicant aged 18 or over"
+        "Standard stay",
+        "Up to 18 months",
+        "2 to 3 years"
        ],
        [
-        "Additional applicant, under 18",
-        "AUD 1,450",
-        "Each extra applicant under 18"
+        "Skills assessment",
+        "Required",
+        "Not required"
        ],
        [
-        "Onshore application charge",
-        "AUD 1,500",
-        "Each person included in the application. Added to the first instalment when the main applicant is in Australia. Applies to an application lodged on or after 28 November 2026."
+        "Occupation on a list",
+        "Yes, the MLTSSL",
+        "No"
+       ],
+       [
+        "Base charge, main applicant",
+        "AUD $5,750",
+        "AUD $5,750"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "x": "You pick one stream when you lodge. You cannot switch streams afterwards.",
+      "narrow": true
+     }
+    ],
+    "headingLayout": "shd"
+   },
+   {
+    "id": "eligibility",
+    "name": "Eligibility Requirements",
+    "kind": "prose",
+    "h2": "Eligibility Requirements",
+    "centered": true,
+    "alt": false,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "Finishing an Australian qualification is not enough on its own. Your age, visa history, nominated occupation, skills assessment and study period all count.",
+      "narrow": true
+     },
+     {
+      "t": "cards",
+      "label": "path-eligx",
+      "items": [
+       {
+        "label": "1",
+        "x": "Age",
+        "c": [
+         "You must be 35 or under when you apply. Eligible Hong Kong and British National (Overseas) passport holders can apply if they are under 50."
+        ],
+        "ticks": [],
+        "icon": ""
+       },
+       {
+        "label": "2",
+        "x": "Australian Student visa history",
+        "c": [
+         "You must have held an eligible Student visa in the 6 months before you apply. You must also be in Australia and hold an eligible visa when you lodge.",
+         "Home Affairs generally accepts these situations:",
+         "Your visa conditions can affect whether you can lodge. Check them before you start."
+        ],
+        "ticks": [
+         "You currently hold an eligible Student visa.",
+         "You held a Student visa in the last 6 months and now hold a Bridging Visa A or B granted on a valid visa application.",
+         "You held a Student visa in the last 6 months and now hold another substantive visa."
+        ],
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 6 9 17l-5-5\"/></svg>"
+       },
+       {
+        "label": "3",
+        "x": "Eligible Australian qualification",
+        "c": [
+         "You must have completed an associate degree, diploma or trade qualification at an Australian education provider. It must be closely related to the occupation you nominate. You must also meet the Australian study requirement."
+        ],
+        "ticks": [],
+        "icon": ""
+       },
+       {
+        "label": "4",
+        "x": "Nominated occupation",
+        "c": [
+         "Your occupation must appear on the MLTSSL. Your qualification must be closely related to it."
+        ],
+        "ticks": [],
+        "icon": ""
+       },
+       {
+        "label": "5",
+        "x": "Skills assessment",
+        "c": [
+         "You must have applied for a skills assessment with the right Australian assessing authority before you lodge. A suitable assessment must be in place by the time of grant."
+        ],
+        "ticks": [],
+        "icon": ""
+       },
+       {
+        "label": "6",
+        "x": "English language ability",
+        "c": [
+         "You must show the required English level through an accepted test or an eligible passport. The result must meet the score and validity rules on the day you lodge."
+        ],
+        "ticks": [],
+        "icon": ""
+       },
+       {
+        "label": "7",
+        "x": "Health and character",
+        "c": [
+         "You must meet Australia's health and character requirements. You must also provide evidence of adequate health insurance and evidence that you applied for the required Australian Federal Police (AFP) check."
+        ],
+        "ticks": [],
+        "icon": ""
+       },
+       {
+        "label": "8",
+        "x": "Previous Temporary Graduate or 476 visa history",
+        "c": [
+         "If you held a Subclass 485 or Subclass 476 visa as a primary applicant, you generally cannot be granted another Subclass 485 as a primary applicant. The main exception is the Second Post-Higher Education Work stream for eligible regional graduates.",
+         "Holding a 485 only as a secondary applicant does not usually block you."
+        ],
+        "ticks": [],
+        "icon": ""
+       }
+      ]
+     }
+    ],
+    "headingLayout": "shd",
+    "lede": "To qualify, you must meet the Department of Home Affairs' criteria."
+   },
+   {
+    "id": "qualifications",
+    "name": "Eligible Qualifications and Occupation List",
+    "kind": "prose",
+    "h2": "Eligible Qualifications and Occupation List",
+    "centered": true,
+    "alt": true,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "The Post-Vocational Education Work stream is for graduates whose Australian vocational qualifications match occupations Australia needs.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Eligible qualifications include:",
+      "narrow": true
+     },
+     {
+      "t": "ul",
+      "label": "ticks",
+      "items": [
+       {
+        "x": "Associate degrees"
+       },
+       {
+        "x": "Diplomas"
+       },
+       {
+        "x": "Trade qualifications"
+       }
+      ],
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Your qualification must be closely related to your nominated occupation, and that occupation must be on the MLTSSL. The 485 uses the MLTSSL under the [Home Affairs specification instrument](https://www.legislation.gov.au/F2019L00278/2024-12-14/2024-12-14/text/original/epub/OEBPS/document_1/document_1.html). The Core Skills Occupation List is a different list. It is used for the Skills in Demand 482 visa, not the 485.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Here is a simple example. A graduate with an eligible Australian trade qualification may be able to nominate a related trade occupation. That only works if the qualification meets the visa rules and the assessing authority finds the skills suitable.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Finishing a course does not make you eligible by default. Check the occupation, qualification and skills assessment together.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Before you choose an occupation, check that:",
+      "narrow": true
+     },
+     {
+      "t": "ul",
+      "label": "ticks",
+      "items": [
+       {
+        "x": "Your qualification is closely related to it."
+       },
+       {
+        "x": "It is on the MLTSSL."
+       },
+       {
+        "x": "The assessing authority accepts your qualification and assessment pathway."
+       },
+       {
+        "x": "You can meet that authority's criteria."
+       }
+      ],
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Use the Department's [skilled occupation list](https://immi.homeaffairs.gov.au/visas/working-in-australia/skill-occupation-list) to find the assessing authority for each occupation. Our [Occupation Finder](/occupation-finder) is a quick place to start.",
+      "narrow": true
+     }
+    ],
+    "headingLayout": "narrow"
+   },
+   {
+    "id": "australian-study-requirement",
+    "name": "Australian Study Requirement",
+    "kind": "prose",
+    "h2": "Australian Study Requirement",
+    "centered": true,
+    "alt": false,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "The study requirement sits at the centre of the 485 rules.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "For this stream, your eligible qualification or qualifications must meet all of these points:",
+      "narrow": true
+     },
+     {
+      "t": "ul",
+      "label": "ticks",
+      "items": [
+       {
+        "x": "The course is registered on CRICOS."
+       },
+       {
+        "x": "The total registered study period is at least 92 weeks, which is two academic years."
+       },
+       {
+        "x": "You completed the study over at least 16 calendar months."
+       },
+       {
+        "x": "All instruction was in English."
+       },
+       {
+        "x": "You studied in Australia while holding a visa that allowed you to study."
+       },
+       {
+        "x": "You successfully completed the course requirements."
+       }
+      ],
+      "narrow": true
+     },
+     {
+      "t": "h3",
+      "x": "Can you combine more than one course?",
+      "label": "sub4",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Yes, in some cases. Each course must meet the rules, and the qualifications you use must relate closely to your nominated occupation. For example, two consecutive diploma-level courses can together satisfy the 92 weeks, if the other criteria are met.",
+      "narrow": true
+     },
+     {
+      "t": "h3",
+      "x": "Does a two-year course automatically count?",
+      "label": "sub4",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "No. A course that ran for two calendar years may not add up to 92 weeks of registered study. Home Affairs looks at the registered course length and the time you actually spent studying in Australia.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Credit transfers, exemptions, recognition of prior learning and study outside Australia can change the result. If your course involved online delivery or large exemptions, get your study history checked before you lodge.",
+      "narrow": true
+     }
+    ],
+    "headingLayout": "narrow"
+   },
+   {
+    "id": "skills-assessment",
+    "name": "Skills Assessment Requirements",
+    "kind": "prose",
+    "h2": "Skills Assessment Requirements",
+    "centered": true,
+    "alt": true,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "A skills assessment is one of the most important parts of this stream. It tests whether your qualification and skills suit your nominated occupation.",
+      "narrow": true
+     },
+     {
+      "t": "h3",
+      "x": "Why is it required?",
+      "label": "sub4",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "You must nominate an MLTSSL occupation and show your skills are suitable for it. The assessing authority for your occupation checks your qualification against its standards.",
+      "narrow": true
+     },
+     {
+      "t": "h3",
+      "x": "When should you apply?",
+      "label": "sub4",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Apply before you lodge your 485 application. If you have no outcome yet, you must show proof that you applied.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Proof of an application is not the same as a positive result. For the visa to be granted, the authority must assess your skills as suitable.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Some authorities offer a qualification-only or provisional assessment for 485 applicants, with no work experience needed. VETASSESS, ACS and Trades Recognition Australia all have a pathway like this. Check which one fits your occupation.",
+      "narrow": true
+     },
+     {
+      "t": "h3",
+      "x": "How long is an assessment valid?",
+      "label": "sub4",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Skills assessments are generally valid for 3 years from the date of issue, or for a shorter period if the authority sets one. Check the date on your outcome letter.",
+      "narrow": true
+     },
+     {
+      "t": "h3",
+      "x": "Which authorities do assessments?",
+      "label": "sub4",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "It depends on your occupation. Examples include:",
+      "narrow": true
+     },
+     {
+      "t": "ul",
+      "label": "ticks",
+      "items": [
+       {
+        "x": "Trades Recognition Australia (TRA)"
+       },
+       {
+        "x": "VETASSESS"
+       },
+       {
+        "x": "Australian Computer Society (ACS)"
+       },
+       {
+        "x": "Engineers Australia"
+       },
+       {
+        "x": "Other occupation-specific authorities"
+       }
+      ],
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Each one has its own forms, fees and timeframes. Bansal Immigration can guide you through our [skills assessment services](/skill-assessment), including choosing the right authority and preparing your documents.",
+      "narrow": true
+     }
+    ],
+    "headingLayout": "narrow"
+   },
+   {
+    "id": "english",
+    "name": "English Language Requirements",
+    "kind": "prose",
+    "h2": "English Language Requirements",
+    "centered": true,
+    "alt": false,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "You must show English ability when you lodge, unless you hold an eligible passport.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "For tests taken on or after 7 August 2025, the minimum scores are below. They come from the Migration (English Language Requirements for Subclass 485 (Temporary Graduate) Visas) Instrument 2025 (LIN 25/089).",
+      "narrow": true
+     },
+     {
+      "t": "table",
+      "label": "cols6",
+      "head": [
+       "English test",
+       "Overall",
+       "Listening",
+       "Reading",
+       "Writing",
+       "Speaking"
+      ],
+      "rows": [
+       [
+        "IELTS Academic or General Training",
+        "6.5",
+        "5.5",
+        "5.5",
+        "5.5",
+        "5.5"
+       ],
+       [
+        "PTE Academic",
+        "55",
+        "40",
+        "42",
+        "41",
+        "39"
+       ],
+       [
+        "TOEFL iBT",
+        "81",
+        "12",
+        "12",
+        "14",
+        "17"
+       ],
+       [
+        "CELPIP General",
+        "8",
+        "6",
+        "6",
+        "6",
+        "6"
+       ],
+       [
+        "LANGUAGECERT Academic",
+        "67",
+        "49",
+        "54",
+        "56",
+        "62"
+       ],
+       [
+        "Michigan English Test (MET)",
+        "58",
+        "53",
+        "51",
+        "51",
+        "43"
+       ],
+       [
+        "Occupational English Test (OET)",
+        "1310",
+        "260",
+        "280",
+        "260",
+        "310"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "x": "Cambridge C1 Advanced is not accepted for the 485 under this instrument.",
+      "narrow": true
+     },
+     {
+      "t": "h3",
+      "x": "How long is an English test valid?",
+      "label": "sub4",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "You must have achieved the score within 1 year before the day you apply. A result that was valid when you booked can be too old by lodgement day.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Home Affairs does not accept at-home or online versions of tests. Book a test centre sitting. You can read the full instrument on legislation.gov.au.",
+      "narrow": true
+     },
+     {
+      "t": "h3",
+      "x": "Is anyone exempt from the test?",
+      "label": "sub4",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Yes. You can meet the requirement with a valid passport from one of these countries, if you are a citizen of that country:",
+      "narrow": true
+     },
+     {
+      "t": "ul",
+      "label": "ticks",
+      "items": [
+       {
+        "x": "United Kingdom"
+       },
+       {
+        "x": "United States of America"
+       },
+       {
+        "x": "Canada"
+       },
+       {
+        "x": "New Zealand"
+       },
+       {
+        "x": "Republic of Ireland"
+       }
+      ],
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Hong Kong and British National (Overseas) passport holders have lower minimum scores. For example, IELTS 6.0 overall with at least 5.0 in each component.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Always check the current rules before you book. Accepted tests and scores can change.",
+      "narrow": true
+     }
+    ],
+    "headingLayout": "shd"
+   },
+   {
+    "id": "benefits",
+    "name": "Benefits of the Subclass 485 Visa",
+    "kind": "prose",
+    "h2": "Benefits of the Subclass 485 Visa",
+    "centered": true,
+    "alt": true,
+    "blocks": [
+     {
+      "t": "cards",
+      "label": "why-flexc",
+      "items": [
+       {
+        "x": "**Australian work experience:** build practical experience and skills in your occupation.",
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/></svg>"
+       },
+       {
+        "x": "**Work opportunities:** work in Australia during the visa period, subject to your visa conditions and workplace laws.",
+        "icon": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>"
+       },
+       {
+        "x": "**No employer sponsorship:** you do not need an employer to sponsor you.",
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/></svg>"
+       },
+       {
+        "x": "**No job offer needed:** you can apply before you have a job.",
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 6 9 17l-5-5\"/></svg>"
+       },
+       {
+        "x": "**Further study:** keep studying in Australia while you hold the visa.",
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/></svg>"
+       },
+       {
+        "x": "**Travel flexibility:** travel overseas and return while the visa is valid.",
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\"/></svg>"
+       },
+       {
+        "x": "**Career development:** build your network and learn Australian workplace practice.",
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg>"
+       },
+       {
+        "x": "**Future migration options:** use the time to explore skilled and employer-sponsored visas.",
+        "icon": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z\"/></svg>"
+       },
+       {
+        "x": "**Longer stay for eligible passport holders:** Hong Kong and British National (Overseas) passport holders may qualify for up to 5 years.",
+        "icon": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/></svg>"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": "Australian work experience can help a later skilled migration application. It does not give you points automatically, and it does not guarantee permanent residency.",
+      "narrow": true
+     }
+    ],
+    "headingLayout": "shd",
+    "lede": "This stream lets eligible graduates stay on after their vocational studies. The main benefits are:"
+   },
+   {
+    "id": "including-family-members",
+    "name": "Including Family Members",
+    "kind": "prose",
+    "h2": "Including Family Members",
+    "centered": true,
+    "alt": false,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "Family member rules changed for applications made on or after 13 November 2026. Applications lodged before that date are assessed under the rules in place when they were lodged.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "You can no longer include a partner or child just because they are family. You can include family members only in these situations:",
+      "narrow": true
+     },
+     {
+      "t": "ol",
+      "label": "road-one",
+      "items": [
+       {
+        "x": "**Family on your previous visa.** They were included on your previous Student visa or first Temporary Graduate visa, and meet the extra status rules below.",
+        "n": "1"
+       },
+       {
+        "x": "You are a Pacific or ASEAN national.",
+        "n": "2"
+       },
+       {
+        "x": "You completed a PhD while holding a Student visa.",
+        "n": "3"
+       },
+       {
+        "x": "You completed a course fully funded by a foreign government while holding a Student visa.",
+        "n": "4"
+       },
+       {
+        "x": "A newborn child who meets Home Affairs' requirements.",
+        "n": "5"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": "If you rely on the previous-visa rule, the status test depends on whether this is your first or second Temporary Graduate visa:",
+      "narrow": true
+     },
+     {
+      "t": "ul",
+      "label": "ticks",
+      "items": [
+       {
+        "x": "First Temporary Graduate visa: your family member currently holds, or held on 2 October 2026, or held in the last 6 months, a Student visa as your dependant."
+       },
+       {
+        "x": "Second Temporary Graduate visa: your family member currently holds, or held in the last 6 months, a Temporary Graduate visa as your dependant."
+       }
+      ],
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "You can only include the same family members who were on your previous visa. If you meet one of the criteria in points 2 to 4, you can include any family members, not only those on your earlier visa.",
+      "narrow": true
+     },
+     {
+      "t": "h3",
+      "x": "Must family apply together?",
+      "label": "sub4",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Yes. Everyone applies at the same time, as one combined application. The main applicant must be in Australia. Family members can be inside or outside Australia.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "You cannot add family later as subsequent entrants. That applies even if you meet one of the exceptions.",
+      "narrow": true
+     },
+     {
+      "t": "h3",
+      "x": "What if a child is born?",
+      "label": "sub4",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "A child born outside Australia after your most recent Student or Temporary Graduate visa was granted may be included in a new application.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "A child born in Australia while you hold a Temporary Graduate visa automatically holds a Temporary Graduate visa as a dependent. You do not lodge a separate application, but you must tell Home Affairs about the birth.",
+      "narrow": true
+     },
+     {
+      "t": "quote",
+      "label": "warn",
+      "x": "**Warning:** ImmiAccount may let you add a family member who does not qualify. That does not make them eligible. An invalid application can affect their visa status and cannot be merits reviewed. Read Home Affairs' [family member rules for the 485](https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-temporary-graduate-visa-subclass-485-family-member-rules) before you lodge."
+     }
+    ],
+    "headingLayout": "narrow"
+   },
+   {
+    "id": "health",
+    "name": "Health Insurance and Medical Requirements",
+    "kind": "prose",
+    "h2": "Health Insurance and Medical Requirements",
+    "centered": true,
+    "alt": true,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "You must provide evidence of adequate health insurance for yourself and every family member in your application. You must then keep adequate cover for your whole stay.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Evidence can include:",
+      "narrow": true
+     },
+     {
+      "t": "ul",
+      "label": "ticks",
+      "items": [
+       {
+        "x": "A signed letter from your health insurance provider"
+       },
+       {
+        "x": "Proof of a suitable policy"
+       },
+       {
+        "x": "A Medicare card or proof of Medicare enrolment, if you are eligible (for example, under a reciprocal health care agreement)"
+       }
+      ],
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Do not assume your Overseas Student Health Cover (OSHC) covers the whole 485 period. Most graduates need Overseas Visitor Health Cover (OVHC) that meets the 485 conditions. Home Affairs explains what counts in its [adequate health insurance guide](https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/health/adequate-health-insurance).",
+      "narrow": true
+     },
+     {
+      "t": "h3",
+      "x": "Medical examinations",
+      "label": "sub4",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "You and any family members in the application must meet the health requirement. Home Affairs may ask for medical examinations.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "What you need depends on your circumstances. If you did medicals recently for another Australian visa, Home Affairs may be able to reuse them while they are still valid.",
+      "narrow": true
+     }
+    ],
+    "headingLayout": "narrow"
+   },
+   {
+    "id": "police",
+    "name": "Police Clearance and Character Requirements",
+    "kind": "prose",
+    "h2": "Police Clearance and Character Requirements",
+    "centered": true,
+    "alt": false,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "You must meet Australia's character requirements. You and any other applicant aged 16 or over must show you applied for the required AFP check.",
+      "narrow": true
+     },
+     {
+      "t": "h3",
+      "x": "When should you apply for the AFP check?",
+      "label": "sub4",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "You must apply for it before you lodge your visa application, and within the 12 months before that day. In practice:",
+      "narrow": true
+     },
+     {
+      "t": "ul",
+      "label": "ticks",
+      "items": [
+       {
+        "x": "Do not apply on the same day as your visa application."
+       },
+       {
+        "x": "Do not apply more than 12 months before lodging."
+       },
+       {
+        "x": "Keep your AFP application confirmation as proof of the date."
+       }
+      ],
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Home Affairs needs a complete-disclosure National Police Certificate from the Australian Federal Police for immigration purposes. A standard disclosure certificate, or one from a state or territory police force, is not a substitute.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "You may also be asked for overseas police certificates, military records or other character documents. Our [AFP police check service](/afp-national-police-check) can help you start early.",
+      "narrow": true
+     }
+    ],
+    "headingLayout": "narrow"
+   },
+   {
+    "id": "how-to-apply",
+    "name": "How to Apply for the Temporary Graduate Visa Subclass 485-Vocational",
+    "kind": "prose",
+    "h2": "How to Apply for the Temporary Graduate Visa Subclass 485-Vocational",
+    "centered": true,
+    "alt": true,
+    "blocks": [
+     {
+      "t": "cards",
+      "label": "path-eligx",
+      "items": [
+       {
+        "label": "Step 1",
+        "x": "Complete your Australian qualification",
+        "c": [],
+        "ticks": [
+         "Finish an eligible associate degree, diploma or trade qualification.",
+         "Collect your completion letter and academic transcripts.",
+         "Note the date you completed all course requirements. It starts your 6-month clock."
+        ],
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 6 9 17l-5-5\"/></svg>"
+       },
+       {
+        "label": "Step 2",
+        "x": "Check your visa eligibility",
+        "c": [],
+        "ticks": [
+         "Review the age, Student visa history, location, qualification and study rules.",
+         "Confirm you are in Australia and hold an eligible visa when you lodge."
+        ],
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 6 9 17l-5-5\"/></svg>"
+       },
+       {
+        "label": "Step 3",
+        "x": "Identify your nominated occupation",
+        "c": [],
+        "ticks": [
+         "Choose an eligible MLTSSL occupation.",
+         "Check your qualification closely relates to it, and that the assessing authority can assess you."
+        ],
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 6 9 17l-5-5\"/></svg>"
+       },
+       {
+        "label": "Step 4",
+        "x": "Apply for a skills assessment",
+        "c": [],
+        "ticks": [
+         "Apply to the relevant assessing authority.",
+         "If you have no result yet, keep proof you applied. It must go with your 485 application."
+        ],
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 6 9 17l-5-5\"/></svg>"
+       },
+       {
+        "label": "Step 5",
+        "x": "Complete your English test",
+        "c": [],
+        "ticks": [
+         "Book an accepted test and reach the required scores.",
+         "Check the result will be within 1 year of your lodgement date, unless you hold an exempt passport."
+        ],
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 6 9 17l-5-5\"/></svg>"
+       },
+       {
+        "label": "Step 6",
+        "x": "Arrange health insurance and police clearance",
+        "c": [],
+        "ticks": [
+         "Arrange adequate health insurance for you and every family member included.",
+         "Apply for the AFP check before you lodge, with the date within the allowed 12 months."
+        ],
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 6 9 17l-5-5\"/></svg>"
+       },
+       {
+        "label": "Step 7",
+        "x": "Prepare your supporting documents",
+        "c": [
+         "Gather what applies to you:"
+        ],
+        "ticks": [
+         "Valid passport",
+         "Course completion letter",
+         "Academic certificates and transcripts",
+         "Confirmation of Enrolment (CoE), where relevant",
+         "Evidence of the Australian study requirement",
+         "Skills assessment or proof of your application",
+         "English test results or eligible passport evidence",
+         "AFP check application confirmation",
+         "Health insurance documents",
+         "Relationship and family documents, if you include family",
+         "Any extra health or character documents Home Affairs requests"
+        ],
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 6 9 17l-5-5\"/></svg>"
+       },
+       {
+        "label": "Step 8",
+        "x": "Lodge your visa application",
+        "c": [],
+        "ticks": [
+         "Lodge online through ImmiAccount while you are in Australia.",
+         "Choose the Post-Vocational Education Work stream, attach your documents and pay the charges.",
+         "Check your occupation and stream before you submit. You cannot simply change them after lodging."
+        ],
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 6 9 17l-5-5\"/></svg>"
+       },
+       {
+        "label": "Step 9",
+        "x": "Respond to Home Affairs requests",
+        "c": [],
+        "ticks": [
+         "Home Affairs may ask for more evidence, health examinations, biometrics or clarification.",
+         "Reply by the date given, and keep your contact and passport details current.",
+         "You will receive written notice of the decision."
+        ],
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 6 9 17l-5-5\"/></svg>"
+       }
+      ]
+     }
+    ],
+    "headingLayout": "shd",
+    "lede": "Prepare early. The 6-month deadline is strict, and Home Affairs cannot accept late applications."
+   },
+   {
+    "id": "bridging",
+    "name": "Bridging Visa Arrangements",
+    "kind": "prose",
+    "h2": "Bridging Visa Arrangements",
+    "centered": true,
+    "alt": false,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "If you lodge a valid 485 application while holding an eligible substantive visa, you will generally receive a Bridging Visa A (BVA). It lets you stay lawfully after your current visa ends while Home Affairs decides your application.",
+      "narrow": true
+     },
+     {
+      "t": "h3",
+      "x": "Can you work on a Bridging Visa A?",
+      "label": "sub4",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "A BVA granted on a 485 application generally carries full work rights. The rights begin when your Student visa ends. Conditions can differ, so read your grant notice and check them on Visa Entitlement Verification Online (VEVO) before you rely on them.",
+      "narrow": true
+     },
+     {
+      "t": "h3",
+      "x": "Can you travel while you wait?",
+      "label": "sub4",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "A BVA generally ends when you leave Australia, and you cannot return on it. If you must travel, apply for a Bridging Visa B before you leave. Home Affairs decides BVB applications case by case.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "A BVB covers travel and return within its stated travel period.",
+      "narrow": true
+     }
+    ],
+    "headingLayout": "narrow"
+   },
+   {
+    "id": "duration",
+    "name": "Visa Duration",
+    "kind": "prose",
+    "h2": "Visa Duration",
+    "centered": true,
+    "alt": true,
+    "blocks": [
+     {
+      "t": "h3",
+      "x": "Initial duration",
+      "label": "sub4",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "The standard stay is up to 18 months. Eligible Hong Kong and British National (Overseas) passport holders may qualify for up to 5 years.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "The visa starts on the date of grant, not the date you lodge.",
+      "narrow": true
+     },
+     {
+      "t": "h3",
+      "x": "Can you travel outside Australia?",
+      "label": "sub4",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Yes. You can leave and return as often as you like while the visa is valid. Time outside Australia does not extend the visa.",
+      "narrow": true
+     },
+     {
+      "t": "h3",
+      "x": "Can you extend the vocational 485 visa?",
+      "label": "sub4",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "No. You cannot extend this stream just to stay longer. Plan your next visa well before it ends.",
+      "narrow": true
+     }
+    ],
+    "headingLayout": "narrow"
+   },
+   {
+    "id": "pathways",
+    "name": "Pathways After the Subclass 485 Visa",
+    "kind": "prose",
+    "h2": "Pathways After the Subclass 485 Visa",
+    "centered": true,
+    "alt": false,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "The 485 gives you time to gain experience, improve your English, and explore migration options. It does not lead to permanent residency automatically. You must meet the rules of each later visa on its own.",
+      "narrow": true
+     },
+     {
+      "t": "cards",
+      "label": "path-eligx",
+      "items": [
+       {
+        "label": "1",
+        "x": "Skilled Independent Visa (Subclass 189)",
+        "c": [
+         "A points-tested [permanent visa](/migrate-to-australia/skilled-independent-visa-subclass-189) that needs no state or employer sponsor. You must meet the occupation, skills assessment, age, English, points and invitation rules."
+        ],
+        "ticks": [],
+        "icon": ""
+       },
+       {
+        "label": "2",
+        "x": "Skilled Nominated Visa (Subclass 190)",
+        "c": [
+         "A [permanent visa for skilled workers](/migrate-to-australia/skilled-nominated-visa-subclass-190) nominated by a state or territory. You must meet the nomination, occupation and other rules."
+        ],
+        "ticks": [],
+        "icon": ""
+       },
+       {
+        "label": "3",
+        "x": "Skilled Work Regional Visa (Subclass 491)",
+        "c": [
+         "A provisional visa for skilled workers nominated by a state or territory, or sponsored by an eligible relative, to live in a designated regional area. It can lead to permanent residence through the [Subclass 191 visa](/skilled-migration/permanent-residence-skilled-regional-visa-subclass-191)."
+        ],
+        "ticks": [],
+        "icon": ""
+       },
+       {
+        "label": "4",
+        "x": "Skills in Demand Visa (Subclass 482)",
+        "c": [
+         "An approved employer sponsors you for a nominated position. This may suit you if you find an eligible employer and meet the occupation, experience and English rules. See our [Skills in Demand Visa 482 page](/employer-sponsored/sid-visa-482)."
+        ],
+        "ticks": [],
+        "icon": ""
+       },
+       {
+        "label": "5",
+        "x": "Employer Nomination Scheme Visa (Subclass 186)",
+        "c": [
+         "A permanent visa for skilled workers nominated by an employer. It has different streams, including Temporary Residence Transition and Direct Entry."
+        ],
+        "ticks": [],
+        "icon": ""
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": "Your next visa depends on your occupation, qualifications, experience, skills assessment, English and personal circumstances. Work experience from your 485 can support some applications, but it never guarantees permanent residence. Our [PR Calculator](/migrate-to-australia/pr-point-calculator) gives a first look at your points.",
+      "narrow": true
+     }
+    ],
+    "headingLayout": "shd"
+   },
+   {
+    "id": "processing-times",
+    "name": "Visa Processing Times",
+    "kind": "prose",
+    "h2": "Visa Processing Times",
+    "centered": true,
+    "alt": true,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "Home Affairs publishes processing times every month, based on recently decided applications. They are a guide, not a promise for your application.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Home Affairs figures released 2 November 2026 (applications decided to 30 September 2026) show:",
+      "narrow": true
+     },
+     {
+      "t": "table",
+      "label": "cols4",
+      "head": [
+       "Stream",
+       "50% decided within",
+       "75% decided within",
+       "90% decided within"
+      ],
+      "rows": [
+       [
+        "Post-Vocational Education Work",
+        "52 days",
+        "3 months",
+        "4 months"
        ]
       ]
      },
      {
       "t": "p",
-      "x": "From 28 November 2026, an onshore application charge of AUD 1,500 for each person is added to the first instalment of the visa application charge and is paid at lodgement. The charge commenced under the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026. It applies where the application is made on or after that date and the main applicant is in Australia. A family member included in the application pays the charge even if that family member is outside Australia. An application lodged before 28 November 2026 keeps the visa application charge that applied on the day it was lodged."
+      "x": "Check the [Home Affairs visa processing times page](https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/overview) for the latest figures before you plan.",
+      "narrow": true
      },
      {
       "t": "p",
-      "x": "Eligible Pacific Island and Timor-Leste passport holders are exempt from the onshore application charge."
-     },
-     {
-      "t": "p",
-      "x": "Where the charge applies, the main applicant pays a first instalment of AUD 7,250. That is the base charge of AUD 5,750 plus AUD 1,500."
-     },
-     {
-      "t": "p",
-      "x": "Confirm the total in the Department of Home Affairs [Visa Pricing Estimator](https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator) before you lodge. The total depends on the visa, who is included, and any exemption or other concession."
-     },
-     {
-      "t": "p",
-      "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries, Timor-Leste and ASEAN countries pay less for some visas."
-     },
-     {
-      "t": "p",
-      "x": "From 13 November 2026, a partner or child must be included in the same subclass 485 application. They cannot apply later as a subsequent entrant."
-     }
-    ]
-   },
-   {
-    "id": "common-refusal-reasons",
-    "name": "Common refusal reasons",
-    "kind": "mistakes",
-    "h2": "Common reasons these applications are refused",
-    "blocks": [
-     {
-      "t": "p",
-      "x": "Subclass 485 is refused when the Australian study, English or background checks are not met in time."
+      "x": "Your application may take longer if:",
+      "narrow": true
      },
      {
       "t": "ul",
+      "label": "ticks",
       "items": [
        {
-        "x": "**The Australian study requirement** is not met: the course was too short, not CRICOS, or the qualification is not in the right stream."
+        "x": "Documents are missing or incomplete."
        },
        {
-        "x": "**English** evidence is expired or below the level for the stream."
+        "x": "Your qualification or skills assessment needs more checking."
        },
        {
-        "x": "**A skills assessment** required for your stream is missing or late."
+        "x": "Home Affairs asks for more information."
        },
        {
-        "x": "**Health insurance, police checks or previous non-compliance** are not dealt with."
+        "x": "Health or character checks are outstanding."
+       },
+       {
+        "x": "Details in your application need clarification."
        }
-      ]
+      ],
+      "narrow": true
      },
      {
-      "t": "note",
-      "x": "A refusal stays on your record. If you already have a refusal letter, read [visa refusal](/appeals/visa-refusal) and check the deadline before you reapply."
+      "t": "p",
+      "x": "Do not book travel, work or other plans around a fixed date.",
+      "narrow": true
      }
-    ]
+    ],
+    "headingLayout": "shd"
    },
    {
-    "id": "visa-conditions",
-    "name": "Visa conditions",
+    "id": "costs",
+    "name": "Visa Costs",
     "kind": "prose",
-    "h2": "Visa conditions",
+    "h2": "Visa Costs",
+    "centered": true,
+    "alt": false,
     "blocks": [
      {
       "t": "p",
-      "x": "Subclass 485 is temporary. The length depends on the stream and the qualification. It is a work visa with conditions, not permanent residence."
+      "x": "The 485 application charge depends on when you apply and how many people are in the application.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "From 1 July 2026, the base charges are:",
+      "narrow": true
+     },
+     {
+      "t": "table",
+      "label": "cols2",
+      "head": [
+       "Applicant",
+       "Base visa charge"
+      ],
+      "rows": [
+       [
+        "Main applicant",
+        "AUD $5,750"
+       ],
+       [
+        "Additional applicant aged 18 or over",
+        "AUD $2,875"
+       ],
+       [
+        "Additional applicant under 18",
+        "AUD $1,450"
+       ]
+      ]
+     },
+     {
+      "t": "h3",
+      "x": "Onshore Application Charge",
+      "label": "sub4",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "From 28 November 2026, an extra AUD $1,500 Onshore Application Charge applies to each person in a 485 application made on or after that date. It applies to all Temporary Graduate applications, because the main applicant must apply from inside Australia.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "With no exemption, the amounts payable are:",
+      "narrow": true
+     },
+     {
+      "t": "table",
+      "label": "cols4",
+      "head": [
+       "Applicant",
+       "Base charge",
+       "Onshore charge",
+       "Total"
+      ],
+      "rows": [
+       [
+        "Main applicant",
+        "AUD $5,750",
+        "AUD $1,500",
+        "AUD $7,250"
+       ],
+       [
+        "Additional applicant aged 18 or over",
+        "AUD $2,875",
+        "AUD $1,500",
+        "AUD $4,375"
+       ],
+       [
+        "Additional applicant under 18",
+        "AUD $1,450",
+        "AUD $1,500",
+        "AUD $2,950"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "x": "These figures are the standard charges as at 2 December 2026. Some applicants may qualify for lower charges or exemptions, such as eligible Pacific Island and Timor-Leste citizens. Applications lodged before 28 November 2026 are not affected.",
+      "narrow": true
+     },
+     {
+      "t": "h3",
+      "x": "Other costs to plan for",
+      "label": "sub4",
+      "narrow": true
      },
      {
       "t": "ul",
+      "label": "ticks",
       "items": [
        {
-        "x": "**8501.** Keep adequate health insurance."
+        "x": "Skills assessment fees"
        },
        {
-        "x": "**Work** is allowed within the conditions on the grant letter. It is not a sponsored 8607 visa, so you are not tied to one employer."
+        "x": "English test fees"
        },
        {
-        "x": "**8516 and course-based limits** can apply depending on the stream. Read the grant letter."
+        "x": "AFP check fees"
        },
        {
-        "x": "**A further 485** is not always open. Do not assume you can extend."
+        "x": "Medical examination costs"
+       },
+       {
+        "x": "Health insurance premiums"
+       },
+       {
+        "x": "Document certification and translation"
+       },
+       {
+        "x": "Payment surcharges, where they apply"
+       }
+      ],
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Use the Department's Visa Pricing Estimator before you pay.",
+      "narrow": true
+     }
+    ],
+    "headingLayout": "shd"
+   },
+   {
+    "id": "mistakes",
+    "name": "Common Application Mistakes to Avoid",
+    "kind": "mistakes",
+    "h2": "Common Application Mistakes to Avoid",
+    "centered": true,
+    "alt": true,
+    "blocks": [
+     {
+      "t": "ul",
+      "label": "mistakes-c2",
+      "items": [
+       {
+        "x": "**Choosing an unrelated occupation.** Your qualification must closely relate to your MLTSSL occupation."
+       },
+       {
+        "x": "**Applying under the wrong stream.** A vocational qualification does not give you the Post-Higher Education Work stream."
+       },
+       {
+        "x": "**Missing the 6-month deadline.** Count from your course completion date."
+       },
+       {
+        "x": "**Miscounting study time.** Two calendar years of study may not equal 92 weeks and 16 calendar months."
+       },
+       {
+        "x": "**Delaying the skills assessment.** Proof of your application must go with the visa application."
+       },
+       {
+        "x": "**Using an old English test.** It must meet today's scores and be within 1 year of lodging."
+       },
+       {
+        "x": "**Applying for the AFP check too late.** It must be before lodgement and inside the 12-month window."
+       },
+       {
+        "x": "**Assuming family can apply later.** Since 13 November 2026 they must apply at the same time."
+       },
+       {
+        "x": "**Forgetting the Onshore Application Charge.** It comes on top of the base charge."
+       },
+       {
+        "x": "**Ignoring bridging visa conditions.** Work and travel rights depend on what your grant notice says."
        }
       ]
      },
      {
       "t": "p",
-      "x": "The numbers on your grant letter control what you can do. If a condition is breached, the visa can be cancelled. See [visa cancellation](/appeals/visa-cancellation) and, if you have a notice, [notice of intention to consider cancellation](/appeals/notice-of-intention-to-consider-cancellation)."
+      "x": "A quick review before lodging catches most of these.",
+      "narrow": true
      }
-    ]
+    ],
+    "headingLayout": "shd",
+    "lede": "Small errors can sink a 485 application. Watch for these:"
+   },
+   {
+    "id": "how-we-help",
+    "name": "How Bansal Immigration Can Help",
+    "kind": "prose",
+    "h2": "How Bansal Immigration Can Help",
+    "centered": true,
+    "alt": true,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "Applying for the 485 takes more than filling in an online form. Your qualification, occupation, skills assessment, study history and visa status all have to line up.",
+      "narrow": true
+     },
+     {
+      "t": "p",
+      "x": "Bansal Immigration can help you understand the process and prepare the right documents for your situation. Our support may include:",
+      "narrow": true
+     },
+     {
+      "t": "cards",
+      "label": "why-g3",
+      "items": [
+       {
+        "x": "**Eligibility assessment:** a review of your qualification, age, study history and previous visas.",
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 6 9 17l-5-5\"/></svg>"
+       },
+       {
+        "x": "**Occupation guidance:** help picking an MLTSSL occupation that suits your qualification and plans.",
+        "icon": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z\"/></svg>"
+       },
+       {
+        "x": "**Skills assessment help:** finding the right assessing authority and preparing your documents.",
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"m9 15 2 2 4-4\"/></svg>"
+       },
+       {
+        "x": "**Document preparation:** checking the information and evidence your application needs.",
+        "icon": "<svg viewBox=\"0 0 24 24\"><rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/></svg>"
+       },
+       {
+        "x": "**Application guidance:** support with online lodgement and supporting requirements.",
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/></svg>"
+       },
+       {
+        "x": "**Future migration planning:** advice on skilled and employer-sponsored visa options.",
+        "icon": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/></svg>"
+       }
+      ]
+     },
+     {
+      "t": "p",
+      "x": "Every case is different. Advice before you lodge can reveal eligibility problems early and cut avoidable mistakes. You can [book a consultation](/book-an-appointment) to start.",
+      "narrow": true
+     }
+    ],
+    "headingLayout": "shd"
+   },
+   {
+    "id": "what-to-do-now",
+    "name": "What You Should Do Now",
+    "kind": "prose",
+    "h2": "What You Should Do Now",
+    "centered": true,
+    "alt": false,
+    "blocks": [
+     {
+      "t": "ul",
+      "label": "ticks-c2",
+      "items": [
+       {
+        "x": "Check your qualification completion date and confirm it falls inside the 6-month window."
+       },
+       {
+        "x": "Confirm your qualification and nominated occupation fit the vocational stream."
+       },
+       {
+        "x": "Apply for your skills assessment and keep the submission proof."
+       },
+       {
+        "x": "Check your English result meets today's scores and the 1-year rule."
+       },
+       {
+        "x": "Apply for your AFP check before lodging."
+       },
+       {
+        "x": "Confirm you have adequate health insurance."
+       },
+       {
+        "x": "Check whether your family members can be included under the 13 November 2026 rules."
+       },
+       {
+        "x": "Confirm the total visa charges, including the Onshore Application Charge."
+       },
+       {
+        "x": "Lodge while you are in Australia and hold an eligible visa."
+       }
+      ]
+     }
+    ],
+    "headingLayout": "shd",
+    "lede": "Before you submit your application:"
+   },
+   {
+    "id": "enquiry",
+    "name": "Request a Call Back",
+    "kind": "form",
+    "h2": "Request a Call Back",
+    "blocks": [
+     {
+      "t": "p",
+      "label": "lead2",
+      "x": "Planning to apply for the Temporary Graduate Visa Subclass 485 Post-Vocational Education Work stream?"
+     },
+     {
+      "t": "p",
+      "x": "Tell us about your course, your occupation and your completion date. Our team will check your eligibility, skills assessment and next visa options, and call you back."
+     },
+     {
+      "t": "ul",
+      "label": "offices",
+      "items": [
+       {
+        "x": "**Melbourne office:** Level 8/278 Collins St, Melbourne VIC 3000"
+       },
+       {
+        "x": "**Adelaide office:** Unit 5, 55 Gawler Pl, Adelaide SA 5000"
+       }
+      ]
+     }
+    ],
+    "centered": false,
+    "alt": false
+   },
+   {
+    "id": "why-choose-us",
+    "name": "Why Choose Us",
+    "kind": "prose",
+    "h2": "Why Choose Us",
+    "centered": true,
+    "alt": false,
+    "blocks": [
+     {
+      "t": "cards",
+      "label": "why-us",
+      "items": [
+       {
+        "x": "**10+ years of experience:** registered migration agents",
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/><circle cx=\"12\" cy=\"8\" r=\"6\"/></svg>"
+       },
+       {
+        "x": "**95% success rate:** visa approval rate",
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 6 9 17l-5-5\"/></svg>"
+       },
+       {
+        "x": "**10,000+ clients:** successfully migrated",
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/></svg>"
+       }
+      ]
+     }
+    ],
+    "headingLayout": "shd"
    },
    {
     "id": "related",
-    "name": "Related pages",
+    "name": "Related Services",
     "kind": "related",
-    "h2": "Related pages",
+    "h2": "Related Services",
+    "centered": true,
+    "alt": true,
     "blocks": [
      {
-      "t": "ul",
+      "t": "cards",
+      "label": "related",
       "items": [
        {
-        "x": "[Temporary Graduate Visa Subclass 485-Higher Education](/migrate-to-australia/temporary-graduate-visa-subclass-485)"
+        "x": "Temporary Graduate Visa Subclass 485 Higher Education",
+        "c": [
+         "the 485 for bachelor's, master's and doctoral graduates"
+        ],
+        "href": "/migrate-to-australia/post-study-work-visa-subclass-485",
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/></svg>"
        },
        {
-        "x": "[Second Temporary Graduate visa (485)](/skilled-migration/temporary-graduate-visa-extension)"
+        "x": "Temporary Graduate Visa Extension",
+        "c": [
+         "options when your graduate visa is ending"
+        ],
+        "href": "/skilled-migration/temporary-graduate-visa-extension",
+        "icon": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>"
        },
        {
-        "x": "[Skilled Independent Visa Subclass 189](/migrate-to-australia/skilled-independent-visa-subclass-189)"
+        "x": "Skilled Independent Visa Subclass 189",
+        "c": [
+         "a points-tested next step"
+        ],
+        "href": "/migrate-to-australia/skilled-independent-visa-subclass-189",
+        "icon": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/></svg>"
        },
        {
-        "x": "[Skilled Nominated Visa Subclass 190](/migrate-to-australia/skilled-nominated-visa-subclass-190)"
+        "x": "Skilled Nominated Visa Subclass 190",
+        "c": [
+         "state-nominated permanent residence"
+        ],
+        "href": "/migrate-to-australia/skilled-nominated-visa-subclass-190",
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\"/><path d=\"M4 22v-7\"/></svg>"
        },
        {
-        "x": "[Skilled Regional Visa Subclass 887](/migrate-to-australia/skilled-regional-visa-subclass-887)"
+        "x": "Skilled Regional Visa Subclass 887",
+        "c": [
+         "permanent residence after regional living and work"
+        ],
+        "href": "/skilled-migration/skilled-regional-visa-subclass-887",
+        "icon": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z\"/></svg>"
        },
        {
-        "x": "[Permanent Residence Skilled Regional Visa Subclass 191](/migrate-to-australia/permanent-residence-skilled-regional-visa-subclass-191)"
+        "x": "Permanent Residence Skilled Regional Visa Subclass 191",
+        "c": [
+         "the permanent step after a 491"
+        ],
+        "href": "/skilled-migration/permanent-residence-skilled-regional-visa-subclass-191",
+        "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/><path d=\"M10 18v-7\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M12 2 20 7H4z\"/></svg>"
        }
       ]
      }
-    ]
+    ],
+    "headingLayout": "shd"
    }
   ],
   "faqs": [
    {
-    "q": "1. What is the Temporary Graduate Visa (Subclass 485)?",
-    "a": "The Temporary Graduate Visa (Subclass 485) allows eligible international graduates to live, work, and study in Australia after completing a CRICOS-registered course."
+    "q": "What is the Temporary Graduate Visa Subclass 485-Vocational?",
+    "a": "It is the Post-Vocational Education Work stream of the Temporary Graduate visa. It lets eligible graduates with an Australian associate degree, diploma or trade qualification live, work and study in Australia temporarily."
    },
    {
-    "q": "2. How long can I stay in Australia on a 485 visa?",
-    "a": "The stay duration depends on your stream and qualification — usually up to 18 months for vocational graduates, 2–3 years for higher education graduates, and up to 5 years for Hong Kong or British National Overseas passport holders."
+    "q": "How long can I stay on a vocational 485 visa?",
+    "a": "The standard stay is up to 18 months. Eligible Hong Kong and British National (Overseas) passport holders may qualify for up to 5 years."
    },
    {
-    "q": "3. Can I include family members in my 485 visa?",
-    "a": "Yes, you can include your eligible partner and dependent children in your application. They must meet all health and character requirements."
+    "q": "Can I apply for a 485 visa after completing a diploma?",
+    "a": "Yes, if the diploma meets the study requirement, closely relates to an MLTSSL occupation and you meet the other criteria."
    },
    {
-    "q": "4. Do I need a job offer to apply for a 485 visa?",
-    "a": "No, you don’t need a job offer. This visa allows you to gain valuable post-study work experience in Australia without employer sponsorship."
+    "q": "Is a skills assessment compulsory for the vocational 485 visa?",
+    "a": "Yes. You must apply to the assessing authority before you lodge, and a suitable assessment is needed for the visa to be granted."
    },
    {
-    "q": "5. Can I apply for permanent residency after a 485 visa?",
-    "a": "Yes, the 485 visa provides a strong pathway toward Permanent Residency through skilled migration, regional sponsorship, or employer-sponsored visas."
+    "q": "Can I apply for the 485 visa without IELTS?",
+    "a": "Yes. You can use another accepted English test or an eligible passport from the UK, USA, Canada, New Zealand or Ireland."
    },
    {
-    "q": "6. Do I need health insurance for a 485 visa?",
-    "a": "Yes, you must maintain adequate health insurance (Overseas Visitor Health Cover) during your entire stay in Australia."
+    "q": "Do I need a job offer to apply?",
+    "a": "No. You do not need a job offer or employer sponsorship."
+   },
+   {
+    "q": "Can I include my spouse and children?",
+    "a": "Only if they meet the family rules that began on 13 November 2026. Eligible family members must apply at the same time as you."
+   },
+   {
+    "q": "Can I add my family after my 485 is granted?",
+    "a": "No. Under the new rules, family members cannot apply later as subsequent entrants."
+   },
+   {
+    "q": "Can I extend my vocational 485 visa?",
+    "a": "No. This stream cannot be extended, so plan another visa option before it ends."
+   },
+   {
+    "q": "Can I apply for permanent residency after a 485?",
+    "a": "You may qualify for a skilled or employer-sponsored permanent visa if you meet its separate rules. The 485 does not guarantee permanent residency."
+   },
+   {
+    "q": "Can I travel outside Australia on a 485 visa?",
+    "a": "Yes. You can leave and return while the visa is valid, but time abroad does not extend it."
+   },
+   {
+    "q": "Can I work full time on the vocational 485 visa?",
+    "a": "Yes, you can work in Australia under the visa's conditions and Australian workplace laws. The visa does not require a sponsor."
+   },
+   {
+    "q": "How much does the 485 visa cost?",
+    "a": "For a main applicant, it is AUD $7,250 from 28 November 2026. That is the AUD $5,750 base charge plus the AUD $1,500 Onshore Application Charge, where payable."
+   },
+   {
+    "q": "How long does a vocational 485 take to process?",
+    "a": "Home Affairs figures from 2 November 2026 show 50% decided within 52 days and 90% within 4 months. Check the latest update before you plan."
+   },
+   {
+    "q": "What happens if my Student visa ends while I wait?",
+    "a": "If you lodged a valid application and received a Bridging Visa A, you can generally stay lawfully while Home Affairs decides. Your bridging visa conditions apply."
+   },
+   {
+    "q": "What is the age limit for the vocational 485?",
+    "a": "You must be 35 or under when you apply. Eligible Hong Kong and BN(O) passport holders can be under 50."
+   },
+   {
+    "q": "Which occupation list applies to the vocational 485?",
+    "a": "The MLTSSL. The Core Skills Occupation List applies to the Skills in Demand 482 visa, not the 485."
+   },
+   {
+    "q": "Can I apply from outside Australia?",
+    "a": "No. The main applicant must be in Australia when applying. Eligible family members can be outside Australia."
    }
   ],
   "cta": {
-   "title": "Talk to a registered migration agent",
-   "text": "Book a consultation or call +61 3 9602 1330."
+   "title": "Get Expert Help",
+   "text": "Call us on +61 3 9602 1330 or email info@bansalimmigration.com.au. Get a free consultation about your 485 application."
   },
-  "form": false,
-  "updated": "2026-12-01"
+  "form": true,
+  "updated": "2026-12-01",
+  "openGraphImage": "/img/skilled/temporary-graduate-visa-485-vocational-1200x630.jpg"
  },
  "/migrate-to-australia/post-study-work-visa-subclass-485": {
   "path": "/migrate-to-australia/post-study-work-visa-subclass-485",
@@ -1779,7 +3234,8 @@
      "href": "#how-to-apply"
     }
    ],
-   "phone": true
+   "phone": true,
+   "solo": true
   },
   "sections": [
    {

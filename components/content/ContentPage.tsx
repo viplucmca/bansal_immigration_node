@@ -20,12 +20,15 @@ import {
   btnGhostDark,
   btnPrimaryLight,
   btnGhostLight,
+  btnGold,
+  btnGhostOnNavy,
   CtaBand,
   FaqList,
   PageHero,
   focusRing,
 } from '@/components/ui/brand';
 import RichText from '@/components/content/RichText';
+import VisaPreviewContent from '@/components/content/VisaPreviewContent';
 import {
   getContent,
   plainText,
@@ -57,7 +60,13 @@ export function contentMetadata(path: string): Metadata | null {
     description,
     keywords: [c.primaryKeyword, ...c.keywords].filter(Boolean),
     alternates: { canonical: `${SITE}${path}` },
-    openGraph: { title, description, url: `${SITE}${path}`, type: 'website', images: ['/img/team/team-bansal-960.jpg'] },
+    openGraph: {
+      title,
+      description,
+      url: `${SITE}${path}`,
+      type: 'website',
+      images: [c.openGraphImage || '/img/team/team-bansal-960.jpg'],
+    },
   };
 }
 
@@ -152,6 +161,18 @@ function LabelRows({ items }: { items: { x: string }[] }) {
 }
 
 function WhyProcess({ b }: { b: Block }) {
+  if (!b.steps?.length) {
+    return (
+      <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        {b.why!.map((w) => (
+          <li key={w.title} className={`${card} p-5 sm:p-6`}>
+            <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">{w.title}</h3>
+            <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{w.desc}</p>
+          </li>
+        ))}
+      </ul>
+    );
+  }
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
       <div>
@@ -306,7 +327,14 @@ function Blocks({ section }: { section: ContentSection }) {
             return <h3 key={i} className="pt-2 text-lg sm:text-xl font-bold text-slate-900">{b.x}</h3>;
           case 'quote':
             return (
-              <blockquote key={i} className="max-w-3xl rounded-xl border-l-4 border-brand-600 bg-brand-50 px-5 py-4 text-[16px] leading-relaxed text-slate-800">
+              <blockquote
+                key={i}
+                className={
+                  section.callout
+                    ? 'max-w-4xl mx-auto rounded-2xl border border-brand-200 bg-brand-50/90 px-6 sm:px-8 py-5 sm:py-6 text-[17px] sm:text-lg leading-relaxed text-slate-800 text-center shadow-[0_1px_2px_rgba(26,26,43,0.04)]'
+                    : 'max-w-3xl rounded-xl border-l-4 border-brand-600 bg-brand-50 px-5 py-4 text-[16px] leading-relaxed text-slate-800'
+                }
+              >
                 <RichText text={b.x!} />
               </blockquote>
             );
@@ -400,12 +428,22 @@ export default function ContentPage({ c }: { c: ContentPageData }) {
   const label = getCategoryLabel(c.category);
   const crumbs = c.isHub ? [{ label: c.name.replace(/:.*$/, '') }] : [{ label, href: `/${c.category}` }, { label: c.name.replace(/:.*$/, '') }];
 
-  // key facts into hero aside
-  const kfIdx = c.sections.findIndex((s) => s.kind === 'keyfacts' && s.blocks[0]?.t === 'table' && (s.blocks[0].head?.length ?? 0) >= 2);
+  const soloHero = Boolean(c.hero.solo);
+  const kfIdx = soloHero
+    ? -1
+    : c.sections.findIndex(
+        (s) =>
+          s.kind === 'keyfacts' &&
+          !s.centered &&
+          s.blocks[0]?.t === 'table' &&
+          (s.blocks[0].head?.length ?? 0) >= 2
+      );
   const kfSection = kfIdx >= 0 ? c.sections[kfIdx] : null;
   const kfNotes = kfSection ? kfSection.blocks.slice(1).filter((b) => b.t === 'p') : [];
   const body = c.sections.filter((s, i) => i !== kfIdx && s.kind !== 'form');
   const formSection = c.sections.find((s) => s.kind === 'form');
+  const calloutSections = soloHero ? body.filter((s) => s.callout) : [];
+  const mainSections = soloHero ? body.filter((s) => !s.callout) : body;
 
   const primary = c.hero.buttons.find((b) => b.href === '/book-an-appointment') || { label: 'Book a Consultation', href: '/book-an-appointment' };
   const secondary = c.hero.buttons.find((b) => b.href !== '/book-an-appointment' && !b.href.startsWith('tel:'));
@@ -433,6 +471,16 @@ export default function ContentPage({ c }: { c: ContentPageData }) {
       }
     : null;
 
+  if (soloHero) {
+    return (
+      <>
+        {updatedLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(updatedLd) }} />}
+        {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
+        <VisaPreviewContent c={c} crumbs={crumbs} formSection={formSection} />
+      </>
+    );
+  }
+
   return (
     <div className="bg-white">
       {updatedLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(updatedLd) }} />}
@@ -443,34 +491,59 @@ export default function ContentPage({ c }: { c: ContentPageData }) {
       </div>
 
       <PageHero
+        variant={soloHero ? 'navy' : 'light'}
         badge={c.hero.badge || label}
         title={c.hero.h1}
         intro={
           <>
             {c.hero.intro.slice(0, 2).map((p, i) => (
               <span key={i} className={i ? 'block mt-3' : 'block'}>
-                <RichText text={p} linkClass="font-semibold text-brand-800 underline underline-offset-4 decoration-brand-600 decoration-2 hover:text-brand-950" />
+                <RichText
+                  text={p}
+                  linkClass={
+                    soloHero
+                      ? 'font-semibold text-white underline underline-offset-4 decoration-[#F5A623]/80 hover:text-slate-100'
+                      : 'font-semibold text-brand-800 underline underline-offset-4 decoration-brand-600 decoration-2 hover:text-brand-950'
+                  }
+                />
               </span>
             ))}
           </>
         }
         actions={
-          <>
-            <Link href={primary.href} className={btnPrimaryDark}>
-              <Calendar className="w-5 h-5" aria-hidden="true" />
-              {primary.label}
-            </Link>
-            {secondary ? (
-              <Link href={secondary.href} className={btnGhostDark}>
-                {secondary.label}
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          soloHero ? (
+            <>
+              <Link href={primary.href} className={btnGold}>
+                <Calendar className="w-5 h-5" aria-hidden="true" />
+                {primary.label}
               </Link>
-            ) : null}
-            <a href="tel:+61396021330" className={btnGhostDark}>
-              <Phone className="w-4 h-4" aria-hidden="true" />
-              Call +61 3 9602 1330
-            </a>
-          </>
+              {secondary ? (
+                <Link href={secondary.href} className={btnGhostOnNavy}>
+                  {secondary.label}
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              ) : null}
+            </>
+          ) : (
+            <>
+              <Link href={primary.href} className={btnPrimaryDark}>
+                <Calendar className="w-5 h-5" aria-hidden="true" />
+                {primary.label}
+              </Link>
+              {secondary ? (
+                <Link href={secondary.href} className={btnGhostDark}>
+                  {secondary.label}
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              ) : null}
+              {c.hero.phone !== false && (
+                <a href="tel:+61396021330" className={btnGhostDark}>
+                  <Phone className="w-4 h-4" aria-hidden="true" />
+                  Call +61 3 9602 1330
+                </a>
+              )}
+            </>
+          )
         }
         aside={
           kfSection ? (
@@ -486,33 +559,75 @@ export default function ContentPage({ c }: { c: ContentPageData }) {
         }
       />
 
+      {calloutSections.map((s) => (
+        <section key={s.id} id={s.id} className="scroll-mt-28 py-10 sm:py-12 bg-white">
+          <div className={container}>
+            <Blocks section={s} />
+          </div>
+        </section>
+      ))}
+
       {/* Body */}
-      <div className={`${container} py-14 lg:py-20`}>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-          <div className="lg:col-span-12 max-w-4xl mx-auto w-full">
-            {c.updated && (
-              <p className="mb-8 text-sm text-slate-500">
-                Last updated {formatUpdated(c.updated)}. Rules and charges change. Check the Department of Home Affairs before you apply.
-              </p>
-            )}
-            <div className="divide-y divide-slate-200">
-              {body.map((s) => (
-                <section key={s.id} id={s.id} className="scroll-mt-28 py-10 first:pt-0 last:pb-0">
-                  <h2
-                    className={
-                      s.blocks[0]?.t === 'whyprocess'
-                        ? 'sr-only'
-                        : 'text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-900 leading-tight mb-6 max-w-3xl'
-                    }
-                  >
-                    {s.h2}
-                  </h2>
-                  <Blocks section={s} />
-                </section>
-              ))}
+      <div className={soloHero ? '' : `${container} py-14 lg:py-20`}>
+        {soloHero ? (
+          <div>
+            {mainSections.map((s) => (
+              <section
+                key={s.id}
+                id={s.id}
+                className={`scroll-mt-28 py-14 lg:py-16 ${s.alt ? 'bg-slate-50/80' : 'bg-white'}`}
+              >
+                <div className={`${container} max-w-4xl lg:max-w-5xl mx-auto`}>
+                  {c.updated && s.id === mainSections[0]?.id && (
+                    <p className="mb-8 text-sm text-slate-500 text-center">
+                      Last updated {formatUpdated(c.updated)}. Rules and charges change. Check the Department of Home Affairs before you apply.
+                    </p>
+                  )}
+                  {s.h2 ? (
+                    <h2
+                      className={
+                        s.centered
+                          ? 'text-2xl sm:text-3xl lg:text-[32px] font-bold tracking-tight text-brand-900 leading-tight mb-8 text-center max-w-3xl mx-auto text-balance'
+                          : 'text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-900 leading-tight mb-6 max-w-3xl'
+                      }
+                    >
+                      {s.h2}
+                    </h2>
+                  ) : null}
+                  <div className={s.centered && s.kind === 'keyfacts' ? 'max-w-4xl mx-auto' : ''}>
+                    <Blocks section={s} />
+                  </div>
+                </div>
+              </section>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+            <div className="lg:col-span-12 max-w-4xl mx-auto w-full">
+              {c.updated && (
+                <p className="mb-8 text-sm text-slate-500">
+                  Last updated {formatUpdated(c.updated)}. Rules and charges change. Check the Department of Home Affairs before you apply.
+                </p>
+              )}
+              <div className="divide-y divide-slate-200">
+                {mainSections.map((s) => (
+                  <section key={s.id} id={s.id} className="scroll-mt-28 py-10 first:pt-0 last:pb-0">
+                    <h2
+                      className={
+                        s.blocks[0]?.t === 'whyprocess'
+                          ? 'sr-only'
+                          : 'text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-900 leading-tight mb-6 max-w-3xl'
+                      }
+                    >
+                      {s.h2}
+                    </h2>
+                    <Blocks section={s} />
+                  </section>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/* FAQ */}
@@ -522,7 +637,7 @@ export default function ContentPage({ c }: { c: ContentPageData }) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
               <div className="lg:col-span-4">
                 <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight text-brand-900">
-                  Frequently asked questions
+                  {soloHero ? 'Frequently Asked Questions' : 'Frequently asked questions'}
                 </h2>
                 <p className="mt-4 text-slate-600 leading-relaxed">
                   Straight answers to what people ask us most. Still unsure?{' '}

@@ -4,8 +4,10 @@ import indexJson from '@/content/index.json';
 export interface Block {
   t: 'p' | 'h3' | 'ul' | 'ol' | 'table' | 'quote' | 'note' | 'buttons' | 'cards' | 'whyprocess';
   x?: string;
+  /** Content sits in the 820px reading column (HTML preview `.narrow`). */
+  narrow?: boolean;
   label?: string;
-  items?: { x: string; c?: string[]; label?: string; href?: string }[];
+  items?: { x: string; n?: string; c?: string[]; label?: string; href?: string; icon?: string; ticks?: string[] }[];
   head?: string[];
   rows?: string[][];
   whyTitle?: string;
@@ -20,6 +22,16 @@ export interface ContentSection {
   kind: string;
   h2: string;
   blocks: Block[];
+  /** Centered section heading (preview-style visa pages). */
+  centered?: boolean;
+  /** Full-width highlight block (no section title). */
+  callout?: boolean;
+  /** Alternate section background. */
+  alt?: boolean;
+  /** Intro under the section heading (preview lede). */
+  lede?: string;
+  /** `narrow` = H2 and body live in `.narrow` (e.g. qualifications); default is centred `.shd` H2. */
+  headingLayout?: 'shd' | 'narrow';
 }
 export interface ContentPageData {
   path: string;
@@ -30,7 +42,16 @@ export interface ContentPageData {
   keywords: string[];
   pageType: string;
   seo: { title: string; description: string; h1: string };
-  hero: { badge: string; h1: string; intro: string[]; buttons: { label: string; href: string }[]; phone: boolean };
+  hero: {
+    badge: string;
+    h1: string;
+    intro: string[];
+    buttons: { label: string; href: string }[];
+    phone: boolean;
+    /** Full-width hero without a side key-facts card (preview-style visa pages). */
+    solo?: boolean;
+  };
+  openGraphImage?: string;
   /** ISO date (YYYY-MM-DD) shown as "Last updated". */
   updated?: string;
   sections: ContentSection[];
@@ -48,6 +69,17 @@ export interface IndexEntry {
 
 const pages = pagesJson as unknown as Record<string, ContentPageData>;
 const index = indexJson as IndexEntry[];
+
+const SOLO_CONTENT_PATHS = new Set(
+  Object.values(pages)
+    .filter((p) => p.hero?.solo)
+    .map((p) => p.path),
+);
+
+/** Full-width preview visa pages (HTML preview layout) — header gold CTA, etc. */
+export function isSoloContentPreviewPath(pathname: string): boolean {
+  return SOLO_CONTENT_PATHS.has(pathname);
+}
 
 export function getContent(path: string): ContentPageData | null {
   return pages[path] ?? null;

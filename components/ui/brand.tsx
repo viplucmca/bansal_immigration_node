@@ -36,6 +36,9 @@ export const btnPrimaryLight = `inline-flex items-center justify-center gap-2 mi
 /** Ghost button that inherits the text colour of its section, so it works on light and dark backgrounds. */
 export const btnGhostDark = `inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-xl font-semibold text-inherit border border-current/35 hover:bg-current/10 transition-colors text-base ${focusRingDark}`;
 export const btnGhostLight = `inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-xl font-semibold text-brand-900 bg-white border border-slate-300 hover:border-brand-700 hover:bg-brand-50 transition-colors text-base ${focusRing}`;
+/** Amber CTA (preview-style visa hero). */
+export const btnGold = `inline-flex items-center justify-center gap-2 min-h-12 px-7 rounded-[10px] font-semibold text-[#3A2500] bg-[#F5A623] hover:bg-[#E8961A] shadow-sm transition-colors text-base ${focusRing}`;
+export const btnGhostOnNavy = `inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-[10px] font-semibold text-white border border-white/55 hover:bg-white hover:text-brand-900 transition-colors text-base ${focusRingDark}`;
 
 /** Inline text link (on light backgrounds). */
 export const linkText = `font-bold text-brand-800 hover:text-brand-950 underline underline-offset-4 decoration-brand-600 decoration-2 rounded ${focusRing}`;
@@ -132,6 +135,7 @@ export function PageHero({
   actions,
   aside,
   below,
+  variant = 'light',
 }: {
   badge?: string;
   badgeIcon?: React.ReactNode;
@@ -140,18 +144,47 @@ export function PageHero({
   actions?: React.ReactNode;
   aside?: React.ReactNode;
   below?: React.ReactNode;
+  variant?: 'light' | 'navy';
 }) {
+  const navy = variant === 'navy';
   return (
-    <section className="relative bg-brand-50 text-slate-900 border-b border-slate-200">
-      <div className={`${container} relative py-12 lg:py-16`}>
+    <section
+      className={
+        navy
+          ? 'relative overflow-hidden bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800 text-slate-200 border-b border-brand-800'
+          : 'relative bg-brand-50 text-slate-900 border-b border-slate-200'
+      }
+    >
+      {navy && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-transparent via-[#F5A623]/70 to-transparent"
+        />
+      )}
+      <div className={`${container} relative ${navy ? 'py-16 lg:py-24' : 'py-12 lg:py-16'}`}>
         <div className={aside ? 'grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start' : ''}>
-          <div className={aside ? 'lg:col-span-7' : 'max-w-3xl'}>
-
-            <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-brand-900">
+          <div className={aside ? 'lg:col-span-7' : navy ? 'max-w-4xl' : 'max-w-3xl'}>
+            <h1
+              className={
+                navy
+                  ? 'text-3xl sm:text-4xl lg:text-[48px] font-bold tracking-tight leading-[1.15] text-white max-w-[22ch]'
+                  : 'mt-5 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-brand-900'
+              }
+            >
               {title}
             </h1>
-            {intro && <p className="mt-5 text-lg leading-relaxed text-slate-600 max-w-2xl">{intro}</p>}
-            {actions && <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3">{actions}</div>}
+            {intro && (
+              <div
+                className={
+                  navy
+                    ? 'mt-6 text-lg sm:text-[18px] leading-[1.65] text-slate-300 max-w-3xl'
+                    : 'mt-5 text-lg leading-relaxed text-slate-600 max-w-2xl'
+                }
+              >
+                {intro}
+              </div>
+            )}
+            {actions && <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">{actions}</div>}
           </div>
           {aside && <div className="lg:col-span-5">{aside}</div>}
         </div>
