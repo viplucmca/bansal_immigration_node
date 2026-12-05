@@ -33605,7 +33605,8 @@
      "href": "/book-an-appointment"
     }
    ],
-   "phone": true
+   "phone": true,
+   "solo": true
   },
   "sections": [
    {
