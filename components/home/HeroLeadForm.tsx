@@ -195,6 +195,8 @@ export default function HeroLeadForm({
           <PhoneField
             id={`hero-phone-${location}`}
             required
+            autoDetect={false}
+            showIsoCode={preview}
             dial={dial}
             onDialChange={setDial}
             value={phone}

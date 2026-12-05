@@ -47,14 +47,6 @@ export default function TeamDirectory() {
                   <dd>{agent.office}</dd>
                 </div>
               </dl>
-              {agent.focus ? <p className="tp-agent-focus">{agent.focus}</p> : null}
-              {agent.tags.length > 0 ? (
-                <ul className="tp-agent-tags" aria-label={`${agent.name} focus areas`}>
-                  {agent.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
-              ) : null}
               <div className="tp-agent-actions">
                 <a
                   href={agent.marnUrl}

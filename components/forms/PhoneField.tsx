@@ -46,6 +46,8 @@ interface PhoneFieldProps {
   inputClassName?: string;
   /** Guess the country from the visitor's location. Default true. */
   autoDetect?: boolean;
+  /** Show ISO code before dial (e.g. AU +61), like homepage / preview forms. */
+  showIsoCode?: boolean;
 }
 
 /**
@@ -63,6 +65,7 @@ export default function PhoneField({
   selectClassName = '',
   inputClassName = '',
   autoDetect = true,
+  showIsoCode = false,
 }: PhoneFieldProps) {
   const [iso, setIso] = useState(() => countryByDial(dial).iso);
   const touched = useRef(false);
@@ -149,7 +152,9 @@ export default function PhoneField({
           className={`inline-flex items-center gap-2 pr-8 cursor-pointer relative ${selectClassName}`}
         >
           <CountryFlag iso={country.iso} />
-          <span className="text-sm font-semibold text-slate-900 tabular-nums">{country.dial}</span>
+          <span className="text-sm font-semibold text-slate-900 tabular-nums whitespace-nowrap">
+            {showIsoCode ? `${country.iso} ${country.dial}` : country.dial}
+          </span>
           <ChevronDown
             aria-hidden="true"
             className={`absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 transition-transform motion-reduce:transition-none ${pickerOpen ? 'rotate-180' : ''}`}
