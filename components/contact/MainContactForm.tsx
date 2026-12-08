@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import PhoneField from '@/components/forms/PhoneField';
 import { TurnstileField, useTurnstileSiteKey } from '@/components/forms/TurnstileField';
-import { Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
 import { card, btnPrimaryLight, btnGhostLight, fieldInput, fieldLabel } from '@/components/ui/brand';
 
 const COUNTRY_CODES = [
@@ -34,13 +34,18 @@ const VISA_SERVICES = [
   'General Migration Enquiry',
 ];
 
-export default function MainContactForm() {
+type Props = {
+  /** Match Bansal-Contact-Page-SEO-Preview.html form chrome. */
+  preview?: boolean;
+};
+
+export default function MainContactForm({ preview = false }: Props) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [countryCode, setCountryCode] = useState('+61');
   const [phone, setPhone] = useState('');
   const [service, setService] = useState(VISA_SERVICES[0]);
-  const [officePreference, setOfficePreference] = useState('Melbourne Head Office');
+  const [officePreference, setOfficePreference] = useState('Melbourne Head Office (Collins St)');
   const [message, setMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const turnstileSiteKey = useTurnstileSiteKey();
@@ -132,7 +137,7 @@ export default function MainContactForm() {
 
   if (submitted) {
     return (
-      <div className={`${card} p-6 sm:p-10 text-center`}>
+      <div className={preview ? 'hp-card hp-fcard cp-enq text-center' : `${card} p-6 sm:p-10 text-center`}>
         <div className="w-16 h-16 rounded-full bg-green-100 text-green-700 mx-auto flex items-center justify-center mb-5">
           <CheckCircle2 className="w-9 h-9" aria-hidden="true" />
         </div>
@@ -167,31 +172,160 @@ export default function MainContactForm() {
     );
   }
 
+  const req = preview ? ' *' : null;
+  const inputCls = preview ? 'w-full' : fieldInput;
+  const errBox = errorMessage ? (
+    <div
+      role="alert"
+      className={
+        preview
+          ? 'hp-ferr mb-4 flex items-start gap-2 text-sm'
+          : 'p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-start gap-2.5 mb-6'
+      }
+    >
+      <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+      <div>{errorMessage}</div>
+    </div>
+  ) : null;
+
+  const honeypotField = (
+    <div className="hidden" aria-hidden="true">
+      <label htmlFor="website_honeypot_contact">Leave blank</label>
+      <input
+        type="text"
+        id="website_honeypot_contact"
+        name="website_honeypot_contact"
+        tabIndex={-1}
+        autoComplete="off"
+        value={honeypot}
+        onChange={(e) => setHoneypot(e.target.value)}
+      />
+    </div>
+  );
+
+  const officeOptions = [
+    'Melbourne Head Office (Collins St)',
+    'Adelaide Office (Gawler Pl)',
+    'Virtual Video Consultation (Zoom / Teams)',
+  ];
+
+  const privacyText =
+    'Your private information is protected under the Privacy Act 1988 (Cth) and handled strictly in accordance with the Migration Agents Code of Conduct. We never sell or share your personal details.';
+
+  if (preview) {
+    return (
+      <div className="hp-card hp-fcard cp-enq">
+        {errBox}
+        <form onSubmit={handleSubmit} noValidate>
+          <div className="cp-fld">
+            {honeypotField}
+            <label htmlFor="cf-name" className="cp-lbl">
+              Full Name{req}
+              <input
+                id="cf-name"
+                type="text"
+                required
+                autoComplete="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your name"
+                className={inputCls}
+              />
+            </label>
+            <label htmlFor="cf-email" className="cp-lbl">
+              Email Address{req}
+              <input
+                id="cf-email"
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className={inputCls}
+              />
+            </label>
+            <label htmlFor="cf-phone" className="cp-lbl">
+              Phone Number{req}
+              <span className="cp-ph">
+                <PhoneField
+                  id="cf-phone"
+                  required
+                  autoDetect={false}
+                  showIsoCode
+                  dial={countryCode}
+                  onDialChange={setCountryCode}
+                  value={phone}
+                  onValueChange={setPhone}
+                  selectClassName="hp-phone-btn !w-auto"
+                  inputClassName="w-full flex-1"
+                />
+              </span>
+            </label>
+            <label htmlFor="cf-service" className="cp-lbl">
+              Visa Service of Interest
+              <select
+                id="cf-service"
+                value={service}
+                onChange={(e) => setService(e.target.value)}
+                className={`${inputCls} cursor-pointer`}
+              >
+                {VISA_SERVICES.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label htmlFor="cf-office" className="cp-lbl">
+              Preferred Office Location
+              <select
+                id="cf-office"
+                value={officePreference}
+                onChange={(e) => setOfficePreference(e.target.value)}
+                className={`${inputCls} cursor-pointer`}
+              >
+                {officeOptions.map((o) => (
+                  <option key={o} value={o}>
+                    {o}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label htmlFor="cf-message" className="cp-lbl">
+              Your Questions or Case Summary{req}
+              <textarea
+                id="cf-message"
+                required
+                rows={5}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Give us a short summary of your situation"
+              />
+            </label>
+            <TurnstileField resetKey={turnstileKey} onToken={setTurnstileToken} />
+            <button type="submit" disabled={loading} className="hp-btn-primary w-full cursor-pointer disabled:opacity-60">
+              {loading ? (
+                'Submitting Enquiry...'
+              ) : (
+                <>
+                  Submit My Enquiry
+                  <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
+                </>
+              )}
+            </button>
+          </div>
+          <p className="hp-priv">{privacyText}</p>
+        </form>
+      </div>
+    );
+  }
+
   return (
     <div className={`${card} p-6 sm:p-8 lg:p-10`}>
-      {errorMessage && (
-        <div role="alert" className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-start gap-2.5 mb-6">
-          <AlertCircle className="w-5 h-5 text-red-700 shrink-0 mt-0.5" aria-hidden="true" />
-          <div>{errorMessage}</div>
-        </div>
-      )}
-
+      {errBox}
       <form onSubmit={handleSubmit} className="space-y-5">
-        {/* Honeypot for spam bots */}
-        <div className="hidden" aria-hidden="true">
-          <label htmlFor="website_honeypot_contact">Leave blank</label>
-          <input
-            type="text"
-            id="website_honeypot_contact"
-            name="website_honeypot_contact"
-            tabIndex={-1}
-            autoComplete="off"
-            value={honeypot}
-            onChange={(e) => setHoneypot(e.target.value)}
-          />
-        </div>
-
-        {/* Name & Email Row */}
+        {honeypotField}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="cf-name" className={fieldLabel}>
@@ -207,7 +341,6 @@ export default function MainContactForm() {
               className={fieldInput}
             />
           </div>
-
           <div>
             <label htmlFor="cf-email" className={fieldLabel}>
               Email Address <span className="text-red-700" aria-hidden="true">*</span>
@@ -223,8 +356,6 @@ export default function MainContactForm() {
             />
           </div>
         </div>
-
-        {/* Phone with Country Code */}
         <div>
           <label htmlFor="cf-phone" className={fieldLabel}>
             Phone Number <span className="text-red-700" aria-hidden="true">*</span>
@@ -240,19 +371,12 @@ export default function MainContactForm() {
             inputClassName={fieldInput}
           />
         </div>
-
-        {/* Service & Office Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="cf-service" className={fieldLabel}>
               Visa Service of Interest
             </label>
-            <select
-              id="cf-service"
-              value={service}
-              onChange={(e) => setService(e.target.value)}
-              className={fieldInput}
-            >
+            <select id="cf-service" value={service} onChange={(e) => setService(e.target.value)} className={fieldInput}>
               {VISA_SERVICES.map((s) => (
                 <option key={s} value={s}>
                   {s}
@@ -260,25 +384,19 @@ export default function MainContactForm() {
               ))}
             </select>
           </div>
-
           <div>
             <label htmlFor="cf-office" className={fieldLabel}>
               Preferred Office Location
             </label>
-            <select
-              id="cf-office"
-              value={officePreference}
-              onChange={(e) => setOfficePreference(e.target.value)}
-              className={fieldInput}
-            >
-              <option value="Melbourne Head Office">Melbourne Head Office (Collins St)</option>
-              <option value="Adelaide Office">Adelaide Office (Gawler Pl)</option>
-              <option value="Virtual Video Consultation">Virtual Video Consultation (Zoom / Teams)</option>
+            <select id="cf-office" value={officePreference} onChange={(e) => setOfficePreference(e.target.value)} className={fieldInput}>
+              {officeOptions.map((o) => (
+                <option key={o} value={o}>
+                  {o}
+                </option>
+              ))}
             </select>
           </div>
         </div>
-
-        {/* Message */}
         <div>
           <label htmlFor="cf-message" className={fieldLabel}>
             Your Questions or Case Summary <span className="text-red-700" aria-hidden="true">*</span>
@@ -293,31 +411,20 @@ export default function MainContactForm() {
             className={`${fieldInput} resize-y`}
           />
         </div>
-
         <TurnstileField resetKey={turnstileKey} onToken={setTurnstileToken} />
-
-        {/* Submit Button */}
         <div>
-          <button
-            type="submit"
-            disabled={loading}
-            className={`${btnPrimaryLight} w-full cursor-pointer disabled:opacity-60`}
-          >
+          <button type="submit" disabled={loading} className={`${btnPrimaryLight} w-full cursor-pointer disabled:opacity-60`}>
             {loading ? (
               <span>Submitting Enquiry...</span>
             ) : (
               <>
                 <span>Submit My Enquiry</span>
-                <Send className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </>
             )}
           </button>
         </div>
-
-        {/* Privacy & Statutory Disclosure */}
-        <p className="text-sm text-slate-600 leading-relaxed pt-2">
-          Your private information is protected under the <em>Privacy Act 1988 (Cth)</em> and handled strictly in accordance with the Migration Agents Code of Conduct. We never sell or share your personal details.
-        </p>
+        <p className="text-sm text-slate-600 leading-relaxed pt-2">{privacyText}</p>
       </form>
     </div>
   );

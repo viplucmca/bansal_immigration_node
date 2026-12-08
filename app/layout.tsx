@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import "./home-preview.css";
 import "./about-preview.css";
+import "./contact-preview.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import AnalyticsListener from "@/components/analytics/AnalyticsListener";

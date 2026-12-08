@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
-import { linkText, focusRing } from '@/components/ui/brand';
+import { focusRing } from '@/components/ui/brand';
 
 interface ContactFAQ {
   question: string;
@@ -21,7 +21,10 @@ const contactFaqs: ContactFAQ[] = [
     answer: (
       <>
         Yes. We look at your age, English, skills, work history and state options, then explain which visas may suit you. Our{' '}
-        <Link href="/migrate-to-australia/pr-point-calculator" className={linkText}>PR Points Calculator</Link> gives a first estimate.
+        <Link href="/migrate-to-australia/pr-point-calculator" className="hp-tlink">
+          PR Points Calculator
+        </Link>{' '}
+        gives a first estimate.
       </>
     ),
   },
@@ -29,8 +32,12 @@ const contactFaqs: ContactFAQ[] = [
     question: 'Can you help with a visa refusal or appeal?',
     answer: (
       <>
-        We can explain your review rights, including to the Administrative Review Tribunal (ART), and the deadline that applies. Review time limits are short, so contact us quickly. See{' '}
-        <Link href="/appeals" className={linkText}>Appeals and reviews</Link>.
+        We can explain your review rights, including to the Administrative Review Tribunal (ART), and the deadline that applies.
+        Review time limits are short, so contact us quickly. See{' '}
+        <Link href="/appeals" className="hp-tlink">
+          Appeals and reviews
+        </Link>
+        .
       </>
     ),
   },
@@ -43,8 +50,14 @@ const contactFaqs: ContactFAQ[] = [
     answer: (
       <>
         Please book first so an adviser is available. Use the{' '}
-        <Link href="/book-an-appointment" className={linkText}>booking page</Link>. Coming to the office? Fill in the{' '}
-        <Link href="/office-visit-form" className={linkText}>Office Visit Form</Link> to save time.
+        <Link href="/book-an-appointment" className="hp-tlink">
+          booking page
+        </Link>
+        . Coming to the office? Fill in the{' '}
+        <Link href="/office-visit-form" className="hp-tlink">
+          Office Visit Form
+        </Link>{' '}
+        to save time.
       </>
     ),
   },
@@ -52,28 +65,70 @@ const contactFaqs: ContactFAQ[] = [
     question: 'How is my personal information protected?',
     answer: (
       <>
-        We handle your information under the Privacy Act 1988 and the Migration Agents Code of Conduct. We do not sell or share it. See our{' '}
-        <Link href="/privacy-policy" className={linkText}>Privacy Policy</Link>. You can also{' '}
-        <Link href="/team" className={linkText}>meet the team</Link>.
+        We handle your information under the Privacy Act 1988 and the Migration Agents Code of Conduct. We do not sell or share
+        it. See our{' '}
+        <Link href="/privacy-policy" className="hp-tlink">
+          Privacy Policy
+        </Link>
+        . You can also{' '}
+        <Link href="/team" className="hp-tlink">
+          meet the team
+        </Link>
+        .
       </>
     ),
   },
 ];
 
-export default function ContactFaqAccordion() {
+type Props = {
+  preview?: boolean;
+};
+
+export default function ContactFaqAccordion({ preview = false }: Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggle = (idx: number) => {
     setOpenIndex(openIndex === idx ? null : idx);
   };
 
+  if (preview) {
+    return (
+      <div className="hp-faqs">
+        {contactFaqs.map((faq, idx) => {
+          const isOpen = openIndex === idx;
+          const panelId = `contact-faq-${idx}`;
+          return (
+            <div key={faq.question} className="hp-fq">
+              <h3>
+                <button
+                  type="button"
+                  onClick={() => toggle(idx)}
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                >
+                  <span>{faq.question}</span>
+                  <span className="hp-chv" aria-hidden="true">
+                    <ChevronDown className="h-5 w-5" />
+                  </span>
+                </button>
+              </h3>
+              <div id={panelId} className="hp-ans" hidden={!isOpen}>
+                {typeof faq.answer === 'string' ? <p>{faq.answer}</p> : faq.answer}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
+
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 max-w-3xl">
       {contactFaqs.map((faq, idx) => {
         const isOpen = openIndex === idx;
         return (
           <div
-            key={idx}
+            key={faq.question}
             className={`rounded-2xl border bg-white transition-colors motion-reduce:transition-none ${
               isOpen ? 'border-brand-300 shadow-sm' : 'border-slate-200'
             }`}

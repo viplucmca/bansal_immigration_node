@@ -1,0 +1,291 @@
+/**
+ * Contact page from Bansal-Contact-Page-SEO-Preview.html.
+ * Requires `.home-preview` on the same wrapper for shared tokens/components.
+ */
+.contact-preview .cp-crumbs {
+  background: var(--hp-off);
+  border-bottom: 1px solid var(--hp-line);
+}
+
+.contact-preview .cp-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  margin: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--hp-muted);
+}
+
+.contact-preview .cp-crumbs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-preview .cp-crumbs li + li::before {
+  content: '/';
+  color: var(--hp-hint);
+}
+
+.contact-preview .cp-crumbs a {
+  color: var(--hp-blue);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.contact-preview .cp-crumbs a:hover {
+  text-decoration: underline;
+}
+
+.contact-preview .cp-crumbs [aria-current='page'] {
+  color: var(--hp-navy);
+  font-weight: 600;
+}
+
+/* Centered hero (no side form) */
+.contact-preview .cp-hero-solo.hp-hero h1 {
+  margin-top: 0;
+  max-width: none;
+}
+
+.contact-preview .cp-hero-solo .cp-hero-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-preview .cp-hero-solo .hp-lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-preview .cp-hero-solo .hp-btnrow {
+  justify-content: center;
+}
+
+/* Enquiry form grid */
+.contact-preview .cp-enqgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .contact-preview .cp-enqgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.contact-preview .hp-fcard.cp-enq {
+  box-shadow: var(--hp-shadow-2);
+  border: 1px solid var(--hp-line);
+}
+
+.contact-preview .cp-enq .cp-fld {
+  display: grid;
+  gap: 16px;
+}
+
+.contact-preview .cp-enq label.cp-lbl {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--hp-navy);
+}
+
+.contact-preview .cp-enq textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--hp-navy);
+  background: #ffffff;
+  border: 1px solid var(--hp-line-strong);
+  border-radius: var(--hp-r-md);
+  resize: vertical;
+  transition:
+    border-color var(--hp-t-fast),
+    box-shadow var(--hp-t-fast);
+}
+
+.contact-preview .cp-enq textarea::placeholder {
+  color: var(--hp-hint);
+}
+
+.contact-preview .cp-enq textarea:hover {
+  border-color: var(--hp-muted);
+}
+
+.contact-preview .cp-enq textarea:focus {
+  outline: none;
+  border-color: var(--hp-blue);
+  box-shadow: 0 0 0 3px rgba(29, 95, 166, 0.22);
+}
+
+.contact-preview .cp-ph {
+  display: block;
+}
+
+.contact-preview .cp-ph > .flex {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 8px;
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .contact-preview .cp-ph > .flex {
+    grid-template-columns: 116px 1fr;
+  }
+}
+
+.contact-preview .cp-ph .hp-phone-btn,
+.contact-preview .cp-ph input[type='tel'] {
+  width: 100%;
+  min-width: 0;
+}
+
+.contact-preview .cp-ph .hp-phone-btn:hover,
+.contact-preview .cp-ph .hp-phone-btn:active {
+  transform: none;
+}
+
+/* Contact cards: border-only hover/focus — no lift, heavy shadow, or icon swap */
+.contact-preview .hp-card.cp-enq:hover,
+.contact-preview .hp-card.cp-dcard:hover,
+.contact-preview .hp-card.cp-dcard:focus-within,
+.contact-preview .hp-card.cp-off:hover,
+.contact-preview .hp-card.cp-off:focus-within,
+.contact-preview .hp-card.hp-step:hover,
+.contact-preview .hp-card.hp-step:focus-within {
+  transform: none;
+  box-shadow: var(--hp-shadow-1);
+  border-color: var(--hp-blue);
+}
+
+.contact-preview .hp-card.cp-dcard:hover .hp-tile,
+.contact-preview .hp-card.cp-dcard:focus-within .hp-tile,
+.contact-preview .hp-card.cp-enq:hover .hp-tile,
+.contact-preview .hp-card.hp-step:hover .hp-tile,
+.contact-preview .hp-card.hp-step:focus-within .hp-tile {
+  background: var(--hp-blue-tint);
+  border-color: color-mix(in srgb, var(--hp-blue) 22%, #ffffff);
+  color: var(--hp-blue);
+  transform: none;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--hp-blue) 22%, #ffffff);
+}
+
+.contact-preview .hp-card.cp-dcard:hover .hp-tile svg,
+.contact-preview .hp-card.cp-dcard:focus-within .hp-tile svg,
+.contact-preview .hp-card.cp-enq:hover .hp-tile svg,
+.contact-preview .hp-card.hp-step:hover .hp-tile svg,
+.contact-preview .hp-card.hp-step:focus-within .hp-tile svg {
+  fill: color-mix(in srgb, var(--hp-blue) 16%, transparent);
+}
+
+.contact-preview .cp-dside {
+  display: grid;
+  gap: 16px;
+}
+
+.contact-preview .cp-dcard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 24px;
+}
+
+@media (max-width: 600px) {
+  .contact-preview .cp-dcard {
+    padding: 16px;
+  }
+}
+
+.contact-preview .cp-dcard .hp-tile {
+  margin: 0;
+}
+
+.contact-preview .cp-dcard h3 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hp-muted);
+  margin: 0 0 4px;
+}
+
+.contact-preview .cp-dcard .cp-big {
+  display: block;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+  color: var(--hp-navy);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.contact-preview .cp-dcard a.cp-big:hover {
+  color: var(--hp-blue);
+}
+
+.contact-preview .cp-dcard p {
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--hp-text);
+}
+
+/* Office cards (contact preview copy) */
+.contact-preview .cp-off-reg {
+  margin: calc(-1 * 8px) 0 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--hp-blue);
+}
+
+.contact-preview .cp-off-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1023px) {
+  .contact-preview .cp-off-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-preview .cp-off.hp-off--stacked li span {
+  color: var(--hp-text);
+}
+
+.contact-preview .cp-off.hp-off--stacked .cp-off-phone {
+  color: var(--hp-text);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.contact-preview .cp-off.hp-off--stacked .cp-off-phone:hover {
+  color: var(--hp-blue);
+  text-decoration: underline;
+}
+
+.contact-preview .hp-fq .hp-ans p {
+  margin: 0;
+}
