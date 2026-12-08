@@ -23,7 +23,11 @@ export function homePreviewShellEnabled(pathname: string): boolean {
 
 /** Amber header “Book a Consultation” (preview `.btn-primary`) on preview-aligned routes. */
 export function previewGoldHeaderCta(pathname: string): boolean {
-  return homePreviewShellEnabled(pathname) || isSoloContentPreviewPath(pathname);
+  return (
+    homePreviewShellEnabled(pathname) ||
+    isSoloContentPreviewPath(pathname) ||
+    pathname === '/contact'
+  );
 }
 
 /** Navy preview footer (`.ft`) on all public routes — styling only; header gating unchanged. */
