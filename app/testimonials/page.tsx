@@ -1,193 +1,335 @@
 import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
 import Link from 'next/link';
-import { Star, Calendar, ExternalLink, MessageSquare } from 'lucide-react';
-import TestimonialsDirectory from '@/components/testimonials/TestimonialsDirectory';
-import Breadcrumbs from '@/components/common/Breadcrumbs';
-import {
-  container,
-  sectionY,
-  card,
-  btnPrimaryDark,
-  btnGhostDark,
-  btnPrimaryLight,
-  SectionHeader,
-  IconTile,
-  PageHero,
-  CtaBand,
-  FaqList,
-} from '@/components/ui/brand';
 import { GOOGLE_PROFILE_URL } from '@/lib/siteConfig';
+import {
+  TESTIMONIALS_PAGE_SEO,
+  buildTestimonialsPageMetadata,
+} from '@/lib/seo/testimonialsPageSeo';
+import { ORG_ID, SITE_ORIGIN, WEBSITE_ID } from '@/lib/site/offices';
+import {
+  TestimonialsFaqClient,
+  TestimonialsReviewsClient,
+  type FaqItem,
+} from './TestimonialsClient';
+import './testimonials-preview.css';
 
-const TITLE = 'Bansal Immigration Reviews | Client Testimonials';
-const DESCRIPTION =
-  'Read Google reviews from clients of Bansal Immigration in Melbourne and Adelaide, grouped by visa type. Then book a consultation.';
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+});
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  keywords: [
-    'Bansal Immigration reviews',
-    'migration agent reviews Melbourne',
-    'client testimonials migration agent',
-    'Google reviews migration agent Melbourne',
-    'student visa agent reviews',
-    'partner visa agent reviews',
-  ],
-  alternates: { canonical: 'https://www.bansalimmigration.com.au/testimonials' },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ['/img/team/team-bansal-960.jpg'],
-    type: 'website',
-    url: 'https://www.bansalimmigration.com.au/testimonials',
-  },
-};
+export const metadata: Metadata = buildTestimonialsPageMetadata();
 
-const FAQS = [
+const FAQS: FaqItem[] = [
   {
-    q: 'Are these reviews real?',
-    a: 'They are from Google. You can read the full list on our Google Business profile and check them yourself.',
+    question: 'Are these reviews real?',
+    answer:
+      'They are from Google. You can read the full list on our Google Business profile and check them yourself.',
   },
   {
-    q: 'Do you only show positive reviews?',
-    a: 'The reviews on this page are a selection. The complete list, including every rating, is on Google.',
+    question: 'Do you only show positive reviews?',
+    answer:
+      'The reviews on this page are a selection. The complete list, including every rating, is on Google.',
   },
   {
-    q: 'Can I speak to a past client?',
-    a: 'We cannot share client details without permission. You can read the reviews on Google and ask us any question at your consultation.',
+    question: 'Can I speak to a past client?',
+    answer:
+      'We cannot share client details without permission. You can read the reviews on Google and ask us any question at your consultation.',
   },
   {
-    q: 'Does a good review mean my visa will be approved?',
-    a: 'No. Each application is assessed on its own facts by the Department of Home Affairs.',
+    question: 'Does a good review mean my visa will be approved?',
+    answer:
+      'No. Each application is assessed on its own facts by the Department of Home Affairs.',
   },
   {
-    q: 'How do I leave a review?',
-    a: 'Use the Leave a review on Google button on this page.',
+    question: 'How do I leave a review?',
+    answer: 'Use the Leave a review on Google button on this page.',
   },
 ];
 
-export default function TestimonialsPage() {
-  return (
-    <div className="bg-white">
-      <div className="border-b border-slate-200 bg-white">
-        <Breadcrumbs items={[{ label: 'Testimonials' }]} className={container} />
-      </div>
+const REVIEWS_LD_JSON = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${TESTIMONIALS_PAGE_SEO.canonical}#webpage`,
+      url: TESTIMONIALS_PAGE_SEO.canonical,
+      name: 'Client Reviews and Testimonials',
+      description: TESTIMONIALS_PAGE_SEO.description,
+      inLanguage: 'en-AU',
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': ORG_ID },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: `${SITE_ORIGIN}${TESTIMONIALS_PAGE_SEO.openGraphImage}`,
+        width: TESTIMONIALS_PAGE_SEO.openGraphImageWidth,
+        height: TESTIMONIALS_PAGE_SEO.openGraphImageHeight,
+      },
+      dateModified: '2026-12-08',
+      breadcrumb: { '@id': `${TESTIMONIALS_PAGE_SEO.canonical}#breadcrumb` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${TESTIMONIALS_PAGE_SEO.canonical}#breadcrumb`,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: SITE_ORIGIN,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Client Reviews',
+          item: TESTIMONIALS_PAGE_SEO.canonical,
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: FAQS.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: f.answer,
+        },
+      })),
+    },
+  ],
+};
 
-      <PageHero
-        badge="Google reviews"
-        title="What Our Clients Say About Bansal Immigration"
-        intro="These are reviews from people we have worked with in Melbourne, Adelaide and overseas. Every review comes from Google. Read the ones closest to your visa type, then check the full list on Google yourself."
-        actions={
-          <>
-            <Link href="/book-an-appointment" className={`${btnPrimaryDark} w-full sm:w-auto`}>
-              <Calendar className="w-5 h-5" aria-hidden="true" />
-              Book a Consultation
-            </Link>
-            <a
-              href={GOOGLE_PROFILE_URL ?? '#'}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${btnGhostDark} w-full sm:w-auto`}
-            >
-              Read all reviews on Google
-              <ExternalLink className="w-4 h-4" aria-hidden="true" />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          </>
-        }
-        aside={
-          <div className="rounded-2xl border border-slate-200 bg-white shadow-sm p-7 text-center lg:text-left">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Google rating</p>
-            <p className="mt-3 text-5xl font-extrabold tracking-tight">
-              4.9<span className="text-2xl font-bold text-slate-500"> out of 5</span>
-            </p>
-            <div
-              className="mt-3 flex items-center justify-center lg:justify-start gap-1"
-              role="img"
-              aria-label="4.9 out of 5 stars"
-            >
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="w-5 h-5 text-gold-400 fill-gold-400" aria-hidden="true" />
-              ))}
-            </div>
-            <p className="mt-4 text-sm text-slate-600 leading-relaxed">
-              Rating as shown on our Google Business profile. See Google for the current rating.
-            </p>
-          </div>
-        }
+export default function TestimonialsPage() {
+  const googleLinkProps = GOOGLE_PROFILE_URL
+    ? {
+        href: GOOGLE_PROFILE_URL,
+        target: '_blank' as const,
+        rel: 'noopener noreferrer',
+      }
+    : { href: '#' };
+
+  return (
+    <div className={`tm-preview ${inter.className}`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(REVIEWS_LD_JSON) }}
       />
 
-      {/* Reviews by visa type */}
-      <section className={`${sectionY} bg-slate-50`}>
-        <div className={container}>
-          <SectionHeader
-            title="Reviews grouped by visa type"
-            lede="Choose a visa type to see reviews from clients in a similar situation."
-          />
-          <div className="mt-12">
-            <TestimonialsDirectory />
+      {/* Breadcrumbs */}
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <div className="wrap">
+          <ol>
+            <li>
+              <Link href="/">Home</Link>
+            </li>
+            <li>
+              <span aria-current="page">Client Reviews</span>
+            </li>
+          </ol>
+        </div>
+      </nav>
+
+      {/* Hero */}
+      <section className="hero solo">
+        <div className="wrap">
+          <div>
+            <span className="badge">
+              <span className="i s20" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>{' '}
+              Verified Google reviews
+            </span>
+            <h1>{TESTIMONIALS_PAGE_SEO.h1}</h1>
+            <p className="lead">
+              These are reviews from people we have worked with in Melbourne, Adelaide and
+              overseas. Every review comes from Google. Read the ones closest to your visa type,
+              then check the full list on Google yourself.
+            </p>
+            <div className="btnrow">
+              <Link className="btn btn-gold" href="/book-an-appointment">
+                Book a Consultation{' '}
+                <span className="i s20 go" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </span>
+              </Link>
+              <a className="btn btn-light" {...googleLinkProps}>
+                <span className="i s20" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  </svg>
+                </span>{' '}
+                Read all reviews on Google
+              </a>
+            </div>
           </div>
-          <div className="mt-12">
-            <Link href="/success-stories" className={`${btnPrimaryLight} w-full sm:w-auto`}>
+        </div>
+      </section>
+
+      {/* Floating Google Rating Card */}
+      <section className="x-ratecard">
+        <div className="wrap">
+          <div className="x-rate">
+            <div className="big">
+              4.9<small> / 5</small>
+            </div>
+            <div>
+              <span className="stars" aria-hidden="true">
+                {Array.from({ length: 5 }).map((_, idx) => (
+                  <span key={idx} className="i fill" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
+                  </span>
+                ))}
+              </span>
+              <p>
+                Google rating, as shown on our Google Business profile. See Google for the current
+                rating.
+              </p>
+            </div>
+            <span className="gbadge">
+              <span className="i s20" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20" />
+                </svg>
+              </span>{' '}
+              Google reviews
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Reviews grouped by visa type */}
+      <section className="sec">
+        <div className="wrap">
+          <div className="shd">
+            <p className="eyebrow">Reviews grouped by visa type</p>
+            <h2>Reviews grouped by visa type</h2>
+            <p className="lede">
+              Choose a visa type to see reviews from clients in a similar situation.
+            </p>
+          </div>
+
+          <TestimonialsReviewsClient />
+
+          <div className="x-center">
+            <Link className="btn btn-outline" href="/success-stories">
+              <span className="i s20" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16" />
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                </svg>
+              </span>{' '}
               Read case studies
             </Link>
           </div>
         </div>
       </section>
 
-      {/* How to read these reviews */}
-      <section className={`${sectionY} bg-white`}>
-        <div className={container}>
-          <SectionHeader title="A note on reviews" />
-          <p className="mt-6 max-w-3xl text-base sm:text-lg leading-relaxed text-slate-700">
-            Every client&apos;s situation is different. A good review for one visa does not mean the same result for
-            you. Visa decisions are made by the Department of Home Affairs, and we cannot promise any outcome.
-          </p>
-        </div>
-      </section>
+      {/* A note on reviews & Leave a review */}
+      <section className="sec alt">
+        <div className="wrap">
+          <div className="x-note">
+            <article className="card">
+              <span className="tile">
+                <span className="i" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </span>
+              </span>
+              <h3>A note on reviews</h3>
+              <p>
+                Every client&apos;s situation is different. A good review for one visa does not mean
+                the same result for you. Visa decisions are made by the Department of Home Affairs,
+                and we cannot promise any outcome.
+              </p>
+            </article>
 
-      {/* Leave a review */}
-      <section className={`${sectionY} bg-brand-50`}>
-        <div className={container}>
-          <div className={`${card} p-6 sm:p-10 max-w-3xl`}>
-            <IconTile icon={MessageSquare} />
-            <div className="mt-6">
-              <SectionHeader
-                title="Are you a current or former client?"
-                lede="Your honest feedback helps other people choose an adviser. If you worked with us, you can share your experience on Google."
-              />
-            </div>
-            <a
-              href={GOOGLE_PROFILE_URL ?? '#'}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${btnPrimaryLight} mt-8 w-full sm:w-auto`}
-            >
-              Leave a review on Google
-              <ExternalLink className="w-4 h-4" aria-hidden="true" />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-            <p className="mt-4 text-sm text-slate-600 leading-relaxed">
-              We do not pay for reviews and we do not ask clients to leave only positive ones.
-            </p>
+            <article className="card">
+              <span className="tile">
+                <span className="i" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </span>
+              </span>
+              <h3>Are you a current or former client?</h3>
+              <p>
+                Your honest feedback helps other people choose an adviser. If you worked with us,
+                you can share your experience on Google.
+              </p>
+              <a className="btn btn-primary" {...googleLinkProps}>
+                <span className="i s20" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  </svg>
+                </span>{' '}
+                Leave a review on Google
+              </a>
+              <p className="fine">
+                We do not pay for reviews and we do not ask clients to leave only positive ones.
+              </p>
+            </article>
           </div>
         </div>
       </section>
 
       {/* FAQs */}
-      <section className={`${sectionY} bg-white`}>
-        <div className={container}>
-          <SectionHeader title="Questions about our reviews" />
-          <div className="mt-12 max-w-3xl">
-            <FaqList items={FAQS} />
+      <section className="sec">
+        <div className="wrap">
+          <div className="shd">
+            <p className="eyebrow">FAQs</p>
+            <h2>Questions about our reviews</h2>
           </div>
+          <TestimonialsFaqClient items={FAQS} />
         </div>
       </section>
 
-      <CtaBand
-        title="Start with a conversation"
-        text="Book an appointment with a registered migration agent in Melbourne, Adelaide or by video."
-      />
+      {/* Final CTA */}
+      <section className="sec dark final">
+        <div className="wrap">
+          <h2>Start with a conversation</h2>
+          <p className="lead">
+            Book an appointment with a registered migration agent in Melbourne, Adelaide or by
+            video.
+          </p>
+          <div className="btnrow">
+            <Link className="btn btn-gold" href="/book-an-appointment">
+              Book a Consultation{' '}
+              <span className="i s20 go" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </span>
+            </Link>
+            <a className="btn btn-light" href="tel:+61396021330">
+              <span className="i s20" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </span>{' '}
+              Call +61 3 9602 1330
+            </a>
+          </div>
+          <p className="fine">
+            Visa outcomes are decided by the Department of Home Affairs. Information on this site is
+            general and does not replace personal advice.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

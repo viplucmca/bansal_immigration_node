@@ -1,52 +1,251 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Inter } from 'next/font/google';
 import { getSuccessStories } from '@/lib/db';
-import SuccessStoriesDirectory from '@/components/success-stories/SuccessStoriesDirectory';
-import Breadcrumbs from '@/components/common/Breadcrumbs';
+import {
+  SUCCESS_STORIES_PAGE_SEO,
+  buildSuccessStoriesPageMetadata,
+} from '@/lib/seo/successStoriesPageSeo';
+import { ORG_ID, SITE_ORIGIN, WEBSITE_ID } from '@/lib/site/offices';
+import SuccessStoriesClient from './SuccessStoriesClient';
+import './success-stories-preview.css';
 
-export const metadata: Metadata = {
-  title: 'Success Stories - Bansal Immigration',
-  description: 'Read inspiring success stories from our clients who achieved their Australian visa dreams with Bansal Immigration.',
-  alternates: { canonical: 'https://www.bansalimmigration.com.au/success-stories' },
-  openGraph: {
-    title: 'Success Stories - Bansal Immigration',
-    description: 'Read inspiring success stories from our clients who achieved their Australian visa dreams with Bansal Immigration.',
-    url: 'https://www.bansalimmigration.com.au/success-stories',
-    type: 'website',
-  },
-};
+export const dynamic = 'force-dynamic';
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+export const metadata: Metadata = buildSuccessStoriesPageMetadata();
 
 export default async function SuccessStoriesPage() {
   const allStories = await getSuccessStories();
 
-  return (
-    <div className="bg-slate-50 min-h-screen">
-      {/* Breadcrumb Navigation Bar */}
-      <div className="border-b border-slate-200/80 bg-white">
-        <Breadcrumbs
-          items={[
-            { label: 'Success Stories' },
-          ]}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
-        />
-      </div>
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${SUCCESS_STORIES_PAGE_SEO.canonical}#webpage`,
+        url: SUCCESS_STORIES_PAGE_SEO.canonical,
+        name: 'Visa Success Stories',
+        description: SUCCESS_STORIES_PAGE_SEO.description,
+        inLanguage: 'en-AU',
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': ORG_ID },
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: `${SITE_ORIGIN}${SUCCESS_STORIES_PAGE_SEO.openGraphImage}`,
+          width: SUCCESS_STORIES_PAGE_SEO.openGraphImageWidth,
+          height: SUCCESS_STORIES_PAGE_SEO.openGraphImageHeight,
+        },
+        dateModified: '2026-12-08',
+        mainEntity: { '@id': `${SUCCESS_STORIES_PAGE_SEO.canonical}#list` },
+        breadcrumb: { '@id': `${SUCCESS_STORIES_PAGE_SEO.canonical}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${SUCCESS_STORIES_PAGE_SEO.canonical}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE_ORIGIN,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Success Stories',
+            item: SUCCESS_STORIES_PAGE_SEO.canonical,
+          },
+        ],
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${SUCCESS_STORIES_PAGE_SEO.canonical}#list`,
+        itemListElement: allStories.map((story, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          url: `${SUCCESS_STORIES_PAGE_SEO.canonical}/${story.slug}`,
+          name: story.title,
+        })),
+      },
+    ],
+  };
 
-      {/* Hero Section */}
-      <section className="bg-brand-950 text-white py-16 lg:py-20">
-        <div className="container mx-auto px-4 max-w-6xl text-center">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
-            Success Stories
-          </h1>
-          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed mb-6">
-            Real stories, video interviews, and visa outcomes from clients who achieved their Australian migration goals with Bansal Immigration.
-          </p>
-          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-xs text-xs font-semibold text-brand-100 border border-white/15">
-            <span>{allStories.length} Documented Success Stories</span>
+  return (
+    <div className={`ss-preview ${inter.variable}`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <div className="wrap">
+          <ol>
+            <li>
+              <Link href="/">Home</Link>
+            </li>
+            <li>
+              <span aria-current="page">Success Stories</span>
+            </li>
+          </ol>
+        </div>
+      </nav>
+
+      <section className="hero solo">
+        <div className="wrap">
+          <div>
+            <span className="badge">
+              <span className="i s20" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>{' '}
+              Real client outcomes
+            </span>
+            <h1>{SUCCESS_STORIES_PAGE_SEO.h1}</h1>
+            <p className="lead">
+              Real stories, video interviews, and visa outcomes from clients who achieved their
+              Australian migration goals with Bansal Immigration.
+            </p>
+            <div className="btnrow">
+              <Link className="btn btn-gold" href="/book-an-appointment">
+                Book a Consultation{' '}
+                <span className="i s20 go" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </span>
+              </Link>
+              <Link className="btn btn-light" href="/testimonials">
+                <span className="i s20" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </span>{' '}
+                Read client reviews
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Real-time Interactive Directory with Instant Dropdown Filter, Year Range, and Sort */}
-      <SuccessStoriesDirectory initialStories={allStories} />
+      <div className="proofbar">
+        <div className="wrap">
+          <ul className="proof">
+            <li>
+              <span className="tile">
+                <span className="i" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16" />
+                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                  </svg>
+                </span>
+              </span>
+              <div>
+                <strong>{allStories.length} Documented Success Stories</strong>
+                <span className="d">Real clients and real outcomes.</span>
+              </div>
+            </li>
+            <li>
+              <span className="tile">
+                <span className="i" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20" />
+                  </svg>
+                </span>
+              </span>
+              <div>
+                <strong>Skilled, Student, PR and Citizenship</strong>
+                <span className="d">Stories across the main visa types.</span>
+              </div>
+            </li>
+            <li>
+              <span className="tile">
+                <span className="i" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </span>
+              </span>
+              <div>
+                <strong>Registered Migration Agents</strong>
+                <span className="d">Every case is handled by a registered agent.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <section className="sec">
+        <div className="wrap">
+          <div className="shd">
+            <p className="eyebrow">Our clients&apos; stories</p>
+            <h2>Stories from clients we have helped</h2>
+            <p className="lede">Filter by visa type to find a story close to your situation.</p>
+          </div>
+
+          <SuccessStoriesClient initialStories={allStories} />
+
+          <div className="x-disclaim">
+            <span className="tile">
+              <span className="i" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+            </span>
+            <p>
+              <strong>Every case is different.</strong> These stories show real outcomes, but a good
+              result for one client does not mean the same result for you. Visa decisions are made
+              by the Department of Home Affairs, and we cannot promise any outcome.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec dark final">
+        <div className="wrap">
+          <h2>Want to be our next success story?</h2>
+          <p className="lead">
+            Book an appointment with a registered migration agent. We will explain your options in
+            plain English.
+          </p>
+          <div className="btnrow">
+            <Link className="btn btn-gold" href="/book-an-appointment">
+              Book a Consultation{' '}
+              <span className="i s20 go" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </span>
+            </Link>
+            <a className="btn btn-light" href="tel:+61396021330">
+              <span className="i s20" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </span>{' '}
+              Call +61 3 9602 1330
+            </a>
+          </div>
+          <p className="fine">
+            Visa outcomes are decided by the Department of Home Affairs. Information on this site is
+            general and does not replace personal advice.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

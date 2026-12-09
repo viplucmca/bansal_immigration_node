@@ -497,8 +497,8 @@ export default function Header() {
           className={`hidden absolute inset-x-0 top-full z-40 ${openMenu === 'visa' ? 'lg:block' : ''}`}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-2xl grid grid-cols-[18rem_1fr] max-h-[calc(100vh-7rem)] overflow-hidden">
-              <ul className="bg-slate-50 border-r border-slate-200 p-3 overflow-y-auto" aria-label="Visa categories">
+            <div className="bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-2xl flex max-h-[calc(100vh-8.5rem)] overflow-hidden">
+              <ul className="w-72 shrink-0 bg-slate-50 border-r border-slate-200 p-3 overflow-y-auto" aria-label="Visa categories">
                 {VISA_GROUPS.map((g, i) => (
                   <li key={g.id}>
                     <button
@@ -524,7 +524,7 @@ export default function Header() {
                   </li>
                 ))}
               </ul>
-              <div ref={panelRef} className="p-6 lg:p-8 overflow-y-auto min-h-[26rem]">
+              <div ref={panelRef} className="flex-1 min-w-0 p-6 lg:p-8 overflow-y-auto">
                 <div className="flex items-center justify-between gap-4 mb-5 pb-4 border-b border-slate-200">
                   <p className="text-lg font-bold text-brand-950">{group.label}</p>
                   <Link
