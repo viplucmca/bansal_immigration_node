@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import type { SuccessStoryRecord } from '@/lib/db';
 
 type SortKey = 'new' | 'old' | 'az';
@@ -18,11 +17,32 @@ const SORT_LABELS: Record<SortKey, string> = {
   az: 'alphabetical (A-Z)',
 };
 
-function parseStoryDate(dateStr?: string | null): number {
+function normalizeImageSrc(src?: string | null): string | null {
+  if (!src || typeof src !== 'string') return null;
+  const trimmed = src.trim();
+  if (!trimmed) return null;
+  if (
+    trimmed.startsWith('/') ||
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('data:')
+  ) {
+    return trimmed;
+  }
+  return `/${trimmed}`;
+}
+
+function parseStoryDate(dateVal?: string | Date | null): number {
+  if (!dateVal) return 0;
+  if (dateVal instanceof Date) {
+    const t = dateVal.getTime();
+    return Number.isNaN(t) ? 0 : t;
+  }
+  const dateStr = String(dateVal).trim();
   if (!dateStr) return 0;
   const parsed = Date.parse(dateStr);
   if (!Number.isNaN(parsed)) return parsed;
-  const parts = dateStr.trim().split(/\s+/);
+  const parts = dateStr.split(/\s+/);
   if (parts.length === 2) {
     const p = Date.parse(`${parts[0]} 1, ${parts[1]}`);
     if (!Number.isNaN(p)) return p;
@@ -31,13 +51,17 @@ function parseStoryDate(dateStr?: string | null): number {
 }
 
 function getDisplayYear(story: SuccessStoryRecord): string {
-  const source = story.date || story.created_at || '';
+  const raw: unknown = story.date ?? story.created_at ?? '';
+  if (raw instanceof Date) {
+    return Number.isNaN(raw.getTime()) ? '2025' : String(raw.getFullYear());
+  }
+  const source = String(raw);
   const match = source.match(/\b(20\d\d)\b/);
   return match ? match[1] : '2025';
 }
 
 function getInitials(name?: string | null): string {
-  if (!name) return 'BI';
+  if (!name || typeof name !== 'string') return 'BI';
   const cleaned = name
     .replace(/\b(mr|mrs|ms|miss|dr)\.?\b/gi, ' ')
     .trim();
@@ -45,7 +69,10 @@ function getInitials(name?: string | null): string {
   if (words.length >= 2) {
     return `${words[0][0]}${words[1][0]}`.toUpperCase();
   }
-  return words[0].slice(0, 2).toUpperCase();
+  if (words.length === 1 && words[0].length > 0) {
+    return words[0].slice(0, 2).toUpperCase();
+  }
+  return 'BI';
 }
 
 function getStoryIcon(visaType?: string | null, index = 0): IconKey {
@@ -116,6 +143,7 @@ export default function SuccessStoriesClient({ initialStories }: SuccessStoriesC
   const [category, setCategory] = useState<string>('all');
   const [query, setQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortKey>('new');
+  const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
 
   const filters = useMemo(() => {
     const counts = new Map<string, number>();
@@ -153,7 +181,7 @@ export default function SuccessStoriesClient({ initialStories }: SuccessStoriesC
 
     return [...filtered].sort((a, b) => {
       if (sortBy === 'az') {
-        return a.title.localeCompare(b.title);
+        return (a.title || '').localeCompare(b.title || '');
       }
       const dateA = parseStoryDate(a.success_date || a.date || a.created_at);
       const dateB = parseStoryDate(b.success_date || b.date || b.created_at);
@@ -165,7 +193,7 @@ export default function SuccessStoriesClient({ initialStories }: SuccessStoriesC
       if (createdA !== createdB) {
         return sortBy === 'old' ? createdA - createdB : createdB - createdA;
       }
-      return sortBy === 'old' ? a.id - b.id : b.id - a.id;
+      return sortBy === 'old' ? (a.id ?? 0) - (b.id ?? 0) : (b.id ?? 0) - (a.id ?? 0);
     });
   }, [initialStories, category, query, sortBy]);
 
@@ -239,17 +267,22 @@ export default function SuccessStoriesClient({ initialStories }: SuccessStoriesC
             const year = getDisplayYear(story);
             const label = `${story.visa_type || 'Visa Success'} \u00b7 ${story.date || year}`;
             const initials = getInitials(story.client_name);
+            const storyKey = String(story.id ?? story.slug ?? idx);
+            const imgSrc = normalizeImageSrc(story.image);
+            const hasImage = Boolean(imgSrc) && !brokenImages[storyKey];
 
             return (
-              <article key={story.id ?? story.slug} className="card x-ss">
-                <div className={`x-th ${variant}${story.image ? ' has-img' : ''}`}>
-                  {story.image ? (
-                    <Image
-                      src={story.image}
-                      alt={story.image_alt || story.title}
-                      fill
-                      sizes="(max-width: 600px) 100vw, (max-width: 1023px) 50vw, 33vw"
+              <article key={storyKey} className="card x-ss">
+                <div className={`x-th ${variant}${hasImage ? ' has-img' : ''}`}>
+                  {hasImage ? (
+                    <img
+                      src={imgSrc!}
+                      alt={story.image_alt || story.title || 'Success Story'}
                       className="x-th-img"
+                      loading="lazy"
+                      onError={() =>
+                        setBrokenImages((prev) => ({ ...prev, [storyKey]: true }))
+                      }
                     />
                   ) : (
                     <span className="i" aria-hidden="true">

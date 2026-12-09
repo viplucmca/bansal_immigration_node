@@ -21,8 +21,22 @@ const inter = Inter({
 
 export const metadata: Metadata = buildSuccessStoriesPageMetadata();
 
+function toSafeDateString(val: unknown): string | undefined {
+  if (val == null) return undefined;
+  if (val instanceof Date) return Number.isNaN(val.getTime()) ? undefined : val.toISOString();
+  const s = String(val).trim();
+  return s || undefined;
+}
+
 export default async function SuccessStoriesPage() {
-  const allStories = await getSuccessStories();
+  const rawStories = await getSuccessStories();
+  const allStories = rawStories.map((s) => ({
+    ...s,
+    date: toSafeDateString(s.date) ?? '',
+    success_date: toSafeDateString(s.success_date),
+    created_at: toSafeDateString(s.created_at),
+    updated_at: toSafeDateString(s.updated_at),
+  }));
 
   const jsonLd = {
     '@context': 'https://schema.org',
