@@ -15,34 +15,10 @@ import MainContactForm from '@/components/contact/MainContactForm';
 import ContactFaqAccordion from '@/components/contact/ContactFaqAccordion';
 import ContactJsonLd from '@/components/contact/ContactJsonLd';
 import { CONTACT } from '@/lib/nav';
+import { CONTACT_PAGE_SEO, buildContactPageMetadata } from '@/lib/seo/contactPageSeo';
 import { OFFICES } from '@/lib/site/offices';
 
-export const metadata: Metadata = {
-  title: 'Contact Bansal Immigration | Migration Agents Melbourne',
-  description:
-    'Call, email or visit our Melbourne and Adelaide offices. Send an enquiry and a registered migration agent will reply within one business day.',
-  keywords: [
-    'contact Bansal Immigration',
-    'migration agent Melbourne contact',
-    'migration agent Adelaide contact',
-    'book migration consultation',
-    'Australian visa advice phone',
-    'contact migration agent Melbourne',
-    'migration agent phone number',
-    'visa enquiry Melbourne',
-  ],
-  alternates: {
-    canonical: 'https://www.bansalimmigration.com.au/contact',
-  },
-  openGraph: {
-    title: 'Contact Bansal Immigration | Migration Agents Melbourne',
-    description:
-      'Call, email or visit our Melbourne and Adelaide offices. Send an enquiry and a registered migration agent will reply within one business day.',
-    images: ['/img/team/team-bansal-960.jpg'],
-    type: 'website',
-    url: 'https://www.bansalimmigration.com.au/contact',
-  },
-};
+export const metadata: Metadata = buildContactPageMetadata();
 
 const OFFICE_HEADINGS: Record<(typeof OFFICES)[number]['id'], string> = {
   melbourne: 'Melbourne Head Office',
@@ -125,7 +101,7 @@ export default function ContactPage() {
       <section className="hp-hero cp-hero-solo scroll-mt-20">
         <div className={`${homeContainer} relative z-10`}>
           <div className="cp-hero-inner">
-            <h1>Contact Bansal Immigration</h1>
+            <h1>{CONTACT_PAGE_SEO.h1}</h1>
             <p className="hp-lead">
               Tell us what you need. A registered migration agent reads every enquiry and replies within one business day.
               If your matter is urgent, please call.

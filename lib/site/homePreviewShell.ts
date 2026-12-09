@@ -4,6 +4,11 @@ const CUSTOM_PREVIEW_PATHS = new Set([
   '/migrate-to-australia/skilled-independent-visa-subclass-189',
   '/study-australia/student-dependent-visa-500',
   '/employer-sponsored/sid-visa-482',
+  '/employer-sponsored/employer-nomination-scheme-visa-subclass-186',
+  '/success-stories',
+  '/blogs',
+  '/testimonials',
+  '/book-an-appointment',
 ]);
 
 /**

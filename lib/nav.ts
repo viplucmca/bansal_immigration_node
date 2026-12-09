@@ -117,6 +117,7 @@ export const VISA_GROUPS: NavGroup[] = [
           { label: 'Skills in Demand (482)', href: '/employer-sponsored/sid-visa-482', desc: 'Temporary, up to 4 years' },
           { label: '482 Core Skills', href: '/employer-sponsored/sid-482-core-skills', desc: 'Occupations on the Core Skills list' },
           { label: '482 Specialist Skills', href: '/employer-sponsored/sid-482-specialist-skills', desc: 'High-salary roles' },
+          { label: 'Employer Nomination Scheme (186)', href: '/employer-sponsored/employer-nomination-scheme-visa-subclass-186', desc: 'Permanent, employer-sponsored' },
           { label: 'ENS 186 Transition (TRT)', href: '/employer-sponsored/ens-186-trt', desc: 'Permanent, from a 482' },
           { label: 'ENS 186 Direct Entry', href: '/employer-sponsored/ens-186-direct' },
           { label: 'ENS 186 Labour Agreement', href: '/employer-sponsored/ens-186-labour-agreement', desc: 'Permanent, under a labour agreement' },

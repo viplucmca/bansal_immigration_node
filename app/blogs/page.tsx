@@ -1,474 +1,526 @@
-import type { Metadata } from 'next';
+import React from 'react';
+import fs from 'fs';
+import path from 'path';
 import Link from 'next/link';
-import {
-  Search,
-  Star,
-  Newspaper,
-  ArrowRight,
-  ShieldCheck,
-  UserCheck,
-  Calendar,
-  Clock,
-  BookOpen,
-  Sparkles,
-  ChevronLeft,
-  ChevronRight,
-  CheckCircle2,
-  Share2,
-} from 'lucide-react';
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
 import { getPaginatedBlogs, BlogRecord } from '@/lib/db';
-import Breadcrumbs from '@/components/common/Breadcrumbs';
+import { BLOGS_PAGE_SEO, buildBlogsPageMetadata } from '@/lib/seo/blogsPageSeo';
+import { ORG_ID, SITE_ORIGIN, WEBSITE_ID } from '@/lib/site/offices';
+import BlogsClient, { BlogCardItem, TopicIcon } from './BlogsClient';
+import './blogs-preview.css';
 
-/** Editors publish posts in the database, so this list is read on each request. */
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: 'Australian Immigration News & Guides | Bansal Immigration',
-  description:
-    'Authoritative news, policy updates, and practical application guides on Australian skilled migration, student visas, partner visas, and citizenship reviewed by registered migration agents.',
-  keywords: [
-    'Australian immigration news',
-    'migration blog Australia',
-    'skilled migration updates 2025 2026',
-    'student visa genuine student requirement news',
-    'partner visa processing updates',
-    'registered migration agents Melbourne',
-  ],
-  alternates: {
-    canonical: 'https://www.bansalimmigration.com.au/blogs',
-  },
-  openGraph: {
-    title: 'Australian Immigration News & Guides | Bansal Immigration',
-    description:
-      'Authoritative news, policy updates, and practical application guides on Australian skilled migration, student visas, partner visas, and citizenship reviewed by registered migration agents.',
-    images: ['/img/team/team-bansal-960.jpg'],
-    type: 'website',
-    url: 'https://www.bansalimmigration.com.au/blogs',
-  },
-};
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
+});
 
-function resolveBlogImage(imgName?: string | null) {
+export const metadata: Metadata = buildBlogsPageMetadata();
+
+function resolveBlogImage(imgName?: string | null): string | null {
   if (!imgName) return null;
-  if (imgName.startsWith('http://') || imgName.startsWith('https://') || imgName.startsWith('/')) {
-    return imgName;
+  const trimmed = imgName.trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    return trimmed;
   }
-  return `/img/blog/${imgName}`;
+  const webPath = trimmed.startsWith('/') ? trimmed : `/img/blog/${trimmed}`;
+  const diskPath = path.join(process.cwd(), 'public', webPath.replace(/^\/+/, ''));
+  return fs.existsSync(diskPath) ? webPath : null;
 }
 
-function formatDate(dateStr?: string | null) {
+function formatDate(dateStr?: string | null): string {
   if (!dateStr) return 'Recent';
   const d = new Date(dateStr);
-  return d.toLocaleDateString('en-AU', { month: 'short', day: '2-digit', year: 'numeric' });
+  if (Number.isNaN(d.getTime())) return 'Recent';
+  return d.toLocaleDateString('en-AU', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
 }
 
-const CATEGORIES = [
-  { label: 'All Articles', query: '' },
-  { label: 'Skilled Migration', query: 'skilled' },
-  { label: 'Student Visas', query: 'student' },
-  { label: 'Partner & Family', query: 'partner' },
-  { label: 'State Nomination', query: 'points' },
-  { label: 'Regulatory Updates', query: 'requirements' },
-];
+function stripHtml(raw?: string | null): string {
+  if (!raw) return '';
+  return raw
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
-export default async function BlogsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ search?: string; category?: string; page?: string; featured?: string }>;
+function inferTopic(blog: BlogRecord): {
+  topicKey: BlogCardItem['topicKey'];
+  topicLabel: string;
+  thumbLabel: string;
+} {
+  const hay = `${blog.parent_category || ''} ${blog.title} ${blog.meta_keywords || ''}`.toLowerCase();
+
+  if (
+    hay.includes('student') ||
+    hay.includes('subclass 500') ||
+    hay.includes('subclass 485') ||
+    hay.includes('study')
+  ) {
+    return {
+      topicKey: 'student',
+      topicLabel: 'Student Visas',
+      thumbLabel: 'Student Visas',
+    };
+  }
+  if (
+    hay.includes('partner') ||
+    hay.includes('spouse') ||
+    hay.includes('family') ||
+    hay.includes('820') ||
+    hay.includes('801') ||
+    hay.includes('309')
+  ) {
+    return {
+      topicKey: 'partner',
+      topicLabel: 'Partner & Family',
+      thumbLabel: 'Partner & Family',
+    };
+  }
+  if (
+    hay.includes('state nomination') ||
+    hay.includes('190') ||
+    hay.includes('491')
+  ) {
+    return {
+      topicKey: 'state',
+      topicLabel: 'State Nomination',
+      thumbLabel: 'State Nomination',
+    };
+  }
+  if (
+    hay.includes('skilled') ||
+    hay.includes('189') ||
+    hay.includes('186') ||
+    hay.includes('482') ||
+    hay.includes('vetassess') ||
+    hay.includes('points') ||
+    hay.includes('pte')
+  ) {
+    return {
+      topicKey: 'skilled',
+      topicLabel: 'Skilled Migration',
+      thumbLabel: 'Skilled Migration',
+    };
+  }
+  if (
+    hay.includes('update') ||
+    hay.includes('change') ||
+    hay.includes('rule') ||
+    hay.includes('policy') ||
+    hay.includes('planning level') ||
+    hay.includes('election') ||
+    hay.includes('fee')
+  ) {
+    return {
+      topicKey: 'regulatory',
+      topicLabel: 'Regulatory Updates',
+      thumbLabel: 'Policy Update',
+    };
+  }
+  return {
+    topicKey: 'other',
+    topicLabel: '',
+    thumbLabel: 'Visa Guide',
+  };
+}
+
+function toBlogCardItem(blog: BlogRecord, index: number): BlogCardItem {
+  const { topicKey, topicLabel, thumbLabel } = inferTopic(blog);
+  const rawExcerpt =
+    stripHtml(blog.short_description) ||
+    stripHtml(blog.meta_description) ||
+    stripHtml(blog.description);
+  const excerpt =
+    rawExcerpt.length > 180 ? `${rawExcerpt.slice(0, 177).trim()}...` : rawExcerpt;
+
+  const variants: Array<'' | 'b2' | 'b3'> = ['', 'b2', 'b3'];
+  const thumbVariant = variants[index % variants.length];
+
+  return {
+    id: blog.id,
+    title: blog.title,
+    slug: blog.slug,
+    excerpt:
+      excerpt ||
+      'Read our latest migration guide and regulatory update prepared by Bansal Immigration.',
+    imageUrl: resolveBlogImage(blog.image),
+    imageAlt: blog.image_alt?.trim() || blog.title,
+    author: blog.author?.trim() || 'Arun Bansal (MARN 2418466)',
+    formattedDate: formatDate(blog.published_at || blog.created_at),
+    topicKey,
+    topicLabel,
+    thumbLabel,
+    thumbVariant,
+  };
+}
+
+export default async function BlogsPage(props: {
+  searchParams: Promise<{
+    page?: string;
+    search?: string;
+    category?: string;
+  }>;
 }) {
-  const params = await searchParams;
-  const search = params.search || '';
-  const category = params.category || '';
-  const currentPage = Math.max(1, Number(params.page) || 1);
-  const isFeatured = params.featured === '1';
-
-  // 12 articles per page
-  const limit = 12;
+  const searchParams = await props.searchParams;
+  const currentPage = Math.max(1, Number(searchParams.page) || 1);
+  const search = (searchParams.search || '').trim();
+  const category = (searchParams.category || '').trim();
 
   const { blogs, total, totalPages } = await getPaginatedBlogs({
     page: currentPage,
-    limit,
+    limit: 12,
     search,
     category,
-    featuredOnly: isFeatured,
   });
 
-  // Helper to build URL with searchParams
-  const buildPageUrl = (pageNumber: number) => {
-    const q = new URLSearchParams();
-    if (pageNumber > 1) q.set('page', String(pageNumber));
-    if (search) q.set('search', search);
-    if (category) q.set('category', category);
-    if (isFeatured) q.set('featured', '1');
-    const queryString = q.toString();
-    return `/blogs${queryString ? `?${queryString}` : ''}`;
+  const allTotal =
+    search || category
+      ? (await getPaginatedBlogs({ page: 1, limit: 1 })).total
+      : total;
+
+  const showFeatured = currentPage === 1 && !search && !category && blogs.length > 0;
+  const featuredRecord = showFeatured
+    ? blogs.find((b) => Boolean(b.featured)) ?? blogs[0]
+    : null;
+  const featuredItem = featuredRecord ? toBlogCardItem(featuredRecord, 0) : null;
+
+  const gridRecords = featuredRecord
+    ? blogs.filter((b) => b.id !== featuredRecord.id)
+    : blogs;
+  const gridItems = gridRecords.map((b, idx) => toBlogCardItem(b, idx));
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${BLOGS_PAGE_SEO.canonical}#webpage`,
+        url: BLOGS_PAGE_SEO.canonical,
+        name: 'Australian Immigration News and Guides',
+        description: BLOGS_PAGE_SEO.description,
+        inLanguage: 'en-AU',
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': ORG_ID },
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: `${SITE_ORIGIN}${BLOGS_PAGE_SEO.openGraphImage}`,
+          width: BLOGS_PAGE_SEO.openGraphImageWidth,
+          height: BLOGS_PAGE_SEO.openGraphImageHeight,
+        },
+        mainEntity: { '@id': `${BLOGS_PAGE_SEO.canonical}#list` },
+        breadcrumb: { '@id': `${BLOGS_PAGE_SEO.canonical}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${BLOGS_PAGE_SEO.canonical}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE_ORIGIN,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Blogs & Guides',
+            item: BLOGS_PAGE_SEO.canonical,
+          },
+        ],
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${BLOGS_PAGE_SEO.canonical}#list`,
+        itemListElement: blogs.map((b, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          url: `${BLOGS_PAGE_SEO.canonical}/${b.slug}`,
+          name: b.title,
+        })),
+      },
+    ],
   };
 
-  const startRecord = total > 0 ? (currentPage - 1) * limit + 1 : 0;
-  const endRecord = Math.min(currentPage * limit, total);
-
-  // Generate pagination page numbers
-  const pageNumbers: number[] = [];
-  const maxButtons = 5;
-  let startPage = Math.max(1, currentPage - 2);
-  let endPage = Math.min(totalPages, startPage + maxButtons - 1);
-  if (endPage - startPage < maxButtons - 1) {
-    startPage = Math.max(1, endPage - maxButtons + 1);
-  }
-  for (let p = startPage; p <= endPage; p++) {
-    pageNumbers.push(p);
-  }
-
   return (
-    <div className="min-h-screen bg-slate-50/70 text-slate-800">
-      {/* Breadcrumb Trail */}
-      <div className="border-b border-slate-100 bg-white/80 backdrop-blur-xs">
-        <Breadcrumbs items={[{ label: 'Blogs & Articles' }]} className="max-w-7xl mx-auto" />
+    <div className={`bl-preview ${inter.variable}`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      {/* Breadcrumbs */}
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <div className="wrap">
+          <ol>
+            <li>
+              <Link href="/">Home</Link>
+            </li>
+            <li>
+              <span aria-current="page">Blogs &amp; Guides</span>
+            </li>
+          </ol>
+        </div>
+      </nav>
+
+      {/* Hero */}
+      <section className="hero solo">
+        <div className="wrap">
+          <div>
+            <span className="badge">
+              <span className="i s20" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>{' '}
+              Verified Immigration Insights
+            </span>
+            <h1>{BLOGS_PAGE_SEO.h1}</h1>
+            <p className="lead">
+              Timely policy updates, regulatory analysis, and step-by-step visa strategies authored
+              and reviewed by OMARA registered migration agents.
+            </p>
+            <div className="btnrow">
+              <Link className="btn btn-gold" href="/book-an-appointment">
+                Book a Consultation{' '}
+                <span className="i s20 go" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </span>
+              </Link>
+              <Link className="btn btn-light" href="/contact">
+                <span className="i s20" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </span>{' '}
+                Ask a Question
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Proof Bar */}
+      <div className="proofbar">
+        <div className="wrap">
+          <ul className="proof">
+            <li>
+              <span className="tile">
+                <span className="i" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </span>
+              </span>
+              <div>
+                <strong>Reviewed by Registered Migration Agents</strong>
+                <span className="d">Written for Australian visa applicants.</span>
+              </div>
+            </li>
+            <li>
+              <span className="tile">
+                <span className="i" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 6v6l4 2" />
+                  </svg>
+                </span>
+              </span>
+              <div>
+                <strong>Updated for 2025/2026 Regulations</strong>
+                <span className="d">Check the date on each article.</span>
+              </div>
+            </li>
+            <li>
+              <span className="tile">
+                <span className="i" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                    <path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z" />
+                  </svg>
+                </span>
+              </span>
+              <div>
+                <strong>{allTotal} Published Articles</strong>
+                <span className="d">News, guides and policy updates.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
       </div>
 
-      {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-50/70 via-white to-slate-50/50 py-12 md:py-16 border-b border-slate-200/80">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-brand-50 text-brand-900 border border-brand-200/80 mb-4 shadow-2xs">
-            <ShieldCheck className="w-4 h-4 text-brand-700 shrink-0" />
-            <span>Verified Immigration Insights • OMARA Reviewed</span>
+      {/* Main Articles Section */}
+      <section className="sec">
+        <div className="wrap">
+          <div className="shd">
+            <p className="eyebrow">All articles</p>
+            <h2>All Migration Articles &amp; Insights</h2>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-brand-900 leading-tight tracking-tight mb-4">
-            Australian Immigration News &amp; Guides
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto mb-6">
-            Timely policy updates, regulatory analysis, and step-by-step visa strategies authored and reviewed by OMARA registered migration agents.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-slate-600">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs">
-              <UserCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Reviewed by Registered Migration Agents</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs">
-              <Calendar className="w-3.5 h-3.5 text-brand-700" />
-              <span>Updated for 2025/2026 Regulations</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs">
-              <BookOpen className="w-3.5 h-3.5 text-brand-700" />
-              <span>{total} Total Published Articles</span>
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. FILTER & SEARCH CONTROL BAR */}
-      <section className="sticky top-20 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-2xs py-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
-            {/* Category Navigation Pills */}
-            <div className="flex flex-wrap items-center gap-2 justify-center lg:justify-start w-full lg:w-auto">
-              {CATEGORIES.map((cat, idx) => {
-                const isActive = (category || search).toLowerCase() === cat.query.toLowerCase();
-                const targetUrl = cat.query ? `/blogs?category=${encodeURIComponent(cat.query)}` : '/blogs';
-                return (
-                  <Link
-                    key={idx}
-                    href={targetUrl}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
-                      isActive
-                        ? 'bg-brand-800 text-white shadow-xs scale-105'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900'
-                    }`}
-                  >
-                    {cat.label}
-                  </Link>
-                );
-              })}
-            </div>
-
-            {/* Search Input Box */}
-            <form method="GET" action="/blogs" className="w-full sm:w-auto flex items-center gap-2">
-              <div className="relative w-full sm:w-72">
-                <input
-                  type="text"
-                  name="search"
-                  defaultValue={search}
-                  placeholder="Search 58+ articles..."
-                  className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-700 focus:border-transparent bg-white shadow-2xs transition"
-                />
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+          {featuredItem && (
+            <article className="card x-feat">
+              <div className={`x-th${featuredItem.imageUrl ? ' has-img' : ''}`}>
+                {featuredItem.imageUrl ? (
+                  <img
+                    className="x-th-img"
+                    src={featuredItem.imageUrl}
+                    alt={featuredItem.imageAlt}
+                  />
+                ) : (
+                  <span className="i" aria-hidden="true">
+                    <TopicIcon topicKey={featuredItem.topicKey} />
+                  </span>
+                )}
+                <span className="lbl">Featured</span>
               </div>
-              <button
-                type="submit"
-                className="bg-brand-800 hover:bg-brand-900 text-white px-4 py-2 rounded-xl font-bold text-xs sm:text-sm shadow-2xs hover:shadow-xs transition shrink-0 cursor-pointer"
-              >
-                Search
-              </button>
-              {(search || category || isFeatured) && (
-                <Link
-                  href="/blogs"
-                  className="bg-slate-200 hover:bg-slate-300 text-slate-700 px-3 py-2 rounded-xl text-xs font-bold transition shrink-0"
-                >
-                  Clear
+              <div className="body">
+                <div className="x-meta">
+                  {featuredItem.topicLabel && (
+                    <span className="ntag">{featuredItem.topicLabel}</span>
+                  )}
+                  <time>{featuredItem.formattedDate}</time>
+                  <span className="dot" />
+                  <span>{featuredItem.author}</span>
+                </div>
+                <h3>
+                  <Link href={`/blogs/${featuredItem.slug}`}>{featuredItem.title}</Link>
+                </h3>
+                <p>{featuredItem.excerpt}</p>
+                <Link className="tlink" href={`/blogs/${featuredItem.slug}`}>
+                  Read Full Article{' '}
+                  <span className="i s16" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </span>
                 </Link>
-              )}
-            </form>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. MAIN ARTICLES SECTION */}
-      <section className="py-10 md:py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header & Status Indicator */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8 pb-4 border-b border-slate-200/80">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-brand-900 tracking-tight">
-                {search
-                  ? `Search results for "${search}"`
-                  : category
-                  ? `Articles in ${CATEGORIES.find((c) => c.query === category)?.label || category}`
-                  : 'All Migration Articles & Insights'}
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                Showing {startRecord}–{endRecord} of {total} articles
-              </p>
-            </div>
-
-            {totalPages > 1 && (
-              <div className="text-xs font-semibold text-slate-500 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-2xs self-start sm:self-auto">
-                Page {currentPage} of {totalPages}
               </div>
-            )}
-          </div>
-
-          {blogs.length > 0 ? (
-            <>
-              {/* Articles Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12">
-                {blogs.map((blog: BlogRecord) => {
-                  const img = resolveBlogImage(blog.image);
-                  const displayAuthor =
-                    !blog.author || blog.author.toLowerCase() === 'admin'
-                      ? 'Arun Bansal (MARN 2418466)'
-                      : blog.author;
-
-                  return (
-                    <article
-                      key={blog.id}
-                      className="group bg-white rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-xl hover:border-brand-300 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between"
-                    >
-                      <div>
-                        {/* Card Image */}
-                        <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
-                          {img ? (
-                            <img
-                              src={img}
-                              alt={blog.image_alt || blog.title}
-                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                              loading="lazy"
-                            />
-                          ) : (
-                            <div className="w-full h-full bg-brand-950 flex items-center justify-center">
-                              <Newspaper className="text-brand-300/40 w-12 h-12" />
-                            </div>
-                          )}
-
-                          {Boolean(blog.featured) && (
-                            <div className="absolute top-3 right-3">
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-brand-700 text-white shadow-xs">
-                                <Star className="w-3 h-3 fill-white text-white" />
-                                <span>Featured</span>
-                              </span>
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Card Body */}
-                        <div className="p-5 sm:p-6">
-                          <div className="flex items-center justify-between text-xs text-slate-500 mb-3 pb-2.5 border-b border-slate-100">
-                            <span className="flex items-center gap-1 font-medium text-slate-500">
-                              <Calendar className="w-3.5 h-3.5 text-brand-700 shrink-0" />
-                              <span>{formatDate(blog.published_at || blog.created_at)}</span>
-                            </span>
-                            <span className="text-brand-800 font-semibold truncate max-w-[140px]">
-                              {displayAuthor}
-                            </span>
-                          </div>
-
-                          <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-brand-800 transition-colors leading-snug line-clamp-2 mb-2.5">
-                            <Link href={`/blogs/${blog.slug}`}>{blog.title}</Link>
-                          </h3>
-
-                          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
-                            {blog.short_description ||
-                              'Read the latest regulatory changes and practical application strategies from our registered migration team.'}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Card Footer Link */}
-                      <div className="px-5 sm:px-6 pb-5 pt-0">
-                        <Link
-                          href={`/blogs/${blog.slug}`}
-                          className="inline-flex items-center justify-between w-full pt-3 border-t border-slate-100 text-xs font-bold text-brand-800 group-hover:text-brand-900 transition-colors"
-                        >
-                          <span>Read Full Article</span>
-                          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                        </Link>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-
-              {/* 4. NUMBERED PAGE NAVIGATION / PAGINATION */}
-              {totalPages > 1 && (
-                <nav
-                  aria-label="Blog pagination"
-                  className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-200"
-                >
-                  <div className="text-xs sm:text-sm text-slate-500 font-medium">
-                    Showing <strong className="text-slate-900">{startRecord}</strong> to{' '}
-                    <strong className="text-slate-900">{endRecord}</strong> of{' '}
-                    <strong className="text-slate-900">{total}</strong> articles
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-center gap-1.5">
-                    {/* Previous Button */}
-                    <Link
-                      href={buildPageUrl(currentPage - 1)}
-                      aria-disabled={currentPage <= 1}
-                      className={`inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold border transition ${
-                        currentPage <= 1
-                          ? 'pointer-events-none opacity-40 bg-slate-50 border-slate-200 text-slate-400'
-                          : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300 shadow-2xs'
-                      }`}
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                      <span>Previous</span>
-                    </Link>
-
-                    {/* First Page Link if skipped */}
-                    {startPage > 1 && (
-                      <>
-                        <Link
-                          href={buildPageUrl(1)}
-                          className="w-9 h-9 rounded-xl flex items-center justify-center text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                        >
-                          1
-                        </Link>
-                        {startPage > 2 && <span className="px-1 text-slate-400">…</span>}
-                      </>
-                    )}
-
-                    {/* Numeric Page Buttons */}
-                    {pageNumbers.map((p) => {
-                      const isCurrent = p === currentPage;
-                      return (
-                        <Link
-                          key={p}
-                          href={buildPageUrl(p)}
-                          aria-current={isCurrent ? 'page' : undefined}
-                          className={`w-9 h-9 rounded-xl flex items-center justify-center text-xs font-bold transition ${
-                            isCurrent
-                              ? 'bg-brand-800 text-white shadow-xs'
-                              : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300'
-                          }`}
-                        >
-                          {p}
-                        </Link>
-                      );
-                    })}
-
-                    {/* Last Page Link if skipped */}
-                    {endPage < totalPages && (
-                      <>
-                        {endPage < totalPages - 1 && <span className="px-1 text-slate-400">…</span>}
-                        <Link
-                          href={buildPageUrl(totalPages)}
-                          className="w-9 h-9 rounded-xl flex items-center justify-center text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                        >
-                          {totalPages}
-                        </Link>
-                      </>
-                    )}
-
-                    {/* Next Button */}
-                    <Link
-                      href={buildPageUrl(currentPage + 1)}
-                      aria-disabled={currentPage >= totalPages}
-                      className={`inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold border transition ${
-                        currentPage >= totalPages
-                          ? 'pointer-events-none opacity-40 bg-slate-50 border-slate-200 text-slate-400'
-                          : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300 shadow-2xs'
-                      }`}
-                    >
-                      <span>Next</span>
-                      <ChevronRight className="w-4 h-4" />
-                    </Link>
-                  </div>
-                </nav>
-              )}
-            </>
-          ) : (
-            <div className="text-center py-16 bg-white rounded-3xl border border-slate-200 p-8 max-w-md mx-auto shadow-sm">
-              <div className="w-16 h-16 bg-brand-50 text-brand-700 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <Newspaper className="w-8 h-8" />
-              </div>
-              <h3 className="text-lg font-bold text-slate-900 mb-2">No Matching Articles Found</h3>
-              <p className="text-xs sm:text-sm text-slate-500 mb-6">
-                No guides matched your query &ldquo;{search || category}&rdquo;. Try another topic or clear filters.
-              </p>
-              <Link
-                href="/blogs"
-                className="inline-flex items-center justify-center min-h-12 px-5 bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm rounded-xl shadow-sm transition-colors"
-              >
-                View All Articles
-              </Link>
-            </div>
+            </article>
           )}
+
+          <BlogsClient
+            blogs={gridItems}
+            total={total}
+            currentPage={currentPage}
+            totalPages={totalPages}
+            initialCategory={category}
+            initialSearch={search}
+          />
         </div>
       </section>
 
-      {/* 5. CONSULTATION CALL TO ACTION BANNER */}
-      <section className="py-12 bg-white border-y border-slate-200/80">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-brand-950 rounded-3xl p-8 sm:p-10 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="max-w-xl">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-brand-200 bg-white/10 border border-white/15 mb-3">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Tailored Visa Assessment</span>
-              </div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-white mb-2">
-                Need Individual Migration Advice?
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                Articles provide general education. Book an appointment with an OMARA registered migration agent to review your unique circumstances and pathway options.
+      {/* Tailored Assessment & Editorial Standard */}
+      <section className="sec alt">
+        <div className="wrap">
+          <div className="x-prep">
+            <div className="card">
+              <span className="ntag">Tailored Visa Assessment</span>
+              <h3 style={{ marginTop: 12 }}>Need Individual Migration Advice?</h3>
+              <p
+                style={{
+                  marginTop: 12,
+                  fontSize: 17,
+                  lineHeight: '28px',
+                  color: 'var(--text)',
+                }}
+              >
+                Articles provide general education. Book an appointment with an OMARA registered
+                migration agent to review your unique circumstances and pathway options.
               </p>
+              <div
+                className="btnrow"
+                style={{ marginTop: 24, display: 'flex', gap: 12, flexWrap: 'wrap' }}
+              >
+                <Link className="btn btn-primary" href="/book-an-appointment">
+                  Book a Consultation{' '}
+                  <span className="i s20 go" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </span>
+                </Link>
+                <Link className="btn btn-outline" href="/contact">
+                  Ask a Question
+                </Link>
+              </div>
             </div>
 
-            <div className="shrink-0 flex flex-col sm:flex-row md:flex-col gap-3">
-              <Link
-                href="/book-an-appointment"
-                className="min-h-12 px-6 rounded-xl font-bold text-white bg-brand-700 hover:bg-brand-800 shadow-sm text-sm text-center transition-colors flex items-center justify-center gap-2"
+            <div className="card" style={{ padding: 32 }}>
+              <span className="tile">
+                <span className="i" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </span>
+              </span>
+              <h3 style={{ marginTop: 16, fontSize: 22, lineHeight: '30px' }}>
+                Regulatory &amp; editorial standard
+              </h3>
+              <p
+                style={{
+                  marginTop: 12,
+                  fontSize: 16,
+                  lineHeight: '26px',
+                  color: 'var(--text)',
+                }}
               >
-                <Calendar className="w-4 h-4" />
-                <span>Book a Consultation</span>
-              </Link>
-              <Link
-                href="/contact"
-                className="px-6 py-3 rounded-xl font-bold text-slate-200 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm text-center transition flex items-center justify-center gap-2"
-              >
-                <span>Ask a Question</span>
-              </Link>
+                All articles published by Bansal Immigration are reviewed by Registered Migration
+                Agents (OMARA) to ensure alignment with the Migration Act 1958 and current
+                Department of Home Affairs directives. Content is educational and does not
+                constitute formal legal counsel. For individual advice, schedule an appointment.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 6. LEGAL & EDITORIAL ASSURANCE BANNER */}
-      <section className="py-10 bg-slate-100/70 border-t border-slate-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs text-slate-500 leading-relaxed">
-            <strong>Regulatory &amp; Editorial Standard:</strong> All articles published by Bansal Immigration are reviewed by Registered Migration Agents (OMARA) to ensure alignment with the <em>Migration Act 1958</em> and current Department of Home Affairs directives. Content is educational and does not constitute formal legal counsel. For individual advice, schedule an appointment.
+      {/* Final Dark CTA */}
+      <section className="sec dark final">
+        <div className="wrap">
+          <h2>Ready to talk about your visa?</h2>
+          <p className="lead">
+            Tell us where you are now and where you want to be. We will explain your options in
+            plain English.
+          </p>
+          <div className="btnrow">
+            <Link className="btn btn-gold" href="/book-an-appointment">
+              Book a Consultation{' '}
+              <span className="i s20 go" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </span>
+            </Link>
+            <a className="btn btn-light" href="tel:+61396021330">
+              <span className="i s20" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </span>{' '}
+              Call +61 3 9602 1330
+            </a>
+          </div>
+          <p className="fine">
+            Visa outcomes are decided by the Department of Home Affairs. Information on this site is
+            general and does not replace personal advice.
           </p>
         </div>
       </section>
