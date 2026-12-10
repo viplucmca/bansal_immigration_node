@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { logoutAction } from '@/app/admin/login/actions';
 import { AdminNav } from '@/components/admin/AdminNav';
 import { requireAdmin } from '@/lib/admin/auth';
 
@@ -20,7 +19,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <p className="px-3 text-sm font-semibold text-brand-900">Admin</p>
           <p className="mb-4 truncate px-3 text-xs text-slate-500">{user.email}</p>
           <AdminNav />
-          <form action={logoutAction} className="mt-auto pt-6">
+          <form action="/api/admin/logout" method="post" className="mt-auto pt-6">
             <button type="submit" className="w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-600 hover:bg-slate-100">
               Sign out
             </button>
@@ -29,7 +28,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 md:hidden">
             <p className="text-sm font-semibold">Admin</p>
-            <form action={logoutAction}>
+            <form action="/api/admin/logout" method="post">
               <button type="submit" className="text-sm text-slate-600">
                 Sign out
               </button>
