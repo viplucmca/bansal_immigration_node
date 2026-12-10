@@ -83,7 +83,7 @@ function PreviewTicks({
   icon,
   twoCol,
 }: {
-  items: { x: string }[];
+  items: { x: string; c?: string[] }[];
   alert?: boolean;
   icon?: 'check' | 'x' | 'alert';
   twoCol?: boolean;
@@ -107,6 +107,15 @@ function PreviewTicks({
           </span>
           <span>
             <RichText text={it.x} linkClass={VP_LINK} />
+            {it.c && it.c.length > 0 && (
+              <ul className="mt-2 space-y-1.5 pl-3 border-l-2 border-[#d9e3f0]">
+                {it.c.map((sub, j) => (
+                  <li key={j} className="text-[15px] text-[#5b6b80]">
+                    <RichText text={sub} linkClass={VP_LINK} />
+                  </li>
+                ))}
+              </ul>
+            )}
           </span>
         </li>
       ))}
@@ -328,6 +337,61 @@ function renderPreviewBlock(
         </NarrowWrap>
       );
     }
+    case 'whyprocess': {
+      return (
+        <div key={key} className="vp-elig-grid mt-6">
+          {b.why && b.why.length > 0 && (
+            <article className="vp-elig-card">
+              <h3>{b.whyTitle || 'Why choose Bansal Immigration'}</h3>
+              <ul className="vp-ticks mt-4">
+                {b.why.map((w, j) => (
+                  <li key={j}>
+                    <span className="vp-tk" aria-hidden>
+                      <Check className="w-3.5 h-3.5" strokeWidth={2.6} />
+                    </span>
+                    <span>
+                      <strong className="text-[#0d2a4b]">{w.title}:</strong> {w.desc}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          )}
+          {b.steps && b.steps.length > 0 && (
+            <article className="vp-elig-card">
+              <h3>{b.stepsTitle || 'Our process'}</h3>
+              <ol className="vp-steps mt-4">
+                {b.steps.map((st, j) => (
+                  <li key={j}>
+                    <span className="vp-step-n">{j + 1}</span>
+                    <span>
+                      <strong className="text-[#0d2a4b]">{st.title}:</strong> {st.desc}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </article>
+          )}
+        </div>
+      );
+    }
+    case 'buttons': {
+      const items = b.items || [];
+      return (
+        <div key={key} className="vp-btnrow mt-6" style={{ justifyContent: 'flex-start' }}>
+          {items.map((btn, j) => (
+            <Link
+              key={j}
+              href={btn.href || '/book-an-appointment'}
+              className={j === 0 ? 'vp-btn-gold' : 'vp-btn-light'}
+            >
+              {btn.label}
+              <ArrowRight className="w-5 h-5" aria-hidden />
+            </Link>
+          ))}
+        </div>
+      );
+    }
     default:
       return null;
   }
@@ -418,6 +482,8 @@ export default function VisaPreviewContent({
   const mainSections = body.filter((s) => !s.callout);
   const faqInsertAfter = mainSections.findIndex((s) => s.id === 'mistakes');
 
+  const hasExplicitAlt = mainSections.some((s) => s.alt);
+
   const primary =
     c.hero.buttons.find((b) => b.href === '/book-an-appointment') || {
       label: 'Book a Consultation',
@@ -480,7 +546,7 @@ export default function VisaPreviewContent({
         <React.Fragment key={s.id}>
           <section
             id={s.id}
-            className={`vp-sec scroll-mt-28 ${s.alt ? 'vp-sec--alt' : ''}`}
+            className={`vp-sec scroll-mt-28 ${(hasExplicitAlt ? s.alt : idx % 2 === 1) ? 'vp-sec--alt' : ''}`}
           >
             <div className="vp-wrap">
               {s.headingLayout === 'narrow' && s.h2 ? (
@@ -522,7 +588,7 @@ export default function VisaPreviewContent({
         </section>
       )}
 
-      {c.form && formSection && (
+      {c.form && formSection ? (
         <section id="enquiry" className="vp-cta2 scroll-mt-28">
           <div className="vp-wrap">
             <div className="vp-cta2-grid">
@@ -559,7 +625,10 @@ export default function VisaPreviewContent({
                   >
                     info@bansalimmigration.com.au
                   </a>
-                  . Get a free consultation about your 485 application.
+                  .{' '}
+                  {c.path.includes('485')
+                    ? 'Get a free consultation about your 485 application.'
+                    : 'Get a free consultation about your visa application.'}
                 </p>
                 <ul>
                   {formSection.blocks
@@ -593,6 +662,25 @@ export default function VisaPreviewContent({
                   </a>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className="vp-cta2 scroll-mt-28">
+          <div className="vp-wrap text-center max-w-3xl mx-auto">
+            <h2>Ready to talk about your visa?</h2>
+            <p className="vp-lead3">
+              Tell us where you are now and where you want to be. We will explain your options in plain English.
+            </p>
+            <div className="vp-btnrow" style={{ justifyContent: 'center' }}>
+              <Link href="/book-an-appointment" className="vp-btn-gold">
+                Book a Consultation
+                <ArrowRight className="w-5 h-5" aria-hidden />
+              </Link>
+              <a href="tel:+61396021330" className="vp-btn-light">
+                <Phone className="w-5 h-5" aria-hidden />
+                Call +61 3 9602 1330
+              </a>
             </div>
           </div>
         </section>

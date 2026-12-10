@@ -29,8 +29,19 @@ function on(value: unknown) {
 }
 
 export function StoryForm({ story }: { story?: StoryFormValues }) {
+  const published = on(story?.status);
+  const publicHref = story?.slug && published ? `/success-stories/${story.slug}` : null;
+
   return (
     <form action={saveStory} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
+      {publicHref ? (
+        <p className="text-sm text-slate-600">
+          Public URL:{' '}
+          <a href={publicHref} target="_blank" rel="noreferrer" className="font-semibold text-brand-800 hover:underline">
+            {publicHref}
+          </a>
+        </p>
+      ) : null}
       {story?.id ? <input type="hidden" name="id" value={story.id} /> : null}
       <div className="grid gap-4 sm:grid-cols-2">
         <label className={labelClass}>

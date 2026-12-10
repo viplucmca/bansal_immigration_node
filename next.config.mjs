@@ -5,6 +5,15 @@ const legacyRedirects = require("./lib/legacy-redirects.json");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "www.bansalimmigration.com.au",
+        pathname: "/storage/**",
+      },
+    ],
+  },
   experimental: {
     serverActions: {
       bodySizeLimit: "8mb",

@@ -98,11 +98,11 @@ const FAQS = [
 
 export default function OccupationFinderPage() {
   return (
-    <div className="bg-white">
-      <div className="border-b border-slate-200/80 bg-white">
+    <div className="home-preview contact-preview bg-white">
+      <div className="cp-crumbs">
         <Breadcrumbs
           items={[{ label: 'Tools & Calculators' }, { label: 'Occupation Finder' }]}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          className="hp-wrap"
         />
       </div>
 
@@ -127,7 +127,7 @@ export default function OccupationFinderPage() {
       </section>
 
       {/* ANZSCO + skills assessments */}
-      <section className={`${sectionY} bg-slate-50`}>
+      <section className="hp-sec hp-sec-alt">
         <div className={container}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className={`${card} ${cardPad} lg:p-8`}>
@@ -175,7 +175,7 @@ export default function OccupationFinderPage() {
       </section>
 
       {/* What next */}
-      <section className={`${sectionY} bg-brand-50`}>
+      <section className="hp-sec hp-sec-alt">
         <div className={container}>
           <SectionHeader eyebrow="Next steps" title="What to do after you find your occupation" />
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

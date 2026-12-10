@@ -49,8 +49,15 @@ export default async function ContactsPage({
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-slate-900">Contacts</h1>
-      <p className="mt-1 text-sm text-slate-600">{total} matching enquiries, including appointment requests.</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold text-slate-900">Contacts</h1>
+          <p className="mt-1 text-sm text-slate-600">{total} matching enquiries, including appointment requests.</p>
+        </div>
+        <Link href="/contact" target="_blank" rel="noreferrer" className={secondaryButtonClass}>
+          View public contact page
+        </Link>
+      </div>
       <Notice error={params.error} saved={params.saved} />
       <form className="mt-4 flex flex-wrap gap-2" action="/admin/contacts">
         <input

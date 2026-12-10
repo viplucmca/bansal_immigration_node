@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CheckCircle2 } from 'lucide-react';
-import { container, btnPrimaryLight, focusRing } from '@/components/ui/brand';
+import Breadcrumbs from '@/components/common/Breadcrumbs';
+import { homeContainer, btnPrimaryLight, btnGhostLight, focusRing } from '@/components/ui/brand';
 
 export const metadata: Metadata = {
   title: 'Thank you | Bansal Immigration',
@@ -11,29 +12,42 @@ export const metadata: Metadata = {
 
 export default function ContactThankYouPage() {
   return (
-    <div className="bg-brand-50 min-h-[60vh] py-16">
-      <div className={`${container} max-w-xl text-center`}>
-        <CheckCircle2 className="w-16 h-16 text-emerald-600 mx-auto" aria-hidden="true" />
-        <h1 className="mt-6 text-3xl font-extrabold text-brand-900">Thank you</h1>
-        <p className="mt-4 text-slate-600 leading-relaxed">
-          We received your message. Our team will contact you during business hours, Monday to Friday, 9:30 am to 6:00 pm AEST/ACST.
-        </p>
-        <p className="mt-4 text-sm text-slate-500">
-          If you have a strict visa deadline, call{' '}
-          <a href="tel:+61396021330" className={`font-bold text-brand-800 underline ${focusRing}`}>
-            +61 3 9602 1330
-          </a>{' '}
-          now rather than waiting for email.
-        </p>
-        <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
-          <Link href="/book-an-appointment" className={btnPrimaryLight}>
-            Book a consultation
-          </Link>
-          <Link href="/" className={`inline-flex items-center justify-center min-h-12 px-6 rounded-xl font-bold border border-slate-300 bg-white text-slate-900 ${focusRing}`}>
-            Back to home
-          </Link>
-        </div>
+    <div className="home-preview contact-preview min-h-screen bg-[#f3f4f6]">
+      <div className="cp-crumbs">
+        <Breadcrumbs
+          items={[{ label: 'Contact', href: '/contact' }, { label: 'Thank you' }]}
+          className={homeContainer}
+        />
       </div>
+      <section className="py-16 lg:py-24">
+        <div className="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="bg-white rounded-2xl border border-[#d9e3f0] shadow-[0_12px_28px_-12px_rgba(16,38,64,0.18)] p-8 md:p-12">
+            <div className="w-16 h-16 mx-auto rounded-full bg-[#e3edf9] border border-[#bfcce0] flex items-center justify-center text-[#0d2a4b] mb-6">
+              <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
+            </div>
+            <h1 className="text-3xl font-extrabold text-[#0d2a4b] tracking-tight">Thank you</h1>
+            <p className="mt-4 text-[#33445c] leading-relaxed">
+              We received your message. Our team will contact you during business hours, Monday to Friday, 9:30 am to
+              6:00 pm AEST/ACST.
+            </p>
+            <p className="mt-4 text-sm text-[#5b6b80]">
+              If you have a strict visa deadline, call{' '}
+              <a href="tel:+61396021330" className={`font-bold text-[#1d5fa6] underline ${focusRing}`}>
+                +61 3 9602 1330
+              </a>{' '}
+              now rather than waiting for email.
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+              <Link href="/book-an-appointment" className={btnPrimaryLight}>
+                Book a consultation
+              </Link>
+              <Link href="/" className={btnGhostLight}>
+                Back to home
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

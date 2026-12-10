@@ -2,13 +2,23 @@ import mysql from 'mysql2/promise';
 
 let pool: mysql.Pool | null = null;
 
+function resolveDbPassword(): string | undefined {
+  if (process.env.DB_PASSWORD !== undefined) {
+    return process.env.DB_PASSWORD || undefined;
+  }
+  if (process.env.MYSQL_PASSWORD !== undefined) {
+    return process.env.MYSQL_PASSWORD || undefined;
+  }
+  return 'bansal';
+}
+
 export function getDb() {
   if (!pool) {
     pool = mysql.createPool({
       // Prefer DB_*; fall back to MYSQL_* so .env.local configs keep working
       host: process.env.DB_HOST || process.env.MYSQL_HOST || '127.0.0.1',
       user: process.env.DB_USERNAME || process.env.MYSQL_USER || 'bansal',
-      password: process.env.DB_PASSWORD ?? process.env.MYSQL_PASSWORD ?? 'bansal',
+      password: resolveDbPassword(),
       database: process.env.DB_DATABASE || process.env.MYSQL_DATABASE || 'bansal_immigration_node',
       port: Number(process.env.DB_PORT || process.env.MYSQL_PORT) || 3306,
       waitForConnections: true,
@@ -214,6 +224,7 @@ export async function getRelatedBlogs(excludeId: number, limit = 3): Promise<Blo
 }
 
 import { fallbackSuccessStories } from '@/lib/data/fallbackSuccessStories';
+import { presentSuccessStory } from '@/lib/successStories/present';
 
 export interface SuccessStoryRecord {
   id: number;
@@ -251,12 +262,14 @@ export async function getSuccessStories(): Promise<SuccessStoryRecord[]> {
       'SELECT * FROM success_stories WHERE status = 1 ORDER BY `order` ASC, id DESC'
     );
     if (rows && rows.length > 0) {
-      return rows as SuccessStoryRecord[];
+      return rows.map((row) => presentSuccessStory(row as SuccessStoryRecord));
     }
   } catch (error) {
     console.warn('Could not query success_stories table, using fallback:', error);
   }
-  return fallbackSuccessStories as unknown as SuccessStoryRecord[];
+  return fallbackSuccessStories.map((story) =>
+    presentSuccessStory(story as unknown as SuccessStoryRecord)
+  );
 }
 
 export async function getSuccessStory(slug: string): Promise<SuccessStoryRecord | null> {
@@ -267,13 +280,13 @@ export async function getSuccessStory(slug: string): Promise<SuccessStoryRecord 
       [slug]
     );
     if (rows && rows.length > 0) {
-      return rows[0] as SuccessStoryRecord;
+      return presentSuccessStory(rows[0] as SuccessStoryRecord);
     }
   } catch (error) {
     console.warn('Could not query success_story, using fallback:', error);
   }
   const match = fallbackSuccessStories.find((s) => s.slug === slug);
-  return (match as unknown as SuccessStoryRecord) || null;
+  return match ? presentSuccessStory(match as unknown as SuccessStoryRecord) : null;
 }
 
 export interface AnzscoOccupationRecord {

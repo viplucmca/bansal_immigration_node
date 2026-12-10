@@ -22,7 +22,6 @@ import HomeHeroLeadForm from "@/components/home/HomeHeroLeadForm";
 import HomeFaqSection from "@/components/home/HomeFaqSection";
 import HomeJsonLd from "@/components/home/HomeJsonLd";
 import TeamAgentCard from "@/components/home/TeamAgentCard";
-import HomeContactDock from "@/components/home/HomeContactDock";
 import HomeFinalCta from "@/components/home/HomeFinalCta";
 import HeroProofStrip from "@/components/home/HeroProofStrip";
 import PartnerLogosMarquee from "@/components/home/PartnerLogosMarquee";
@@ -353,8 +352,6 @@ export default async function HomePage() {
       </Suspense>
 
       <HomeFinalCta />
-
-      <HomeContactDock />
     </div>
   );
 }

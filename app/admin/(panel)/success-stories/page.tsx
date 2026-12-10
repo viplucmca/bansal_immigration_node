@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Notice, secondaryButtonClass } from '@/components/admin/ui';
+import { ensureSuccessStoriesSeeded } from '@/lib/admin/seedSuccessStories';
 import { getDb } from '@/lib/db';
 import { moveStory } from './actions';
 
@@ -11,6 +12,15 @@ export default async function SuccessStoriesAdminPage({
   searchParams: Promise<{ error?: string; saved?: string }>;
 }) {
   const params = await searchParams;
+  let seededNotice = '';
+  try {
+    const { seeded } = await ensureSuccessStoriesSeeded();
+    if (seeded > 0) {
+      seededNotice = `Imported ${seeded} stories from the site catalogue into the database.`;
+    }
+  } catch (error) {
+    console.error('ensureSuccessStoriesSeeded', error);
+  }
   const db = getDb();
   const [rows] = await db.query<any[]>(
     'SELECT id, title, slug, client_name, visa_type, status, featured, `order` FROM success_stories ORDER BY `order` ASC, id DESC'
@@ -23,11 +33,16 @@ export default async function SuccessStoriesAdminPage({
           <h1 className="text-2xl font-semibold text-slate-900">Success stories</h1>
           <p className="mt-1 text-sm text-slate-600">Published stories appear on /success-stories, lowest order first.</p>
         </div>
-        <Link href="/admin/success-stories/new" className={secondaryButtonClass}>
-          New story
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/success-stories" target="_blank" rel="noreferrer" className={secondaryButtonClass}>
+            View public listing
+          </Link>
+          <Link href="/admin/success-stories/new" className={secondaryButtonClass}>
+            New story
+          </Link>
+        </div>
       </div>
-      <Notice error={params.error} saved={params.saved} />
+      <Notice error={params.error} saved={params.saved || seededNotice || undefined} />
       <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
         <table className="min-w-full text-left text-sm">
           <thead className="border-b border-slate-200 text-slate-500">
@@ -36,12 +51,13 @@ export default async function SuccessStoriesAdminPage({
               <th className="px-3 py-3 font-medium">Title</th>
               <th className="px-3 py-3 font-medium">Client</th>
               <th className="px-3 py-3 font-medium">Status</th>
+              <th className="px-3 py-3 font-medium">Public page</th>
             </tr>
           </thead>
           <tbody>
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={4} className="px-3 py-8 text-center text-slate-500">
+                <td colSpan={5} className="px-3 py-8 text-center text-slate-500">
                   No success stories yet.
                 </td>
               </tr>
@@ -75,6 +91,7 @@ export default async function SuccessStoriesAdminPage({
                     <Link href={`/admin/success-stories/${row.id}`} className="font-medium text-brand-800 hover:underline">
                       {row.title}
                     </Link>
+                    <div className="text-xs text-slate-500">/success-stories/{row.slug}</div>
                   </td>
                   <td className="px-3 py-3">
                     {row.client_name}
@@ -83,6 +100,20 @@ export default async function SuccessStoriesAdminPage({
                   <td className="px-3 py-3">
                     {Number(row.status) === 1 ? 'Published' : 'Draft'}
                     {Number(row.featured) === 1 ? ' · Featured' : ''}
+                  </td>
+                  <td className="px-3 py-3 whitespace-nowrap">
+                    {Number(row.status) === 1 ? (
+                      <Link
+                        href={`/success-stories/${row.slug}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-medium text-brand-800 hover:underline"
+                      >
+                        Open page
+                      </Link>
+                    ) : (
+                      <span className="text-slate-400">Publish to link</span>
+                    )}
                   </td>
                 </tr>
               ))

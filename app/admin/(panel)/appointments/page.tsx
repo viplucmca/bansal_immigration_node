@@ -78,10 +78,17 @@ export default async function AppointmentsPage({
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-slate-900">Appointments</h1>
-      <p className="mt-1 text-sm text-slate-600">
-        Bookings from the public appointment form. Cancelling one frees that time on the calendar.
-      </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold text-slate-900">Appointments</h1>
+          <p className="mt-1 text-sm text-slate-600">
+            Bookings from the public appointment form. Cancelling one frees that time on the calendar.
+          </p>
+        </div>
+        <Link href="/book-an-appointment" target="_blank" rel="noreferrer" className={secondaryButtonClass}>
+          View booking page
+        </Link>
+      </div>
       <AppointmentSectionNav current="/admin/appointments" />
       <Notice error={params.error} saved={params.saved} />
 

@@ -10,6 +10,7 @@ import AnalyticsListener from "@/components/analytics/AnalyticsListener";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import CookieConsent from "@/components/layout/CookieConsent";
 import StickyMobileBar from "@/components/home/StickyMobileBar";
+import SiteContactDock from "@/components/layout/SiteContactDock";
 import PageTransition from "@/components/layout/PageTransition";
 import { TurnstileSiteKeyProvider } from "@/components/forms/TurnstileSiteKey";
 import { getTurnstileSiteKey } from "@/lib/turnstile";
@@ -72,6 +73,7 @@ export default function RootLayout({
           </main>
           <Footer />
           <StickyMobileBar />
+          <SiteContactDock />
         </TurnstileSiteKeyProvider>
       </body>
     </html>
