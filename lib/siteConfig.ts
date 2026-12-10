@@ -7,7 +7,7 @@ export const GOOGLE_RATING = '4.8';
 export const GOOGLE_REVIEW_COUNT: number | null = 1142;
 /** Opens the Google listing so visitors can read every review. */
 export const GOOGLE_PROFILE_URL: string | null =
-  'https://share.google/r1GRy3xC64rfFg2gL';
+  'https://g.page/r/CbCehbFL0YbuEAE/review';
 
 /**
  * Name and MARN of the registered agent who reviewed the skilled migration pages,

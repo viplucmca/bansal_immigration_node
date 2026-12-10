@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { SuccessStoryRecord } from '@/lib/db';
+import { successStoryImageSrc } from '@/lib/successStories/present';
 
 type SortKey = 'new' | 'old' | 'az';
 type IconKey = 'award' | 'briefcase' | 'graduation' | 'shield' | 'flag' | 'trophy' | 'user';
@@ -16,21 +17,6 @@ const SORT_LABELS: Record<SortKey, string> = {
   old: 'oldest first',
   az: 'alphabetical (A-Z)',
 };
-
-function normalizeImageSrc(src?: string | null): string | null {
-  if (!src || typeof src !== 'string') return null;
-  const trimmed = src.trim();
-  if (!trimmed) return null;
-  if (
-    trimmed.startsWith('/') ||
-    trimmed.startsWith('http://') ||
-    trimmed.startsWith('https://') ||
-    trimmed.startsWith('data:')
-  ) {
-    return trimmed;
-  }
-  return `/${trimmed}`;
-}
 
 function parseStoryDate(dateVal?: string | Date | null): number {
   if (!dateVal) return 0;
@@ -268,7 +254,7 @@ export default function SuccessStoriesClient({ initialStories }: SuccessStoriesC
             const label = `${story.visa_type || 'Visa Success'} \u00b7 ${story.date || year}`;
             const initials = getInitials(story.client_name);
             const storyKey = String(story.id ?? story.slug ?? idx);
-            const imgSrc = normalizeImageSrc(story.image);
+            const imgSrc = successStoryImageSrc(story.image);
             const hasImage = Boolean(imgSrc) && !brokenImages[storyKey];
 
             return (

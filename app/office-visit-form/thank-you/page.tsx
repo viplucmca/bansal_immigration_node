@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { CheckCircle2 } from 'lucide-react';
-import { btnPrimaryLight, btnGhostLight, container } from '@/components/ui/brand';
+import { btnPrimaryLight, btnGhostLight, homeContainer } from '@/components/ui/brand';
 import type { Metadata } from 'next';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 
@@ -17,26 +17,26 @@ export const metadata: Metadata = {
 
 export default function OfficeVisitThankYouPage() {
   return (
-    <div className="min-h-screen bg-slate-50">
-      <div className="border-b border-slate-200/80 bg-white">
+    <div className="home-preview contact-preview min-h-screen bg-[#f3f4f6]">
+      <div className="cp-crumbs">
         <Breadcrumbs
           items={[
             { label: 'Contact', href: '/contact' },
             { label: 'Check-in Confirmation' },
           ]}
-          className={container}
+          className={homeContainer}
         />
       </div>
       <section className="py-16 lg:py-24 flex items-center justify-center">
       <div className="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-[0_1px_2px_rgba(26,26,43,0.04)] p-8 md:p-12">
-          <div className="w-16 h-16 mx-auto rounded-full bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-900 mb-6">
+        <div className="bg-white rounded-2xl border border-[#d9e3f0] shadow-[0_12px_28px_-12px_rgba(16,38,64,0.18)] p-8 md:p-12">
+          <div className="w-16 h-16 mx-auto rounded-full bg-[#e3edf9] border border-[#bfcce0] flex items-center justify-center text-[#0d2a4b] mb-6">
             <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
           </div>
-          <h1 className="text-3xl font-extrabold text-brand-900 mb-4 tracking-tight">
+          <h1 className="text-3xl font-extrabold text-[#0d2a4b] mb-4 tracking-tight">
             Thank You
           </h1>
-          <p className="text-slate-600 text-base leading-relaxed mb-8 max-w-prose mx-auto">
+          <p className="text-[#33445c] text-base leading-relaxed mb-8 max-w-prose mx-auto">
             Your office visit form has been submitted successfully. Our consultation team has received your details and will have your file prepared for your visit.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">

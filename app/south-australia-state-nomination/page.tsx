@@ -13,6 +13,7 @@ import UnifiedContactForm from '@/components/forms/UnifiedContactForm';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 import {
   container,
+  homeContainer,
   sectionY,
   card,
   cardPad,
@@ -209,14 +210,14 @@ const RELATED = [
 
 export default function SouthAustraliaStateNominationPage() {
   return (
-    <div className="bg-white">
-      <div className="border-b border-slate-200/80 bg-white">
+    <div className="home-preview contact-preview bg-white">
+      <div className="cp-crumbs">
         <Breadcrumbs
           items={[
             { label: 'Migrate to Australia', href: '/migrate-to-australia' },
             { label: 'South Australia State Nomination' },
           ]}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          className={homeContainer}
         />
       </div>
 
@@ -254,7 +255,7 @@ export default function SouthAustraliaStateNominationPage() {
       </section>
 
       {/* Who this suits */}
-      <section className={`${sectionY} bg-slate-50`}>
+      <section className="hp-sec hp-sec-alt">
         <div className={container}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-5">
@@ -410,7 +411,7 @@ export default function SouthAustraliaStateNominationPage() {
       </section>
 
       {/* Enquiry form */}
-      <section className={`${sectionY} bg-slate-50`}>
+      <section className="hp-sec hp-sec-alt">
         <div className={container}>
           <div className="max-w-3xl mx-auto">
             <SectionHeader

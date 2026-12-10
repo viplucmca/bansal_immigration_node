@@ -46,9 +46,14 @@ export default async function BlogsAdminPage({
           <h1 className="text-2xl font-semibold text-slate-900">Blogs</h1>
           <p className="mt-1 text-sm text-slate-600">{total} posts. Published posts appear on /blogs.</p>
         </div>
-        <Link href="/admin/blogs/new" className={secondaryButtonClass}>
-          New post
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/blogs" target="_blank" rel="noreferrer" className={secondaryButtonClass}>
+            View public listing
+          </Link>
+          <Link href="/admin/blogs/new" className={secondaryButtonClass}>
+            New post
+          </Link>
+        </div>
       </div>
       <Notice error={params.error} saved={params.saved} />
       <form className="mt-4 flex flex-wrap gap-2" action="/admin/blogs">
@@ -69,6 +74,7 @@ export default async function BlogsAdminPage({
               <th className="px-3 py-3 font-medium">Title</th>
               <th className="px-3 py-3 font-medium">Status</th>
               <th className="px-3 py-3 font-medium">Updated</th>
+              <th className="px-3 py-3 font-medium">Public page</th>
             </tr>
           </thead>
           <tbody>
@@ -78,13 +84,27 @@ export default async function BlogsAdminPage({
                   <Link href={`/admin/blogs/${row.id}`} className="font-medium text-brand-800 hover:underline">
                     {row.title}
                   </Link>
-                  <div className="text-xs text-slate-500">/{row.slug}</div>
+                  <div className="text-xs text-slate-500">/blogs/{row.slug}</div>
                 </td>
                 <td className="px-3 py-3">
                   {Number(row.status) === 1 ? 'Published' : 'Draft'}
                   {Number(row.featured) === 1 ? ' · Featured' : ''}
                 </td>
                 <td className="px-3 py-3 whitespace-nowrap">{formatWhen(row.updated_at)}</td>
+                <td className="px-3 py-3 whitespace-nowrap">
+                  {Number(row.status) === 1 ? (
+                    <Link
+                      href={`/blogs/${row.slug}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-medium text-brand-800 hover:underline"
+                    >
+                      Open page
+                    </Link>
+                  ) : (
+                    <span className="text-slate-400">Publish to link</span>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>

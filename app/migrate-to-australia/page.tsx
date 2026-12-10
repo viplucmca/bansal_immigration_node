@@ -21,12 +21,14 @@ import Breadcrumbs from '@/components/common/Breadcrumbs';
 import RichText from '@/components/content/RichText';
 import {
   container,
+  homeContainer,
   sectionY,
   card,
   cardHover,
   cardPad,
+  btnPrimaryDark,
+  btnGhostDark,
   btnPrimaryLight,
-  btnGhostLight,
   focusRing,
   SectionHeader,
   IconTile,
@@ -336,25 +338,26 @@ export default function Page() {
   };
 
   return (
-    <div className="bg-white">
+    <div className="home-preview contact-preview bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }} />
 
-      <div className="border-b border-slate-200 bg-white">
-        <Breadcrumbs items={[{ label: 'Skilled Migration' }]} className={container} />
+      <div className="cp-crumbs">
+        <Breadcrumbs items={[{ label: 'Skilled Migration' }]} className={homeContainer} />
       </div>
 
       {/* 1. HERO */}
       <PageHero
+        badge="Skilled Migration"
         title="Skilled Migration to Australia: Choose Your Visa Pathway"
         intro="Australia invites skilled people to live and work here permanently. Compare the 189, 190 and 491, check your points and see your next step with registered migration agents in Melbourne and Adelaide."
         actions={
           <>
-            <Link href="/migrate-to-australia/pr-point-calculator" className={btnPrimaryLight}>
+            <Link href="/migrate-to-australia/pr-point-calculator" className={btnPrimaryDark}>
               <Calculator className="w-5 h-5" aria-hidden="true" />
               Check my points
             </Link>
-            <Link href="/occupation-finder" className={btnGhostLight}>
+            <Link href="/occupation-finder" className={btnGhostDark}>
               <Search className="w-5 h-5" aria-hidden="true" />
               Find my occupation
             </Link>
@@ -381,7 +384,7 @@ export default function Page() {
           </div>
         }
         below={
-          <p className="mt-8 text-sm text-slate-600">
+          <p className="mt-8 text-sm text-[#bccbe0]">
             Last updated <time dateTime={SKILLED_PAGE_UPDATED}>{formatDate(SKILLED_PAGE_UPDATED)}</time>.
             {SKILLED_PAGE_REVIEWER ? ` Reviewed by ${SKILLED_PAGE_REVIEWER}.` : ''} Figures come from the Department of Home Affairs and are checked on the dates shown.
           </p>
@@ -725,7 +728,7 @@ export default function Page() {
       </section>
 
       {/* 13. FAQ */}
-      <section id="faq" className={`${sectionY} bg-slate-50 border-t border-slate-200/70 scroll-mt-24`}>
+      <section id="faq" className="hp-sec hp-sec-alt scroll-mt-24">
         <div className={container}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
             <div className="lg:col-span-4">

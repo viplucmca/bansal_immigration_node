@@ -7,25 +7,25 @@ import React from 'react';
  * plain white cards) so the tools feel native to the website.
  */
 
-export const toolCard = 'bg-white rounded-2xl border border-slate-200 shadow-[0_1px_2px_rgba(26,26,43,0.04)]';
+export const toolCard = 'bg-white rounded-2xl border border-[#d9e3f0] shadow-[0_1px_2px_rgba(16,38,64,0.06)]';
 
 export const toolInput =
-  'w-full px-4 py-3 min-h-12 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700/25 transition';
+  'w-full px-4 py-3 min-h-12 rounded-xl border border-[#bfcce0] bg-white text-sm text-[#0d2a4b] placeholder:text-[#66768d] focus:border-[#1d5fa6] focus:outline-none focus:ring-2 focus:ring-[#1d5fa6]/25 transition';
 
-export const toolLabel = 'block text-sm font-semibold text-slate-800 mb-1.5';
+export const toolLabel = 'block text-sm font-semibold text-[#0d2a4b] mb-1.5';
 
-export const toolHint = 'text-xs text-slate-500 mt-1.5 leading-relaxed';
+export const toolHint = 'text-xs text-[#5b6b80] mt-1.5 leading-relaxed';
 
 export const toolPrimaryBtn =
-  'inline-flex items-center justify-center gap-2 px-6 min-h-12 rounded-xl font-bold text-white bg-brand-900 hover:bg-brand-800 shadow-sm transition-colors text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700';
+  'inline-flex items-center justify-center gap-2 px-6 min-h-12 rounded-[10px] font-semibold text-[#3a2500] bg-[#f5a623] hover:bg-[#e8961a] shadow-sm transition-colors text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d5fa6]';
 
 export const toolSecondaryBtn =
-  'inline-flex items-center justify-center gap-2 px-6 min-h-12 rounded-xl font-semibold text-brand-900 bg-white hover:bg-brand-50 border border-slate-300 hover:border-brand-700 transition-colors text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700';
+  'inline-flex items-center justify-center gap-2 px-6 min-h-12 rounded-[10px] font-semibold text-[#0d2a4b] bg-white hover:bg-[#f4f8fd] border border-[#d9e3f0] hover:border-[#1d5fa6] transition-colors text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d5fa6]';
 
 export const toolCheckbox =
-  'mt-0.5 w-4 h-4 rounded border-slate-300 text-brand-900 focus:ring-brand-700 cursor-pointer shrink-0';
+  'mt-0.5 w-4 h-4 rounded border-[#bfcce0] text-[#1d5fa6] focus:ring-[#1d5fa6] cursor-pointer shrink-0';
 
-/** Page hero: navy, left aligned, gold badge + heading. Same look as the home page hero. */
+/** Page hero: navy, left aligned, badge + heading. Same look as the home page hero. */
 export function ToolHero({
   badge,
   badgeIcon,
@@ -41,14 +41,24 @@ export function ToolHero({
   below?: React.ReactNode;
 }) {
   return (
-    <section className="relative bg-brand-50 text-slate-900 border-b border-slate-200">
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <section className="relative bg-gradient-to-br from-[#0d2a4b] via-[#0d2a4b] to-[#12365f] text-[#bccbe0] border-b border-[#12365f]">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-transparent via-[#F5A623]/70 to-transparent"
+      />
+      <div className="relative max-w-[1248px] mx-auto px-4 sm:px-6 lg:px-6 py-16 lg:py-20">
         <div className="max-w-3xl">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1]">
+          {badge && (
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-white mb-5">
+              {badgeIcon}
+              {badge}
+            </span>
+          )}
+          <h1 className="text-3xl sm:text-4xl lg:text-[48px] font-bold tracking-tight leading-[1.15] text-white">
             {title}
           </h1>
           {children && (
-            <div className="mt-5 text-lg text-slate-600 leading-relaxed">{children}</div>
+            <div className="mt-5 text-lg text-[#bccbe0] leading-[1.65]">{children}</div>
           )}
         </div>
         {below}
@@ -74,17 +84,17 @@ export function StepHeader({
   return (
     <div className="flex items-center justify-between gap-3 mb-4">
       <div className="flex items-center gap-3 min-w-0">
-        <span className="w-8 h-8 rounded-full bg-brand-900 text-white text-sm font-bold flex items-center justify-center shrink-0">
+        <span className="w-8 h-8 rounded-full bg-[#0d2a4b] text-white text-sm font-bold flex items-center justify-center shrink-0">
           {step}
         </span>
-        <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+        <h2 className="text-base font-bold text-[#0d2a4b] flex items-center gap-2">
           {icon}
           {title}
         </h2>
       </div>
       {chip !== undefined && (
         <div className="text-right shrink-0">
-          <span className="inline-block text-xs font-bold text-brand-900 bg-brand-50 border border-brand-100 px-2.5 py-1 rounded-full whitespace-nowrap">
+          <span className="inline-block text-xs font-bold text-[#0d2a4b] bg-[#e3edf9] border border-[#bfcce0] px-2.5 py-1 rounded-full whitespace-nowrap">
             {chip}
           </span>
           {chipNote && <span className="block text-[10px] text-slate-400 mt-0.5">{chipNote}</span>}
@@ -103,7 +113,7 @@ export function ResultHeader({
   right?: React.ReactNode;
 }) {
   return (
-    <div className="flex items-center justify-between px-6 py-3.5 bg-brand-900 text-white rounded-t-xl">
+    <div className="flex items-center justify-between px-6 py-3.5 bg-[#0d2a4b] text-white rounded-t-2xl">
       <span className="text-xs font-bold uppercase tracking-wider">{label}</span>
       {right}
     </div>

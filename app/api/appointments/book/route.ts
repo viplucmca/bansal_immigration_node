@@ -1,9 +1,8 @@
-import { randomBytes } from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import { getDb } from '@/lib/db';
 import { clientIp, verifyTurnstile } from '@/lib/turnstile';
 import { isSlotBookable, melbourneToday } from '@/lib/appointment/availability';
 import { forwardToLaravel } from '@/lib/appointment/laravelApi';
+import { formatBookingReference, insertEnhancedAppointment } from '@/lib/appointment/storeBooking';
 import {
   getEffectiveEnquiryTypeForBooking,
   hideOverseasPackage,
@@ -89,7 +88,7 @@ function publicBookingBody(input: {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
-    if (body.website_honeypot) {
+    if (body.website_honeypot || body.bic_hp_field) {
       return NextResponse.json({ success: true, message: 'Appointment booked successfully.' });
     }
 
@@ -193,73 +192,12 @@ export async function POST(req: NextRequest) {
     const enquiryType = getEffectiveEnquiryTypeForBooking(location, serviceType, paid);
     const amount = paid ? PRICES[enquiryType] ?? 150 : 0;
 
-    const forwarded = await forwardToLaravel('/api/appointments/add-appointment-without-login', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        'X-Requested-With': 'XMLHttpRequest',
-      },
-      body: JSON.stringify(publicBookingBody({
-        fullName,
-        email,
-        phone,
-        location,
-        meetingType,
-        language,
-        serviceType,
-        specificService,
-        details,
-        date,
-        time,
-      })),
-    });
-    if (forwarded) {
-      const data = await forwarded.json().catch(() => ({
-        success: false,
-        message: 'Failed to book appointment. Please try again.',
-      }));
-      if (forwarded.ok && data?.success !== false) {
-        return NextResponse.json({
-          success: true,
-          appointment_id: data?.data?.id ?? data?.bansal_appointment_id ?? null,
-          payment_required: paid,
-          amount,
-          message: paid
-            ? 'Appointment created. The $150 consultation fee is due before this booking is confirmed.'
-            : 'Appointment booked successfully. Our office will confirm your time shortly.',
-        });
-      }
-      return NextResponse.json(
-        {
-          success: false,
-          message: typeof data?.message === 'string' ? data.message : 'Failed to book appointment. Please try again.',
-        },
-        { status: forwarded.status >= 400 ? forwarded.status : 422 }
-      );
-    }
-    const token = randomBytes(32).toString('hex');
     const ip = clientIp(req.headers) || null;
     const userAgent = (req.headers.get('user-agent') || '').slice(0, 255);
-    const db = getDb();
 
-    const [result] = await db.execute(
-      `INSERT INTO enhanced_appointments (
-        full_name, email, phone, location, meeting_type, preferred_language,
-        enquiry_type, service_type, specific_service, enquiry_details,
-        appointment_date, appointment_time, appointment_datetime, duration_minutes,
-        status, is_paid, amount, discount_amount, final_amount,
-        confirmation_token, email_action_version, ip_address, user_agent, form_data,
-        created_at, updated_at
-      ) VALUES (
-        ?, ?, ?, ?, ?, ?,
-        ?, ?, ?, ?,
-        ?, ?, ?, ?,
-        'pending', ?, ?, 0, ?,
-        ?, 1, ?, ?, ?,
-        NOW(), NOW()
-      )`,
-      [
+    let appointmentId: number;
+    try {
+      appointmentId = await insertEnhancedAppointment({
         fullName,
         email,
         phone,
@@ -271,43 +209,77 @@ export async function POST(req: NextRequest) {
         specificService,
         details,
         date,
-        `${time}:00`,
-        `${date} ${time}:00`,
-        slot.duration,
-        paid ? 1 : 0,
+        time,
+        durationMinutes: slot.duration,
+        paid,
         amount,
-        amount,
-        token,
         ip,
         userAgent,
-        JSON.stringify({
-          full_name: fullName,
+      });
+    } catch (dbError) {
+      console.error('book appointment database insert', dbError);
+      return NextResponse.json(
+        {
+          success: false,
+          message: 'We could not save your booking. Please call +61 3 9602 1330 so we can help.',
+        },
+        { status: 500 }
+      );
+    }
+
+    if (!appointmentId) {
+      return NextResponse.json(
+        { success: false, message: 'We could not save your booking. Please try again or call +61 3 9602 1330.' },
+        { status: 500 }
+      );
+    }
+
+    const bookingReference = formatBookingReference(appointmentId);
+    const successMessage = paid
+      ? 'Appointment created. The $150 consultation fee is due before this booking is confirmed.'
+      : 'Thank you. An adviser will email you to confirm your time, usually within one business day.';
+
+    const forwarded = await forwardToLaravel('/api/appointments/add-appointment-without-login', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        'X-Requested-With': 'XMLHttpRequest',
+      },
+      body: JSON.stringify(
+        publicBookingBody({
+          fullName,
           email,
           phone,
           location,
-          meeting_type: meetingType,
-          preferred_language: language,
-          enquiry_type: enquiryType,
-          service_type: serviceType,
-          specific_service: specificService,
-          enquiry_details: details,
-          appointment_date: date,
-          appointment_time: time,
-          is_paid: paid,
-        }),
-      ]
-    );
+          meetingType,
+          language,
+          serviceType,
+          specificService,
+          details,
+          date,
+          time,
+        })
+      ),
+    });
 
-    const appointmentId = Number((result as { insertId?: number }).insertId || 0);
+    if (forwarded && !forwarded.ok) {
+      const data = await forwarded.json().catch(() => ({}));
+      console.warn(
+        'Laravel appointment sync failed',
+        forwarded.status,
+        typeof data?.message === 'string' ? data.message : ''
+      );
+    }
 
     return NextResponse.json({
       success: true,
       appointment_id: appointmentId,
+      booking_reference: bookingReference,
+      reference: bookingReference,
       payment_required: paid,
       amount,
-      message: paid
-        ? 'Appointment created. The $150 consultation fee is due before this booking is confirmed.'
-        : 'Appointment booked successfully. Our office will confirm your time shortly.',
+      message: successMessage,
     });
   } catch (error) {
     console.error('book appointment', error);

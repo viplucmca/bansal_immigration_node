@@ -145,15 +145,15 @@ export default function PRPointCalculatorPage() {
 
 
   return (
-    <div className="bg-white text-slate-800 antialiased">
+    <div className="home-preview contact-preview bg-white text-[#33445c] antialiased">
       {/* Breadcrumb Navigation Bar */}
-      <div className="border-b border-slate-200/80 bg-white">
+      <div className="cp-crumbs">
         <Breadcrumbs
           items={[
             { label: 'Tools & Calculators' },
             { label: 'PR Points Calculator' },
           ]}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          className="hp-wrap"
         />
       </div>
 
@@ -166,7 +166,7 @@ export default function PRPointCalculatorPage() {
       </ToolHero>
 
       {/* Main Interactive Grid */}
-      <main id="calculator" className="bg-slate-50 scroll-mt-4"><div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <main id="calculator" className="bg-[#f3f4f6] scroll-mt-4"><div className="max-w-[1248px] mx-auto px-4 sm:px-6 lg:px-6 py-12 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left Column: Form Sections (7 cols on lg) */}
           <div className="lg:col-span-7 space-y-5">

@@ -24,15 +24,14 @@ export const metadata: Metadata = {
 
 export default function VictorianPointsTestPage() {
   return (
-    <div className="bg-white">
-      <div className="border-b border-slate-200/80 bg-white">
+    <div className="home-preview contact-preview bg-white">
+      <div className="cp-crumbs">
         <Breadcrumbs
           items={[
             { label: 'Migrate to Australia', href: '/migrate-to-australia' },
-            { label: 'Migrate to Australia', href: '/migrate-to-australia' },
             { label: 'Victorian Points Test' },
           ]}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          className="hp-wrap"
         />
       </div>
 

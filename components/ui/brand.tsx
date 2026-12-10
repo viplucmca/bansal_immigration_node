@@ -25,17 +25,17 @@ export const focusRingDark =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300';
 
 export const card =
-  'bg-white rounded-2xl border border-slate-200 shadow-[0_1px_2px_rgba(26,26,43,0.04)] transition-[box-shadow,border-color,transform] duration-200 motion-reduce:transition-none';
+  'bg-white rounded-2xl border border-[#d9e3f0] shadow-[0_1px_2px_rgba(16,38,64,0.06)] transition-[box-shadow,border-color,transform] duration-200 motion-reduce:transition-none';
 export const cardPad = 'p-6 sm:p-7';
 export const cardHover =
-  'hover:border-brand-300 hover:shadow-[0_12px_32px_-12px_rgba(26,26,43,0.25)] hover:-translate-y-0.5 motion-reduce:hover:translate-y-0';
+  'hover:border-[#bfcce0] hover:shadow-[0_12px_28px_-12px_rgba(16,38,64,0.28)] hover:-translate-y-0.5 motion-reduce:hover:translate-y-0';
 
 /** Buttons: use on the background named in the suffix. */
-export const btnPrimaryDark = `inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-xl font-bold text-white bg-brand-700 hover:bg-brand-800 shadow-sm transition-colors text-base ${focusRingDark}`;
-export const btnPrimaryLight = `inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-xl font-bold text-white bg-brand-700 hover:bg-brand-800 shadow-sm transition-colors text-base ${focusRing}`;
+export const btnPrimaryDark = `inline-flex items-center justify-center gap-2 min-h-12 px-7 rounded-[10px] font-semibold text-[#3a2500] bg-[#f5a623] hover:bg-[#e8961a] shadow-sm transition-colors text-base ${focusRingDark}`;
+export const btnPrimaryLight = `inline-flex items-center justify-center gap-2 min-h-12 px-7 rounded-[10px] font-semibold text-[#3a2500] bg-[#f5a623] hover:bg-[#e8961a] shadow-sm transition-colors text-base ${focusRing}`;
 /** Ghost button that inherits the text colour of its section, so it works on light and dark backgrounds. */
-export const btnGhostDark = `inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-xl font-semibold text-inherit border border-current/35 hover:bg-current/10 transition-colors text-base ${focusRingDark}`;
-export const btnGhostLight = `inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-xl font-semibold text-brand-900 bg-white border border-slate-300 hover:border-brand-700 hover:bg-brand-50 transition-colors text-base ${focusRing}`;
+export const btnGhostDark = `inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-[10px] font-semibold text-white border border-white/45 hover:bg-white/10 transition-colors text-base ${focusRingDark}`;
+export const btnGhostLight = `inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-[10px] font-semibold text-[#0d2a4b] bg-white border border-[#d9e3f0] hover:border-[#1d5fa6] hover:bg-[#f4f8fd] transition-colors text-base ${focusRing}`;
 /** Amber CTA (preview-style visa hero). */
 export const btnGold = `inline-flex items-center justify-center gap-2 min-h-12 px-7 rounded-[10px] font-semibold text-[#3A2500] bg-[#F5A623] hover:bg-[#E8961A] shadow-sm transition-colors text-base ${focusRing}`;
 export const btnGhostOnNavy = `inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-[10px] font-semibold text-white border border-white/55 hover:bg-white hover:text-brand-900 transition-colors text-base ${focusRingDark}`;
@@ -135,7 +135,7 @@ export function PageHero({
   actions,
   aside,
   below,
-  variant = 'light',
+  variant = 'navy',
 }: {
   badge?: string;
   badgeIcon?: React.ReactNode;
@@ -151,8 +151,8 @@ export function PageHero({
     <section
       className={
         navy
-          ? 'relative overflow-hidden bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800 text-slate-200 border-b border-brand-800'
-          : 'relative bg-brand-50 text-slate-900 border-b border-slate-200'
+          ? 'relative overflow-hidden bg-gradient-to-br from-[#0d2a4b] via-[#0d2a4b] to-[#12365f] text-[#bccbe0] border-b border-[#12365f]'
+          : 'relative bg-[#f4f8fd] text-[#0d2a4b] border-b border-[#d9e3f0]'
       }
     >
       {navy && (
@@ -164,11 +164,23 @@ export function PageHero({
       <div className={`${container} relative ${navy ? 'py-16 lg:py-24' : 'py-12 lg:py-16'}`}>
         <div className={aside ? 'grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start' : ''}>
           <div className={aside ? 'lg:col-span-7' : navy ? 'max-w-4xl' : 'max-w-3xl'}>
+            {badge && (
+              <span
+                className={
+                  navy
+                    ? 'inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-white mb-5'
+                    : 'inline-flex items-center gap-2 rounded-full border border-[#bfcce0] bg-white px-4 py-1.5 text-sm font-medium text-[#0d2a4b] mb-5'
+                }
+              >
+                {badgeIcon}
+                {badge}
+              </span>
+            )}
             <h1
               className={
                 navy
                   ? 'text-3xl sm:text-4xl lg:text-[48px] font-bold tracking-tight leading-[1.15] text-white max-w-[22ch]'
-                  : 'mt-5 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-brand-900'
+                  : 'mt-2 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-[#0d2a4b]'
               }
             >
               {title}
@@ -177,8 +189,8 @@ export function PageHero({
               <div
                 className={
                   navy
-                    ? 'mt-6 text-lg sm:text-[18px] leading-[1.65] text-slate-300 max-w-3xl'
-                    : 'mt-5 text-lg leading-relaxed text-slate-600 max-w-2xl'
+                    ? 'mt-6 text-lg sm:text-[18px] leading-[1.65] text-[#bccbe0] max-w-3xl'
+                    : 'mt-5 text-lg leading-relaxed text-[#5b6b80] max-w-2xl'
                 }
               >
                 {intro}
@@ -205,11 +217,11 @@ export function CtaBand({
   disclaimer?: string;
 }) {
   return (
-    <section className="relative overflow-hidden py-20 lg:py-28 bg-brand-950 text-white">
+    <section className="relative overflow-hidden py-20 lg:py-24 bg-[#0d2a4b] text-white">
       <div className={`${container} relative text-center`}>
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">{title}</h2>
-          <p className="mt-5 text-lg text-slate-300 leading-relaxed">{text}</p>
+          <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold tracking-tight leading-tight text-white">{title}</h2>
+          <p className="mt-5 text-lg text-[#bccbe0] leading-relaxed">{text}</p>
           <div className="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
             <Link href="/book-an-appointment" className={btnPrimaryDark}>
               <Calendar className="w-5 h-5" aria-hidden="true" />
@@ -221,7 +233,7 @@ export function CtaBand({
             </a>
           </div>
           {disclaimer && (
-            <p className="mt-8 text-xs text-slate-400 max-w-xl mx-auto leading-relaxed">{disclaimer}</p>
+            <p className="mt-8 text-xs text-[#9fb1c9] max-w-xl mx-auto leading-relaxed">{disclaimer}</p>
           )}
         </div>
       </div>
@@ -236,20 +248,20 @@ export function FaqList({ items }: { items: { q: string; a: React.ReactNode }[] 
       {items.map((f) => (
         <details
           key={f.q}
-          className="group rounded-2xl border border-slate-200 bg-white open:border-brand-300 open:shadow-sm transition-colors"
+          className="group rounded-[12px] border border-[#d9e3f0] bg-white open:border-[#1d5fa6] open:shadow-sm transition-colors"
         >
           <summary
-            className={`list-none cursor-pointer min-h-14 py-4 px-5 sm:px-6 flex items-center justify-between gap-4 rounded-2xl font-bold text-slate-900 text-base sm:text-lg leading-snug [&::-webkit-details-marker]:hidden ${focusRing}`}
+            className={`list-none cursor-pointer min-h-14 py-4 px-5 sm:px-6 flex items-center justify-between gap-4 rounded-[12px] font-semibold text-[#0d2a4b] text-base sm:text-lg leading-snug [&::-webkit-details-marker]:hidden ${focusRing}`}
           >
             <span>{f.q}</span>
-            <span className="w-8 h-8 shrink-0 rounded-full flex items-center justify-center bg-brand-50 text-brand-900 group-open:bg-brand-700 group-open:text-white transition-colors">
+            <span className="w-8 h-8 shrink-0 rounded-full flex items-center justify-center bg-[#f4f8fd] text-[#0d2a4b] group-open:bg-[#1d5fa6] group-open:text-white transition-colors">
               <ChevronDown
                 className="w-4 h-4 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
                 aria-hidden="true"
               />
             </span>
           </summary>
-          <div className="px-5 sm:px-6 pb-6 text-slate-600 text-base leading-relaxed">{f.a}</div>
+          <div className="px-5 sm:px-6 pb-6 text-[#33445c] text-base leading-relaxed">{f.a}</div>
         </details>
       ))}
     </div>

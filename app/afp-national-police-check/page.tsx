@@ -19,6 +19,7 @@ import UnifiedContactForm from '@/components/forms/UnifiedContactForm';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 import {
   container,
+  homeContainer,
   sectionY,
   card,
   cardPad,
@@ -135,11 +136,11 @@ const faqs = [
 
 export default function AfpPoliceCheckPage() {
   return (
-    <div className="bg-white">
-      <div className="border-b border-slate-200/80 bg-white">
+    <div className="home-preview contact-preview bg-white">
+      <div className="cp-crumbs">
         <Breadcrumbs
           items={[{ label: 'Tools & Calculators' }, { label: 'AFP National Police Check' }]}
-          className={container}
+          className={homeContainer}
         />
       </div>
 
@@ -207,7 +208,7 @@ export default function AfpPoliceCheckPage() {
       </section>
 
       {/* What to provide */}
-      <section className={`${sectionY} bg-slate-50`}>
+      <section className="hp-sec hp-sec-alt">
         <div className={container}>
           <SectionHeader title="What you need to provide" />
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
@@ -333,7 +334,7 @@ export default function AfpPoliceCheckPage() {
       </section>
 
       {/* Privacy */}
-      <section className={`${sectionY} bg-slate-50`}>
+      <section className="hp-sec hp-sec-alt">
         <div className={container}>
           <div className={`${card} ${cardPad} flex flex-col sm:flex-row gap-6 items-start max-w-4xl`}>
             <IconTile icon={FileText} />
@@ -363,7 +364,7 @@ export default function AfpPoliceCheckPage() {
       </section>
 
       {/* Related */}
-      <section className="py-12 bg-slate-50">
+      <section className="py-12 bg-[#f3f4f6] border-t border-[#d9e3f0]">
         <div className={`${container} flex flex-col sm:flex-row sm:items-center gap-4`}>
           <p className="text-base font-bold text-slate-900 sm:mr-4">Related</p>
           <Link href="/migrate-to-australia" className={`${btnGhostLight} w-full sm:w-auto`}>Migrate to Australia</Link>

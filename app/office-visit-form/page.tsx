@@ -5,6 +5,7 @@ import Breadcrumbs from '@/components/common/Breadcrumbs';
 import OfficeVisitFormClient from '@/components/tools/OfficeVisitFormClient';
 import {
   container,
+  homeContainer,
   sectionY,
   card,
   cardPad,
@@ -100,11 +101,11 @@ const faqs = [
 
 export default function OfficeVisitFormPage() {
   return (
-    <div className="bg-white">
-      <div className="border-b border-slate-200/80 bg-white">
+    <div className="home-preview contact-preview bg-white">
+      <div className="cp-crumbs">
         <Breadcrumbs
           items={[{ label: 'Contact', href: '/contact' }, { label: 'Office Visit Form' }]}
-          className={container}
+          className={homeContainer}
         />
       </div>
 
@@ -169,7 +170,7 @@ export default function OfficeVisitFormPage() {
       </section>
 
       {/* Form */}
-      <div className="bg-slate-50">
+      <div className="bg-[#f3f4f6]">
         <OfficeVisitFormClient />
       </div>
 
@@ -192,7 +193,7 @@ export default function OfficeVisitFormPage() {
       </section>
 
       {/* FAQ */}
-      <section className={`${sectionY} bg-slate-50`}>
+      <section className="hp-sec hp-sec-alt">
         <div className={container}>
           <SectionHeader title="Frequently asked questions" />
           <div className="mt-12 max-w-3xl">

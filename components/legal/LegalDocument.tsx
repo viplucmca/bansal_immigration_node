@@ -1,9 +1,9 @@
 import Breadcrumbs from '@/components/common/Breadcrumbs';
-import { container, PageHero } from '@/components/ui/brand';
+import { CtaBand, homeContainer, PageHero } from '@/components/ui/brand';
 
 /**
  * Shared layout for legal pages (privacy, terms, disclaimer, cookies).
- * Wording stays in each page; this only supplies the site theme.
+ * Wording stays in each page; this supplies the preview theme.
  */
 export default function LegalDocument({
   title,
@@ -15,29 +15,33 @@ export default function LegalDocument({
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-white text-slate-700">
-      <div className="border-b border-slate-200 bg-white">
-        <Breadcrumbs items={[{ label: title }]} className={container} />
+    <div className="home-preview contact-preview bg-white text-[#33445c]">
+      <div className="cp-crumbs">
+        <Breadcrumbs items={[{ label: title }]} className={homeContainer} />
       </div>
 
-      <PageHero title={title} intro={updated} />
+      <PageHero badge="Legal & Compliance" title={title} intro={updated} />
 
-      <section className="py-12 lg:py-16 bg-white">
-        <div className={container}>
-          <div
-            className="max-w-3xl text-base sm:text-lg leading-relaxed space-y-5
-              [&_h2]:mt-12 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:sm:text-3xl [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2]:text-brand-950 [&_h2]:scroll-mt-24
-              [&_h2:first-child]:mt-0
-              [&_h3]:mt-8 [&_h3]:mb-2 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-slate-900
-              [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ul]:marker:text-brand-600
-              [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2
-              [&_strong]:text-slate-900
-              [&_a]:font-bold [&_a]:text-brand-800 [&_a]:underline [&_a]:underline-offset-4 [&_a]:decoration-brand-600 [&_a]:decoration-2 hover:[&_a]:text-brand-950"
-          >
-            {children}
+      <section className="hp-sec hp-sec-alt">
+        <div className={homeContainer}>
+          <div className="max-w-3xl mx-auto bg-white rounded-2xl border border-[#d9e3f0] shadow-[0_1px_2px_rgba(16,38,64,0.06)] p-6 sm:p-10">
+            <div
+              className="text-base sm:text-[17px] leading-[1.75] space-y-5
+                [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:sm:text-[26px] [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-[#0d2a4b] [&_h2]:scroll-mt-24
+                [&_h2:first-child]:mt-0
+                [&_h3]:mt-7 [&_h3]:mb-2 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-[#0d2a4b]
+                [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ul]:marker:text-[#1d5fa6]
+                [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2
+                [&_strong]:text-[#0d2a4b]
+                [&_a]:font-semibold [&_a]:text-[#1d5fa6] [&_a]:underline [&_a]:underline-offset-4 [&_a]:decoration-[#1d5fa6]/60 hover:[&_a]:text-[#0d2a4b]"
+            >
+              {children}
+            </div>
           </div>
         </div>
       </section>
+
+      <CtaBand />
     </div>
   );
 }

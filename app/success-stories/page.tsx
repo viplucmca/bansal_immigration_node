@@ -32,7 +32,6 @@ export default async function SuccessStoriesPage() {
   const rawStories = await getSuccessStories();
   const allStories = rawStories.map((s) => ({
     ...s,
-    date: toSafeDateString(s.date) ?? '',
     success_date: toSafeDateString(s.success_date),
     created_at: toSafeDateString(s.created_at),
     updated_at: toSafeDateString(s.updated_at),

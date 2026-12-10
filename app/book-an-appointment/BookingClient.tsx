@@ -161,7 +161,7 @@ export function BookingWizardClient() {
   const [slotsLoading, setSlotsLoading] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [bookingRef, setBookingRef] = useState('Reference BK-000000');
+  const [bookingRef, setBookingRef] = useState('');
   const [bookingSuccessMsg, setBookingSuccessMsg] = useState(
     'Thank you. An adviser will email you to confirm your time, usually within one business day.'
   );
@@ -309,12 +309,6 @@ export function BookingWizardClient() {
   };
 
   const handleConfirmSubmit = async () => {
-    if (honeypot) {
-      setStep(5);
-      scrollToBooking();
-      return;
-    }
-
     if (turnstileSiteKey && !turnstileToken) {
       setSubmitError('Please complete the security check before confirming.');
       return;
@@ -372,6 +366,7 @@ export function BookingWizardClient() {
           appointment_time: appointmentTimeVal,
           is_paid: activeService.isPaid,
           website_honeypot: honeypot,
+          bic_hp_field: honeypot,
           cf_turnstile_response: turnstileToken,
         }),
       });
@@ -383,11 +378,12 @@ export function BookingWizardClient() {
           window.location.href = data.redirect;
           return;
         }
-        const refCode =
-          data.reference ||
-          data.booking_reference ||
-          `BK-${String(Math.floor(100000 + Math.random() * 899999))}`;
-        setBookingRef(refCode.startsWith('Reference ') ? refCode : `Reference ${refCode}`);
+        const idRef =
+          typeof data.appointment_id === 'number' && data.appointment_id > 0
+            ? `BK-${String(data.appointment_id).padStart(6, '0')}`
+            : null;
+        const refCode = data.booking_reference || data.reference || idRef;
+        setBookingRef(refCode ? (refCode.startsWith('Reference ') ? refCode : `Reference ${refCode}`) : '');
         if (data.message) {
           setBookingSuccessMsg(data.message);
         }
@@ -468,11 +464,13 @@ export function BookingWizardClient() {
           noValidate
           onSubmit={(e) => e.preventDefault()}
         >
-          {/* Honeypot */}
-          <div style={{ position: 'absolute', left: '-9999px' }} aria-hidden="true">
+          {/* Honeypot — server-only; never short-circuit success in the browser (autofill can fill hidden fields). */}
+          <div style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }} aria-hidden="true">
+            <label htmlFor="bic_hp_field">Leave blank</label>
             <input
+              id="bic_hp_field"
               type="text"
-              name="website_honeypot"
+              name="bic_hp_field"
               tabIndex={-1}
               autoComplete="off"
               value={honeypot}
@@ -1118,9 +1116,11 @@ export function BookingWizardClient() {
             </span>
             <h2>Request received</h2>
             <p className="x-sub">{bookingSuccessMsg}</p>
-            <span className="ref" id="ref">
-              {bookingRef}
-            </span>
+            {bookingRef ? (
+              <span className="ref" id="ref">
+                {bookingRef}
+              </span>
+            ) : null}
             <div className="btnrow" style={{ justifyContent: 'center', marginTop: '24px' }}>
               <Link className="btn btn-outline" href="/">
                 Back to home

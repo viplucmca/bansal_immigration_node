@@ -123,11 +123,11 @@ const RELATED = [
 
 export default function PostcodeCheckerPage() {
   return (
-    <div className="bg-white">
-      <div className="border-b border-slate-200/80 bg-white">
+    <div className="home-preview contact-preview bg-white">
+      <div className="cp-crumbs">
         <Breadcrumbs
           items={[{ label: 'Tools & Calculators' }, { label: 'Postcode Checker' }]}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          className="hp-wrap"
         />
       </div>
 
@@ -152,7 +152,7 @@ export default function PostcodeCheckerPage() {
       </section>
 
       {/* Categories */}
-      <section className={`${sectionY} bg-slate-50`}>
+      <section className="hp-sec hp-sec-alt">
         <div className={container}>
           <SectionHeader
             eyebrow="Categories"
