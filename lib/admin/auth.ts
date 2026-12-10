@@ -9,16 +9,21 @@ const MAX_AGE = 60 * 60 * 12;
 
 type SessionUser = { id: number; name: string; email: string };
 
-function secret() {
+export function isAdminSessionConfigured() {
+  const value = process.env.ADMIN_SESSION_SECRET;
+  return Boolean(value && value.length >= 16);
+}
+
+function sessionSecret() {
   const value = process.env.ADMIN_SESSION_SECRET;
   if (!value || value.length < 16) {
-    throw new Error('ADMIN_SESSION_SECRET is missing');
+    return null;
   }
   return value;
 }
 
-function sign(payload: string) {
-  return createHmac('sha256', secret()).update(payload).digest('base64url');
+function sign(payload: string, secretValue: string) {
+  return createHmac('sha256', secretValue).update(payload).digest('base64url');
 }
 
 function safeEqual(a: string, b: string) {
@@ -28,11 +33,15 @@ function safeEqual(a: string, b: string) {
 }
 
 export async function createSession(userId: number) {
+  const secretValue = sessionSecret();
+  if (!secretValue) {
+    throw new Error('ADMIN_SESSION_SECRET is not configured');
+  }
   const payload = Buffer.from(
     JSON.stringify({ uid: userId, exp: Date.now() + MAX_AGE * 1000 })
   ).toString('base64url');
   const jar = await cookies();
-  jar.set(COOKIE, `${payload}.${sign(payload)}`, {
+  jar.set(COOKIE, `${payload}.${sign(payload, secretValue)}`, {
     httpOnly: true,
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',
@@ -54,7 +63,9 @@ export async function readSessionUserId(): Promise<number | null> {
   if (dot <= 0) return null;
   const payload = token.slice(0, dot);
   const mac = token.slice(dot + 1);
-  if (!safeEqual(mac, sign(payload))) return null;
+  const secretValue = sessionSecret();
+  if (!secretValue) return null;
+  if (!safeEqual(mac, sign(payload, secretValue))) return null;
   try {
     const data = JSON.parse(Buffer.from(payload, 'base64url').toString());
     if (!data?.uid || !data?.exp || Number(data.exp) < Date.now()) return null;
@@ -86,6 +97,9 @@ export async function requireAdmin(): Promise<SessionUser> {
 }
 
 export async function loginWithPassword(email: string, password: string): Promise<string | null> {
+  if (!isAdminSessionConfigured()) {
+    return 'Admin sign-in is not configured on this server. Set ADMIN_SESSION_SECRET in the server environment.';
+  }
   const db = getDb();
   const [rows] = await db.query<any[]>(
     'SELECT id, password, role, status, is_archived FROM users WHERE LOWER(email) = ? LIMIT 1',
