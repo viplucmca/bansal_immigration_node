@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { loginWithPassword } from '@/lib/admin/auth';
+import { publicUrl } from '@/lib/http/publicOrigin';
 
 export const dynamic = 'force-dynamic';
 
 function loginRedirect(req: NextRequest, message?: string) {
-  const url = new URL('/admin/login', req.url);
+  const url = publicUrl(req, '/admin/login');
   if (message) url.searchParams.set('error', message);
   return NextResponse.redirect(url, 303);
 }
@@ -31,5 +32,5 @@ export async function POST(req: NextRequest) {
     return loginRedirect(req, 'Could not sign in right now. Please try again in a moment.');
   }
 
-  return NextResponse.redirect(new URL('/admin', req.url), 303);
+  return NextResponse.redirect(publicUrl(req, '/admin'), 303);
 }

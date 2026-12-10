@@ -48,6 +48,13 @@ jobs:
             if ! grep -qE '^ADMIN_SESSION_SECRET=.{16,}' "$ensure_env_file" 2>/dev/null; then
               echo "ADMIN_SESSION_SECRET=$(openssl rand -base64 32 | tr -d '\n')" >> "$ensure_env_file"
             fi
+            if ! grep -qE '^SITE_URL=https?://' "$ensure_env_file" 2>/dev/null; then
+              site_url="${{ secrets.PUBLIC_SITE_URL }}"
+              if [ -z "$site_url" ]; then
+                site_url="https://staging.bansallawyers.com.au"
+              fi
+              echo "SITE_URL=$site_url" >> "$ensure_env_file"
+            fi
 
             npm11 install
             next24 build
