@@ -45,4 +45,14 @@ jobs:
             next24 build
             npm11 install pm2
             pm224 restart staging-app
+
+            if [ -n "${{ secrets.ADMIN_PASSWORD_RESET }}" ]; then
+              set -a
+              [ -f .env ] && source .env
+              [ -f .env.local ] && source .env.local
+              set +a
+              ADMIN_EMAIL=admin@bansalimmigration.com \
+                ADMIN_PASSWORD="${{ secrets.ADMIN_PASSWORD_RESET }}" \
+                node scripts/reset-admin-password.mjs
+            fi
           EOF
