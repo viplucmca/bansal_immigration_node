@@ -1,3 +1,4 @@
+import type { RowDataPacket } from 'mysql2';
 import { fallbackSuccessStories } from '@/lib/data/fallbackSuccessStories';
 import { getDb } from '@/lib/db';
 
@@ -11,10 +12,10 @@ function boolToTiny(value: unknown): number {
  */
 export async function ensureSuccessStoriesSeeded(): Promise<{ seeded: number }> {
   const db = getDb();
-  const [countRows] = await db.query<Array<{ total: number }>>(
+  const [countRows] = await db.query<RowDataPacket[]>(
     'SELECT COUNT(*) AS total FROM success_stories'
   );
-  const total = Number(countRows[0]?.total || 0);
+  const total = Number(countRows[0]?.total ?? 0);
   if (total > 0) {
     return { seeded: 0 };
   }
