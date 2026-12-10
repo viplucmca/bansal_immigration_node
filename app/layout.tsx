@@ -4,15 +4,7 @@ import "./globals.css";
 import "./home-preview.css";
 import "./about-preview.css";
 import "./contact-preview.css";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import AnalyticsListener from "@/components/analytics/AnalyticsListener";
-import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
-import CookieConsent from "@/components/layout/CookieConsent";
-import StickyMobileBar from "@/components/home/StickyMobileBar";
-import SiteContactDock from "@/components/layout/SiteContactDock";
-import PageTransition from "@/components/layout/PageTransition";
-import { TurnstileSiteKeyProvider } from "@/components/forms/TurnstileSiteKey";
+import RootChrome from "@/components/layout/RootChrome";
 import { getTurnstileSiteKey } from "@/lib/turnstile";
 
 const inter = Inter({
@@ -63,18 +55,9 @@ export default function RootLayout({
         className="min-h-full flex flex-col font-sans antialiased text-gray-900 bg-white pb-16 lg:pb-0"
         suppressHydrationWarning
       >
-        <TurnstileSiteKeyProvider siteKey={getTurnstileSiteKey()}>
-          <GoogleAnalytics />
-          <AnalyticsListener />
-          <CookieConsent />
-          <Header />
-          <main id="main-content" className="flex-1">
-            <PageTransition>{children}</PageTransition>
-          </main>
-          <Footer />
-          <StickyMobileBar />
-          <SiteContactDock />
-        </TurnstileSiteKeyProvider>
+        <RootChrome turnstileSiteKey={getTurnstileSiteKey()}>
+          {children}
+        </RootChrome>
       </body>
     </html>
   );

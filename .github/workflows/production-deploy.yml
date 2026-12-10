@@ -42,6 +42,13 @@ jobs:
             cd ${{ secrets.DEPLOY_PATH }}
             set -e
 
+            ensure_env_file=".env.local"
+            [ -f "$ensure_env_file" ] || ensure_env_file=".env"
+            [ -f "$ensure_env_file" ] || touch "$ensure_env_file"
+            if ! grep -qE '^ADMIN_SESSION_SECRET=.{16,}' "$ensure_env_file" 2>/dev/null; then
+              echo "ADMIN_SESSION_SECRET=$(openssl rand -base64 32 | tr -d '\n')" >> "$ensure_env_file"
+            fi
+
             npm11 install
             next24 build
             npm11 install pm2
