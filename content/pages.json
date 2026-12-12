@@ -45883,6 +45883,7 @@
     "name": "Key facts box",
     "kind": "keyfacts",
     "h2": "Key facts",
+    "headingLayout": "narrow",
     "blocks": [
      {
       "t": "table",
@@ -45916,6 +45917,7 @@
     "name": "Overview",
     "kind": "prose",
     "h2": "Overview",
+    "headingLayout": "narrow",
     "blocks": [
      {
       "t": "p",
@@ -45936,9 +45938,11 @@
     "name": "Eligibility",
     "kind": "prose",
     "h2": "Do You Have What It Takes?",
+    "headingLayout": "narrow",
     "blocks": [
      {
       "t": "ul",
+      "label": "ticks-c2",
       "items": [
        {
         "x": "You hold a Hong Kong SAR passport or a British National (Overseas) passport."
@@ -45970,9 +45974,11 @@
     "name": "Benefits",
     "kind": "prose",
     "h2": "Why Choose This Path?",
+    "headingLayout": "narrow",
     "blocks": [
      {
       "t": "ul",
+      "label": "ticks-card",
       "items": [
        {
         "x": "Permanent residence without a points test or an invitation."
@@ -45995,9 +46001,11 @@
     "name": "How to apply",
     "kind": "prose",
     "h2": "Your Roadmap to Success",
+    "headingLayout": "narrow",
     "blocks": [
      {
       "t": "ol",
+      "label": "road-one",
       "items": [
        {
         "x": "Check your passport and your visa grant letters. You must be the main holder of an eligible 457, 482 or 485. A new 457 cannot be used."
@@ -46023,9 +46031,11 @@
     "name": "Visa duration",
     "kind": "prose",
     "h2": "Visa Duration",
+    "headingLayout": "narrow",
     "blocks": [
      {
       "t": "ul",
+      "label": "ticks-card",
       "items": [
        {
         "x": "**Initial duration.** Permanent."
@@ -46039,6 +46049,7 @@
     "name": "Visa pathways",
     "kind": "prose",
     "h2": "Visa Pathways",
+    "headingLayout": "narrow",
     "blocks": [
      {
       "t": "h3",
@@ -46059,6 +46070,7 @@
     "name": "Processing times",
     "kind": "prose",
     "h2": "Processing times",
+    "headingLayout": "narrow",
     "blocks": [
      {
       "t": "table",
@@ -46080,6 +46092,7 @@
     "name": "Costs",
     "kind": "prose",
     "h2": "Visa application charge",
+    "headingLayout": "narrow",
     "blocks": [
      {
       "t": "p",

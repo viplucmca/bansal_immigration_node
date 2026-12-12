@@ -7,6 +7,17 @@ import RichText from '@/components/content/RichText';
 import type { Block, ContentPageData, ContentSection } from '@/lib/content';
 import { PreviewFaqs } from '@/components/content/PreviewFaqs';
 import './visa-preview.css';
+import './visa-189-hk-page.css';
+import './visa-190-page.css';
+import './visa-491-page.css';
+import './visa-191-page.css';
+import './visa-191-hk-page.css';
+
+const HK_189_PATH = '/migrate-to-australia/skilled-independent-189-hong-kong';
+const VISA_190_PATH = '/migrate-to-australia/skilled-nominated-visa-subclass-190';
+const VISA_491_PATH = '/migrate-to-australia/skilled-work-regional-provisional-visa-subclass-491';
+const VISA_191_PATH = '/migrate-to-australia/permanent-residence-skilled-regional-visa-subclass-191';
+const HK_191_PATH = '/migrate-to-australia/permanent-residence-191-hong-kong';
 
 function HeroGraduateBadgeIcon() {
   return (
@@ -566,8 +577,21 @@ export default function VisaPreviewContent({
     </section>
   );
 
+  const rootClass =
+    c.path === HK_189_PATH
+      ? 'visa-preview visa-preview--189-hk bg-white'
+      : c.path === VISA_190_PATH
+        ? 'visa-preview visa-preview--190 bg-white'
+        : c.path === VISA_491_PATH
+          ? 'visa-preview visa-preview--491 bg-white'
+          : c.path === VISA_191_PATH
+            ? 'visa-preview visa-preview--191 bg-white'
+            : c.path === HK_191_PATH
+              ? 'visa-preview visa-preview--191-hk bg-white'
+              : 'visa-preview bg-white';
+
   return (
-    <div className="visa-preview bg-white">
+    <div className={rootClass}>
       <div className="vp-crumbs">
         <Breadcrumbs items={crumbs} className="vp-wrap" />
       </div>
