@@ -6,9 +6,7 @@ import UnifiedContactForm from '@/components/forms/UnifiedContactForm';
 import RichText from '@/components/content/RichText';
 import type { Block, ContentPageData, ContentSection } from '@/lib/content';
 import { PreviewFaqs } from '@/components/content/PreviewFaqs';
-import VisaPreviewAside from '@/components/content/VisaPreviewAside';
 import './visa-preview.css';
-import './visa-layout-standard.css';
 
 function HeroGraduateBadgeIcon() {
   return (
@@ -455,10 +453,16 @@ function NarrowHeadingSection({ section }: { section: ContentSection }) {
   const tableIdx = blocks.findIndex((b) => b.t === 'table');
   if (tableIdx === -1) {
     return (
-      <div className="vp-narrow vp-narrow-prose">
-        <h2 className="vp-lh">{section.h2}</h2>
-        <PreviewBlocks section={section} />
-      </div>
+      <>
+        {section.h2 ? (
+          <div className="vp-shd">
+            <h2>{section.h2}</h2>
+          </div>
+        ) : null}
+        <div className="vp-narrow vp-narrow-prose">
+          <PreviewBlocks section={section} />
+        </div>
+      </>
     );
   }
   const before = blocks.slice(0, tableIdx);
@@ -466,10 +470,16 @@ function NarrowHeadingSection({ section }: { section: ContentSection }) {
   const after = blocks.slice(tableIdx + 1);
   return (
     <>
-      <div className="vp-narrow vp-narrow-prose">
-        <h2 className="vp-lh">{section.h2}</h2>
-        {before.length > 0 ? <PreviewBlocks section={{ ...section, blocks: before }} /> : null}
-      </div>
+      {section.h2 ? (
+        <div className="vp-shd">
+          <h2>{section.h2}</h2>
+        </div>
+      ) : null}
+      {before.length > 0 ? (
+        <div className="vp-narrow vp-narrow-prose">
+          <PreviewBlocks section={{ ...section, blocks: before }} />
+        </div>
+      ) : null}
       {renderPreviewBlock(table, tableIdx, section, {
         proseColumn: false,
         inNarrowRun: false,
@@ -515,24 +525,26 @@ export default function VisaPreviewContent({
       key={s.id}
       className={`vp-sec scroll-mt-28 ${(hasExplicitAlt ? s.alt : idx % 2 === 1) ? 'vp-sec--alt' : ''}`}
     >
-      {s.headingLayout === 'narrow' && s.h2 ? (
-        <NarrowHeadingSection section={s} />
-      ) : (
-        <>
-          {s.h2 && (
-            <div className="vp-shd">
-              <h2>{s.h2}</h2>
-              {s.lede ? <p className="vp-lede">{s.lede}</p> : null}
-            </div>
-          )}
-          <PreviewBlocks section={s} />
-        </>
-      )}
+      <div className="vp-wrap">
+        {s.headingLayout === 'narrow' && s.h2 ? (
+          <NarrowHeadingSection section={s} />
+        ) : (
+          <>
+            {s.h2 && (
+              <div className="vp-shd">
+                <h2>{s.h2}</h2>
+                {s.lede ? <p className="vp-lede">{s.lede}</p> : null}
+              </div>
+            )}
+            <PreviewBlocks section={s} />
+          </>
+        )}
+      </div>
     </section>
   );
 
   return (
-    <div className="visa-preview visa-preview--standard bg-white">
+    <div className="visa-preview bg-white">
       <div className="vp-crumbs">
         <Breadcrumbs items={crumbs} className="vp-wrap" />
       </div>
@@ -570,44 +582,42 @@ export default function VisaPreviewContent({
         </div>
       </section>
 
-      <div className="vp-page">
-        <div className="vp-wrap vp-page-grid">
-          <div className="vp-main">
-            {calloutSec && (
-              <section id={calloutSec.id} className="vp-sec scroll-mt-28">
-                <div className="vp-narrow">
-                  <PreviewBlocks section={calloutSec} />
-                </div>
-              </section>
-            )}
+      {calloutSec && (
+        <section id={calloutSec.id} className="vp-sec scroll-mt-28">
+          <div className="vp-wrap">
+            <div className="vp-narrow">
+              <PreviewBlocks section={calloutSec} />
+            </div>
+          </div>
+        </section>
+      )}
 
-            {mainSections.map((s, idx) => (
-              <React.Fragment key={s.id}>
-                {renderSection(s, idx)}
-                {c.faqs.length > 0 && idx === faqInsertAfter && (
-                  <section id="faqs" className="vp-faq-sec scroll-mt-28">
-                    <div className="vp-shd">
-                      <h2>Frequently Asked Questions</h2>
-                    </div>
-                    <PreviewFaqs faqs={c.faqs} linkClass={VP_LINK} />
-                  </section>
-                )}
-              </React.Fragment>
-            ))}
-
-            {c.faqs.length > 0 && faqInsertAfter < 0 && (
-              <section id="faqs" className="vp-faq-sec scroll-mt-28">
+      {mainSections.map((s, idx) => (
+        <React.Fragment key={s.id}>
+          {renderSection(s, idx)}
+          {c.faqs.length > 0 && idx === faqInsertAfter && (
+            <section id="faqs" className="vp-faq-sec scroll-mt-28">
+              <div className="vp-wrap">
                 <div className="vp-shd">
                   <h2>Frequently Asked Questions</h2>
                 </div>
                 <PreviewFaqs faqs={c.faqs} linkClass={VP_LINK} />
-              </section>
-            )}
-          </div>
+              </div>
+            </section>
+          )}
+        </React.Fragment>
+      ))}
 
-          <VisaPreviewAside sections={mainSections} showFaqs={c.faqs.length > 0} />
-        </div>
-      </div>
+      {c.faqs.length > 0 && faqInsertAfter < 0 && (
+        <section id="faqs" className="vp-faq-sec scroll-mt-28">
+          <div className="vp-wrap">
+            <div className="vp-shd">
+              <h2>Frequently Asked Questions</h2>
+            </div>
+            <PreviewFaqs faqs={c.faqs} linkClass={VP_LINK} />
+          </div>
+        </section>
+      )}
 
       {c.form && formSection ? (
         <section id="enquiry" className="vp-cta2 scroll-mt-28">

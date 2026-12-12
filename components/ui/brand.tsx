@@ -84,25 +84,25 @@ export function SectionHeader({
   }
 
   return (
-    <div className={`max-w-2xl ${align === 'center' ? 'mx-auto text-center' : ''}`}>
+    <div className={`max-w-[720px] ${align === 'center' ? 'mx-auto text-center' : ''}`}>
       {eyebrow ? (
         <p
           className={`text-xs font-bold uppercase tracking-[0.14em] mb-3 ${
-            dark ? 'text-brand-300' : 'text-brand-800'
+            dark ? 'text-[#f5a623]' : 'text-[#1d5fa6]'
           }`}
         >
           {eyebrow}
         </p>
       ) : null}
       <Tag
-        className={`text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight ${
-          dark ? 'text-white' : 'text-brand-950'
+        className={`text-[28px] sm:text-[32px] font-bold tracking-[-0.01em] leading-[1.25] ${
+          dark ? 'text-white' : 'text-[#0d2a4b]'
         }`}
       >
         {title}
       </Tag>
       {lede && (
-        <p className={`mt-4 text-base sm:text-lg leading-relaxed ${dark ? 'text-slate-300' : 'text-slate-600'}`}>
+        <p className={`mt-3 text-[18px] leading-[30px] ${dark ? 'text-[#bccbe0]' : 'text-[#5b6b80]'}`}>
           {lede}
         </p>
       )}
@@ -147,11 +147,12 @@ export function PageHero({
   variant?: 'light' | 'navy';
 }) {
   const navy = variant === 'navy';
+  const centeredNavy = navy && !aside;
   return (
     <section
       className={
         navy
-          ? 'relative overflow-hidden bg-gradient-to-br from-[#0d2a4b] via-[#0d2a4b] to-[#12365f] text-[#bccbe0] border-b border-[#12365f]'
+          ? 'relative overflow-hidden bg-[radial-gradient(900px_420px_at_85%_10%,rgba(29,95,166,0.55),transparent_62%),linear-gradient(135deg,#0d2a4b,#12365f)] text-[#bccbe0] border-b border-[#12365f]'
           : 'relative bg-[#f4f8fd] text-[#0d2a4b] border-b border-[#d9e3f0]'
       }
     >
@@ -163,12 +164,12 @@ export function PageHero({
       )}
       <div className={`${homeContainer} relative ${navy ? 'py-[clamp(4rem,8vw,6rem)]' : 'py-[clamp(3rem,6vw,4rem)]'}`}>
         <div className={aside ? 'grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start' : ''}>
-          <div className={aside ? 'lg:col-span-7' : navy ? 'max-w-4xl' : 'max-w-3xl'}>
+          <div className={aside ? 'lg:col-span-7' : centeredNavy ? 'max-w-[820px] mx-auto text-center' : 'max-w-3xl'}>
             {badge && (
               <span
                 className={
                   navy
-                    ? 'inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-white mb-5'
+                    ? 'inline-flex items-center gap-2 rounded-full bg-white border border-white px-4 py-2 text-[13px] leading-5 font-semibold uppercase tracking-[0.06em] text-[#0d2a4b] mb-6'
                     : 'inline-flex items-center gap-2 rounded-full border border-[#bfcce0] bg-white px-4 py-1.5 text-sm font-medium text-[#0d2a4b] mb-5'
                 }
               >
@@ -179,7 +180,7 @@ export function PageHero({
             <h1
               className={
                 navy
-                  ? 'text-3xl sm:text-4xl lg:text-[48px] font-bold tracking-tight leading-[1.15] text-white max-w-[22ch]'
+                  ? `text-[32px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.02em] leading-[1.17] text-white ${centeredNavy ? '' : 'max-w-[22ch]'}`
                   : 'mt-2 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-[#0d2a4b]'
               }
             >
@@ -189,14 +190,22 @@ export function PageHero({
               <div
                 className={
                   navy
-                    ? 'mt-6 text-lg sm:text-[18px] leading-[1.65] text-[#bccbe0] max-w-3xl'
+                    ? `mt-6 text-[18px] leading-[30px] text-[#bccbe0] ${centeredNavy ? 'max-w-[56ch] mx-auto' : 'max-w-3xl'}`
                     : 'mt-5 text-lg leading-relaxed text-[#5b6b80] max-w-2xl'
                 }
               >
                 {intro}
               </div>
             )}
-            {actions && <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">{actions}</div>}
+            {actions && (
+              <div
+                className={`mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-4 ${
+                  centeredNavy ? 'justify-center' : ''
+                }`}
+              >
+                {actions}
+              </div>
+            )}
           </div>
           {aside && <div className="lg:col-span-5">{aside}</div>}
         </div>

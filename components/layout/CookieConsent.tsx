@@ -20,7 +20,7 @@ export default function CookieConsent() {
     <div
       role="dialog"
       aria-live="polite"
-      className="fixed bottom-20 md:bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-50 rounded-2xl border border-slate-200 bg-white p-5 shadow-xl"
+      className="fixed bottom-24 left-4 right-auto z-50 w-[min(100vw-2rem,22rem)] rounded-2xl border border-slate-200 bg-white p-5 shadow-xl md:bottom-6"
     >
       <p className="text-sm text-slate-700 leading-relaxed">
         We use cookies for analytics to improve our website. See our{' '}
