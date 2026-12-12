@@ -279,7 +279,52 @@
   }
 }
 
-/* Related pages: 2-col card links */
+/* Related pages: unified 960px 3-col card grid */
+.visa-preview--190 .vp-related {
+  max-width: var(--v190-col-max);
+  margin-inline: auto;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.visa-preview--190 .vp-rel-card {
+  padding: 20px 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.08);
+}
+
+.visa-preview--190 .vp-rel-card .vp-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.visa-preview--190 .vp-rel-card:hover .vp-tile {
+  background: var(--vp-blue);
+  border-color: var(--vp-blue);
+  color: #fff;
+}
+
+.visa-preview--190 .vp-rel-card h3 {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .visa-preview--190 .vp-related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .visa-preview--190 .vp-related {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Related pages: 2-col card links (fallback) */
 .visa-preview--190 .vp-arrow-links {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;

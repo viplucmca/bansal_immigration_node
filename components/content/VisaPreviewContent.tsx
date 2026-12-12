@@ -12,12 +12,14 @@ import './visa-190-page.css';
 import './visa-491-page.css';
 import './visa-191-page.css';
 import './visa-191-hk-page.css';
+import './visa-887-page.css';
 
 const HK_189_PATH = '/migrate-to-australia/skilled-independent-189-hong-kong';
 const VISA_190_PATH = '/migrate-to-australia/skilled-nominated-visa-subclass-190';
 const VISA_491_PATH = '/migrate-to-australia/skilled-work-regional-provisional-visa-subclass-491';
 const VISA_191_PATH = '/migrate-to-australia/permanent-residence-skilled-regional-visa-subclass-191';
 const HK_191_PATH = '/migrate-to-australia/permanent-residence-191-hong-kong';
+const VISA_887_PATH = '/migrate-to-australia/skilled-regional-visa-subclass-887';
 
 function HeroGraduateBadgeIcon() {
   return (
@@ -588,7 +590,9 @@ export default function VisaPreviewContent({
             ? 'visa-preview visa-preview--191 bg-white'
             : c.path === HK_191_PATH
               ? 'visa-preview visa-preview--191-hk bg-white'
-              : 'visa-preview bg-white';
+              : c.path === VISA_887_PATH
+                ? 'visa-preview visa-preview--887 bg-white'
+                : 'visa-preview bg-white';
 
   return (
     <div className={rootClass}>
