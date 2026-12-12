@@ -1,0 +1,237 @@
+/**
+ * Layout and UI overrides for Skills Assessment Processing Times & Timeline page only.
+ * Scoped to .visa-preview--sa-timeline on VisaPreviewContent root.
+ */
+
+.visa-preview--sa-timeline {
+  --sat-col-max: 960px;
+  --sat-sec-pad: clamp(1.75rem, 3vw, 2.5rem);
+  --sat-head-gap: 1.125rem;
+}
+
+.visa-preview--sa-timeline .vp-hero {
+  padding: clamp(4rem, 8vw, 5.5rem) 0 clamp(4.5rem, 9vw, 6rem);
+}
+
+.visa-preview--sa-timeline .vp-sec,
+.visa-preview--sa-timeline .vp-faq-sec {
+  padding-block: var(--sat-sec-pad);
+}
+
+/* Unified centered 960px column so every heading and block aligns cleanly */
+.visa-preview--sa-timeline .vp-shd,
+.visa-preview--sa-timeline .vp-blocks,
+.visa-preview--sa-timeline .vp-narrow,
+.visa-preview--sa-timeline .vp-dtable,
+.visa-preview--sa-timeline .vp-dtable-standalone,
+.visa-preview--sa-timeline .vp-arrow-links,
+.visa-preview--sa-timeline .vp-faqs {
+  max-width: var(--sat-col-max);
+  margin-inline: auto;
+}
+
+.visa-preview--sa-timeline .vp-shd {
+  margin-bottom: var(--sat-head-gap);
+  text-align: center;
+}
+
+.visa-preview--sa-timeline .vp-shd h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  text-wrap: balance;
+}
+
+.visa-preview--sa-timeline .vp-shd h2::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--vp-gold);
+}
+
+.visa-preview--sa-timeline .vp-blocks {
+  gap: 14px;
+}
+
+.visa-preview--sa-timeline .vp-body {
+  margin-top: 0;
+  line-height: 1.7;
+}
+
+.visa-preview--sa-timeline #overview .vp-body.vp-body--center {
+  text-align: left;
+  max-width: none;
+  margin-inline: 0;
+}
+
+/* Tables: Assessment Costs / Processing Times */
+.visa-preview--sa-timeline .vp-dtable {
+  border-radius: 16px;
+  border: 1px solid var(--vp-line);
+  box-shadow: 0 8px 24px -12px rgba(13, 42, 75, 0.12);
+}
+
+.visa-preview--sa-timeline .vp-dtable-row {
+  transition: background-color 0.15s ease;
+}
+
+.visa-preview--sa-timeline .vp-dtable-row:hover {
+  background: #eef5fc;
+}
+
+.visa-preview--sa-timeline .vp-dtable-c0 {
+  font-weight: 600;
+  color: var(--vp-navy);
+}
+
+/* Overview: clean editorial card with structured h3s & 2-col tiles */
+.visa-preview--sa-timeline #overview .vp-blocks {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-left: 5px solid var(--vp-blue);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 20px -12px rgba(13, 42, 75, 0.1);
+}
+
+.visa-preview--sa-timeline #overview .vp-h3 {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--vp-line);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--vp-navy);
+}
+
+.visa-preview--sa-timeline #overview .vp-h3:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.visa-preview--sa-timeline #overview .vp-ticks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.visa-preview--sa-timeline #overview .vp-ticks li {
+  padding: 14px 16px;
+  background: var(--vp-blue-wash);
+  border: 1px solid var(--vp-line);
+  border-radius: 12px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.visa-preview--sa-timeline #overview .vp-ticks li:hover {
+  border-color: var(--vp-blue);
+  background: #eef5fc;
+}
+
+@media (min-width: 721px) {
+  .visa-preview--sa-timeline #overview .vp-ticks li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .visa-preview--sa-timeline #overview .vp-ticks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Why Choose, Common Occupations & Processing Times */
+.visa-preview--sa-timeline #why-choose-our-assessment-services .vp-blocks,
+.visa-preview--sa-timeline #common-occupations-assessed .vp-blocks,
+.visa-preview--sa-timeline #processing-times .vp-blocks {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 20px -12px rgba(13, 42, 75, 0.1);
+}
+
+.visa-preview--sa-timeline #why-choose-our-assessment-services .vp-h3 {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--vp-line);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--vp-navy);
+}
+
+.visa-preview--sa-timeline #why-choose-our-assessment-services .vp-h3:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Assessment Costs prose notes */
+.visa-preview--sa-timeline #assessment-costs .vp-blocks > .vp-body,
+.visa-preview--sa-timeline #assessment-costs .vp-blocks > .vp-h3 {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-radius: 12px;
+  padding: 14px 20px;
+}
+
+.visa-preview--sa-timeline #assessment-costs .vp-h3 {
+  margin-top: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--vp-navy);
+}
+
+/* Related pages: unified 960px 3-col card grid */
+.visa-preview--sa-timeline .vp-related {
+  max-width: var(--sat-col-max);
+  margin-inline: auto;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.visa-preview--sa-timeline .vp-rel-card {
+  padding: 20px 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.08);
+}
+
+.visa-preview--sa-timeline .vp-rel-card .vp-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.visa-preview--sa-timeline .vp-rel-card:hover .vp-tile {
+  background: var(--vp-blue);
+  border-color: var(--vp-blue);
+  color: #fff;
+}
+
+.visa-preview--sa-timeline .vp-rel-card h3 {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .visa-preview--sa-timeline .vp-related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .visa-preview--sa-timeline .vp-sec,
+  .visa-preview--sa-timeline .vp-faq-sec {
+    padding-block: 1.75rem;
+  }
+
+  .visa-preview--sa-timeline .vp-related {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

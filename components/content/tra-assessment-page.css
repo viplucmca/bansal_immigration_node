@@ -1,0 +1,191 @@
+/**
+ * Layout and UI overrides for Trades Recognition Australia page only.
+ * Scoped to .visa-preview--tra on VisaPreviewContent root.
+ */
+
+.visa-preview--tra {
+  --tra-col-max: 960px;
+  --tra-sec-pad: clamp(1.75rem, 3vw, 2.5rem);
+  --tra-head-gap: 1.125rem;
+}
+
+.visa-preview--tra .vp-hero {
+  padding: clamp(4rem, 8vw, 5.5rem) 0 clamp(4.5rem, 9vw, 6rem);
+}
+
+.visa-preview--tra .vp-sec,
+.visa-preview--tra .vp-faq-sec {
+  padding-block: var(--tra-sec-pad);
+}
+
+/* Unified centered 960px column so every heading and block aligns cleanly */
+.visa-preview--tra .vp-shd,
+.visa-preview--tra .vp-blocks,
+.visa-preview--tra .vp-narrow,
+.visa-preview--tra .vp-steps,
+.visa-preview--tra .vp-arrow-links,
+.visa-preview--tra .vp-faqs {
+  max-width: var(--tra-col-max);
+  margin-inline: auto;
+}
+
+.visa-preview--tra .vp-shd {
+  margin-bottom: var(--tra-head-gap);
+  text-align: center;
+}
+
+.visa-preview--tra .vp-shd h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  text-wrap: balance;
+}
+
+.visa-preview--tra .vp-shd h2::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--vp-gold);
+}
+
+.visa-preview--tra .vp-blocks {
+  gap: 14px;
+}
+
+.visa-preview--tra .vp-body {
+  margin-top: 0;
+  line-height: 1.7;
+}
+
+.visa-preview--tra #overview .vp-body.vp-body--center {
+  text-align: left;
+  max-width: none;
+  margin-inline: 0;
+}
+
+/* Overview: clean editorial card with 2-col tinted tiles & steps */
+.visa-preview--tra #overview .vp-blocks {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-left: 5px solid var(--vp-blue);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 20px -12px rgba(13, 42, 75, 0.1);
+}
+
+.visa-preview--tra #overview .vp-body strong {
+  color: var(--vp-navy);
+}
+
+.visa-preview--tra #overview .vp-ticks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.visa-preview--tra #overview .vp-ticks li {
+  padding: 14px 16px;
+  background: var(--vp-blue-wash);
+  border: 1px solid var(--vp-line);
+  border-radius: 12px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.visa-preview--tra #overview .vp-ticks li:hover {
+  border-color: var(--vp-blue);
+  background: #eef5fc;
+}
+
+@media (max-width: 720px) {
+  .visa-preview--tra #overview .vp-ticks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.visa-preview--tra #overview .vp-steps {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  margin: 4px 0;
+}
+
+.visa-preview--tra #overview .vp-steps li {
+  padding: 18px 20px 18px 68px;
+  background: var(--vp-blue-wash);
+  border: 1px solid var(--vp-line);
+  border-radius: 14px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.visa-preview--tra #overview .vp-steps li:last-child {
+  padding-bottom: 18px;
+}
+
+.visa-preview--tra #overview .vp-steps li:hover {
+  border-color: var(--vp-blue);
+  background: #eef5fc;
+}
+
+.visa-preview--tra #overview .vp-steps .vp-step-n {
+  left: 18px;
+  top: 18px;
+  width: 34px;
+  height: 34px;
+  font-size: 14px;
+  background: linear-gradient(135deg, var(--vp-navy), var(--vp-blue));
+  box-shadow: 0 0 0 4px var(--vp-blue-tint);
+}
+
+/* Related pages: unified 960px 3-col card grid */
+.visa-preview--tra .vp-related {
+  max-width: var(--tra-col-max);
+  margin-inline: auto;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.visa-preview--tra .vp-rel-card {
+  padding: 20px 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.08);
+}
+
+.visa-preview--tra .vp-rel-card .vp-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.visa-preview--tra .vp-rel-card:hover .vp-tile {
+  background: var(--vp-blue);
+  border-color: var(--vp-blue);
+  color: #fff;
+}
+
+.visa-preview--tra .vp-rel-card h3 {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .visa-preview--tra .vp-related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .visa-preview--tra .vp-sec,
+  .visa-preview--tra .vp-faq-sec {
+    padding-block: 1.75rem;
+  }
+
+  .visa-preview--tra .vp-related {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
