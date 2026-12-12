@@ -36,12 +36,16 @@
 }
 
 /* Comfortable reading measure */
-.visa-preview--standard .vp-narrow,
-.visa-preview--standard .vp-narrow-prose,
 .visa-preview--standard .vp-shd,
 .visa-preview--standard .vp-body,
 .visa-preview--standard .vp-blocks--prose {
-  max-width: var(--vp-read);
+  max-width: 100%;
+  width: 100%;
+}
+
+.visa-preview--standard .vp-narrow-prose {
+  max-width: 100%;
+  width: 100%;
 }
 
 .visa-preview--standard .vp-narrow,
@@ -76,20 +80,34 @@
   }
 }
 
-/* Two-column page: article + sticky side panel */
+/* Two-column page: article column + sticky side panel (adjacent, not far-right) */
+.visa-preview--standard .vp-page {
+  padding-bottom: clamp(2rem, 5vw, 3rem);
+}
+
 .visa-preview--standard .vp-page-grid {
   display: grid;
-  gap: clamp(2rem, 5vw, 3rem);
+  gap: clamp(1.5rem, 4vw, 2.5rem);
   align-items: start;
+  justify-content: start;
 }
 
 .visa-preview--standard .vp-main {
   min-width: 0;
+  width: 100%;
+  max-width: var(--vp-read);
 }
 
 @media (min-width: 1024px) {
   .visa-preview--standard .vp-page-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(220px, 17.5rem);
+    /* Fixed article measure + sidebar; do not stretch article across full container */
+    grid-template-columns: minmax(0, var(--vp-read)) minmax(200px, 17.5rem);
+    column-gap: clamp(2rem, 3.5vw, 3rem);
+  }
+
+  .visa-preview--standard .vp-aside {
+    width: 100%;
+    max-width: 17.5rem;
   }
 
   .visa-preview--standard .vp-aside-sticky {
@@ -99,9 +117,32 @@
 }
 
 @media (max-width: 1023px) {
+  .visa-preview--standard .vp-page-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .visa-preview--standard .vp-main {
+    max-width: none;
+  }
+
   .visa-preview--standard .vp-aside {
     order: -1;
+    max-width: var(--vp-read);
   }
+}
+
+/* Section bands match article width; comfortable inner padding */
+.visa-preview--standard .vp-main .vp-sec,
+.visa-preview--standard .vp-main .vp-faq-sec {
+  box-sizing: border-box;
+  padding-inline: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.visa-preview--standard .vp-narrow {
+  margin-left: 0;
+  margin-right: 0;
+  max-width: none;
+  width: 100%;
 }
 
 .visa-preview--standard .vp-aside-card {
@@ -110,6 +151,15 @@
   border-radius: var(--hp-r-md, 12px);
   background: #fff;
   box-shadow: var(--hp-shadow-1, 0 1px 2px rgba(16, 38, 64, 0.06));
+}
+
+.visa-preview--standard .vp-aside-card .vp-btn-gold,
+.visa-preview--standard .vp-aside-card .vp-btn-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .visa-preview--standard .vp-aside-card + .vp-aside-card {
