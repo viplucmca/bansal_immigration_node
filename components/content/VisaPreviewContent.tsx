@@ -6,7 +6,9 @@ import UnifiedContactForm from '@/components/forms/UnifiedContactForm';
 import RichText from '@/components/content/RichText';
 import type { Block, ContentPageData, ContentSection } from '@/lib/content';
 import { PreviewFaqs } from '@/components/content/PreviewFaqs';
+import VisaPreviewAside from '@/components/content/VisaPreviewAside';
 import './visa-preview.css';
+import './visa-layout-standard.css';
 
 function HeroGraduateBadgeIcon() {
   return (
@@ -286,6 +288,20 @@ function renderPreviewBlock(
       );
     }
     case 'ul':
+      if (section.kind === 'related' || section.id === 'related') {
+        return (
+          <ul key={key} className="vp-arrow-links">
+            {(b.items || []).map((it, j) => (
+              <li key={j}>
+                <span className="vp-arrow-links-row">
+                  <ArrowRight className="vp-arrow-links-icon" aria-hidden />
+                  <RichText text={it.x} linkClass={VP_LINK} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        );
+      }
       if (
         b.label === 'mistakes-c2' ||
         b.label === 'mistakes' ||
@@ -493,8 +509,30 @@ export default function VisaPreviewContent({
 
   const heroBadge = c.hero.badge?.trim() || '';
 
+  const renderSection = (s: ContentSection, idx: number) => (
+    <section
+      id={s.id}
+      key={s.id}
+      className={`vp-sec scroll-mt-28 ${(hasExplicitAlt ? s.alt : idx % 2 === 1) ? 'vp-sec--alt' : ''}`}
+    >
+      {s.headingLayout === 'narrow' && s.h2 ? (
+        <NarrowHeadingSection section={s} />
+      ) : (
+        <>
+          {s.h2 && (
+            <div className="vp-shd">
+              <h2>{s.h2}</h2>
+              {s.lede ? <p className="vp-lede">{s.lede}</p> : null}
+            </div>
+          )}
+          <PreviewBlocks section={s} />
+        </>
+      )}
+    </section>
+  );
+
   return (
-    <div className="visa-preview bg-white">
+    <div className="visa-preview visa-preview--standard bg-white">
       <div className="vp-crumbs">
         <Breadcrumbs items={crumbs} className="vp-wrap" />
       </div>
@@ -532,61 +570,44 @@ export default function VisaPreviewContent({
         </div>
       </section>
 
-      {calloutSec && (
-        <section id={calloutSec.id} className="vp-sec scroll-mt-28">
-          <div className="vp-wrap">
-            <div className="vp-narrow">
-              <PreviewBlocks section={calloutSec} />
-            </div>
-          </div>
-        </section>
-      )}
+      <div className="vp-page">
+        <div className="vp-wrap vp-page-grid">
+          <div className="vp-main">
+            {calloutSec && (
+              <section id={calloutSec.id} className="vp-sec scroll-mt-28">
+                <div className="vp-narrow">
+                  <PreviewBlocks section={calloutSec} />
+                </div>
+              </section>
+            )}
 
-      {mainSections.map((s, idx) => (
-        <React.Fragment key={s.id}>
-          <section
-            id={s.id}
-            className={`vp-sec scroll-mt-28 ${(hasExplicitAlt ? s.alt : idx % 2 === 1) ? 'vp-sec--alt' : ''}`}
-          >
-            <div className="vp-wrap">
-              {s.headingLayout === 'narrow' && s.h2 ? (
-                <NarrowHeadingSection section={s} />
-              ) : (
-                <>
-                  {s.h2 && (
+            {mainSections.map((s, idx) => (
+              <React.Fragment key={s.id}>
+                {renderSection(s, idx)}
+                {c.faqs.length > 0 && idx === faqInsertAfter && (
+                  <section id="faqs" className="vp-faq-sec scroll-mt-28">
                     <div className="vp-shd">
-                      <h2>{s.h2}</h2>
-                      {s.lede ? <p className="vp-lede">{s.lede}</p> : null}
+                      <h2>Frequently Asked Questions</h2>
                     </div>
-                  )}
-                  <PreviewBlocks section={s} />
-                </>
-              )}
-            </div>
-          </section>
-          {c.faqs.length > 0 && idx === faqInsertAfter && (
-            <section id="faqs" className="vp-faq-sec scroll-mt-28">
-              <div className="vp-wrap">
+                    <PreviewFaqs faqs={c.faqs} linkClass={VP_LINK} />
+                  </section>
+                )}
+              </React.Fragment>
+            ))}
+
+            {c.faqs.length > 0 && faqInsertAfter < 0 && (
+              <section id="faqs" className="vp-faq-sec scroll-mt-28">
                 <div className="vp-shd">
                   <h2>Frequently Asked Questions</h2>
                 </div>
                 <PreviewFaqs faqs={c.faqs} linkClass={VP_LINK} />
-              </div>
-            </section>
-          )}
-        </React.Fragment>
-      ))}
-
-      {c.faqs.length > 0 && faqInsertAfter < 0 && (
-        <section id="faqs" className="vp-faq-sec scroll-mt-28">
-          <div className="vp-wrap">
-            <div className="vp-shd">
-              <h2>Frequently Asked Questions</h2>
-            </div>
-            <PreviewFaqs faqs={c.faqs} linkClass={VP_LINK} />
+              </section>
+            )}
           </div>
-        </section>
-      )}
+
+          <VisaPreviewAside sections={mainSections} showFaqs={c.faqs.length > 0} />
+        </div>
+      </div>
 
       {c.form && formSection ? (
         <section id="enquiry" className="vp-cta2 scroll-mt-28">
@@ -651,23 +672,13 @@ export default function VisaPreviewContent({
                       );
                     })}
                 </ul>
-                <div className="vp-btnrow" style={{ justifyContent: 'flex-start' }}>
-                  <Link href="/book-an-appointment" className="vp-btn-gold">
-                    Book a Consultation
-                    <ArrowRight className="w-5 h-5" aria-hidden />
-                  </Link>
-                  <a href="tel:+61396021330" className="vp-btn-light">
-                    <Phone className="w-5 h-5" aria-hidden />
-                    Call +61 3 9602 1330
-                  </a>
-                </div>
               </div>
             </div>
           </div>
         </section>
       ) : (
-        <section className="vp-cta2 scroll-mt-28">
-          <div className="vp-wrap text-center max-w-3xl mx-auto">
+        <section className="vp-cta2 vp-cta2--closing scroll-mt-28">
+          <div className="vp-wrap vp-cta2-closing-inner">
             <h2>Ready to talk about your visa?</h2>
             <p className="vp-lead3">
               Tell us where you are now and where you want to be. We will explain your options in plain English.

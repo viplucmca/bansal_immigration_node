@@ -11,13 +11,13 @@ import { ArrowRight, ChevronDown, Phone, Calendar } from 'lucide-react';
  */
 
 /* ---------- Class tokens ---------- */
-export const container = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
-/** Homepage preview frame width (1200px content + responsive gutters). */
+/** Site-wide content column (1200px max + fluid gutters). */
+export const container = 'hp-wrap';
 export const homeContainer = 'hp-wrap';
 /** Cool off-white behind home hero, trust strip, and accreditations. */
 export const homeSurfaceBg = 'bg-home-surface';
-export const containerNarrow = 'max-w-4xl mx-auto px-4 sm:px-6 lg:px-8';
-export const sectionY = 'py-16 lg:py-24';
+export const containerNarrow = 'hp-wrap hp-read';
+export const sectionY = 'hp-sec';
 
 export const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700';
@@ -161,7 +161,7 @@ export function PageHero({
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-transparent via-[#F5A623]/70 to-transparent"
         />
       )}
-      <div className={`${container} relative ${navy ? 'py-16 lg:py-24' : 'py-12 lg:py-16'}`}>
+      <div className={`${homeContainer} relative ${navy ? 'py-[clamp(4rem,8vw,6rem)]' : 'py-[clamp(3rem,6vw,4rem)]'}`}>
         <div className={aside ? 'grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start' : ''}>
           <div className={aside ? 'lg:col-span-7' : navy ? 'max-w-4xl' : 'max-w-3xl'}>
             {badge && (

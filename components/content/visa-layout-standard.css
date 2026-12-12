@@ -1,0 +1,323 @@
+/**
+ * Layout-only overrides for JSON visa/service pages (VisaPreviewContent).
+ * Scoped to .visa-preview--standard — approved standalone preview pages are unaffected.
+ */
+
+.visa-preview--standard {
+  --vp-read: 70ch;
+  --vp-head-gap: clamp(1.5rem, 4vw, 2rem);
+  --vp-sec-pad: clamp(4rem, 8vw, 6rem);
+  --vp-block-gap: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.visa-preview--standard .vp-sec,
+.visa-preview--standard .vp-faq-sec {
+  padding-block: var(--vp-sec-pad);
+}
+
+.visa-preview--standard .vp-sec > .vp-wrap,
+.visa-preview--standard .vp-faq-sec > .vp-wrap {
+  padding-inline: 0;
+  max-width: none;
+}
+
+/* Left-aligned section headings (match body column) */
+.visa-preview--standard .vp-shd,
+.visa-preview--standard .vp-faq-sec .vp-shd {
+  max-width: var(--vp-read);
+  margin: 0 0 var(--vp-head-gap);
+  text-align: left;
+}
+
+.visa-preview--standard .vp-shd h2,
+.visa-preview--standard .vp-lh {
+  text-align: left;
+  text-wrap: balance;
+}
+
+/* Comfortable reading measure */
+.visa-preview--standard .vp-narrow,
+.visa-preview--standard .vp-narrow-prose,
+.visa-preview--standard .vp-shd,
+.visa-preview--standard .vp-body,
+.visa-preview--standard .vp-blocks--prose {
+  max-width: var(--vp-read);
+}
+
+.visa-preview--standard .vp-narrow,
+.visa-preview--standard .vp-narrow-prose {
+  margin-inline: 0;
+}
+
+.visa-preview--standard .vp-body,
+.visa-preview--standard .vp-blocks--prose > .vp-body {
+  margin-top: var(--vp-block-gap);
+}
+
+/* Hero: left-aligned; hero CTAs only below desktop (sidebar holds primary actions) */
+.visa-preview--standard .vp-hero > .vp-wrap {
+  justify-items: start;
+  text-align: left;
+}
+
+.visa-preview--standard .vp-hero-inner {
+  text-align: left;
+  max-width: var(--vp-read);
+  margin-inline: 0;
+}
+
+.visa-preview--standard .vp-hero-badge-row {
+  justify-content: flex-start;
+}
+
+@media (min-width: 1024px) {
+  .visa-preview--standard .vp-hero .vp-btnrow {
+    display: none;
+  }
+}
+
+/* Two-column page: article + sticky side panel */
+.visa-preview--standard .vp-page-grid {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3rem);
+  align-items: start;
+}
+
+.visa-preview--standard .vp-main {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .visa-preview--standard .vp-page-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 17.5rem);
+  }
+
+  .visa-preview--standard .vp-aside-sticky {
+    position: sticky;
+    top: clamp(5rem, 12vh, 6.5rem);
+  }
+}
+
+@media (max-width: 1023px) {
+  .visa-preview--standard .vp-aside {
+    order: -1;
+  }
+}
+
+.visa-preview--standard .vp-aside-card {
+  padding: clamp(1rem, 3vw, 1.25rem);
+  border: 1px solid var(--vp-line);
+  border-radius: var(--hp-r-md, 12px);
+  background: #fff;
+  box-shadow: var(--hp-shadow-1, 0 1px 2px rgba(16, 38, 64, 0.06));
+}
+
+.visa-preview--standard .vp-aside-card + .vp-aside-card {
+  margin-top: 1rem;
+}
+
+.visa-preview--standard .vp-aside-nav {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.visa-preview--standard .vp-aside-nav a {
+  display: block;
+  padding: 0.35rem 0;
+  color: var(--vp-blue);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.visa-preview--standard .vp-aside-nav a:hover {
+  color: var(--vp-blue-hover);
+  text-decoration: underline;
+}
+
+/* Tables: full column width, same edges as text */
+.visa-preview--standard .vp-dtable,
+.visa-preview--standard .vp-dtable-standalone {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  border-radius: var(--hp-r-md, 12px);
+}
+
+.visa-preview--standard .vp-dtable-standalone {
+  margin-top: var(--vp-block-gap);
+}
+
+/* Notes: same width as prose */
+.visa-preview--standard .vp-note,
+.visa-preview--standard .vp-callout,
+.visa-preview--standard .vp-callout-big {
+  max-width: var(--vp-read);
+  width: 100%;
+  margin-inline: 0;
+}
+
+/* Full-bleed grids inside article still align to left edge */
+.visa-preview--standard .vp-elig-grid,
+.visa-preview--standard .vp-related,
+.visa-preview--standard .vp-streams,
+.visa-preview--standard .vp-why-grid,
+.visa-preview--standard .vp-flexc {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Mobile: table rows as stacked cards (no horizontal page scroll) */
+@media (max-width: 639px) {
+  .visa-preview--standard .vp-dtable {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .visa-preview--standard .vp-dtable-head {
+    display: none;
+  }
+
+  .visa-preview--standard .vp-dtable-row {
+    display: block;
+    border: 1px solid var(--vp-line);
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(16, 38, 64, 0.06);
+  }
+
+  .visa-preview--standard .vp-dtable-row:nth-child(even) {
+    background: #fff;
+  }
+
+  .visa-preview--standard .vp-dtable-row > div {
+    display: block;
+    padding: 0.65rem 1rem;
+    border-top: 1px solid var(--vp-line);
+  }
+
+  .visa-preview--standard .vp-dtable-row > div:first-child {
+    border-top: 0;
+    padding-top: 1rem;
+  }
+
+  .visa-preview--standard .vp-dtable-row > div:last-child {
+    padding-bottom: 1rem;
+  }
+
+  .visa-preview--standard .vp-dtable-row > div::before {
+    content: attr(data-l);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--vp-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .visa-preview--standard .vp-dtable-row > div:first-child::before {
+    content: none;
+  }
+}
+
+/* Enquiry band: form left, details right, equal column height */
+.visa-preview--standard .vp-cta2-grid {
+  align-items: stretch;
+}
+
+.visa-preview--standard .vp-cta2-form,
+.visa-preview--standard .vp-cta2-info {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.visa-preview--standard .vp-cta2-form .vp-fcard {
+  flex: 1;
+}
+
+.visa-preview--standard .vp-cta2-info .vp-btnrow {
+  display: none;
+}
+
+/* Closing band: one centred block (Example 3) */
+.visa-preview--standard .vp-cta2--closing .vp-cta2-closing-inner {
+  max-width: 42rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.visa-preview--standard .vp-cta2--closing h2,
+.visa-preview--standard .vp-cta2--closing .vp-lead3 {
+  text-align: center;
+}
+
+.visa-preview--standard .vp-cta2--closing .vp-btnrow {
+  justify-content: center;
+}
+
+/* Related pages: arrow link list, heading above on left edge */
+.visa-preview--standard .vp-arrow-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: var(--vp-read);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.visa-preview--standard .vp-arrow-links-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.visa-preview--standard .vp-arrow-links-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--vp-blue);
+}
+
+.visa-preview--standard .vp-body--center {
+  text-align: left;
+}
+
+.visa-preview--standard .vp-faqs {
+  max-width: var(--vp-read);
+  margin-inline: 0;
+}
+
+/* Hub tables: wider description column, rounded table shell */
+.visa-preview--standard .vp-dtable {
+  overflow: hidden;
+}
+
+.visa-preview--standard .vp-dtable-cols3 .vp-dtable-head,
+.visa-preview--standard .vp-dtable-cols3 .vp-dtable-row {
+  grid-template-columns: minmax(5.5rem, 0.85fr) minmax(5.5rem, 1fr) minmax(0, 2fr);
+}
+
+.visa-preview--standard .vp-note {
+  margin-top: var(--vp-block-gap);
+  margin-bottom: var(--vp-block-gap);
+}
+
+.visa-preview--standard .vp-shd + .vp-blocks,
+.visa-preview--standard .vp-shd + .vp-arrow-links {
+  margin-top: 0;
+}
+
+.visa-preview--standard .vp-mistakes-foot {
+  max-width: var(--vp-read);
+  text-align: left;
+}

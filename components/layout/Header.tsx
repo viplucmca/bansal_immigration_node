@@ -26,7 +26,7 @@ import {
   Landmark,
   X,
 } from 'lucide-react';
-import { COMPANY, CONTACT, TOOLS, VISA_GROUPS } from '@/lib/nav';
+import { COMPANY, CONTACT, TOOLS, VISA_GROUPS, type NavGroup } from '@/lib/nav';
 import { homePreviewShellEnabled, previewGoldHeaderCta } from '@/lib/site/homePreviewShell';
 import MobileActionBar from '@/components/layout/MobileActionBar';
 import type { NavLink } from '@/lib/nav';
@@ -109,12 +109,22 @@ function buildSearchIndex() {
   return out;
 }
 
+/** Drop hub URLs duplicated in the link columns (M4). */
+function columnsWithoutHubDuplicates(group: NavGroup) {
+  return group.columns.map((c) => ({
+    ...c,
+    links: c.links.filter((l) => l.href !== group.hub.href),
+  }));
+}
+
 function SearchBox({
   onNavigate,
+  onQueryChange,
   autoFocus,
   className = '',
 }: {
   onNavigate: () => void;
+  onQueryChange?: (searching: boolean) => void;
   autoFocus?: boolean;
   className?: string;
 }) {
@@ -130,6 +140,10 @@ function SearchBox({
       })
       .slice(0, 8);
   }, [q, index]);
+
+  useEffect(() => {
+    onQueryChange?.(q.trim().length > 0);
+  }, [q, onQueryChange]);
 
   return (
     <div className={className}>
@@ -191,13 +205,15 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeGroup, setActiveGroup] = useState(0);
   const [mobileSection, setMobileSection] = useState<string | null>(null);
+  const [mobileSearching, setMobileSearching] = useState(false);
+  const [finePointerHover, setFinePointerHover] = useState(false);
 
   const headerRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const railRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const railRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const closeAll = useCallback(() => {
@@ -205,6 +221,17 @@ export default function Header() {
     setOpenMenu(null);
     setSearchOpen(false);
     setMobileOpen(false);
+    setActiveGroup(0);
+    setMobileSection(null);
+    setMobileSearching(false);
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const update = () => setFinePointerHover(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
   }, []);
 
   // Close everything on route change.
@@ -218,6 +245,7 @@ export default function Header() {
       if (e.key !== 'Escape') return;
       const hadMenu = openMenu !== null || searchOpen;
       setOpenMenu(null);
+      setActiveGroup(0);
       setSearchOpen(false);
       setMobileOpen(false);
       if (hadMenu) {
@@ -228,6 +256,7 @@ export default function Header() {
     const onDown = (e: MouseEvent) => {
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
         setOpenMenu(null);
+        setActiveGroup(0);
         setSearchOpen(false);
       }
     };
@@ -279,23 +308,48 @@ export default function Header() {
   }, []);
 
   const openHover = (id: MenuId) => {
+    if (!finePointerHover) return;
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => {
       setSearchOpen(false);
-      setOpenMenu(id);
+      setOpenMenu((prev) => {
+        if (prev === null) setActiveGroup(0);
+        return id;
+      });
     }, 80);
   };
   const leaveHover = () => {
+    if (!finePointerHover) return;
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setOpenMenu(null), 180);
+    timer.current = setTimeout(() => {
+      setOpenMenu(null);
+      setActiveGroup(0);
+    }, 180);
   };
   const keepOpen = () => {
     if (timer.current) clearTimeout(timer.current);
   };
-  const toggle = (id: MenuId) => {
+  /** M1: hover devices pin open on click; touch toggles closed. */
+  const onMenuTriggerClick = (id: MenuId) => {
     if (timer.current) clearTimeout(timer.current);
     setSearchOpen(false);
-    setOpenMenu((m) => (m === id ? null : id));
+    if (finePointerHover) {
+      setOpenMenu((prev) => {
+        if (prev === null) setActiveGroup(0);
+        if (prev === id) return id;
+        setActiveGroup(0);
+        return id;
+      });
+      return;
+    }
+    setOpenMenu((m) => {
+      if (m === id) {
+        setActiveGroup(0);
+        return null;
+      }
+      setActiveGroup(0);
+      return id;
+    });
   };
 
   const visaActive = VISA_GROUPS.some(
@@ -306,21 +360,26 @@ export default function Header() {
   const toolsActive = TOOLS.some((l) => isActive(pathname, l.href));
   const aboutActive = ABOUT_LINKS.some((l) => isActive(pathname, l.href));
 
-  const isHome = homePreviewShellEnabled(pathname);
+  const shellEnabled = homePreviewShellEnabled(pathname);
   const goldHeaderCta = previewGoldHeaderCta(pathname);
+  const menuWrap = shellEnabled ? 'hp-mega-wrap' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
 
   const triggerCls = (active: boolean, open: boolean) =>
-    isHome
+    shellEnabled
       ? 'hp-nav-link'
       : `inline-flex items-center gap-1 min-h-12 px-3 rounded-lg text-[15px] font-semibold whitespace-nowrap transition-colors motion-reduce:transition-none ${focus} ${
           active || open ? 'text-brand-900 bg-brand-50' : 'text-slate-800 hover:text-brand-900 hover:bg-slate-50'
         }`;
 
   const group = VISA_GROUPS[activeGroup];
+  const groupColumns = useMemo(
+    () => columnsWithoutHubDuplicates(VISA_GROUPS[activeGroup]),
+    [activeGroup],
+  );
 
   const headerCtaCls = goldHeaderCta
-    ? 'hidden sm:inline-flex hp-btn-primary'
-    : `hidden sm:inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm whitespace-nowrap shadow-sm transition-colors motion-reduce:transition-none ${focus}`;
+    ? 'hidden lg:inline-flex hp-btn-primary'
+    : `hidden lg:inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm whitespace-nowrap shadow-sm transition-colors motion-reduce:transition-none ${focus}`;
 
   const onRailKey = (e: React.KeyboardEvent, i: number) => {
     const n = VISA_GROUPS.length;
@@ -345,8 +404,8 @@ export default function Header() {
       >
         Skip to main content
       </a>
-      <div className={`sticky top-0 z-50 ${isHome || goldHeaderCta ? 'hp-shell' : ''}`}>
-        {isHome ? (
+      <div className={`sticky top-0 z-50 ${shellEnabled || goldHeaderCta ? 'hp-shell' : ''}`}>
+        {shellEnabled ? (
           <div className="hp-util">
             <div className="hp-wrap flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2 text-center">
               <span>Visa refused or deadline approaching?</span>
@@ -377,12 +436,12 @@ export default function Header() {
         )}
         <header
           ref={headerRef}
-          className={isHome ? 'hp-hdr relative z-10' : 'border-b border-slate-200 bg-white shadow-xs'}
+          className={shellEnabled ? 'hp-hdr relative z-10' : 'border-b border-slate-200 bg-white shadow-xs'}
         >
-        <div className={isHome ? 'hp-wrap' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'}>
-          <div className={`flex items-center justify-between gap-3 ${isHome ? 'min-h-[72px] lg:min-h-[80px]' : 'h-[64px]'}`}>
+        <div className={shellEnabled ? 'hp-wrap' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'}>
+          <div className={`flex min-w-0 items-center justify-between gap-2 sm:gap-3 ${shellEnabled ? 'min-h-[72px] lg:min-h-[80px]' : 'h-[64px]'}`}>
             <Link href="/" className={`shrink-0 rounded-lg ${focus}`} aria-label="Bansal Immigration Consultants home">
-              {isHome ? (
+              {shellEnabled ? (
                 <Image
                   src="/img/logo/logo_transparent.png"
                   alt="Bansal Immigration Consultants"
@@ -397,13 +456,13 @@ export default function Header() {
             </Link>
 
             <nav
-              className={`hidden lg:flex items-center flex-1 justify-center ${isHome ? 'gap-6' : 'gap-1'}`}
+              className={`hidden lg:flex items-center flex-1 justify-center min-w-0 ${shellEnabled ? 'gap-6' : 'gap-1'}`}
               aria-label="Primary"
             >
               <Link
                 href="/"
                 aria-current={pathname === '/' ? 'page' : undefined}
-                data-active={isHome && pathname === '/' ? 'true' : undefined}
+                data-active={shellEnabled && pathname === '/' ? 'true' : undefined}
                 className={triggerCls(pathname === '/', false)}
               >
                 Home
@@ -414,9 +473,9 @@ export default function Header() {
                   aria-expanded={openMenu === 'visa'}
                   aria-controls="menu-visa"
                   aria-haspopup="true"
-                  data-active={isHome && visaActive ? 'true' : undefined}
-                  data-open={isHome && openMenu === 'visa' ? 'true' : undefined}
-                  onClick={() => toggle('visa')}
+                  data-active={shellEnabled && visaActive ? 'true' : undefined}
+                  data-open={shellEnabled && openMenu === 'visa' ? 'true' : undefined}
+                  onClick={() => onMenuTriggerClick('visa')}
                   className={triggerCls(visaActive, openMenu === 'visa')}
                 >
                   Visa services
@@ -430,9 +489,9 @@ export default function Header() {
                   aria-expanded={openMenu === 'tools'}
                   aria-controls="menu-tools"
                   aria-haspopup="true"
-                  data-active={isHome && toolsActive ? 'true' : undefined}
-                  data-open={isHome && openMenu === 'tools' ? 'true' : undefined}
-                  onClick={() => toggle('tools')}
+                  data-active={shellEnabled && toolsActive ? 'true' : undefined}
+                  data-open={shellEnabled && openMenu === 'tools' ? 'true' : undefined}
+                  onClick={() => onMenuTriggerClick('tools')}
                   className={triggerCls(toolsActive, openMenu === 'tools')}
                 >
                   Tools
@@ -446,9 +505,9 @@ export default function Header() {
                   aria-expanded={openMenu === 'about'}
                   aria-controls="menu-about"
                   aria-haspopup="true"
-                  data-active={isHome && aboutActive ? 'true' : undefined}
-                  data-open={isHome && openMenu === 'about' ? 'true' : undefined}
-                  onClick={() => toggle('about')}
+                  data-active={shellEnabled && aboutActive ? 'true' : undefined}
+                  data-open={shellEnabled && openMenu === 'about' ? 'true' : undefined}
+                  onClick={() => onMenuTriggerClick('about')}
                   className={triggerCls(aboutActive, openMenu === 'about')}
                 >
                   About
@@ -459,7 +518,7 @@ export default function Header() {
               <Link
                 href="/contact"
                 aria-current={isActive(pathname, '/contact') ? 'page' : undefined}
-                data-active={isHome && isActive(pathname, '/contact') ? 'true' : undefined}
+                data-active={shellEnabled && isActive(pathname, '/contact') ? 'true' : undefined}
                 className={triggerCls(isActive(pathname, '/contact'), false)}
               >
                 Contact
@@ -468,6 +527,22 @@ export default function Header() {
 
             {/* Right side */}
             <div className="flex items-center gap-2 sm:gap-3">
+              <button
+                type="button"
+                aria-label="Search site"
+                aria-expanded={searchOpen}
+                aria-controls="menu-search"
+                onClick={() => {
+                  if (timer.current) clearTimeout(timer.current);
+                  setOpenMenu(null);
+                  setSearchOpen((o) => !o);
+                }}
+                className={`hidden lg:inline-flex items-center justify-center w-12 h-12 rounded-lg ${
+                  shellEnabled ? 'text-[var(--hp-navy)] hover:bg-[var(--hp-off)]' : 'text-brand-900 hover:bg-slate-50'
+                } ${searchOpen ? (shellEnabled ? 'bg-[var(--hp-off)]' : 'bg-brand-50') : ''} ${focus}`}
+              >
+                <Search aria-hidden="true" className="w-5 h-5" />
+              </button>
               <Link href="/book-an-appointment" className={headerCtaCls}>
                 Book a Consultation
                 {goldHeaderCta ? <ArrowRight aria-hidden="true" className="hp-go w-4 h-4" /> : null}
@@ -480,7 +555,7 @@ export default function Header() {
                 aria-controls="mobile-drawer"
                 onClick={() => setMobileOpen(true)}
                 className={`lg:hidden inline-flex items-center justify-center w-12 h-12 rounded-lg ${
-                  isHome ? 'text-[var(--hp-navy)] hover:bg-[var(--hp-off)]' : 'text-brand-900 hover:bg-slate-50'
+                  shellEnabled ? 'text-[var(--hp-navy)] hover:bg-[var(--hp-off)]' : 'text-brand-900 hover:bg-slate-50'
                 } ${focus}`}
               >
                 <Menu aria-hidden="true" className="w-6 h-6" />
@@ -492,26 +567,34 @@ export default function Header() {
         {/* Mega menu panel */}
         <div
           id="menu-visa"
+          role="region"
+          aria-label="Visa services"
           onMouseEnter={keepOpen}
           onMouseLeave={leaveHover}
           className={`hidden absolute inset-x-0 top-full z-40 ${openMenu === 'visa' ? 'lg:block' : ''}`}
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-2xl flex max-h-[calc(100vh-8.5rem)] overflow-hidden">
-              <ul className="w-72 shrink-0 bg-slate-50 border-r border-slate-200 p-3 overflow-y-auto" aria-label="Visa categories">
+          <div className={menuWrap}>
+            <div className="hp-mega-sheet bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-2xl flex overflow-hidden min-w-0">
+              <ul
+                className="hp-mega-rail w-72 shrink-0 bg-slate-50 border-r border-slate-200 p-3"
+                aria-label="Visa categories"
+              >
                 {VISA_GROUPS.map((g, i) => (
                   <li key={g.id}>
-                    <button
-                      type="button"
+                    <Link
+                      href={g.hub.href}
                       ref={(el) => {
                         railRefs.current[i] = el;
                       }}
-                      onMouseEnter={() => setActiveGroup(i)}
+                      onMouseEnter={() => {
+                        keepOpen();
+                        setActiveGroup(i);
+                      }}
                       onFocus={() => setActiveGroup(i)}
-                      onClick={() => setActiveGroup(i)}
                       onKeyDown={(e) => onRailKey(e, i)}
+                      onClick={closeAll}
                       aria-current={i === activeGroup ? 'true' : undefined}
-                      className={`w-full text-left px-3 py-2.5 rounded-lg min-h-12 ${focus} ${
+                      className={`block w-full text-left px-3 py-2.5 rounded-lg min-h-12 ${focus} ${
                         i === activeGroup ? 'bg-white shadow-sm ring-1 ring-slate-200' : 'hover:bg-white/70'
                       }`}
                     >
@@ -520,27 +603,26 @@ export default function Header() {
                         <ArrowRight aria-hidden="true" className={`w-4 h-4 text-brand-600 ${i === activeGroup ? 'opacity-100' : 'opacity-0'}`} />
                       </span>
                       <span className="block text-xs text-slate-600 leading-snug mt-0.5">{g.blurb}</span>
-                    </button>
+                    </Link>
                   </li>
                 ))}
               </ul>
-              <div ref={panelRef} className="flex-1 min-w-0 p-6 lg:p-8 overflow-y-auto">
+              <div ref={panelRef} className="hp-mega-links flex-1 min-w-0 min-h-0 p-6 lg:p-8">
                 <div className="flex items-center justify-between gap-4 mb-5 pb-4 border-b border-slate-200">
-                  <p className="text-lg font-bold text-brand-950">{group.label}</p>
                   <Link
                     href={group.hub.href}
                     onClick={closeAll}
-                    className={`inline-flex items-center gap-1.5 min-h-10 text-sm font-bold text-brand-800 hover:text-brand-950 underline underline-offset-4 decoration-brand-600 decoration-2 rounded ${focus}`}
+                    className={`inline-flex items-center gap-2 text-lg font-bold text-brand-950 hover:text-brand-800 underline-offset-4 hover:underline rounded ${focus}`}
                   >
-                    View all: {group.hub.label}
-                    <ArrowRight aria-hidden="true" className="w-4 h-4" />
+                    {group.label}
+                    <ArrowRight aria-hidden="true" className="w-4 h-4 text-brand-700" />
                   </Link>
                 </div>
                 <div
                   className="grid gap-x-8 gap-y-6"
-                  style={{ gridTemplateColumns: `repeat(${group.columns.length}, minmax(0, 1fr))` }}
+                  style={{ gridTemplateColumns: `repeat(${groupColumns.length}, minmax(0, 1fr))` }}
                 >
-                  {group.columns.map((c) => (
+                  {groupColumns.map((c) => (
                     <div key={c.heading}>
                       <p className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">{c.heading}</p>
                       <ul>
@@ -569,23 +651,25 @@ export default function Header() {
         {/* Tools panel */}
         <div
           id="menu-tools"
+          role="region"
+          aria-label="Tools and calculators"
           onMouseEnter={keepOpen}
           onMouseLeave={leaveHover}
           className={`hidden absolute inset-x-0 top-full z-40 ${openMenu === 'tools' ? 'lg:block' : ''}`}
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-2xl grid grid-cols-12 overflow-hidden">
+          <div className={menuWrap}>
+            <div className="hp-mega-sheet bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-2xl grid grid-cols-12 overflow-hidden min-w-0">
               <div className="col-span-3 bg-brand-950 text-white p-8 flex flex-col">
                 <p className="mt-3 text-xl font-extrabold leading-snug">Check where you stand before you book</p>
                 <p className="mt-3 text-sm text-slate-300 leading-relaxed">
                   Calculators and finders give you a quick estimate. A registered agent can confirm your result.
                 </p>
                 <Link
-                  href="/book-an-appointment"
+                  href="/migrate-to-australia/pr-point-calculator"
                   onClick={closeAll}
                   className={`mt-auto pt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-200 hover:text-white ${focusDark} rounded`}
                 >
-                  Book a consultation
+                  PR points calculator
                   <ArrowRight aria-hidden="true" className="w-4 h-4" />
                 </Link>
               </div>
@@ -625,13 +709,28 @@ export default function Header() {
 
         {/* About panel */}
         <div
+          id="menu-search"
+          role="search"
+          aria-label="Search site"
+          className={`hidden absolute inset-x-0 top-full z-40 ${searchOpen ? 'lg:block' : ''}`}
+        >
+          <div className={menuWrap}>
+            <div className="bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-2xl p-4 sm:p-6">
+              <SearchBox autoFocus onNavigate={closeAll} />
+            </div>
+          </div>
+        </div>
+
+        <div
           id="menu-about"
+          role="region"
+          aria-label="About Bansal Immigration"
           onMouseEnter={keepOpen}
           onMouseLeave={leaveHover}
           className={`hidden absolute inset-x-0 top-full z-40 ${openMenu === 'about' ? 'lg:block' : ''}`}
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-2xl grid grid-cols-12 overflow-hidden">
+          <div className={menuWrap}>
+            <div className="bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-2xl grid grid-cols-12 overflow-hidden min-w-0">
               <div className="col-span-3 bg-brand-950 text-white p-8 flex flex-col">
                 <p className="mt-3 text-xl font-extrabold leading-snug">Registered migration agents in Melbourne and Adelaide</p>
                 <p className="mt-3 text-sm text-slate-300 leading-relaxed">
@@ -697,9 +796,15 @@ export default function Header() {
           </div>
 
           <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-4">
-            <SearchBox onNavigate={closeAll} className="mb-4" />
+            <SearchBox
+              onNavigate={closeAll}
+              onQueryChange={setMobileSearching}
+              className="mb-4"
+            />
 
-            <div className="divide-y divide-slate-200 border-y border-slate-200">
+            <div
+              className={`divide-y divide-slate-200 border-y border-slate-200 ${mobileSearching ? 'hidden' : ''}`}
+            >
               <Link
                 href="/"
                 onClick={closeAll}
@@ -807,13 +912,13 @@ export default function Header() {
 
           <div
             className={`shrink-0 border-t border-slate-200 bg-white px-4 sm:px-6 py-4 grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 pb-[max(1rem,env(safe-area-inset-bottom))] ${
-              isHome || goldHeaderCta ? 'hp-shell' : ''
+              shellEnabled || goldHeaderCta ? 'hp-shell' : ''
             }`}
           >
             <a
               href={CONTACT.phoneHref}
               className={
-                isHome
+                shellEnabled
                   ? `inline-flex items-center justify-center gap-2 min-h-12 px-4 rounded-[10px] border-[1.5px] border-[var(--hp-line-strong)] text-[var(--hp-navy)] font-semibold text-base hover:bg-[var(--hp-navy)] hover:text-white transition-colors ${focus}`
                   : `inline-flex items-center justify-center gap-2 min-h-12 px-4 rounded-xl border border-slate-300 text-brand-900 font-bold text-base hover:bg-brand-50 ${focus}`
               }

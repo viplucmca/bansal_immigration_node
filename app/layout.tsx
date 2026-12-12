@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import "./site-layout.css";
 import "./home-preview.css";
 import "./about-preview.css";
 import "./contact-preview.css";

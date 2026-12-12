@@ -46,7 +46,7 @@ export function ToolHero({
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-transparent via-[#F5A623]/70 to-transparent"
       />
-      <div className="relative max-w-[1248px] mx-auto px-4 sm:px-6 lg:px-6 py-16 lg:py-20">
+      <div className="relative hp-wrap py-[clamp(4rem,8vw,5rem)]">
         <div className="max-w-3xl">
           {badge && (
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-white mb-5">

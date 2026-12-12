@@ -725,6 +725,14 @@
   background: #ffffff;
   padding: 64px 0 48px;
   overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
+.home-preview .hp-accr .accreditation-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .home-preview .hp-accr .lab {
@@ -2371,7 +2379,6 @@
   --hp-gold: #f5a623;
   --hp-line: #d9e3f0;
   position: fixed;
-  right: calc(1.25rem + env(safe-area-inset-right, 0px));
   bottom: calc(1.25rem + env(safe-area-inset-bottom));
   z-index: 50;
   margin: 0;
@@ -2392,23 +2399,11 @@
   gap: 0;
 }
 
-@media (min-width: 1024px) {
-  .hp-contact-dock {
-    right: calc(1.5rem + env(safe-area-inset-right, 0px));
-    bottom: calc(1.5rem + env(safe-area-inset-bottom));
-  }
-}
 
 .hp-contact-dock > * {
   pointer-events: auto;
 }
 
-@media (max-width: 1023px) {
-  .hp-contact-dock {
-    bottom: calc(5.5rem + env(safe-area-inset-bottom));
-    right: calc(1rem + env(safe-area-inset-right, 0px));
-  }
-}
 
 .hp-contact-dock .hp-fab-stack {
   display: flex;

@@ -17,12 +17,11 @@ import {
   Compass,
 } from 'lucide-react';
 import { notFound } from 'next/navigation';
-import Breadcrumbs from '@/components/common/Breadcrumbs';
+import MarketingPageShell from '@/components/layout/templates/MarketingPageShell';
 import RichText from '@/components/content/RichText';
 import {
   container,
   homeContainer,
-  sectionY,
   card,
   cardHover,
   cardPad,
@@ -338,13 +337,9 @@ export default function Page() {
   };
 
   return (
-    <div className="home-preview contact-preview bg-white">
+    <MarketingPageShell crumbs={[{ label: 'Skilled Migration' }]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }} />
-
-      <div className="cp-crumbs">
-        <Breadcrumbs items={[{ label: 'Skilled Migration' }]} className={homeContainer} />
-      </div>
 
       {/* 1. HERO */}
       <PageHero
@@ -392,9 +387,9 @@ export default function Page() {
       />
 
       {/* 2. COMPARE */}
-      <section id="compare" className={`${sectionY} scroll-mt-24`}>
+      <section id="compare" className="hp-sec scroll-mt-24">
         <div className={container}>
-          <SectionHeader
+          <SectionHeader preview
             title="Compare the three main skilled visas"
             lede="All three are points-tested. They differ in who sponsors you, how many extra points you get and where you live."
           />
@@ -443,9 +438,9 @@ export default function Page() {
       </section>
 
       {/* 3. START HERE */}
-      <section id="which-visa" className={`${sectionY} bg-slate-50 border-y border-slate-200/70 scroll-mt-24`}>
+      <section id="which-visa" className="hp-sec hp-sec-alt scroll-mt-24">
         <div className={container}>
-          <SectionHeader
+          <SectionHeader preview
             title="Which visa should you look at first?"
             lede="Find the line that sounds most like you. It is a starting point, not advice."
           />
@@ -480,9 +475,9 @@ export default function Page() {
       </section>
 
       {/* 4. WHO IT IS FOR */}
-      <section id="is-it-right-for-you" className={`${sectionY} scroll-mt-24`}>
+      <section id="is-it-right-for-you" className="hp-sec scroll-mt-24">
         <div className={container}>
-          <SectionHeader
+          <SectionHeader preview
             title="Is skilled migration right for you?"
             lede="It suits you if you have a qualification and work experience in an occupation Australia needs. Most people fall into one of three groups."
           />
@@ -505,9 +500,9 @@ export default function Page() {
       </section>
 
       {/* 5. READINESS */}
-      <section id="check-you-are-ready" className={`${sectionY} bg-brand-50 border-y border-brand-100 scroll-mt-24`}>
+      <section id="check-you-are-ready" className="hp-sec hp-sec-alt scroll-mt-24">
         <div className={container}>
-          <SectionHeader
+          <SectionHeader preview
             title="Check you are ready"
             lede="Six things decide whether you can lodge an Expression of Interest. Work through them in this order."
           />
@@ -535,9 +530,9 @@ export default function Page() {
       </section>
 
       {/* 6. TIMELINE */}
-      <section id="how-the-pathway-runs" className={`${sectionY} scroll-mt-24`}>
+      <section id="how-the-pathway-runs" className="hp-sec scroll-mt-24">
         <div className={container}>
-          <SectionHeader
+          <SectionHeader preview
             title="How the pathway runs"
             lede="Six stages, in order. How long each takes depends on the assessing authority, invitation rounds and Department processing, so we do not promise times."
           />
@@ -557,9 +552,9 @@ export default function Page() {
       </section>
 
       {/* 7. STUDY TO PR */}
-      <section id="from-study-to-pr" className={`${sectionY} bg-slate-50 border-y border-slate-200/70 scroll-mt-24`}>
+      <section id="from-study-to-pr" className="hp-sec hp-sec-alt scroll-mt-24">
         <div className={container}>
-          <SectionHeader
+          <SectionHeader preview
             title="From study to permanent residency"
             lede="Many people reach PR through study in Australia first. A 485 does not lead to PR on its own. It gives you time and work experience to build points."
           />
@@ -578,9 +573,9 @@ export default function Page() {
       </section>
 
       {/* 8. STATES */}
-      <section id="which-state" className={`${sectionY} scroll-mt-24`}>
+      <section id="which-state" className="hp-sec scroll-mt-24">
         <div className={container}>
-          <SectionHeader
+          <SectionHeader preview
             title="Which state or territory?"
             lede="For the 190 and 491, a state or territory nominates you. Each publishes its own occupation list and requirements, and they can differ from the national list."
           />
@@ -607,9 +602,9 @@ export default function Page() {
       </section>
 
       {/* 9. COSTS */}
-      <section id="costs" className={`${sectionY} bg-brand-50 border-y border-brand-100 scroll-mt-24`}>
+      <section id="costs" className="hp-sec hp-sec-alt scroll-mt-24">
         <div className={container}>
-          <SectionHeader
+          <SectionHeader preview
             title="What skilled migration can cost"
             lede="Costs come from several places. We list the types here and not the amounts, because government figures change. Each visa page tells you where to check the current charge."
           />
@@ -628,11 +623,11 @@ export default function Page() {
       </section>
 
       {/* 10. NOT INVITED + FAMILY */}
-      <section id="invitations" className={`${sectionY} scroll-mt-24`}>
+      <section id="invitations" className="hp-sec scroll-mt-24">
         <div className={container}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
             <div>
-              <SectionHeader title="Not invited yet? Why that happens" />
+              <SectionHeader preview title="Not invited yet? Why that happens" />
               <ul className="mt-8 space-y-4">
                 {notInvited.map((t) => (
                   <li key={t} className="flex items-start gap-3 text-slate-700 leading-relaxed">
@@ -643,7 +638,7 @@ export default function Page() {
               </ul>
             </div>
             <div>
-              <SectionHeader title="Your partner and children" />
+              <SectionHeader preview title="Your partner and children" />
               <p className="mt-8 flex items-start gap-3 text-slate-700 leading-relaxed">
                 <Users className="w-5 h-5 mt-0.5 shrink-0 text-brand-700" aria-hidden="true" />
                 <span>
@@ -661,9 +656,9 @@ export default function Page() {
       </section>
 
       {/* 11. TOOLS */}
-      <section id="tools" className={`${sectionY} bg-slate-50 border-y border-slate-200/70 scroll-mt-24`}>
+      <section id="tools" className="hp-sec hp-sec-alt scroll-mt-24">
         <div className={container}>
-          <SectionHeader
+          <SectionHeader preview
             title="Guides and tools"
             lede="Get a quick answer before you book. Tools give an estimate only."
           />
@@ -686,11 +681,11 @@ export default function Page() {
       </section>
 
       {/* 12. WHY US */}
-      <section id="why-us" className={`${sectionY} scroll-mt-24`}>
+      <section id="why-us" className="hp-sec scroll-mt-24">
         <div className={container}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
             <div className="lg:col-span-6">
-              <SectionHeader title="Why people choose us for skilled migration" />
+              <SectionHeader preview title="Why people choose us for skilled migration" />
               <ul className="mt-8 space-y-4">
                 {whyUs.map((t) => (
                   <li key={t} className="flex items-start gap-3 text-slate-700 leading-relaxed">
@@ -732,7 +727,7 @@ export default function Page() {
         <div className={container}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
             <div className="lg:col-span-4">
-              <SectionHeader title="Frequently asked questions" lede="Straight answers to what people ask us most." />
+              <SectionHeader preview title="Frequently asked questions" lede="Straight answers to what people ask us most." />
               <p className="mt-4 text-sm text-slate-600">
                 Still unsure?{' '}
                 <Link href="/contact" className={textLink}>Send us an enquiry</Link>.
@@ -759,6 +754,6 @@ export default function Page() {
       </section>
 
       <CtaBand title={c.cta.title} text={c.cta.text} />
-    </div>
+    </MarketingPageShell>
   );
 }

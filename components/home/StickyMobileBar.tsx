@@ -9,7 +9,7 @@ import { homePreviewShellEnabled } from '@/lib/site/homePreviewShell';
 
 export default function StickyMobileBar() {
   const pathname = usePathname();
-  const isHome = homePreviewShellEnabled(pathname);
+  const shellEnabled = homePreviewShellEnabled(pathname);
   const [covered, setCovered] = useState(false);
 
   useEffect(() => {
@@ -23,7 +23,7 @@ export default function StickyMobileBar() {
     return () => observer.disconnect();
   }, [pathname]);
 
-  if (isHome) {
+  if (shellEnabled) {
     return (
       <div
         className={`hp-shell fixed inset-x-0 bottom-0 z-40 border-t border-[#d9e3f0] bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(16,38,64,0.12)] transition-transform motion-reduce:transition-none lg:hidden ${

@@ -65,13 +65,13 @@ export default async function SuccessStoryDetailPage({
             { label: 'Success Stories', href: '/success-stories' },
             { label: story.title },
           ]}
-          className="container mx-auto px-4 max-w-6xl"
+          className="hp-wrap"
         />
       </div>
 
       {/* Header Banner */}
       <section className="bg-brand-950 text-white py-12 lg:py-16">
-        <div className="container mx-auto px-4 max-w-6xl">
+        <div className="hp-wrap">
           <div className="max-w-4xl">
             {/* Meta badges */}
             <div className="flex flex-wrap items-center gap-2.5 mb-4">
@@ -111,7 +111,7 @@ export default async function SuccessStoryDetailPage({
 
       {/* Main Content Layout */}
       <section className="py-12 sm:py-16">
-        <div className="container mx-auto px-4 max-w-6xl">
+        <div className="hp-wrap">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             
             {/* Left Column (8 cols): Media, Highlights, Story Content, Callout */}
@@ -351,7 +351,7 @@ export default async function SuccessStoryDetailPage({
       {/* More Success Stories */}
       {relatedStories.length > 0 && (
         <section className="py-16 bg-white border-t border-slate-200/80">
-          <div className="container mx-auto px-4 max-w-6xl">
+          <div className="hp-wrap">
             <div className="text-center mb-12">
               <h2 className="text-2xl sm:text-3xl font-bold text-brand-900 tracking-tight">
                 More Success Stories
