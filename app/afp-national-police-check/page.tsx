@@ -14,6 +14,7 @@ import {
   Send,
   ClipboardCheck,
   Inbox,
+  ArrowRight,
 } from 'lucide-react';
 import UnifiedContactForm from '@/components/forms/UnifiedContactForm';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
@@ -336,7 +337,7 @@ export default function AfpPoliceCheckPage() {
       {/* Privacy */}
       <section className="hp-sec hp-sec-alt">
         <div className={container}>
-          <div className={`${card} ${cardPad} flex flex-col sm:flex-row gap-6 items-start max-w-4xl`}>
+          <div className={`${card} ${cardPad} flex flex-col sm:flex-row gap-6 items-start max-w-4xl mx-auto`}>
             <IconTile icon={FileText} />
             <div>
               <h2 className="text-2xl font-extrabold text-brand-900">How we handle your documents</h2>
@@ -364,12 +365,30 @@ export default function AfpPoliceCheckPage() {
       </section>
 
       {/* Related */}
-      <section className="py-12 bg-[#f3f4f6] border-t border-[#d9e3f0]">
-        <div className={`${container} flex flex-col sm:flex-row sm:items-center gap-4`}>
-          <p className="text-base font-bold text-slate-900 sm:mr-4">Related</p>
-          <Link href="/migrate-to-australia" className={`${btnGhostLight} w-full sm:w-auto`}>Migrate to Australia</Link>
-          <Link href="/citizenship" className={`${btnGhostLight} w-full sm:w-auto`}>Citizenship</Link>
-          <Link href="/contact" className={`${btnGhostLight} w-full sm:w-auto`}>Contact us</Link>
+      <section className="hp-sec hp-sec-alt border-t border-[#d9e3f0]">
+        <div className={container}>
+          <SectionHeader align="center" title="Related guides" />
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { href: '/migrate-to-australia', title: 'Migrate to Australia' },
+              { href: '/citizenship', title: 'Citizenship' },
+              { href: '/contact', title: 'Contact us' },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group flex flex-col items-start gap-3 p-6 rounded-2xl bg-white border border-[#d9e3f0] shadow-[0_1px_2px_rgba(16,38,64,0.06)] hover:border-[#1d5fa6] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(16,38,64,0.22)] transition-all"
+              >
+                <span className="w-14 h-14 rounded-2xl grid place-items-center bg-[#e3edf9] border border-[#bfcce0] text-[#1d5fa6]" aria-hidden="true">
+                  <FileText className="w-6 h-6" />
+                </span>
+                <h3 className="text-[20px] leading-7 font-semibold text-[#0d2a4b]">{item.title}</h3>
+                <span className="mt-auto text-[#1d5fa6] transition-transform group-hover:translate-x-1" aria-hidden="true">
+                  <ArrowRight className="w-5 h-5" />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

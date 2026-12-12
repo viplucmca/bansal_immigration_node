@@ -8,6 +8,8 @@ import {
   CheckCircle2,
   Phone,
   Calendar,
+  ArrowRight,
+  FileText,
 } from 'lucide-react';
 import UnifiedContactForm from '@/components/forms/UnifiedContactForm';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
@@ -394,21 +396,26 @@ export default function SouthAustraliaStateNominationPage() {
       </section>
 
       {/* Related */}
-      <section className="pb-16 lg:pb-24 bg-white">
+      <section className={`${sectionY} bg-[#f3f4f6]`}>
         <div className={container}>
-          <h2 className="text-lg font-bold text-slate-900">Related visas and tools</h2>
-          <ul className="mt-5 flex flex-wrap gap-3">
+          <SectionHeader align="center" title="Related visa guides and tools" />
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
             {RELATED.map((r) => (
-              <li key={r.href}>
-                <Link
-                  href={r.href}
-                  className="inline-flex items-center min-h-12 px-5 rounded-full border border-slate-300 bg-white text-brand-900 font-semibold hover:border-brand-700 hover:bg-brand-50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
-                >
-                  {r.t}
-                </Link>
-              </li>
+              <Link
+                key={r.href}
+                href={r.href}
+                className="group flex flex-col items-start gap-3 p-6 rounded-2xl bg-white border border-[#d9e3f0] shadow-[0_1px_2px_rgba(16,38,64,0.06)] hover:border-[#1d5fa6] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(16,38,64,0.22)] transition-all"
+              >
+                <span className="w-14 h-14 rounded-2xl grid place-items-center bg-[#e3edf9] border border-[#bfcce0] text-[#1d5fa6]" aria-hidden="true">
+                  <FileText className="w-6 h-6" />
+                </span>
+                <h3 className="text-[20px] leading-7 font-semibold text-[#0d2a4b]">{r.t}</h3>
+                <span className="mt-auto text-[#1d5fa6] transition-transform group-hover:translate-x-1" aria-hidden="true">
+                  <ArrowRight className="w-5 h-5" />
+                </span>
+              </Link>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
