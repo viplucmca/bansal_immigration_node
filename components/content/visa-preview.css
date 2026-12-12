@@ -1121,6 +1121,18 @@
 
 .visa-preview .vp-rel-card:hover {
   border-color: var(--vp-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -12px rgba(16, 38, 64, 0.22);
+}
+
+.visa-preview .vp-rel-card .vp-rel-go {
+  margin-top: auto;
+  color: var(--vp-blue);
+  transition: transform 0.15s ease;
+}
+
+.visa-preview .vp-rel-card:hover .vp-rel-go {
+  transform: translateX(4px);
 }
 
 @media (max-width: 1023px) {

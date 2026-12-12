@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check, AlertTriangle, ShieldCheck, X, Phone } from 'lucide-react';
+import { ArrowRight, Check, AlertTriangle, ShieldCheck, X, Phone, FileText } from 'lucide-react';
 import Breadcrumbs, { type BreadcrumbItem } from '@/components/common/Breadcrumbs';
 import UnifiedContactForm from '@/components/forms/UnifiedContactForm';
 import RichText from '@/components/content/RichText';
@@ -287,9 +287,32 @@ function renderPreviewBlock(
     }
     case 'ul':
       if (section.kind === 'related' || section.id === 'related') {
+        const items = b.items || [];
+        const parsed = items.map((it) => {
+          const m = /^\[([^\]]+)\]\(([^)]+)\)(?:[.\s—–-]+([\s\S]*))?$/.exec(it.x.trim());
+          return m ? { title: m[1].trim(), href: m[2].trim(), desc: m[3]?.trim() || '' } : null;
+        });
+        if (parsed.length > 0 && parsed.every(Boolean)) {
+          return (
+            <div key={key} className="vp-related">
+              {parsed.map((item, j) => (
+                <Link key={j} href={item!.href} className="vp-rel-card">
+                  <span className="vp-tile" aria-hidden>
+                    <FileText className="w-6 h-6" />
+                  </span>
+                  <h3>{item!.title}</h3>
+                  {item!.desc ? <p>{item!.desc}</p> : null}
+                  <span className="vp-rel-go" aria-hidden>
+                    <ArrowRight className="w-5 h-5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          );
+        }
         return (
           <ul key={key} className="vp-arrow-links">
-            {(b.items || []).map((it, j) => (
+            {items.map((it, j) => (
               <li key={j}>
                 <span className="vp-arrow-links-row">
                   <ArrowRight className="vp-arrow-links-icon" aria-hidden />
@@ -392,7 +415,7 @@ function renderPreviewBlock(
     case 'buttons': {
       const items = b.items || [];
       return (
-        <div key={key} className="vp-btnrow mt-6" style={{ justifyContent: 'flex-start' }}>
+        <div key={key} className="vp-btnrow mt-6" style={{ justifyContent: 'center' }}>
           {items.map((btn, j) => (
             <Link
               key={j}
