@@ -27,6 +27,11 @@ import './niv-858-page.css';
 import './teachers-assessment-page.css';
 import './doctors-assessment-page.css';
 import './social-workers-assessment-page.css';
+import './acs-assessment-page.css';
+import './vetassess-assessment-page.css';
+import './ea-assessment-page.css';
+import './accountant-assessment-page.css';
+import './nursing-assessment-page.css';
 
 const HK_189_PATH = '/migrate-to-australia/skilled-independent-189-hong-kong';
 const VISA_190_PATH = '/migrate-to-australia/skilled-nominated-visa-subclass-190';
@@ -48,6 +53,11 @@ const NIV_858_PATH = '/migrate-to-australia/national-innovation-visa-858';
 const TEACHERS_PATH = '/skill-assessment/skills-assessment-for-teachers';
 const DOCTORS_PATH = '/skill-assessment/skills-assessment-for-doctors';
 const SOCIAL_WORKERS_PATH = '/skill-assessment/skills-assessment-for-social-workers';
+const ACS_PATH = '/skill-assessment/acs-skill-assessment';
+const VETASSESS_PATH = '/skill-assessment/vetassess-skill-assessment';
+const EA_PATH = '/skill-assessment/ea-skill-assessment';
+const ACCOUNTANT_PATH = '/skill-assessment/accountant-skill-assessment';
+const NURSING_PATH = '/skill-assessment/nursing-aphara-registration-and-anmac-skill-assessment';
 
 function HeroGraduateBadgeIcon() {
   return (
@@ -648,7 +658,17 @@ export default function VisaPreviewContent({
                                           ? 'visa-preview visa-preview--doctors bg-white'
                                           : c.path === SOCIAL_WORKERS_PATH
                                             ? 'visa-preview visa-preview--social-workers bg-white'
-                                            : 'visa-preview bg-white';
+                                            : c.path === ACS_PATH
+                                              ? 'visa-preview visa-preview--acs bg-white'
+                                              : c.path === VETASSESS_PATH
+                                                ? 'visa-preview visa-preview--vetassess bg-white'
+                                                : c.path === EA_PATH
+                                                  ? 'visa-preview visa-preview--ea bg-white'
+                                                  : c.path === ACCOUNTANT_PATH
+                                                    ? 'visa-preview visa-preview--accountant bg-white'
+                                                    : c.path === NURSING_PATH
+                                                      ? 'visa-preview visa-preview--nursing bg-white'
+                                                      : 'visa-preview bg-white';
 
   return (
     <div className={rootClass}>
