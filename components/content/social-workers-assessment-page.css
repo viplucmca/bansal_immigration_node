@@ -1,0 +1,221 @@
+/**
+ * Layout and UI overrides for Skills assessment for social workers (AASW) page only.
+ * Scoped to .visa-preview--social-workers on VisaPreviewContent root.
+ */
+
+.visa-preview--social-workers {
+  --sw-col-max: 960px;
+  --sw-sec-pad: clamp(1.75rem, 3vw, 2.5rem);
+  --sw-head-gap: 1.125rem;
+}
+
+.visa-preview--social-workers .vp-hero {
+  padding: clamp(4rem, 8vw, 5.5rem) 0 clamp(4.5rem, 9vw, 6rem);
+}
+
+.visa-preview--social-workers #key-facts.vp-sec {
+  padding-top: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.visa-preview--social-workers .vp-sec,
+.visa-preview--social-workers .vp-faq-sec {
+  padding-block: var(--sw-sec-pad);
+}
+
+/* Unified centered 960px column so every heading and block aligns cleanly */
+.visa-preview--social-workers .vp-shd,
+.visa-preview--social-workers .vp-blocks,
+.visa-preview--social-workers .vp-narrow,
+.visa-preview--social-workers .vp-dtable,
+.visa-preview--social-workers .vp-dtable-standalone,
+.visa-preview--social-workers .vp-arrow-links,
+.visa-preview--social-workers .vp-faqs {
+  max-width: var(--sw-col-max);
+  margin-inline: auto;
+}
+
+.visa-preview--social-workers .vp-shd {
+  margin-bottom: var(--sw-head-gap);
+  text-align: center;
+}
+
+.visa-preview--social-workers .vp-shd h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  text-wrap: balance;
+}
+
+.visa-preview--social-workers .vp-shd h2::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--vp-gold);
+}
+
+.visa-preview--social-workers .vp-blocks {
+  gap: 14px;
+}
+
+.visa-preview--social-workers .vp-body {
+  margin-top: 0;
+  line-height: 1.7;
+}
+
+.visa-preview--social-workers .vp-dtable-standalone {
+  margin-top: 0;
+}
+
+/* Tables: Key facts */
+.visa-preview--social-workers .vp-dtable {
+  border-radius: 16px;
+  border: 1px solid var(--vp-line);
+  box-shadow: 0 8px 24px -12px rgba(13, 42, 75, 0.12);
+}
+
+.visa-preview--social-workers .vp-dtable-cols2 .vp-dtable-head,
+.visa-preview--social-workers .vp-dtable-cols2 .vp-dtable-row {
+  grid-template-columns: minmax(180px, 240px) 1fr;
+}
+
+.visa-preview--social-workers .vp-dtable-row {
+  transition: background-color 0.15s ease;
+}
+
+.visa-preview--social-workers .vp-dtable-row:hover {
+  background: #eef5fc;
+}
+
+.visa-preview--social-workers .vp-dtable-c0 {
+  font-weight: 600;
+  color: var(--vp-navy);
+}
+
+/* Carded sections with 2-col tinted tiles (#who-can-apply, #what-aasw-checks, #english) */
+.visa-preview--social-workers #who-can-apply .vp-blocks,
+.visa-preview--social-workers #what-aasw-checks .vp-blocks,
+.visa-preview--social-workers #english .vp-blocks {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 22px -12px rgba(13, 42, 75, 0.1);
+}
+
+.visa-preview--social-workers #who-can-apply .vp-ticks,
+.visa-preview--social-workers #what-aasw-checks .vp-ticks,
+.visa-preview--social-workers #english .vp-ticks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.visa-preview--social-workers #who-can-apply .vp-ticks li,
+.visa-preview--social-workers #what-aasw-checks .vp-ticks li,
+.visa-preview--social-workers #english .vp-ticks li {
+  padding: 14px 16px;
+  background: var(--vp-blue-wash);
+  border: 1px solid var(--vp-line);
+  border-radius: 12px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.visa-preview--social-workers #who-can-apply .vp-ticks li:hover,
+.visa-preview--social-workers #what-aasw-checks .vp-ticks li:hover,
+.visa-preview--social-workers #english .vp-ticks li:hover {
+  border-color: var(--vp-blue);
+  background: #eef5fc;
+}
+
+@media (min-width: 721px) {
+  .visa-preview--social-workers #what-aasw-checks .vp-ticks li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .visa-preview--social-workers #who-can-apply .vp-ticks,
+  .visa-preview--social-workers #what-aasw-checks .vp-ticks,
+  .visa-preview--social-workers #english .vp-ticks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Documents and timing: editorial card with blue left accent */
+.visa-preview--social-workers #documents-and-time .vp-blocks {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-left: 5px solid var(--vp-blue);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 20px -12px rgba(13, 42, 75, 0.1);
+}
+
+/* Related pages: unified 960px 3-col card grid */
+.visa-preview--social-workers .vp-related {
+  max-width: var(--sw-col-max);
+  margin-inline: auto;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.visa-preview--social-workers .vp-rel-card {
+  padding: 20px 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.08);
+}
+
+.visa-preview--social-workers .vp-rel-card .vp-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.visa-preview--social-workers .vp-rel-card:hover .vp-tile {
+  background: var(--vp-blue);
+  border-color: var(--vp-blue);
+  color: #fff;
+}
+
+.visa-preview--social-workers .vp-rel-card h3 {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.visa-preview--social-workers .vp-rel-card p {
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .visa-preview--social-workers .vp-related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .visa-preview--social-workers .vp-sec,
+  .visa-preview--social-workers .vp-faq-sec {
+    padding-block: 1.75rem;
+  }
+
+  .visa-preview--social-workers .vp-dtable-cols2 .vp-dtable-head,
+  .visa-preview--social-workers .vp-dtable-cols2 .vp-dtable-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visa-preview--social-workers .vp-related {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* FAQs: center heading */
+.visa-preview--social-workers .vp-faq-sec .vp-shd {
+  text-align: center;
+}

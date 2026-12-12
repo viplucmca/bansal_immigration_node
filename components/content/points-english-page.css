@@ -1,0 +1,182 @@
+/**
+ * Layout and UI overrides for Points for English Score content page only.
+ * Scoped to .visa-preview--points-english on VisaPreviewContent root.
+ */
+
+.visa-preview--points-english {
+  --pe-col-max: 960px;
+  --pe-sec-pad: clamp(2.5rem, 5vw, 3.75rem);
+  --pe-head-gap: 1.5rem;
+}
+
+.visa-preview--points-english .vp-hero {
+  padding: clamp(4rem, 8vw, 5.5rem) 0 clamp(4.5rem, 9vw, 6rem);
+}
+
+.visa-preview--points-english .vp-sec,
+.visa-preview--points-english .vp-faq-sec {
+  padding-block: var(--pe-sec-pad);
+}
+
+/* Unified centered 960px column so every heading and block aligns cleanly */
+.visa-preview--points-english .vp-shd,
+.visa-preview--points-english .vp-blocks,
+.visa-preview--points-english .vp-narrow,
+.visa-preview--points-english .vp-arrow-links,
+.visa-preview--points-english .vp-faqs {
+  max-width: var(--pe-col-max);
+  margin-inline: auto;
+}
+
+.visa-preview--points-english .vp-shd {
+  margin-bottom: var(--pe-head-gap);
+  text-align: center;
+}
+
+.visa-preview--points-english .vp-shd h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  text-wrap: balance;
+}
+
+.visa-preview--points-english .vp-shd h2::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--vp-gold);
+}
+
+.visa-preview--points-english .vp-blocks {
+  gap: 20px;
+}
+
+.visa-preview--points-english .vp-body {
+  margin-top: 0;
+  line-height: 1.7;
+}
+
+.visa-preview--points-english .vp-body--center {
+  text-align: left;
+  max-width: none;
+}
+
+/* Overview: clean editorial card with structured scannable lists */
+.visa-preview--points-english #overview .vp-blocks {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-left: 5px solid var(--vp-blue);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 20px -12px rgba(13, 42, 75, 0.1);
+}
+
+.visa-preview--points-english #overview .vp-h3 {
+  margin-top: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--vp-navy);
+}
+
+.visa-preview--points-english #overview .vp-ticks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--vp-line);
+}
+
+.visa-preview--points-english #overview .vp-ticks li {
+  padding: 14px 16px;
+  background: var(--vp-blue-wash);
+  border: 1px solid var(--vp-line);
+  border-radius: 12px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.visa-preview--points-english #overview .vp-ticks li:hover {
+  border-color: var(--vp-blue);
+  background: #eef5fc;
+}
+
+/* Score levels list (4th child in #overview .vp-blocks): full-width stacked tier cards */
+.visa-preview--points-english #overview .vp-blocks > .vp-ticks:nth-of-type(2) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.visa-preview--points-english #overview .vp-blocks > .vp-ticks:nth-of-type(2) li {
+  background: #fff;
+  border-left: 4px solid var(--vp-gold);
+  padding: 16px 18px;
+}
+
+.visa-preview--points-english #overview .vp-blocks > .vp-ticks:nth-of-type(2) .vp-tk {
+  background: var(--vp-gold-tint);
+  color: #9a5b00;
+}
+
+@media (min-width: 721px) {
+  .visa-preview--points-english #overview .vp-ticks:not(:nth-of-type(2)) li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .visa-preview--points-english #overview .vp-ticks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Related pages: unified 960px 3-col card grid */
+.visa-preview--points-english .vp-related {
+  max-width: var(--pe-col-max);
+  margin-inline: auto;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.visa-preview--points-english .vp-rel-card {
+  padding: 20px 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.08);
+}
+
+.visa-preview--points-english .vp-rel-card .vp-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.visa-preview--points-english .vp-rel-card:hover .vp-tile {
+  background: var(--vp-blue);
+  border-color: var(--vp-blue);
+  color: #fff;
+}
+
+.visa-preview--points-english .vp-rel-card h3 {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .visa-preview--points-english .vp-related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .visa-preview--points-english .vp-sec,
+  .visa-preview--points-english .vp-faq-sec {
+    padding-block: 2rem;
+  }
+
+  .visa-preview--points-english .vp-related {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,305 @@
+/**
+ * Layout and UI overrides for Western Australia state nomination content page only.
+ * Scoped to .visa-preview--wa on VisaPreviewContent root.
+ */
+
+.visa-preview--wa {
+  --wa-col-max: 960px;
+  --wa-sec-pad: clamp(2.5rem, 5vw, 3.75rem);
+  --wa-head-gap: 1.5rem;
+}
+
+.visa-preview--wa .vp-hero {
+  padding: clamp(4rem, 8vw, 5.5rem) 0 clamp(4.5rem, 9vw, 6rem);
+}
+
+.visa-preview--wa #key-facts.vp-sec {
+  padding-top: clamp(2.25rem, 4.5vw, 3.25rem);
+}
+
+.visa-preview--wa .vp-sec,
+.visa-preview--wa .vp-faq-sec {
+  padding-block: var(--wa-sec-pad);
+}
+
+/* Unified centered 960px column so every heading and block aligns cleanly */
+.visa-preview--wa .vp-shd,
+.visa-preview--wa .vp-blocks,
+.visa-preview--wa .vp-narrow,
+.visa-preview--wa .vp-dtable,
+.visa-preview--wa .vp-dtable-standalone,
+.visa-preview--wa .vp-steps,
+.visa-preview--wa .vp-arrow-links,
+.visa-preview--wa .vp-faqs {
+  max-width: var(--wa-col-max);
+  margin-inline: auto;
+}
+
+.visa-preview--wa .vp-shd {
+  margin-bottom: var(--wa-head-gap);
+  text-align: center;
+}
+
+.visa-preview--wa .vp-shd h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  text-wrap: balance;
+}
+
+.visa-preview--wa .vp-shd h2::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--vp-gold);
+}
+
+.visa-preview--wa .vp-blocks {
+  gap: 14px;
+}
+
+.visa-preview--wa .vp-body {
+  margin-top: 0;
+  line-height: 1.7;
+}
+
+.visa-preview--wa #overview .vp-body.vp-body--center {
+  text-align: left;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.visa-preview--wa .vp-dtable-standalone {
+  margin-top: 0;
+}
+
+/* Tables: Key facts */
+.visa-preview--wa .vp-dtable {
+  border-radius: 16px;
+  border: 1px solid var(--vp-line);
+  box-shadow: 0 8px 24px -12px rgba(13, 42, 75, 0.12);
+}
+
+.visa-preview--wa .vp-dtable-cols2 .vp-dtable-head,
+.visa-preview--wa .vp-dtable-cols2 .vp-dtable-row {
+  grid-template-columns: minmax(180px, 240px) 1fr;
+}
+
+.visa-preview--wa .vp-dtable-row {
+  transition: background-color 0.15s ease;
+}
+
+.visa-preview--wa .vp-dtable-row:hover {
+  background: #eef5fc;
+}
+
+.visa-preview--wa .vp-dtable-c0 {
+  font-weight: 600;
+  color: var(--vp-navy);
+}
+
+/* Overview: clean editorial card on alt background */
+.visa-preview--wa #overview .vp-blocks {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-left: 5px solid var(--vp-blue);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 20px -12px rgba(13, 42, 75, 0.1);
+}
+
+/* Requirements: scannable 2-col tiles inside white card */
+.visa-preview--wa #requirements .vp-blocks,
+.visa-preview--wa #pathways .vp-blocks {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 22px -12px rgba(13, 42, 75, 0.1);
+}
+
+.visa-preview--wa #pathways .vp-h3 {
+  margin-top: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--vp-navy);
+}
+
+.visa-preview--wa #pathways .vp-h3:first-child {
+  margin-top: 0;
+}
+
+.visa-preview--wa #requirements .vp-ticks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.visa-preview--wa #requirements .vp-ticks li {
+  padding: 14px 16px;
+  background: var(--vp-blue-wash);
+  border: 1px solid var(--vp-line);
+  border-radius: 12px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.visa-preview--wa #requirements .vp-ticks li:hover {
+  border-color: var(--vp-blue);
+  background: #eef5fc;
+}
+
+@media (min-width: 721px) {
+  .visa-preview--wa #requirements .vp-ticks li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .visa-preview--wa #requirements .vp-ticks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* How to apply: elevated step cards with gradient badges + note */
+.visa-preview--wa .vp-steps {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+
+.visa-preview--wa .vp-steps li {
+  padding: 20px 24px 20px 72px;
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.08);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.visa-preview--wa .vp-steps li:last-child {
+  padding-bottom: 20px;
+}
+
+.visa-preview--wa .vp-steps li:hover {
+  border-color: var(--vp-blue);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -10px rgba(13, 42, 75, 0.14);
+}
+
+.visa-preview--wa .vp-steps .vp-step-n {
+  left: 20px;
+  top: 20px;
+  width: 36px;
+  height: 36px;
+  font-size: 15px;
+  background: linear-gradient(135deg, var(--vp-navy), var(--vp-blue));
+  box-shadow: 0 0 0 4px var(--vp-blue-tint);
+}
+
+.visa-preview--wa #how-to-apply .vp-blocks > .vp-body {
+  background: var(--vp-blue-wash);
+  border: 1px solid var(--vp-line);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+/* Fees: white card with gold left accent */
+.visa-preview--wa #fees .vp-blocks {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-left: 5px solid var(--vp-gold);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 20px -12px rgba(13, 42, 75, 0.1);
+}
+
+/* Related pages: unified 960px 3-col card grid */
+.visa-preview--wa #related .vp-h3 {
+  margin-top: 16px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--vp-navy);
+  text-align: center;
+}
+
+.visa-preview--wa #related .vp-blocks > .vp-body {
+  text-align: center;
+  color: var(--vp-muted);
+}
+
+.visa-preview--wa .vp-related {
+  max-width: var(--wa-col-max);
+  margin-inline: auto;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.visa-preview--wa .vp-rel-card {
+  padding: 20px 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.08);
+}
+
+.visa-preview--wa .vp-rel-card .vp-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.visa-preview--wa .vp-rel-card:hover .vp-tile {
+  background: var(--vp-blue);
+  border-color: var(--vp-blue);
+  color: #fff;
+}
+
+.visa-preview--wa .vp-rel-card h3 {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.visa-preview--wa .vp-rel-card p {
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .visa-preview--wa .vp-related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .visa-preview--wa .vp-sec,
+  .visa-preview--wa .vp-faq-sec {
+    padding-block: 2rem;
+  }
+
+  .visa-preview--wa .vp-dtable-cols2 .vp-dtable-head,
+  .visa-preview--wa .vp-dtable-cols2 .vp-dtable-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visa-preview--wa .vp-steps li {
+    padding: 18px 18px 18px 64px;
+  }
+
+  .visa-preview--wa .vp-steps .vp-step-n {
+    left: 16px;
+    top: 18px;
+  }
+
+  .visa-preview--wa .vp-related {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* FAQs: center heading */
+.visa-preview--wa .vp-faq-sec .vp-shd {
+  text-align: center;
+}

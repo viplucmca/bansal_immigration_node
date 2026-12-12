@@ -13,6 +13,20 @@ import './visa-491-page.css';
 import './visa-191-page.css';
 import './visa-191-hk-page.css';
 import './visa-887-page.css';
+import './how-points-page.css';
+import './points-english-page.css';
+import './regional-points-page.css';
+import './victoria-nomination-page.css';
+import './nsw-nomination-page.css';
+import './queensland-nomination-page.css';
+import './wa-nomination-page.css';
+import './tasmania-nomination-page.css';
+import './act-nomination-page.css';
+import './nt-nomination-page.css';
+import './niv-858-page.css';
+import './teachers-assessment-page.css';
+import './doctors-assessment-page.css';
+import './social-workers-assessment-page.css';
 
 const HK_189_PATH = '/migrate-to-australia/skilled-independent-189-hong-kong';
 const VISA_190_PATH = '/migrate-to-australia/skilled-nominated-visa-subclass-190';
@@ -20,6 +34,20 @@ const VISA_491_PATH = '/migrate-to-australia/skilled-work-regional-provisional-v
 const VISA_191_PATH = '/migrate-to-australia/permanent-residence-skilled-regional-visa-subclass-191';
 const HK_191_PATH = '/migrate-to-australia/permanent-residence-191-hong-kong';
 const VISA_887_PATH = '/migrate-to-australia/skilled-regional-visa-subclass-887';
+const HOW_POINTS_PATH = '/skilled-migration/how-points-are-calculated';
+const POINTS_ENGLISH_PATH = '/migrate-to-australia/points-for-english-score';
+const REGIONAL_POINTS_PATH = '/migrate-to-australia/how-to-claim-regional-points';
+const VICTORIA_PATH = '/migrate-to-australia/victoria-state-nomination';
+const NSW_PATH = '/migrate-to-australia/nsw-state-nomination';
+const QUEENSLAND_PATH = '/migrate-to-australia/queensland-state-nomination';
+const WA_PATH = '/migrate-to-australia/western-australia-state-nomination';
+const TASMANIA_PATH = '/migrate-to-australia/tasmania-state-nomination';
+const ACT_PATH = '/migrate-to-australia/act-state-nomination';
+const NT_PATH = '/migrate-to-australia/northern-territory-state-nomination';
+const NIV_858_PATH = '/migrate-to-australia/national-innovation-visa-858';
+const TEACHERS_PATH = '/skill-assessment/skills-assessment-for-teachers';
+const DOCTORS_PATH = '/skill-assessment/skills-assessment-for-doctors';
+const SOCIAL_WORKERS_PATH = '/skill-assessment/skills-assessment-for-social-workers';
 
 function HeroGraduateBadgeIcon() {
   return (
@@ -592,7 +620,35 @@ export default function VisaPreviewContent({
               ? 'visa-preview visa-preview--191-hk bg-white'
               : c.path === VISA_887_PATH
                 ? 'visa-preview visa-preview--887 bg-white'
-                : 'visa-preview bg-white';
+                : c.path === HOW_POINTS_PATH
+                  ? 'visa-preview visa-preview--how-points bg-white'
+                  : c.path === POINTS_ENGLISH_PATH
+                    ? 'visa-preview visa-preview--points-english bg-white'
+                    : c.path === REGIONAL_POINTS_PATH
+                      ? 'visa-preview visa-preview--regional-points bg-white'
+                      : c.path === VICTORIA_PATH
+                        ? 'visa-preview visa-preview--victoria bg-white'
+                        : c.path === NSW_PATH
+                          ? 'visa-preview visa-preview--nsw bg-white'
+                          : c.path === QUEENSLAND_PATH
+                            ? 'visa-preview visa-preview--queensland bg-white'
+                            : c.path === WA_PATH
+                              ? 'visa-preview visa-preview--wa bg-white'
+                              : c.path === TASMANIA_PATH
+                                ? 'visa-preview visa-preview--tasmania bg-white'
+                                : c.path === ACT_PATH
+                                  ? 'visa-preview visa-preview--act bg-white'
+                                  : c.path === NT_PATH
+                                    ? 'visa-preview visa-preview--nt bg-white'
+                                    : c.path === NIV_858_PATH
+                                      ? 'visa-preview visa-preview--niv858 bg-white'
+                                      : c.path === TEACHERS_PATH
+                                        ? 'visa-preview visa-preview--teachers bg-white'
+                                        : c.path === DOCTORS_PATH
+                                          ? 'visa-preview visa-preview--doctors bg-white'
+                                          : c.path === SOCIAL_WORKERS_PATH
+                                            ? 'visa-preview visa-preview--social-workers bg-white'
+                                            : 'visa-preview bg-white';
 
   return (
     <div className={rootClass}>

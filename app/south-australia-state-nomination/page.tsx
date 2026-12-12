@@ -16,7 +16,6 @@ import Breadcrumbs from '@/components/common/Breadcrumbs';
 import {
   container,
   homeContainer,
-  sectionY,
   card,
   cardPad,
   linkText,
@@ -242,24 +241,29 @@ export default function SouthAustraliaStateNominationPage() {
       />
 
       {/* Key facts */}
-      <section className={`${sectionY} bg-white`}>
+      <section className="py-10 sm:py-12 bg-white">
         <div className={container}>
-          <SectionHeader align="center" eyebrow="Key facts" title="190 and 491 visas in South Australia" />
-          <dl className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {KEY_FACTS.map((f) => (
-              <div key={f.k} className={`${card} ${cardPad}`}>
-                <dt className="text-xs font-bold uppercase tracking-wider text-brand-700">{f.k}</dt>
-                <dd className="mt-2 text-slate-700 leading-relaxed">{f.v}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="max-w-[960px] mx-auto">
+            <SectionHeader align="center" eyebrow="Key facts" title="190 and 491 visas in South Australia" />
+            <dl className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {KEY_FACTS.map((f, idx) => (
+                <div
+                  key={f.k}
+                  className={`${card} ${cardPad} border-[#d9e3f0] border-t-4 border-t-[#f5a623] hover:border-[#1d5fa6] transition-colors ${idx === KEY_FACTS.length - 1 ? 'sm:col-span-2 lg:col-span-2' : ''}`}
+                >
+                  <dt className="text-xs font-bold uppercase tracking-wider text-brand-700">{f.k}</dt>
+                  <dd className="mt-2 text-slate-700 leading-relaxed">{f.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </section>
 
       {/* Who this suits */}
-      <section className="hp-sec hp-sec-alt">
+      <section className="py-10 sm:py-12 bg-[#f3f4f6]">
         <div className={container}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="max-w-[960px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-5">
               <SectionHeader
                 eyebrow="Who this suits"
@@ -268,11 +272,11 @@ export default function SouthAustraliaStateNominationPage() {
               />
             </div>
             <div className="lg:col-span-7">
-              <p className="text-slate-700 font-semibold">You may suit South Australian nomination if:</p>
+              <p className="text-slate-800 font-semibold">You may suit South Australian nomination if:</p>
               <ul className="mt-4 space-y-3">
                 {SUITS.map((s) => (
-                  <li key={s} className={`${card} px-5 py-4 flex items-start gap-3`}>
-                    <CheckCircle2 className="w-5 h-5 text-brand-800 shrink-0 mt-0.5" aria-hidden="true" />
+                  <li key={s} className={`${card} border-[#d9e3f0] px-5 py-4 flex items-start gap-3 hover:border-[#1d5fa6] transition-colors`}>
+                    <CheckCircle2 className="w-5 h-5 text-[#1d5fa6] shrink-0 mt-0.5" aria-hidden="true" />
                     <span className="text-slate-700 leading-relaxed">{s}</span>
                   </li>
                 ))}
@@ -283,99 +287,105 @@ export default function SouthAustraliaStateNominationPage() {
       </section>
 
       {/* Streams */}
-      <section className={`${sectionY} bg-white`}>
+      <section className="py-10 sm:py-12 bg-white">
         <div className={container}>
-          <SectionHeader
-            align="center"
-            eyebrow="Nomination streams"
-            title="South Australian nomination streams"
-            lede="Requirements change often. Confirm the current details on the Migration SA website before you apply."
-          />
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {SA_STREAMS.map((stream) => (
-              <div key={stream.title} className={`${card} ${cardPad} lg:p-8 flex flex-col`}>
-                <IconTile icon={stream.icon} />
-                <h3 className="mt-5 text-xl font-bold text-slate-900">{stream.title}</h3>
-                <p className="mt-2 text-slate-600 leading-relaxed">{stream.desc}</p>
-                <ul className="mt-5 pt-5 border-t border-slate-100 space-y-2.5">
-                  {stream.requirements.map((req) => (
-                    <li key={req} className="flex items-start gap-2.5 text-slate-700 leading-relaxed">
-                      <CheckCircle2 className="w-5 h-5 text-brand-800 shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{req}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-auto pt-6">
-                  <span className="block bg-brand-50 border border-brand-100 rounded-xl px-4 py-3 text-slate-700 leading-relaxed">
-                    <span className="font-bold text-brand-900">Best for: </span>
-                    {stream.suitableFor}
-                  </span>
-                </p>
-              </div>
-            ))}
+          <div className="max-w-[960px] mx-auto">
+            <SectionHeader
+              align="center"
+              eyebrow="Nomination streams"
+              title="South Australian nomination streams"
+              lede="Requirements change often. Confirm the current details on the Migration SA website before you apply."
+            />
+            <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-5">
+              {SA_STREAMS.map((stream) => (
+                <div key={stream.title} className={`${card} ${cardPad} lg:p-7 border-[#d9e3f0] hover:border-[#1d5fa6] hover:shadow-md transition-all flex flex-col`}>
+                  <IconTile icon={stream.icon} />
+                  <h3 className="mt-5 text-xl font-bold text-[#0d2a4b]">{stream.title}</h3>
+                  <p className="mt-2 text-slate-600 leading-relaxed">{stream.desc}</p>
+                  <ul className="mt-5 pt-5 border-t border-slate-100 space-y-2.5">
+                    {stream.requirements.map((req) => (
+                      <li key={req} className="flex items-start gap-2.5 text-slate-700 leading-relaxed">
+                        <CheckCircle2 className="w-5 h-5 text-[#1d5fa6] shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>{req}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-auto pt-6">
+                    <span className="block bg-[#f4f8fd] border border-[#d9e3f0] rounded-xl px-4 py-3 text-slate-700 leading-relaxed">
+                      <span className="font-bold text-[#0d2a4b]">Best for: </span>
+                      {stream.suitableFor}
+                    </span>
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Priority sectors (single navy band, CtaBand is the closing one) */}
-      <section className={`${sectionY} bg-brand-50`}>
+      <section className="py-10 sm:py-12 bg-brand-50">
         <div className={container}>
-          <SectionHeader
-            align="center"
-            eyebrow="Priority sectors"
-            title="Industries South Australia targets"
-            lede="South Australia has focused on these sectors. A positive skills assessment in one of them may help your case. The list can change, so check Migration SA."
-          />
-          <ul className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {PRIORITY_SECTORS.map((sector) => (
-              <li key={sector} className={`${card} px-6 py-5 flex items-center gap-3 font-semibold text-slate-900`}>
-                <CheckCircle2 className="w-5 h-5 text-brand-800 shrink-0" aria-hidden="true" />
-                <span>{sector}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="max-w-[960px] mx-auto">
+            <SectionHeader
+              align="center"
+              eyebrow="Priority sectors"
+              title="Industries South Australia targets"
+              lede="South Australia has focused on these sectors. A positive skills assessment in one of them may help your case. The list can change, so check Migration SA."
+            />
+            <ul className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {PRIORITY_SECTORS.map((sector) => (
+                <li key={sector} className={`${card} border-[#d9e3f0] px-5 py-4 flex items-center gap-3 font-semibold text-[#0d2a4b] hover:border-[#1d5fa6] hover:-translate-y-0.5 transition-all`}>
+                  <CheckCircle2 className="w-5 h-5 text-[#1d5fa6] shrink-0" aria-hidden="true" />
+                  <span>{sector}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
       {/* Process */}
-      <section className={`${sectionY} bg-white`}>
+      <section className="py-10 sm:py-12 bg-white">
         <div className={container}>
-          <SectionHeader align="center" eyebrow="Process" title="How nomination works" />
-          <ol className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {STEPS.map((s, i) => (
-              <li key={s.t} className={`${card} ${cardPad} flex flex-col`}>
-                <span className="w-10 h-10 rounded-full bg-brand-900 text-white font-bold flex items-center justify-center" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <h3 className="mt-5 text-lg font-bold text-slate-900">{s.t}</h3>
-                <p className="mt-2 text-slate-600 leading-relaxed">{s.d}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="max-w-[960px] mx-auto">
+            <SectionHeader align="center" eyebrow="Process" title="How nomination works" />
+            <ol className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {STEPS.map((s, i) => (
+                <li key={s.t} className={`${card} ${cardPad} border-[#d9e3f0] hover:border-[#1d5fa6] hover:-translate-y-0.5 transition-all flex flex-col`}>
+                  <span className="w-9 h-9 rounded-full bg-gradient-to-br from-[#0d2a4b] to-[#1d5fa6] ring-4 ring-[#e3edf9] text-white text-sm font-bold flex items-center justify-center" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <h3 className="mt-5 text-lg font-bold text-[#0d2a4b]">{s.t}</h3>
+                  <p className="mt-2 text-slate-600 leading-relaxed">{s.d}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
       {/* Costs and mistakes */}
-      <section className={`${sectionY} bg-slate-50`}>
+      <section className="py-10 sm:py-12 bg-slate-50">
         <div className={container}>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className={`${card} ${cardPad} lg:p-8`}>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-900">Costs and timing</h2>
+          <div className="max-w-[960px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div className={`${card} ${cardPad} lg:p-8 border-[#d9e3f0] border-l-4 border-l-[#f5a623]`}>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0d2a4b]">Costs and timing</h2>
               <dl className="mt-6 divide-y divide-slate-100">
                 {COSTS.map((c) => (
                   <div key={c.k} className="py-4 first:pt-0 last:pb-0">
-                    <dt className="font-bold text-slate-900">{c.k}</dt>
+                    <dt className="font-bold text-[#0d2a4b]">{c.k}</dt>
                     <dd className="mt-1 text-slate-600 leading-relaxed">{c.v}</dd>
                   </div>
                 ))}
               </dl>
             </div>
-            <div className={`${card} ${cardPad} lg:p-8`}>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-900">Common mistakes to avoid</h2>
+            <div className={`${card} ${cardPad} lg:p-8 border-[#d9e3f0] border-l-4 border-l-[#1d5fa6]`}>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0d2a4b]">Common mistakes to avoid</h2>
               <ul className="mt-6 space-y-3">
                 {MISTAKES.map((m) => (
                   <li key={m} className="flex items-start gap-2.5 text-slate-700 leading-relaxed">
-                    <CheckCircle2 className="w-5 h-5 text-brand-800 shrink-0 mt-0.5" aria-hidden="true" />
+                    <CheckCircle2 className="w-5 h-5 text-[#1d5fa6] shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{m}</span>
                   </li>
                 ))}
@@ -386,41 +396,45 @@ export default function SouthAustraliaStateNominationPage() {
       </section>
 
       {/* FAQs */}
-      <section className={`${sectionY} bg-white`}>
+      <section className="py-10 sm:py-12 bg-white">
         <div className={container}>
-          <SectionHeader align="center" eyebrow="FAQs" title="South Australia nomination questions" />
-          <div className="mt-12 max-w-3xl mx-auto">
-            <FaqList items={FAQS} />
+          <div className="max-w-[960px] mx-auto">
+            <SectionHeader align="center" eyebrow="FAQs" title="South Australia nomination questions" />
+            <div className="mt-7">
+              <FaqList items={FAQS} />
+            </div>
           </div>
         </div>
       </section>
 
       {/* Related */}
-      <section className={`${sectionY} bg-[#f3f4f6]`}>
+      <section className="py-10 sm:py-12 bg-[#f3f4f6]">
         <div className={container}>
-          <SectionHeader align="center" title="Related visa guides and tools" />
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {RELATED.map((r) => (
-              <Link
-                key={r.href}
-                href={r.href}
-                className="group flex flex-col items-start gap-3 p-6 rounded-2xl bg-white border border-[#d9e3f0] shadow-[0_1px_2px_rgba(16,38,64,0.06)] hover:border-[#1d5fa6] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(16,38,64,0.22)] transition-all"
-              >
-                <span className="w-14 h-14 rounded-2xl grid place-items-center bg-[#e3edf9] border border-[#bfcce0] text-[#1d5fa6]" aria-hidden="true">
-                  <FileText className="w-6 h-6" />
-                </span>
-                <h3 className="text-[20px] leading-7 font-semibold text-[#0d2a4b]">{r.t}</h3>
-                <span className="mt-auto text-[#1d5fa6] transition-transform group-hover:translate-x-1" aria-hidden="true">
-                  <ArrowRight className="w-5 h-5" />
-                </span>
-              </Link>
-            ))}
+          <div className="max-w-[960px] mx-auto">
+            <SectionHeader align="center" title="Related visa guides and tools" />
+            <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {RELATED.map((r) => (
+                <Link
+                  key={r.href}
+                  href={r.href}
+                  className="group flex flex-col items-start gap-3 px-[22px] py-5 rounded-[14px] bg-white border border-[#d9e3f0] shadow-[0_4px_14px_-8px_rgba(13,42,75,0.08)] hover:border-[#1d5fa6] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(16,38,64,0.22)] transition-all"
+                >
+                  <span className="w-11 h-11 rounded-xl grid place-items-center bg-[#e3edf9] border border-[#bfcce0] text-[#1d5fa6] group-hover:bg-[#1d5fa6] group-hover:border-[#1d5fa6] group-hover:text-white transition-colors" aria-hidden="true">
+                    <FileText className="w-5 h-5" />
+                  </span>
+                  <h3 className="text-[17px] leading-[1.4] font-semibold text-[#0d2a4b]">{r.t}</h3>
+                  <span className="mt-auto text-[#1d5fa6] transition-transform group-hover:translate-x-1" aria-hidden="true">
+                    <ArrowRight className="w-5 h-5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Enquiry form */}
-      <section className="hp-sec hp-sec-alt">
+      <section className="py-10 sm:py-12 bg-[#f3f4f6]">
         <div className={container}>
           <div className="max-w-3xl mx-auto">
             <SectionHeader
@@ -429,7 +443,7 @@ export default function SouthAustraliaStateNominationPage() {
               title="Check your South Australia nomination options"
               lede="Speak with our registered migration agents about your occupation, points and SA study or work history."
             />
-            <div className={`${card} p-6 sm:p-8 mt-12`}>
+            <div className={`${card} p-6 sm:p-8 mt-7`}>
               <UnifiedContactForm
                 formSource="south-australia-state-nomination"
                 formVariant="compact"

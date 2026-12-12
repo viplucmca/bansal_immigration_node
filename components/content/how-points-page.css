@@ -1,0 +1,293 @@
+/**
+ * Layout and UI overrides for How Points Are Calculated content page only.
+ * Scoped to .visa-preview--how-points on VisaPreviewContent root.
+ */
+
+.visa-preview--how-points {
+  --hp-col-max: 960px;
+  --hp-sec-pad: clamp(2.5rem, 5vw, 3.75rem);
+  --hp-head-gap: 1.5rem;
+}
+
+.visa-preview--how-points .vp-hero {
+  padding: clamp(4rem, 8vw, 5.5rem) 0 clamp(4.5rem, 9vw, 6rem);
+}
+
+.visa-preview--how-points #key-facts.vp-sec {
+  padding-top: clamp(2.25rem, 4.5vw, 3.25rem);
+}
+
+.visa-preview--how-points .vp-sec,
+.visa-preview--how-points .vp-faq-sec {
+  padding-block: var(--hp-sec-pad);
+}
+
+/* Unified centered 960px column so every heading and block aligns cleanly */
+.visa-preview--how-points .vp-shd,
+.visa-preview--how-points .vp-blocks,
+.visa-preview--how-points .vp-narrow,
+.visa-preview--how-points .vp-dtable,
+.visa-preview--how-points .vp-dtable-standalone,
+.visa-preview--how-points .vp-steps,
+.visa-preview--how-points .vp-arrow-links,
+.visa-preview--how-points .vp-faqs {
+  max-width: var(--hp-col-max);
+  margin-inline: auto;
+}
+
+.visa-preview--how-points .vp-shd {
+  margin-bottom: var(--hp-head-gap);
+  text-align: center;
+}
+
+.visa-preview--how-points .vp-shd h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  text-wrap: balance;
+}
+
+.visa-preview--how-points .vp-shd h2::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--vp-gold);
+}
+
+.visa-preview--how-points .vp-blocks {
+  gap: 14px;
+}
+
+.visa-preview--how-points .vp-body {
+  margin-top: 0;
+  line-height: 1.7;
+}
+
+.visa-preview--how-points .vp-body--center {
+  text-align: left;
+  max-width: none;
+}
+
+.visa-preview--how-points .vp-dtable-standalone {
+  margin-top: 0;
+}
+
+/* Tables: Key facts, Points tables, Worked example */
+.visa-preview--how-points .vp-dtable {
+  border-radius: 16px;
+  border: 1px solid var(--vp-line);
+  box-shadow: 0 8px 24px -12px rgba(13, 42, 75, 0.12);
+}
+
+.visa-preview--how-points .vp-dtable-cols2 .vp-dtable-head,
+.visa-preview--how-points .vp-dtable-cols2 .vp-dtable-row {
+  grid-template-columns: minmax(180px, 260px) 1fr;
+}
+
+.visa-preview--how-points #the-points-table .vp-dtable-cols2 .vp-dtable-head,
+.visa-preview--how-points #the-points-table .vp-dtable-cols2 .vp-dtable-row,
+.visa-preview--how-points #a-worked-example .vp-dtable-cols2 .vp-dtable-head,
+.visa-preview--how-points #a-worked-example .vp-dtable-cols2 .vp-dtable-row {
+  grid-template-columns: 1fr minmax(140px, 200px);
+}
+
+.visa-preview--how-points .vp-dtable-row {
+  transition: background-color 0.15s ease;
+}
+
+.visa-preview--how-points .vp-dtable-row:hover {
+  background: #eef5fc;
+}
+
+.visa-preview--how-points .vp-dtable-c0 {
+  font-weight: 600;
+  color: var(--vp-navy);
+}
+
+/* Points table section: clear spacing before each category subheading */
+.visa-preview--how-points #the-points-table .vp-body + .vp-dtable {
+  margin-top: 0;
+}
+
+.visa-preview--how-points #the-points-table .vp-dtable + .vp-body {
+  margin-top: 18px;
+}
+
+.visa-preview--how-points #the-points-table .vp-body strong {
+  color: var(--vp-navy);
+  font-size: 17px;
+}
+
+/* Worked example: clean intro/outro notes */
+.visa-preview--how-points #a-worked-example .vp-blocks > .vp-body {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+/* Ways to add points & Common mistakes: 2-col scannable tiles inside white card */
+.visa-preview--how-points #ways-to-add-points .vp-blocks,
+.visa-preview--how-points #common-mistakes .vp-blocks {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 22px -12px rgba(13, 42, 75, 0.1);
+}
+
+.visa-preview--how-points #ways-to-add-points .vp-ticks,
+.visa-preview--how-points #common-mistakes .vp-ticks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.visa-preview--how-points #ways-to-add-points .vp-ticks li,
+.visa-preview--how-points #common-mistakes .vp-ticks li {
+  padding: 14px 16px;
+  background: var(--vp-blue-wash);
+  border: 1px solid var(--vp-line);
+  border-radius: 12px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.visa-preview--how-points #ways-to-add-points .vp-ticks li:hover,
+.visa-preview--how-points #common-mistakes .vp-ticks li:hover {
+  border-color: var(--vp-blue);
+  background: #eef5fc;
+}
+
+@media (min-width: 721px) {
+  .visa-preview--how-points #ways-to-add-points .vp-ticks li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .visa-preview--how-points #ways-to-add-points .vp-ticks,
+  .visa-preview--how-points #common-mistakes .vp-ticks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* What the points test does not tell you: editorial card with blue left accent */
+.visa-preview--how-points #what-the-points-test-does-not-tell-you .vp-blocks {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-left: 5px solid var(--vp-blue);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 20px -12px rgba(13, 42, 75, 0.1);
+}
+
+/* What to do next: elevated step cards with gradient badges */
+.visa-preview--how-points .vp-steps {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+
+.visa-preview--how-points .vp-steps li {
+  padding: 20px 24px 20px 72px;
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.08);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.visa-preview--how-points .vp-steps li:last-child {
+  padding-bottom: 20px;
+}
+
+.visa-preview--how-points .vp-steps li:hover {
+  border-color: var(--vp-blue);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -10px rgba(13, 42, 75, 0.14);
+}
+
+.visa-preview--how-points .vp-steps .vp-step-n {
+  left: 20px;
+  top: 20px;
+  width: 36px;
+  height: 36px;
+  font-size: 15px;
+  background: linear-gradient(135deg, var(--vp-navy), var(--vp-blue));
+  box-shadow: 0 0 0 4px var(--vp-blue-tint);
+}
+
+/* Related pages: unified 960px 3-col card grid */
+.visa-preview--how-points .vp-related {
+  max-width: var(--hp-col-max);
+  margin-inline: auto;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.visa-preview--how-points .vp-rel-card {
+  padding: 20px 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.08);
+}
+
+.visa-preview--how-points .vp-rel-card .vp-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.visa-preview--how-points .vp-rel-card:hover .vp-tile {
+  background: var(--vp-blue);
+  border-color: var(--vp-blue);
+  color: #fff;
+}
+
+.visa-preview--how-points .vp-rel-card h3 {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .visa-preview--how-points .vp-related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .visa-preview--how-points .vp-related {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* FAQs: center heading */
+.visa-preview--how-points .vp-faq-sec .vp-shd {
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .visa-preview--how-points .vp-sec,
+  .visa-preview--how-points .vp-faq-sec {
+    padding-block: 2rem;
+  }
+
+  .visa-preview--how-points .vp-dtable-cols2 .vp-dtable-head,
+  .visa-preview--how-points .vp-dtable-cols2 .vp-dtable-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visa-preview--how-points .vp-steps li {
+    padding: 18px 18px 18px 64px;
+  }
+
+  .visa-preview--how-points .vp-steps .vp-step-n {
+    left: 16px;
+    top: 18px;
+  }
+}
