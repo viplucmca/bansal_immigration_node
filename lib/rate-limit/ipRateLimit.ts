@@ -1,23 +1,24 @@
 /**
  * In-memory sliding-window rate limit per client IP.
- * Default: 3 requests per 1 second window (configurable via env).
+ * Default: 3 requests per 60 second window (configurable via env).
  *
  * Note: counts are per Node/edge worker process. Behind one PM2 instance this is
  * sufficient; for multi-instance fleets use a shared store (e.g. Redis).
  */
 
-const DEFAULT_MAX_PER_SECOND = 3;
-const WINDOW_MS = 1000;
+const DEFAULT_MAX_PER_WINDOW = 3;
+const WINDOW_MS = 60_000;
 
 type Bucket = number[];
 
 const hitsByIp = new Map<string, Bucket>();
 
-function maxPerSecond(): number {
-  const raw = process.env.RATE_LIMIT_MAX_PER_SECOND;
-  if (!raw) return DEFAULT_MAX_PER_SECOND;
+function maxPerWindow(): number {
+  const raw =
+    process.env.RATE_LIMIT_MAX_PER_MINUTE ?? process.env.RATE_LIMIT_MAX_PER_SECOND;
+  if (!raw) return DEFAULT_MAX_PER_WINDOW;
   const n = Number.parseInt(raw, 10);
-  return Number.isFinite(n) && n > 0 ? n : DEFAULT_MAX_PER_SECOND;
+  return Number.isFinite(n) && n > 0 ? n : DEFAULT_MAX_PER_WINDOW;
 }
 
 function normalizeIp(ip: string): string {
@@ -36,13 +37,13 @@ function pruneStale(now: number): void {
 
 export type IpRateLimitResult =
   | { allowed: true }
-  | { allowed: false; retryAfterMs: number; limit: number };
+  | { allowed: false; retryAfterMs: number; limit: number; windowSec: number };
 
 /**
  * Record one request for `ip`. Returns whether it is within the limit.
  */
-export function checkIpPerSecondLimit(ip: string): IpRateLimitResult {
-  const limit = maxPerSecond();
+export function checkIpRateLimit(ip: string): IpRateLimitResult {
+  const limit = maxPerWindow();
   const key = normalizeIp(ip);
   const now = Date.now();
 
@@ -53,7 +54,7 @@ export function checkIpPerSecondLimit(ip: string): IpRateLimitResult {
     const oldest = times[0] ?? now;
     const retryAfterMs = Math.max(1, WINDOW_MS - (now - oldest));
     hitsByIp.set(key, times);
-    return { allowed: false, retryAfterMs, limit };
+    return { allowed: false, retryAfterMs, limit, windowSec: WINDOW_MS / 1000 };
   }
 
   times.push(now);
@@ -63,3 +64,6 @@ export function checkIpPerSecondLimit(ip: string): IpRateLimitResult {
 }
 
 export const IP_RATE_LIMIT_WINDOW_MS = WINDOW_MS;
+
+/** @deprecated Use checkIpRateLimit */
+export const checkIpPerSecondLimit = checkIpRateLimit;
