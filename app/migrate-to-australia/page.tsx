@@ -389,7 +389,7 @@ export default function Page() {
       {/* 2. COMPARE */}
       <section id="compare" className="hp-sec scroll-mt-24">
         <div className={container}>
-          <SectionHeader preview
+          <SectionHeader preview align="center"
             title="Compare the three main skilled visas"
             lede="All three are points-tested. They differ in who sponsors you, how many extra points you get and where you live."
           />
@@ -440,7 +440,7 @@ export default function Page() {
       {/* 3. START HERE */}
       <section id="which-visa" className="hp-sec hp-sec-alt scroll-mt-24">
         <div className={container}>
-          <SectionHeader preview
+          <SectionHeader preview align="center"
             title="Which visa should you look at first?"
             lede="Find the line that sounds most like you. It is a starting point, not advice."
           />
@@ -477,7 +477,7 @@ export default function Page() {
       {/* 4. WHO IT IS FOR */}
       <section id="is-it-right-for-you" className="hp-sec scroll-mt-24">
         <div className={container}>
-          <SectionHeader preview
+          <SectionHeader preview align="center"
             title="Is skilled migration right for you?"
             lede="It suits you if you have a qualification and work experience in an occupation Australia needs. Most people fall into one of three groups."
           />
@@ -502,7 +502,7 @@ export default function Page() {
       {/* 5. READINESS */}
       <section id="check-you-are-ready" className="hp-sec hp-sec-alt scroll-mt-24">
         <div className={container}>
-          <SectionHeader preview
+          <SectionHeader preview align="center"
             title="Check you are ready"
             lede="Six things decide whether you can lodge an Expression of Interest. Work through them in this order."
           />
@@ -532,7 +532,7 @@ export default function Page() {
       {/* 6. TIMELINE */}
       <section id="how-the-pathway-runs" className="hp-sec scroll-mt-24">
         <div className={container}>
-          <SectionHeader preview
+          <SectionHeader preview align="center"
             title="How the pathway runs"
             lede="Six stages, in order. How long each takes depends on the assessing authority, invitation rounds and Department processing, so we do not promise times."
           />
@@ -554,7 +554,7 @@ export default function Page() {
       {/* 7. STUDY TO PR */}
       <section id="from-study-to-pr" className="hp-sec hp-sec-alt scroll-mt-24">
         <div className={container}>
-          <SectionHeader preview
+          <SectionHeader preview align="center"
             title="From study to permanent residency"
             lede="Many people reach PR through study in Australia first. A 485 does not lead to PR on its own. It gives you time and work experience to build points."
           />
@@ -575,7 +575,7 @@ export default function Page() {
       {/* 8. STATES */}
       <section id="which-state" className="hp-sec scroll-mt-24">
         <div className={container}>
-          <SectionHeader preview
+          <SectionHeader preview align="center"
             title="Which state or territory?"
             lede="For the 190 and 491, a state or territory nominates you. Each publishes its own occupation list and requirements, and they can differ from the national list."
           />
@@ -604,7 +604,7 @@ export default function Page() {
       {/* 9. COSTS */}
       <section id="costs" className="hp-sec hp-sec-alt scroll-mt-24">
         <div className={container}>
-          <SectionHeader preview
+          <SectionHeader preview align="center"
             title="What skilled migration can cost"
             lede="Costs come from several places. We list the types here and not the amounts, because government figures change. Each visa page tells you where to check the current charge."
           />
@@ -658,7 +658,7 @@ export default function Page() {
       {/* 11. TOOLS */}
       <section id="tools" className="hp-sec hp-sec-alt scroll-mt-24">
         <div className={container}>
-          <SectionHeader preview
+          <SectionHeader preview align="center"
             title="Guides and tools"
             lede="Get a quick answer before you book. Tools give an estimate only."
           />

@@ -210,7 +210,7 @@ export default function AfpPoliceCheckPage() {
       {/* What to provide */}
       <section className="hp-sec hp-sec-alt">
         <div className={container}>
-          <SectionHeader title="What you need to provide" />
+          <SectionHeader align="center" title="What you need to provide" />
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
             {provide.map((p) => (
               <div key={p.title} className={`${card} ${cardPad} flex flex-col`}>
@@ -283,7 +283,7 @@ export default function AfpPoliceCheckPage() {
       {/* Steps */}
       <section className={`${sectionY} bg-slate-50`}>
         <div className={container}>
-          <SectionHeader title="How it works" />
+          <SectionHeader align="center" title="How it works" />
           <ol className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
             {steps.map((s, i) => (
               <li key={s.title} className={`${card} ${cardPad} flex flex-col`}>
@@ -356,8 +356,8 @@ export default function AfpPoliceCheckPage() {
       {/* FAQ */}
       <section className={`${sectionY} bg-white`}>
         <div className={container}>
-          <SectionHeader title="Frequently asked questions" />
-          <div className="mt-12 max-w-3xl">
+          <SectionHeader align="center" title="Frequently asked questions" />
+          <div className="mt-12 max-w-3xl mx-auto">
             <FaqList items={faqs} />
           </div>
         </div>

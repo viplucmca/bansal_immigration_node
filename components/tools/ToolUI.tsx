@@ -41,24 +41,24 @@ export function ToolHero({
   below?: React.ReactNode;
 }) {
   return (
-    <section className="relative bg-gradient-to-br from-[#0d2a4b] via-[#0d2a4b] to-[#12365f] text-[#bccbe0] border-b border-[#12365f]">
+    <section className="relative bg-[radial-gradient(900px_420px_at_85%_10%,rgba(29,95,166,0.55),transparent_62%),linear-gradient(135deg,#0d2a4b,#12365f)] text-[#bccbe0] border-b border-[#12365f]">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-transparent via-[#F5A623]/70 to-transparent"
       />
-      <div className="relative hp-wrap py-[clamp(4rem,8vw,5rem)]">
-        <div className="max-w-3xl">
+      <div className="relative hp-wrap py-[clamp(4rem,8vw,5.5rem)]">
+        <div className="max-w-[820px] mx-auto text-center">
           {badge && (
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-white mb-5">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white border border-white px-4 py-2 text-[13px] leading-5 font-semibold uppercase tracking-[0.06em] text-[#0d2a4b] mb-6">
               {badgeIcon}
               {badge}
             </span>
           )}
-          <h1 className="text-3xl sm:text-4xl lg:text-[48px] font-bold tracking-tight leading-[1.15] text-white">
+          <h1 className="text-[32px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.02em] leading-[1.17] text-white">
             {title}
           </h1>
           {children && (
-            <div className="mt-5 text-lg text-[#bccbe0] leading-[1.65]">{children}</div>
+            <div className="mt-6 text-[18px] text-[#bccbe0] leading-[30px] max-w-[56ch] mx-auto">{children}</div>
           )}
         </div>
         {below}

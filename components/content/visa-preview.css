@@ -1544,3 +1544,45 @@
     padding: 12px 16px;
   }
 }
+
+/* Closing band: one centred block */
+.visa-preview .vp-cta2--closing .vp-cta2-closing-inner {
+  max-width: 42rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.visa-preview .vp-cta2--closing h2,
+.visa-preview .vp-cta2--closing .vp-lead3 {
+  text-align: center;
+}
+
+.visa-preview .vp-cta2--closing .vp-btnrow {
+  justify-content: center;
+}
+
+/* Related pages: arrow link list */
+.visa-preview .vp-arrow-links {
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  max-width: 820px;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.visa-preview .vp-arrow-links-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.visa-preview .vp-arrow-links-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--vp-blue);
+}

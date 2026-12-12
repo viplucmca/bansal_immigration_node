@@ -242,7 +242,7 @@ export default function SouthAustraliaStateNominationPage() {
       {/* Key facts */}
       <section className={`${sectionY} bg-white`}>
         <div className={container}>
-          <SectionHeader eyebrow="Key facts" title="190 and 491 visas in South Australia" />
+          <SectionHeader align="center" eyebrow="Key facts" title="190 and 491 visas in South Australia" />
           <dl className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {KEY_FACTS.map((f) => (
               <div key={f.k} className={`${card} ${cardPad}`}>
@@ -284,6 +284,7 @@ export default function SouthAustraliaStateNominationPage() {
       <section className={`${sectionY} bg-white`}>
         <div className={container}>
           <SectionHeader
+            align="center"
             eyebrow="Nomination streams"
             title="South Australian nomination streams"
             lede="Requirements change often. Confirm the current details on the Migration SA website before you apply."
@@ -318,6 +319,7 @@ export default function SouthAustraliaStateNominationPage() {
       <section className={`${sectionY} bg-brand-50`}>
         <div className={container}>
           <SectionHeader
+            align="center"
             eyebrow="Priority sectors"
             title="Industries South Australia targets"
             lede="South Australia has focused on these sectors. A positive skills assessment in one of them may help your case. The list can change, so check Migration SA."
@@ -336,7 +338,7 @@ export default function SouthAustraliaStateNominationPage() {
       {/* Process */}
       <section className={`${sectionY} bg-white`}>
         <div className={container}>
-          <SectionHeader eyebrow="Process" title="How nomination works" />
+          <SectionHeader align="center" eyebrow="Process" title="How nomination works" />
           <ol className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {STEPS.map((s, i) => (
               <li key={s.t} className={`${card} ${cardPad} flex flex-col`}>
@@ -384,8 +386,8 @@ export default function SouthAustraliaStateNominationPage() {
       {/* FAQs */}
       <section className={`${sectionY} bg-white`}>
         <div className={container}>
-          <SectionHeader eyebrow="FAQs" title="South Australia nomination questions" />
-          <div className="mt-12 max-w-3xl">
+          <SectionHeader align="center" eyebrow="FAQs" title="South Australia nomination questions" />
+          <div className="mt-12 max-w-3xl mx-auto">
             <FaqList items={FAQS} />
           </div>
         </div>
@@ -415,6 +417,7 @@ export default function SouthAustraliaStateNominationPage() {
         <div className={container}>
           <div className="max-w-3xl mx-auto">
             <SectionHeader
+              align="center"
               eyebrow="Enquiry"
               title="Check your South Australia nomination options"
               lede="Speak with our registered migration agents about your occupation, points and SA study or work history."
