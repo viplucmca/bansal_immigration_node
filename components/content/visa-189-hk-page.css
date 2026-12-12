@@ -1,0 +1,313 @@
+/**
+ * Layout and UI overrides for 189 Hong Kong stream content page only.
+ * Scoped to .visa-preview--189-hk on VisaPreviewContent root.
+ */
+
+.visa-preview--189-hk {
+  --hk-col-max: 960px;
+  --hk-sec-pad: clamp(2.5rem, 5vw, 3.75rem);
+  --hk-head-gap: 1.5rem;
+}
+
+.visa-preview--189-hk .vp-hero {
+  padding: clamp(4rem, 8vw, 5.5rem) 0 clamp(4.5rem, 9vw, 6rem);
+}
+
+.visa-preview--189-hk #key-facts-box.vp-sec {
+  padding-top: clamp(2.25rem, 4.5vw, 3.25rem);
+}
+
+.visa-preview--189-hk .vp-sec,
+.visa-preview--189-hk .vp-faq-sec {
+  padding-block: var(--hk-sec-pad);
+}
+
+/* Unified centered 960px column so every heading and block aligns cleanly */
+.visa-preview--189-hk .vp-shd,
+.visa-preview--189-hk .vp-narrow,
+.visa-preview--189-hk .vp-dtable,
+.visa-preview--189-hk .vp-dtable-standalone,
+.visa-preview--189-hk .vp-elig-card,
+.visa-preview--189-hk .vp-road-one,
+.visa-preview--189-hk .vp-arrow-links,
+.visa-preview--189-hk .vp-faqs {
+  max-width: var(--hk-col-max);
+  margin-inline: auto;
+}
+
+.visa-preview--189-hk .vp-shd {
+  margin-bottom: var(--hk-head-gap);
+  text-align: center;
+}
+
+.visa-preview--189-hk .vp-shd h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  text-wrap: balance;
+}
+
+.visa-preview--189-hk .vp-shd h2::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--vp-gold);
+}
+
+.visa-preview--189-hk .vp-body--center {
+  text-align: left;
+}
+
+.visa-preview--189-hk .vp-lh {
+  text-align: center;
+  margin-bottom: var(--hk-head-gap);
+}
+
+.visa-preview--189-hk .vp-blocks {
+  gap: 14px;
+}
+
+.visa-preview--189-hk .vp-body {
+  margin-top: 14px;
+  line-height: 1.7;
+}
+
+.visa-preview--189-hk .vp-body:first-child,
+.visa-preview--189-hk .vp-blocks > .vp-body:first-child {
+  margin-top: 0;
+}
+
+.visa-preview--189-hk .vp-shd + .vp-blocks,
+.visa-preview--189-hk .vp-lh + .vp-blocks {
+  margin-top: 0;
+}
+
+.visa-preview--189-hk .vp-dtable-standalone {
+  margin-top: 0;
+}
+
+/* Tables: Key facts & Processing times */
+.visa-preview--189-hk .vp-dtable {
+  border-radius: 16px;
+  border: 1px solid var(--vp-line);
+  box-shadow: 0 8px 24px -12px rgba(13, 42, 75, 0.12);
+}
+
+.visa-preview--189-hk .vp-dtable-cols2 .vp-dtable-head,
+.visa-preview--189-hk .vp-dtable-cols2 .vp-dtable-row {
+  grid-template-columns: minmax(180px, 240px) 1fr;
+}
+
+.visa-preview--189-hk .vp-dtable-row {
+  transition: background-color 0.15s ease;
+}
+
+.visa-preview--189-hk .vp-dtable-row:hover {
+  background: #eef5fc;
+}
+
+.visa-preview--189-hk .vp-dtable-c0 {
+  font-weight: 600;
+  color: var(--vp-navy);
+}
+
+/* Overview: clean editorial card on alt background */
+.visa-preview--189-hk #overview .vp-narrow-prose {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-left: 5px solid var(--vp-blue);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 20px -12px rgba(13, 42, 75, 0.1);
+}
+
+/* Eligibility: scannable 2-col requirement tiles */
+.visa-preview--189-hk #eligibility .vp-elig-card--check {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 22px -12px rgba(13, 42, 75, 0.1);
+}
+
+.visa-preview--189-hk #eligibility .vp-ticks-cols2 {
+  gap: 14px;
+}
+
+.visa-preview--189-hk #eligibility .vp-ticks-cols2 li {
+  padding: 14px 16px;
+  background: var(--vp-blue-wash);
+  border: 1px solid var(--vp-line);
+  border-radius: 12px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.visa-preview--189-hk #eligibility .vp-ticks-cols2 li:hover {
+  border-color: var(--vp-blue);
+  background: #eef5fc;
+}
+
+/* Span odd last item across both columns on desktop so no awkward gap */
+@media (min-width: 1024px) {
+  .visa-preview--189-hk #eligibility .vp-ticks-cols2 li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Benefits: 2x2 grid of crisp white cards on alt section background */
+.visa-preview--189-hk #benefits .vp-elig-card--check {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.visa-preview--189-hk #benefits .vp-ticks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.visa-preview--189-hk #benefits .vp-ticks li {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.1);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.visa-preview--189-hk #benefits .vp-ticks li:hover {
+  border-color: var(--vp-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -12px rgba(13, 42, 75, 0.16);
+}
+
+.visa-preview--189-hk #benefits .vp-tk {
+  background: var(--vp-gold-tint);
+  color: #9a5b00;
+}
+
+@media (max-width: 720px) {
+  .visa-preview--189-hk #benefits .vp-ticks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Roadmap: connected vertical stepper cards */
+.visa-preview--189-hk .vp-road-one {
+  position: relative;
+  gap: 16px;
+  margin-bottom: 0;
+}
+
+.visa-preview--189-hk .vp-road-one li {
+  position: relative;
+  padding: 20px 24px;
+  border-radius: 14px;
+  border: 1px solid var(--vp-line);
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.08);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.visa-preview--189-hk .vp-road-one li:hover {
+  border-color: var(--vp-blue);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -10px rgba(13, 42, 75, 0.14);
+}
+
+.visa-preview--189-hk .vp-road-one .vp-road-n {
+  width: 36px;
+  height: 36px;
+  font-size: 15px;
+  background: linear-gradient(135deg, var(--vp-navy), var(--vp-blue));
+  box-shadow: 0 0 0 4px var(--vp-blue-tint);
+}
+
+/* Visa Duration: full-width highlight banner card */
+.visa-preview--189-hk #duration .vp-elig-card--check {
+  padding: 22px 26px;
+  border-left: 5px solid var(--vp-gold);
+  box-shadow: 0 6px 20px -12px rgba(13, 42, 75, 0.1);
+  margin-bottom: 0;
+}
+
+.visa-preview--189-hk #duration .vp-ticks {
+  margin-bottom: 0;
+}
+
+.visa-preview--189-hk #duration .vp-ticks li {
+  font-size: 17px;
+  align-items: center;
+}
+
+/* Visa Pathways: soft tinted prose card */
+.visa-preview--189-hk #pathways .vp-narrow-prose {
+  background: var(--vp-blue-wash);
+  border: 1px solid var(--vp-line);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.visa-preview--189-hk .vp-h3 {
+  margin-top: 0;
+}
+
+.visa-preview--189-hk #pathways .vp-h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--vp-navy);
+  margin-bottom: 10px;
+}
+
+/* Visa application charge: clean bordered card */
+.visa-preview--189-hk #costs .vp-narrow-prose {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 20px -12px rgba(13, 42, 75, 0.1);
+}
+
+/* Related pages: 2-col card links */
+.visa-preview--189-hk .vp-arrow-links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.visa-preview--189-hk .vp-arrow-links li {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-radius: 12px;
+  padding: 14px 18px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.visa-preview--189-hk .vp-arrow-links li:hover {
+  border-color: var(--vp-blue);
+  background: var(--vp-blue-wash);
+}
+
+@media (max-width: 720px) {
+  .visa-preview--189-hk .vp-arrow-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* FAQs: center heading */
+.visa-preview--189-hk .vp-faq-sec .vp-shd {
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .visa-preview--189-hk .vp-sec,
+  .visa-preview--189-hk .vp-faq-sec {
+    padding-block: 2rem;
+  }
+
+  .visa-preview--189-hk .vp-dtable-cols2 .vp-dtable-head,
+  .visa-preview--189-hk .vp-dtable-cols2 .vp-dtable-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
