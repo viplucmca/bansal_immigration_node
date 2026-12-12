@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import type { IpRateLimitResult } from "@/lib/rate-limit/ipPerSecond";
+import type { IpRateLimitResult } from "@/lib/rate-limit/ipRateLimit";
 
 const RATE_LIMIT_MESSAGE =
   "Too many requests from your connection. Please wait a moment and try again.";
@@ -16,6 +16,6 @@ export function rateLimitExceededResponse(result: Extract<IpRateLimitResult, { a
   );
   res.headers.set("Retry-After", String(retrySec));
   res.headers.set("X-RateLimit-Limit", String(result.limit));
-  res.headers.set("X-RateLimit-Window", "1");
+  res.headers.set("X-RateLimit-Window", String(result.windowSec));
   return res;
 }

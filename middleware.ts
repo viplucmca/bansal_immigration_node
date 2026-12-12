@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { clientIp } from "@/lib/turnstile";
-import { checkIpPerSecondLimit } from "@/lib/rate-limit/ipPerSecond";
+import { checkIpRateLimit } from "@/lib/rate-limit/ipRateLimit";
 import { rateLimitExceededResponse } from "@/lib/rate-limit/response";
 
 /** Paths that skip IP throttling (monitoring, static build probes). */
@@ -16,7 +16,7 @@ export function middleware(request: NextRequest) {
   }
 
   const ip = clientIp(request.headers);
-  const result = checkIpPerSecondLimit(ip);
+  const result = checkIpRateLimit(ip);
   if (!result.allowed) {
     return rateLimitExceededResponse(result);
   }

@@ -1,20 +1,24 @@
 import type { NextRequest } from "next/server";
 import { clientIp } from "@/lib/turnstile";
-import { checkIpPerSecondLimit } from "@/lib/rate-limit/ipPerSecond";
+import { checkIpRateLimit } from "@/lib/rate-limit/ipRateLimit";
 import { rateLimitExceededResponse } from "@/lib/rate-limit/response";
 
 type HeadersLike = { get(name: string): string | null };
 
 /** Use at the start of a route handler when middleware does not apply. */
-export function enforceIpPerSecondLimit(headers: HeadersLike) {
+export function enforceIpRateLimit(headers: HeadersLike) {
   const ip = clientIp(headers);
-  const result = checkIpPerSecondLimit(ip);
+  const result = checkIpRateLimit(ip);
   if (!result.allowed) {
     return rateLimitExceededResponse(result);
   }
   return null;
 }
 
-export function enforceIpPerSecondLimitRequest(req: NextRequest) {
-  return enforceIpPerSecondLimit(req.headers);
+export function enforceIpRateLimitRequest(req: NextRequest) {
+  return enforceIpRateLimit(req.headers);
 }
+
+/** @deprecated Use enforceIpRateLimit */
+export const enforceIpPerSecondLimit = enforceIpRateLimit;
+export const enforceIpPerSecondLimitRequest = enforceIpRateLimitRequest;
