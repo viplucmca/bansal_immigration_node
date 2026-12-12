@@ -1,0 +1,204 @@
+/**
+ * Layout and UI overrides for EA Skill Assessment page only.
+ * Scoped to .visa-preview--ea on VisaPreviewContent root.
+ */
+
+.visa-preview--ea {
+  --ea-col-max: 960px;
+  --ea-sec-pad: clamp(1.75rem, 3vw, 2.5rem);
+  --ea-head-gap: 1.125rem;
+}
+
+.visa-preview--ea .vp-hero {
+  padding: clamp(4rem, 8vw, 5.5rem) 0 clamp(4.5rem, 9vw, 6rem);
+}
+
+.visa-preview--ea .vp-sec,
+.visa-preview--ea .vp-faq-sec {
+  padding-block: var(--ea-sec-pad);
+}
+
+/* Unified centered 960px column so every heading and block aligns cleanly */
+.visa-preview--ea .vp-shd,
+.visa-preview--ea .vp-blocks,
+.visa-preview--ea .vp-narrow,
+.visa-preview--ea .vp-steps,
+.visa-preview--ea .vp-arrow-links,
+.visa-preview--ea .vp-faqs {
+  max-width: var(--ea-col-max);
+  margin-inline: auto;
+}
+
+.visa-preview--ea .vp-shd {
+  margin-bottom: var(--ea-head-gap);
+  text-align: center;
+}
+
+.visa-preview--ea .vp-shd h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  text-wrap: balance;
+}
+
+.visa-preview--ea .vp-shd h2::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--vp-gold);
+}
+
+.visa-preview--ea .vp-blocks {
+  gap: 14px;
+}
+
+.visa-preview--ea .vp-body {
+  margin-top: 0;
+  line-height: 1.7;
+}
+
+.visa-preview--ea #overview .vp-body.vp-body--center {
+  text-align: left;
+  max-width: none;
+  margin-inline: 0;
+}
+
+/* Overview: clean editorial card with structured h3s & steps */
+.visa-preview--ea #overview .vp-blocks {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-left: 5px solid var(--vp-blue);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 20px -12px rgba(13, 42, 75, 0.1);
+}
+
+.visa-preview--ea #overview .vp-h3 {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--vp-line);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--vp-navy);
+}
+
+.visa-preview--ea #overview .vp-steps {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  margin: 4px 0;
+}
+
+.visa-preview--ea #overview .vp-steps li {
+  padding: 18px 20px 18px 68px;
+  background: var(--vp-blue-wash);
+  border: 1px solid var(--vp-line);
+  border-radius: 14px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.visa-preview--ea #overview .vp-steps li:last-child {
+  padding-bottom: 18px;
+}
+
+.visa-preview--ea #overview .vp-steps li:hover {
+  border-color: var(--vp-blue);
+  background: #eef5fc;
+}
+
+.visa-preview--ea #overview .vp-steps .vp-step-n {
+  left: 18px;
+  top: 18px;
+  width: 34px;
+  height: 34px;
+  font-size: 14px;
+  background: linear-gradient(135deg, var(--vp-navy), var(--vp-blue));
+  box-shadow: 0 0 0 4px var(--vp-blue-tint);
+}
+
+/* Why Choose Our Assessment Services: 2x2 grid of crisp white cards on alt bg */
+.visa-preview--ea #why-choose-our-assessment-services .vp-ticks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.visa-preview--ea #why-choose-our-assessment-services .vp-ticks li {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.1);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.visa-preview--ea #why-choose-our-assessment-services .vp-ticks li:hover {
+  border-color: var(--vp-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -12px rgba(13, 42, 75, 0.16);
+}
+
+.visa-preview--ea #why-choose-our-assessment-services .vp-tk {
+  background: var(--vp-gold-tint);
+  color: #9a5b00;
+}
+
+@media (max-width: 720px) {
+  .visa-preview--ea #why-choose-our-assessment-services .vp-ticks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Related pages: unified 960px 3-col card grid */
+.visa-preview--ea .vp-related {
+  max-width: var(--ea-col-max);
+  margin-inline: auto;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.visa-preview--ea .vp-rel-card {
+  padding: 20px 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.08);
+}
+
+.visa-preview--ea .vp-rel-card .vp-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.visa-preview--ea .vp-rel-card:hover .vp-tile {
+  background: var(--vp-blue);
+  border-color: var(--vp-blue);
+  color: #fff;
+}
+
+.visa-preview--ea .vp-rel-card h3 {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .visa-preview--ea .vp-related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .visa-preview--ea .vp-sec,
+  .visa-preview--ea .vp-faq-sec {
+    padding-block: 1.75rem;
+  }
+
+  .visa-preview--ea .vp-related {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

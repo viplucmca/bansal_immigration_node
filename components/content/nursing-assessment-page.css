@@ -1,0 +1,205 @@
+/**
+ * Layout and UI overrides for Nursing AHPRA Registration and ANMAC Skill Assessment page only.
+ * Scoped to .visa-preview--nursing on VisaPreviewContent root.
+ */
+
+.visa-preview--nursing {
+  --nur-col-max: 960px;
+  --nur-sec-pad: clamp(1.75rem, 3vw, 2.5rem);
+  --nur-head-gap: 1.125rem;
+}
+
+.visa-preview--nursing .vp-hero {
+  padding: clamp(4rem, 8vw, 5.5rem) 0 clamp(4.5rem, 9vw, 6rem);
+}
+
+.visa-preview--nursing .vp-sec,
+.visa-preview--nursing .vp-faq-sec {
+  padding-block: var(--nur-sec-pad);
+}
+
+/* Unified centered 960px column so every heading and block aligns cleanly */
+.visa-preview--nursing .vp-shd,
+.visa-preview--nursing .vp-blocks,
+.visa-preview--nursing .vp-narrow,
+.visa-preview--nursing .vp-arrow-links,
+.visa-preview--nursing .vp-faqs {
+  max-width: var(--nur-col-max);
+  margin-inline: auto;
+}
+
+.visa-preview--nursing .vp-shd {
+  margin-bottom: var(--nur-head-gap);
+  text-align: center;
+}
+
+.visa-preview--nursing .vp-shd h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  text-wrap: balance;
+}
+
+.visa-preview--nursing .vp-shd h2::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--vp-gold);
+}
+
+.visa-preview--nursing .vp-blocks {
+  gap: 14px;
+}
+
+.visa-preview--nursing .vp-body {
+  margin-top: 0;
+  line-height: 1.7;
+}
+
+.visa-preview--nursing #overview .vp-body.vp-body--center {
+  text-align: left;
+  max-width: none;
+  margin-inline: 0;
+}
+
+/* Overview: clean editorial card with structured h3s & 2-col tinted tiles */
+.visa-preview--nursing #overview .vp-blocks {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-left: 5px solid var(--vp-blue);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 20px -12px rgba(13, 42, 75, 0.1);
+}
+
+.visa-preview--nursing #overview .vp-h3 {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--vp-line);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--vp-navy);
+}
+
+.visa-preview--nursing #overview .vp-h3:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.visa-preview--nursing #overview .vp-ticks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.visa-preview--nursing #overview .vp-ticks li {
+  padding: 14px 16px;
+  background: var(--vp-blue-wash);
+  border: 1px solid var(--vp-line);
+  border-radius: 12px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.visa-preview--nursing #overview .vp-ticks li:hover {
+  border-color: var(--vp-blue);
+  background: #eef5fc;
+}
+
+@media (min-width: 721px) {
+  .visa-preview--nursing #overview .vp-ticks li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .visa-preview--nursing #overview .vp-ticks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Why Choose Our Assessment Services: 2x2 grid of crisp white cards on alt bg */
+.visa-preview--nursing #why-choose-our-assessment-services .vp-ticks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.visa-preview--nursing #why-choose-our-assessment-services .vp-ticks li {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.1);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.visa-preview--nursing #why-choose-our-assessment-services .vp-ticks li:hover {
+  border-color: var(--vp-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -12px rgba(13, 42, 75, 0.16);
+}
+
+.visa-preview--nursing #why-choose-our-assessment-services .vp-tk {
+  background: var(--vp-gold-tint);
+  color: #9a5b00;
+}
+
+@media (max-width: 720px) {
+  .visa-preview--nursing #why-choose-our-assessment-services .vp-ticks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Related pages: unified 960px 3-col card grid */
+.visa-preview--nursing .vp-related {
+  max-width: var(--nur-col-max);
+  margin-inline: auto;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.visa-preview--nursing .vp-rel-card {
+  padding: 20px 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.08);
+}
+
+.visa-preview--nursing .vp-rel-card .vp-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.visa-preview--nursing .vp-rel-card:hover .vp-tile {
+  background: var(--vp-blue);
+  border-color: var(--vp-blue);
+  color: #fff;
+}
+
+.visa-preview--nursing .vp-rel-card h3 {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .visa-preview--nursing .vp-related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .visa-preview--nursing .vp-sec,
+  .visa-preview--nursing .vp-faq-sec {
+    padding-block: 1.75rem;
+  }
+
+  .visa-preview--nursing .vp-related {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
