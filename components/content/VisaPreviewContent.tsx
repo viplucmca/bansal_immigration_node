@@ -32,6 +32,12 @@ import './vetassess-assessment-page.css';
 import './ea-assessment-page.css';
 import './accountant-assessment-page.css';
 import './nursing-assessment-page.css';
+import './tra-assessment-page.css';
+import './trades-assessment-page.css';
+import './jrp-assessment-page.css';
+import './sa-guide-page.css';
+import './sa-requirements-page.css';
+import './sa-timeline-page.css';
 
 const HK_189_PATH = '/migrate-to-australia/skilled-independent-189-hong-kong';
 const VISA_190_PATH = '/migrate-to-australia/skilled-nominated-visa-subclass-190';
@@ -58,6 +64,12 @@ const VETASSESS_PATH = '/skill-assessment/vetassess-skill-assessment';
 const EA_PATH = '/skill-assessment/ea-skill-assessment';
 const ACCOUNTANT_PATH = '/skill-assessment/accountant-skill-assessment';
 const NURSING_PATH = '/skill-assessment/nursing-aphara-registration-and-anmac-skill-assessment';
+const TRA_PATH = '/skill-assessment/trades-recognition-australia';
+const TRADES_PATH = '/skill-assessment/skills-assessment-for-trades';
+const JRP_PATH = '/skill-assessment/job-ready-program';
+const SA_GUIDE_PATH = '/skill-assessment/guide';
+const SA_REQ_PATH = '/skill-assessment/requirements';
+const SA_TIMELINE_PATH = '/skill-assessment/timeline';
 
 function HeroGraduateBadgeIcon() {
   return (
@@ -668,7 +680,19 @@ export default function VisaPreviewContent({
                                                     ? 'visa-preview visa-preview--accountant bg-white'
                                                     : c.path === NURSING_PATH
                                                       ? 'visa-preview visa-preview--nursing bg-white'
-                                                      : 'visa-preview bg-white';
+                                                      : c.path === TRA_PATH
+                                                        ? 'visa-preview visa-preview--tra bg-white'
+                                                        : c.path === TRADES_PATH
+                                                          ? 'visa-preview visa-preview--trades bg-white'
+                                                          : c.path === JRP_PATH
+                                                            ? 'visa-preview visa-preview--jrp bg-white'
+                                                            : c.path === SA_GUIDE_PATH
+                                                              ? 'visa-preview visa-preview--sa-guide bg-white'
+                                                              : c.path === SA_REQ_PATH
+                                                                ? 'visa-preview visa-preview--sa-req bg-white'
+                                                                : c.path === SA_TIMELINE_PATH
+                                                                  ? 'visa-preview visa-preview--sa-timeline bg-white'
+                                                                  : 'visa-preview bg-white';
 
   return (
     <div className={rootClass}>

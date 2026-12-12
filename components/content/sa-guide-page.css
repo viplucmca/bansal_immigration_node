@@ -1,0 +1,169 @@
+/**
+ * Layout and UI overrides for Skills Assessment Guide page only.
+ * Scoped to .visa-preview--sa-guide on VisaPreviewContent root.
+ */
+
+.visa-preview--sa-guide {
+  --sag-col-max: 960px;
+  --sag-sec-pad: clamp(1.75rem, 3vw, 2.5rem);
+  --sag-head-gap: 1.125rem;
+}
+
+.visa-preview--sa-guide .vp-hero {
+  padding: clamp(4rem, 8vw, 5.5rem) 0 clamp(4.5rem, 9vw, 6rem);
+}
+
+.visa-preview--sa-guide .vp-sec,
+.visa-preview--sa-guide .vp-faq-sec {
+  padding-block: var(--sag-sec-pad);
+}
+
+/* Unified centered 960px column so every heading and block aligns cleanly */
+.visa-preview--sa-guide .vp-shd,
+.visa-preview--sa-guide .vp-blocks,
+.visa-preview--sa-guide .vp-narrow,
+.visa-preview--sa-guide .vp-arrow-links,
+.visa-preview--sa-guide .vp-faqs {
+  max-width: var(--sag-col-max);
+  margin-inline: auto;
+}
+
+.visa-preview--sa-guide .vp-shd {
+  margin-bottom: var(--sag-head-gap);
+  text-align: center;
+}
+
+.visa-preview--sa-guide .vp-shd h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  text-wrap: balance;
+}
+
+.visa-preview--sa-guide .vp-shd h2::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--vp-gold);
+}
+
+.visa-preview--sa-guide .vp-blocks {
+  gap: 14px;
+}
+
+.visa-preview--sa-guide .vp-body {
+  margin-top: 0;
+  line-height: 1.7;
+}
+
+/* Carded sections with 2-col tinted tiles */
+.visa-preview--sa-guide #before-you-pay .vp-blocks {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-left: 5px solid var(--vp-blue);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 20px -12px rgba(13, 42, 75, 0.1);
+}
+
+.visa-preview--sa-guide #documents-to-collect .vp-blocks,
+.visa-preview--sa-guide #negative-outcomes .vp-blocks {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 22px -12px rgba(13, 42, 75, 0.1);
+}
+
+.visa-preview--sa-guide #before-you-pay .vp-ticks,
+.visa-preview--sa-guide #documents-to-collect .vp-ticks,
+.visa-preview--sa-guide #negative-outcomes .vp-ticks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.visa-preview--sa-guide #before-you-pay .vp-ticks li,
+.visa-preview--sa-guide #documents-to-collect .vp-ticks li,
+.visa-preview--sa-guide #negative-outcomes .vp-ticks li {
+  padding: 14px 16px;
+  background: var(--vp-blue-wash);
+  border: 1px solid var(--vp-line);
+  border-radius: 12px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.visa-preview--sa-guide #before-you-pay .vp-ticks li:hover,
+.visa-preview--sa-guide #documents-to-collect .vp-ticks li:hover,
+.visa-preview--sa-guide #negative-outcomes .vp-ticks li:hover {
+  border-color: var(--vp-blue);
+  background: #eef5fc;
+}
+
+@media (min-width: 721px) {
+  .visa-preview--sa-guide #negative-outcomes .vp-ticks li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .visa-preview--sa-guide #before-you-pay .vp-ticks,
+  .visa-preview--sa-guide #documents-to-collect .vp-ticks,
+  .visa-preview--sa-guide #negative-outcomes .vp-ticks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Related pages: unified 960px 3-col card grid */
+.visa-preview--sa-guide .vp-related {
+  max-width: var(--sag-col-max);
+  margin-inline: auto;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.visa-preview--sa-guide .vp-rel-card {
+  padding: 20px 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.08);
+}
+
+.visa-preview--sa-guide .vp-rel-card .vp-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.visa-preview--sa-guide .vp-rel-card:hover .vp-tile {
+  background: var(--vp-blue);
+  border-color: var(--vp-blue);
+  color: #fff;
+}
+
+.visa-preview--sa-guide .vp-rel-card h3 {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .visa-preview--sa-guide .vp-related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .visa-preview--sa-guide .vp-sec,
+  .visa-preview--sa-guide .vp-faq-sec {
+    padding-block: 1.75rem;
+  }
+
+  .visa-preview--sa-guide .vp-related {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
