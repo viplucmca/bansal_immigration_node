@@ -1,10 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Headset, PhoneCall } from 'lucide-react';
+import { Headset, MessageCircle, PhoneCall, Plus } from 'lucide-react';
 import { QUICK_CONTACT } from '@/lib/contact/quickContact';
 
 function WhatsAppIcon() {
@@ -17,9 +17,15 @@ function WhatsAppIcon() {
 
 const HIDE_DOCK_PREFIXES = ['/assistant', '/whatsapp'];
 
+const FORM_FOCUS =
+  'input:not([type="hidden"]), textarea, select, [contenteditable="true"]';
+
 export default function SiteContactDock() {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [formActive, setFormActive] = useState(false);
+  const [dockPosition, setDockPosition] = useState<CSSProperties | undefined>(undefined);
 
   useEffect(() => {
     setMounted(true);
@@ -29,17 +35,106 @@ export default function SiteContactDock() {
     (p) => pathname === p || pathname.startsWith(`${p}/`),
   );
 
+  const syncFormFocus = useCallback(() => {
+    if (typeof document === 'undefined') return;
+    const el = document.activeElement;
+    if (!el || !(el instanceof HTMLElement)) {
+      setFormActive(false);
+      return;
+    }
+    setFormActive(Boolean(el.closest(FORM_FOCUS)));
+  }, []);
+
+  useEffect(() => {
+    document.addEventListener('focusin', syncFormFocus);
+    document.addEventListener('focusout', syncFormFocus);
+    return () => {
+      document.removeEventListener('focusin', syncFormFocus);
+      document.removeEventListener('focusout', syncFormFocus);
+    };
+  }, [syncFormFocus]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  /** On narrow viewports, keep the FAB to the right of / below the home hero form (not on fields). */
+  useEffect(() => {
+    const heroForm = document.getElementById('hero-lead');
+    if (!heroForm) {
+      setDockPosition(undefined);
+      return;
+    }
+
+    const lg = window.matchMedia('(min-width: 1024px)');
+
+    const sync = () => {
+      if (lg.matches) {
+        setDockPosition(undefined);
+        return;
+      }
+      const rect = heroForm.getBoundingClientRect();
+      const visible = rect.bottom > 0 && rect.top < window.innerHeight;
+      if (!visible) {
+        setDockPosition(undefined);
+        return;
+      }
+      const gap = 16;
+      const belowForm = window.innerHeight - rect.bottom + gap;
+      setDockPosition({
+        bottom: `calc(${Math.max(belowForm, 0)}px + env(safe-area-inset-bottom, 0px))`,
+        top: 'auto',
+      });
+    };
+
+    sync();
+    const obs = new IntersectionObserver(sync, { threshold: [0, 0.1, 0.5, 1] });
+    obs.observe(heroForm);
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    lg.addEventListener('change', sync);
+    return () => {
+      obs.disconnect();
+      window.removeEventListener('scroll', sync);
+      window.removeEventListener('resize', sync);
+      lg.removeEventListener('change', sync);
+    };
+  }, [pathname]);
+
   if (!mounted || hideDock) return null;
 
+  const dockClass = [
+    'hp-contact-dock',
+    open ? 'hp-contact-dock--open' : '',
+    formActive ? 'hp-contact-dock--hidden' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   const dock = (
-    <div className="hp-contact-dock" aria-label="Quick contact">
+    <div className={dockClass} style={dockPosition} aria-label="Quick contact">
       <div className="hp-fab-stack">
+        <button
+          type="button"
+          className="hp-fab hp-fab--toggle hp-fab--ai"
+          aria-label={open ? 'Close contact menu' : 'Open contact menu'}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? <Plus className="h-[22px] w-[22px]" aria-hidden="true" /> : <MessageCircle className="h-[22px] w-[22px]" aria-hidden="true" />}
+        </button>
         <Link
           href={QUICK_CONTACT.assistantPageHref}
           className="hp-fab hp-fab--ai"
           aria-label="Open assistant"
           data-analytics-event="assistant_open"
           data-analytics-location="site_contact_rail"
+          onClick={() => setOpen(false)}
         >
           <Headset className="h-[22px] w-[22px]" strokeWidth={2.2} aria-hidden="true" />
         </Link>
@@ -49,6 +144,7 @@ export default function SiteContactDock() {
           aria-label={`Contact us — ${QUICK_CONTACT.phoneLabel}`}
           data-analytics-event="contact_page_click"
           data-analytics-location="site_contact_rail"
+          onClick={() => setOpen(false)}
         >
           <PhoneCall className="h-[22px] w-[22px]" strokeWidth={2.2} aria-hidden="true" />
         </Link>
@@ -58,6 +154,7 @@ export default function SiteContactDock() {
           aria-label="Message us on WhatsApp"
           data-analytics-event="whatsapp_page_click"
           data-analytics-location="site_contact_rail"
+          onClick={() => setOpen(false)}
         >
           <WhatsAppIcon />
         </Link>

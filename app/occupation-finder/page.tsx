@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ListChecks, Award, Compass } from 'lucide-react';
-import Breadcrumbs from '@/components/common/Breadcrumbs';
+import ToolPageShell from '@/components/layout/templates/ToolPageShell';
 import OccupationFinderClient from '@/components/tools/OccupationFinderClient';
 import {
   container,
@@ -98,15 +98,10 @@ const FAQS = [
 
 export default function OccupationFinderPage() {
   return (
-    <div className="home-preview contact-preview bg-white">
-      <div className="cp-crumbs">
-        <Breadcrumbs
-          items={[{ label: 'Tools & Calculators' }, { label: 'Occupation Finder' }]}
-          className="hp-wrap"
-        />
-      </div>
-
-      <OccupationFinderClient />
+    <ToolPageShell
+      crumbs={[{ label: 'Tools & Calculators' }, { label: 'Occupation Finder' }]}
+      hero={<OccupationFinderClient />}
+    >
 
       {/* How to use */}
       <section className={`${sectionY} bg-white`}>
@@ -208,6 +203,6 @@ export default function OccupationFinderPage() {
         text="Choosing the wrong code can lead to a failed skills assessment or a refusal. Book a consultation and we will compare your duties and evidence with the occupation."
         disclaimer="Lists and rules change. This tool gives general information only."
       />
-    </div>
+    </ToolPageShell>
   );
 }

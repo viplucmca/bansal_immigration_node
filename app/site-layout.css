@@ -1,0 +1,231 @@
+/**
+ * Site-wide layout tokens and container (all public routes).
+ * Colours/fonts match existing preview tokens; this file only governs measure, spacing, and overflow.
+ */
+
+:root {
+  --hp-gutter: clamp(1rem, 2.5vw, 1.5rem);
+  --hp-content-max: 75rem;
+  --hp-read-max: 70ch;
+  --hp-sec-pad: clamp(4rem, 8vw, 6rem);
+  --hp-head-gap: clamp(2rem, 5vw, 3rem);
+  --hp-h2: clamp(1.75rem, 2.5vw + 1rem, 2rem);
+  --hp-h2-lh: 1.25;
+  --hp-lede-fs: clamp(1rem, 0.5vw + 0.95rem, 1.125rem);
+  --hp-lede-lh: 1.65;
+  /* Viewport edge — sit outside the content column, not on top of hero forms */
+  --hp-contact-edge: max(var(--hp-gutter), env(safe-area-inset-right, 0px));
+}
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  min-width: 0;
+}
+
+.hp-shell {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Single expandable contact control */
+.hp-contact-dock .hp-fab-stack .hp-fab:not(.hp-fab--toggle) {
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+  max-height: 0;
+  margin: 0;
+  overflow: hidden;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    max-height 0.25s ease;
+}
+
+.hp-contact-dock--open .hp-fab-stack .hp-fab:not(.hp-fab--toggle) {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  max-height: 4rem;
+  margin-top: 0.65rem;
+}
+
+.hp-contact-dock .hp-fab--toggle {
+  transition: transform 0.2s ease;
+}
+
+.hp-contact-dock--open .hp-fab-stack .hp-fab--toggle {
+  transform: rotate(45deg);
+}
+
+.hp-contact-dock.hp-contact-dock--hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0.5rem);
+  transition: opacity 0.15s ease;
+}
+
+/* Single horizontal container — same left edge everywhere */
+.hp-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--hp-content-max) + 2 * var(--hp-gutter));
+  margin-inline: auto;
+  padding-inline: var(--hp-gutter);
+  min-width: 0;
+}
+
+.hp-read {
+  max-width: var(--hp-read-max);
+}
+
+.hp-sec {
+  padding-block: var(--hp-sec-pad);
+}
+
+.hp-sec-alt {
+  background: var(--hp-off, #f3f4f6);
+}
+
+/* Shell header: prevent sideways scroll from logo / CTA row */
+.hp-shell .hp-hdr .hp-wrap > .flex {
+  min-width: 0;
+}
+
+.hp-shell .hp-hdr .hp-wrap a[aria-label='Bansal Immigration Consultants home'] img {
+  max-width: min(12.25rem, 42vw);
+  height: auto;
+}
+
+.hp-shell .hp-util .hp-wrap {
+  font-size: clamp(0.8125rem, 0.5vw + 0.75rem, 0.875rem);
+}
+
+/* Mega menus align with page content */
+.hp-shell .hp-mega-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--hp-content-max) + 2 * var(--hp-gutter));
+  margin-inline: auto;
+  padding-inline: var(--hp-gutter);
+  min-width: 0;
+}
+
+/* Mega menu: use viewport height, visible scroll (M3) */
+.hp-mega-sheet {
+  height: calc(100dvh - 5.25rem);
+  max-height: calc(100dvh - 5.25rem);
+}
+
+.hp-mega-rail,
+.hp-mega-links {
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f1f5f9;
+}
+
+.hp-mega-rail {
+  box-shadow: inset -1px 0 0 #e2e8f0;
+}
+
+.hp-mega-rail::-webkit-scrollbar,
+.hp-mega-links::-webkit-scrollbar {
+  width: 0.5rem;
+}
+
+.hp-mega-rail::-webkit-scrollbar-thumb,
+.hp-mega-links::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 0.25rem;
+}
+
+.hp-mega-links {
+  position: relative;
+  background: linear-gradient(white, white) padding-box,
+    linear-gradient(to bottom, transparent calc(100% - 1.5rem), rgba(15, 23, 42, 0.06) 100%) border-box;
+}
+
+.hp-contact-dock {
+  right: var(--hp-contact-edge);
+}
+
+@media (max-width: 1023px) {
+  .hp-contact-dock {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (min-width: 1024px) {
+  .hp-contact-dock {
+    bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Responsive tables: scroll inside the container, not the viewport */
+.hp-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hp-table-scroll > table,
+.hp-table-scroll > .vp-dtable {
+  min-width: min(100%, 40rem);
+}
+
+.site-note {
+  border-radius: 0.75rem;
+  border: 1px solid var(--hp-line, #d9e3f0);
+  background: var(--hp-blue-wash, #f4f8fd);
+  padding: clamp(1rem, 2vw, 1.25rem) clamp(1.125rem, 2.5vw, 1.5rem);
+}
+
+.site-prose {
+  font-size: clamp(1rem, 0.35vw + 0.95rem, 1.0625rem);
+  line-height: 1.65;
+  color: var(--hp-text, #33445c);
+}
+
+.site-prose :where(h2, h3) {
+  text-align: left;
+  color: var(--hp-navy, #0d2a4b);
+}
+
+.site-prose :where(ul, ol) {
+  padding-left: 1.35em;
+}
+
+.site-prose :where(p, li) + :where(p, li, h2, h3) {
+  margin-top: 1em;
+}
+
+/* G9: readable type and tap targets on JSON visa / hub layout */
+.visa-preview--standard .vp-body,
+.visa-preview--standard .vp-lede,
+.visa-preview--standard .vp-note p,
+.visa-preview--standard .vp-ticks li {
+  font-size: clamp(1rem, 0.35vw + 0.95rem, 1.0625rem);
+}
+
+.visa-preview--standard .vp-arrow-links-row,
+.visa-preview--standard .vp-aside-nav a {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.visa-preview--standard .vp-btn-gold,
+.visa-preview--standard .vp-btn-light {
+  min-height: 2.75rem;
+}
+
+.hp-ft-inner .hp-ft-logo {
+  margin-bottom: 0.25rem;
+}

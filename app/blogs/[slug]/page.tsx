@@ -18,6 +18,7 @@ import Breadcrumbs from '@/components/common/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
 import { getBlog, getRelatedBlogs } from '@/lib/db';
 import { buildArticleSchema } from '@/lib/seo/articleSchema';
+import { demoteDuplicateArticleH1 } from '@/lib/site/blogHtml';
 
 /** A post is read from the database on each request so a new article does not wait for a rebuild. */
 export const dynamic = 'force-dynamic';
@@ -75,6 +76,7 @@ export default async function BlogDetailPage({
   if (!blog) notFound();
 
   const relatedBlogs = await getRelatedBlogs(blog.id, 3);
+  const bodyHtml = demoteDuplicateArticleH1(blog.description || '');
   const img = resolveBlogImage(blog.image);
   const wordCount = (blog.description || '').replace(/<[^>]+>/g, '').split(/\s+/).length;
   const readingTime = Math.max(1, Math.round(wordCount / 200));
@@ -105,13 +107,13 @@ export default async function BlogDetailPage({
             { label: 'News & Guides', href: '/blogs' },
             { label: blog.title },
           ]}
-          className="max-w-7xl mx-auto"
+          className="hp-wrap"
         />
       </div>
 
       {/* Article Hero Header - Wide & Spacious */}
       <header className="bg-white border-b border-slate-200/80 py-10 sm:py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="hp-wrap">
           <div className="max-w-4xl">
             {/* Regulatory Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-50 text-brand-900 border border-brand-200/80 mb-4 shadow-2xs">
@@ -125,7 +127,7 @@ export default async function BlogDetailPage({
             </h1>
 
             {/* Metadata Bar */}
-            <div className="flex flex-wrap items-center gap-y-2 gap-x-5 text-xs sm:text-sm text-slate-600">
+            <div className="flex flex-wrap items-center gap-y-2 gap-x-5 text-sm text-slate-600">
               <div className="flex items-center gap-1.5 font-medium">
                 <User className="w-4 h-4 text-brand-900 shrink-0" />
                 <span>By <strong className="text-slate-900">{displayAuthor}</strong></span>
@@ -147,7 +149,7 @@ export default async function BlogDetailPage({
 
       {/* Main Content Area - Generous 12-Column Grid */}
       <main className="py-10 sm:py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="hp-wrap">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             
             {/* Left/Center Column: Spacious Reading Article (8 of 12 columns = ~820px-850px wide) */}
@@ -177,13 +179,13 @@ export default async function BlogDetailPage({
                     prose-p:text-slate-700 prose-p:leading-relaxed prose-p:text-base sm:prose-p:text-lg prose-p:mb-5
                     prose-ul:my-5 prose-ul:space-y-2 prose-li:text-slate-700 prose-li:text-base sm:prose-li:text-lg
                     prose-ol:my-5 prose-ol:space-y-2 prose-ol:text-slate-700
-                    prose-table:w-full prose-table:my-6 prose-table:border prose-table:border-slate-200 prose-table:text-sm
+                    prose-table:w-full prose-table:my-6 prose-table:border prose-table:border-slate-200 prose-table:text-sm sm:prose-table:text-base
                     prose-th:bg-slate-100/80 prose-th:p-3 prose-th:text-slate-900 prose-th:font-bold
                     prose-td:p-3 prose-td:border-b prose-td:border-slate-100 prose-td:text-slate-700
                     prose-a:text-brand-800 prose-a:font-semibold prose-a:underline hover:prose-a:text-brand-900
                     prose-blockquote:border-l-4 prose-blockquote:border-brand-700 prose-blockquote:bg-brand-50/40 prose-blockquote:p-4 prose-blockquote:rounded-r-xl prose-blockquote:italic prose-blockquote:text-slate-700
                     prose-strong:text-slate-900 prose-strong:font-bold"
-                  dangerouslySetInnerHTML={{ __html: blog.description }}
+                  dangerouslySetInnerHTML={{ __html: bodyHtml }}
                 />
 
                 {/* Social Share Bar */}
@@ -197,7 +199,7 @@ export default async function BlogDetailPage({
                       href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold transition"
+                      className="inline-flex items-center justify-center min-h-11 px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold transition"
                     >
                       Facebook
                     </a>
@@ -205,7 +207,7 @@ export default async function BlogDetailPage({
                       href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent(blog.title)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold transition"
+                      className="inline-flex items-center justify-center min-h-11 px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold transition"
                     >
                       Twitter / X
                     </a>
@@ -213,7 +215,7 @@ export default async function BlogDetailPage({
                       href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(currentUrl)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold transition"
+                      className="inline-flex items-center justify-center min-h-11 px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold transition"
                     >
                       LinkedIn
                     </a>
@@ -383,7 +385,7 @@ export default async function BlogDetailPage({
       {/* Related Articles Grid - Full Width 7xl */}
       {relatedBlogs.length > 0 && (
         <section className="py-14 bg-white border-t border-slate-200/80">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="hp-wrap">
             <div className="flex items-center justify-between mb-8">
               <div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-900">Related Articles</h2>

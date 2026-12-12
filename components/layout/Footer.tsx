@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
-import { ArrowRight, Mail, Phone, Clock, ShieldCheck, ChevronDown } from 'lucide-react';
+import { Mail, Phone, Clock, ShieldCheck, ChevronDown } from 'lucide-react';
 import { COMPANY, CONTACT, LEGAL, TOOLS, VISA_GROUPS } from '@/lib/nav';
 import type { NavLink } from '@/lib/nav';
 import { SOCIAL_ICONS } from '@/components/layout/socialIcons';
@@ -109,9 +109,15 @@ export default function Footer() {
           : 'bg-slate-100 text-slate-700 border-t-4 border-brand-700'
       }
     >
-      <div className={isPreviewFooter ? 'hp-wrap pt-16 pb-8' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8'}>
+      <div
+        className={
+          isPreviewFooter
+            ? 'hp-wrap hp-ft-inner pt-12 sm:pt-14 pb-6 sm:pb-8'
+            : 'hp-wrap pt-12 sm:pt-14 pb-6 sm:pb-8'
+        }
+      >
         {/* Brand, contact and registration */}
-        <div className={`grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b ${dividerBorder}`}>
+        <div className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pb-8 sm:pb-10 border-b ${dividerBorder}`}>
           <div className="lg:col-span-5">
             <Link
               href="/"
@@ -136,17 +142,6 @@ export default function Footer() {
               Registered migration agents helping individuals, families and employers with Australian visas.
               Offices in Melbourne and Adelaide.
             </p>
-            <Link
-              href="/book-an-appointment"
-              className={
-                isPreviewFooter
-                  ? 'mt-6 hp-btn-primary hp-ft-btn'
-                  : `mt-5 inline-flex items-center justify-center min-h-12 px-6 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm transition-colors motion-reduce:transition-none ${focus}`
-              }
-            >
-              Book a Consultation
-              {isPreviewFooter && <ArrowRight aria-hidden="true" className="hp-go w-4 h-4" />}
-            </Link>
           </div>
 
           <div className="lg:col-span-4">
@@ -236,8 +231,8 @@ export default function Footer() {
         </div>
 
         {/* Full visa catalogue */}
-        <div className={`py-12 border-b ${dividerBorder}`}>
-          <p className={isPreviewFooter ? 'text-xl font-bold text-white' : 'text-xl font-extrabold text-brand-950'}>
+        <div className={`py-8 sm:py-10 border-b ${dividerBorder}`}>
+          <p className={isPreviewFooter ? 'text-lg sm:text-xl font-bold text-white' : 'text-lg sm:text-xl font-extrabold text-brand-950'}>
             All visa services
           </p>
           <p className={isPreviewFooter ? 'mt-1 text-sm text-[var(--hp-on-dark)]' : 'mt-1 text-sm text-slate-600'}>
@@ -322,7 +317,7 @@ export default function Footer() {
         </div>
 
         {/* Tools, company, registration */}
-        <div className={`grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-10 py-12 border-b ${dividerBorder}`}>
+        <div className={`grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-8 py-8 sm:py-10 border-b ${dividerBorder}`}>
           <Column title="Tools and forms" links={TOOLS} isPreviewFooter={isPreviewFooter} />
           <Column title="Company" links={COMPANY} isPreviewFooter={isPreviewFooter} />
           <nav aria-label="Standards and guides">
