@@ -3,6 +3,7 @@ import Breadcrumbs from '@/components/common/Breadcrumbs';
 import StudentVisaFinancialCalculatorClient from '@/components/tools/StudentVisaFinancialCalculatorClient';
 import { CtaBand } from '@/components/ui/brand';
 import { StudentContent } from './content';
+import './svfc-page.css';
 
 export const metadata: Metadata = {
   title: 'Student Visa Funds Calculator (Subclass 500)',
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function StudentVisaCalculatorPage() {
   return (
-    <div className="home-preview contact-preview bg-white">
+    <div className="home-preview contact-preview bg-white svfc-page">
       <div className="cp-crumbs">
         <Breadcrumbs
           items={[

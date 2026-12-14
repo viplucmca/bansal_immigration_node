@@ -61,6 +61,7 @@ import './parent-subclasses-page.css';
 import './contributory-cost-page.css';
 import './family-other-page.css';
 import './hub-pages.css';
+import './student-500-page.css';
 
 const PAGE_VARIANT_CLASS: Record<string, string> = {
   '/migrate-to-australia/skilled-independent-189-hong-kong': 'visa-preview--189-hk',
@@ -135,9 +136,35 @@ const PAGE_VARIANT_CLASS: Record<string, string> = {
   '/family-visa/orphan-relative-visa-837': 'visa-preview--family-rel',
   '/family-visa/new-zealand-citizen-family-relationship-visa-subclass-461': 'visa-preview--parent-sub',
   '/study-australia': 'visa-preview--hub',
+  '/study-australia/admission-in-australia': 'visa-preview--hub',
+  '/study-australia/new-coe': 'visa-preview--hub',
+  '/study-australia/course-change-in-australia': 'visa-preview--hub',
+  '/study-australia/what-is-recognized-prior-learning-rpl-australia': 'visa-preview--hub',
+  '/study-australia/professional-year-program': 'visa-preview--hub',
+  '/study-australia/request-to-defer-your-studies': 'visa-preview--hub',
   '/family-visa': 'visa-preview--hub',
   '/skill-assessment': 'visa-preview--hub',
   '/employer-sponsored': 'visa-preview--hub',
+  '/migrate-to-australia': 'visa-preview--hub',
+  '/study-australia/student-visa-subclass-500': 'visa-preview--sv500',
+  '/study-australia/student-visa-extension': 'visa-preview--parent-sub',
+  '/study-australia/student-dependent-visa-500': 'visa-preview--parent-sub',
+  '/study-australia/student-guardian-visa-590': 'visa-preview--parent-sub',
+  '/visitor-visa': 'visa-preview--hub',
+  '/visitor-visa/visitor-visa-600': 'visa-preview--parent-sub',
+  '/visitor-visa/visitor-600-business-visitor': 'visa-preview--hub',
+  '/visitor-visa/visitor-600-frequent-traveller': 'visa-preview--hub',
+  '/visitor-visa/evisitor-651': 'visa-preview--hub',
+  '/visitor-visa/electronic-travel-authority-601': 'visa-preview--hub',
+  '/visitor-visa/sponsored-family': 'visa-preview--parent-sub',
+  '/visitor-visa/work-holiday-417': 'visa-preview--parent-sub',
+  '/visitor-visa/work-holiday-462': 'visa-preview--parent-sub',
+  '/visitor-visa/onshore-visitor-visa-extension': 'visa-preview--parent-sub',
+  '/visitor-visa/offshore-extension': 'visa-preview--hub',
+  '/business-visa': 'visa-preview--hub',
+  '/business-visa/business-innovation-and-investment-provisional-visa-subclass-188': 'visa-preview--hub',
+  '/business-visa/business-innovation-and-investment-permanent-visa-subclass-888': 'visa-preview--hub',
+  '/business-visa/business-talent-permanent-visa-subclass-132': 'visa-preview--hub',
 };
 
 function HeroGraduateBadgeIcon() {
