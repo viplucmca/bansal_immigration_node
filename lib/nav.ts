@@ -44,7 +44,6 @@ export const VISA_GROUPS: NavGroup[] = [
           { label: 'How the points test works', href: '/skilled-migration/how-points-are-calculated' },
           { label: 'Points for an English score', href: '/migrate-to-australia/points-for-english-score' },
           { label: 'Regional points', href: '/migrate-to-australia/how-to-claim-regional-points' },
-          { label: 'Skilled migration overview', href: '/migrate-to-australia' },
         ],
       },
       {
@@ -303,37 +302,39 @@ export const VISA_GROUPS: NavGroup[] = [
       {
         heading: 'Citizenship and other countries',
         links: [
-          { label: 'Australian citizenship', href: '/citizenship' },
           { label: 'Citizenship by conferral', href: '/citizenship/citizenship-by-conferral' },
           { label: 'NZ citizens on a 444 visa', href: '/citizenship/new-zealand-citizens-subclass-444', desc: 'Citizenship without a permanent visa first' },
           { label: 'Citizenship by descent', href: '/citizenship/citizenship-by-descent' },
-          { label: 'Citizenship by birth', href: '/citizenship/citizenship-by-birth' },
           { label: 'Dual citizenship', href: '/citizenship/dual-citizenship' },
           { label: 'Citizenship test', href: '/citizenship/citizenship-test' },
-          { label: 'Evidence of citizenship', href: '/citizenship/evidence-of-australian-citizenship' },
-          { label: 'Other countries', href: '/other-countries' },
-          { label: 'Canada', href: '/other-countries/canada' },
-          { label: 'New Zealand', href: '/other-countries/new-zealand' },
-          { label: 'United States', href: '/other-countries/usa' },
+          { label: 'Other countries', href: '/other-countries', desc: 'Canada, New Zealand and USA' },
           { label: 'Celebrity visas', href: '/celebrity-visas' },
         ],
       },
       {
         heading: 'Medical, travel and maritime',
         links: [
-          { label: 'Medical and humanitarian overview', href: '/medical-humanitarian' },
-          { label: 'Medical Treatment (602)', href: '/medical-humanitarian/medical-treatment-visa-602' },
-          { label: 'Pacific Engagement (192)', href: '/medical-humanitarian/pacific-engagement-visa-192' },
-          { label: 'Former Resident (151)', href: '/medical-humanitarian/former-resident-visa-151' },
-          { label: 'Transit and special purpose overview', href: '/transit-special-purpose' },
-          { label: 'Transit (771)', href: '/transit-special-purpose/transit-visa-771' },
-          { label: 'Special Category (444)', href: '/transit-special-purpose/special-category-visa-444' },
-          { label: 'Maritime crew overview', href: '/maritime-crew' },
-          { label: 'Maritime Crew (988)', href: '/maritime-crew/maritime-crew-visa-988' },
+          { label: 'Medical and humanitarian overview', href: '/medical-humanitarian', desc: 'Medical Treatment (602), Pacific Engagement (192), Former Resident (151)' },
+          { label: 'Transit and special purpose overview', href: '/transit-special-purpose', desc: 'Transit (771) and Special Category (444)' },
+          { label: 'Maritime crew overview', href: '/maritime-crew', desc: 'Maritime Crew (988)' },
         ],
       },
     ],
   },
+];
+
+export const EXTRA_SEARCH_LINKS: { label: string; href: string; ctx: string }[] = [
+  { label: 'Citizenship by birth', href: '/citizenship/citizenship-by-birth', ctx: 'More visas' },
+  { label: 'Evidence of citizenship', href: '/citizenship/evidence-of-australian-citizenship', ctx: 'More visas' },
+  { label: 'Canada', href: '/other-countries/canada', ctx: 'Other countries' },
+  { label: 'New Zealand', href: '/other-countries/new-zealand', ctx: 'Other countries' },
+  { label: 'United States', href: '/other-countries/usa', ctx: 'Other countries' },
+  { label: 'Medical Treatment (602)', href: '/medical-humanitarian/medical-treatment-visa-602', ctx: 'Medical and humanitarian' },
+  { label: 'Pacific Engagement (192)', href: '/medical-humanitarian/pacific-engagement-visa-192', ctx: 'Medical and humanitarian' },
+  { label: 'Former Resident (151)', href: '/medical-humanitarian/former-resident-visa-151', ctx: 'Medical and humanitarian' },
+  { label: 'Transit (771)', href: '/transit-special-purpose/transit-visa-771', ctx: 'Transit and special purpose' },
+  { label: 'Special Category (444)', href: '/transit-special-purpose/special-category-visa-444', ctx: 'Transit and special purpose' },
+  { label: 'Maritime Crew (988)', href: '/maritime-crew/maritime-crew-visa-988', ctx: 'Maritime crew' },
 ];
 
 export const TOOLS: NavLink[] = [

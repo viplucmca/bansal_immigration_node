@@ -47,6 +47,14 @@ import './dama-page.css';
 import './dama-sa-page.css';
 import './dama-vic-page.css';
 import './gtes-page.css';
+import './ta-408-page.css';
+import './short-stay-400-page.css';
+import './training-407-page.css';
+import './twir-403-page.css';
+import './palm-403-page.css';
+import './sbs-page.css';
+import './nomination-process-page.css';
+import './application-process-guide-page.css';
 
 const PAGE_VARIANT_CLASS: Record<string, string> = {
   '/migrate-to-australia/skilled-independent-189-hong-kong': 'visa-preview--189-hk',
@@ -89,6 +97,14 @@ const PAGE_VARIANT_CLASS: Record<string, string> = {
   '/employer-sponsored/dama-south-australia': 'visa-preview--dama-sa',
   '/employer-sponsored/dama-victoria': 'visa-preview--dama-vic',
   '/employer-sponsored/gtes': 'visa-preview--gtes',
+  '/employer-sponsored/temporary-activity-408': 'visa-preview--ta408',
+  '/employer-sponsored/short-stay-400': 'visa-preview--ss400',
+  '/employer-sponsored/training-visa-407': 'visa-preview--tr407',
+  '/employer-sponsored/temporary-work-international-relations-403': 'visa-preview--twir403',
+  '/employer-sponsored/palm-scheme-403': 'visa-preview--palm403',
+  '/employer-sponsored/standard-business-sponsorship': 'visa-preview--sbs',
+  '/employer-sponsored/nomination-process': 'visa-preview--nomproc',
+  '/employer-sponsored/application-process-guide': 'visa-preview--appguide',
 };
 
 function HeroGraduateBadgeIcon() {

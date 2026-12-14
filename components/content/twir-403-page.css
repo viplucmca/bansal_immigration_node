@@ -1,0 +1,285 @@
+/**
+ * Layout and UI overrides for Temporary Work (International Relations) 403 page only.
+ * Scoped to .visa-preview--twir403 on VisaPreviewContent root.
+ */
+
+.visa-preview--twir403 {
+  --tw403-col-max: 960px;
+  --tw403-sec-pad: clamp(1.75rem, 3vw, 2.5rem);
+  --tw403-head-gap: 1.125rem;
+}
+
+.visa-preview--twir403 .vp-hero {
+  padding: clamp(4rem, 8vw, 5.5rem) 0 clamp(4.5rem, 9vw, 6rem);
+}
+
+.visa-preview--twir403 #key-facts-box.vp-sec {
+  padding-top: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.visa-preview--twir403 .vp-sec,
+.visa-preview--twir403 .vp-faq-sec {
+  padding-block: var(--tw403-sec-pad);
+}
+
+.visa-preview--twir403 .vp-shd,
+.visa-preview--twir403 .vp-blocks,
+.visa-preview--twir403 .vp-narrow,
+.visa-preview--twir403 .vp-dtable,
+.visa-preview--twir403 .vp-dtable-standalone,
+.visa-preview--twir403 .vp-steps,
+.visa-preview--twir403 .vp-arrow-links,
+.visa-preview--twir403 .vp-faqs {
+  max-width: var(--tw403-col-max);
+  margin-inline: auto;
+}
+
+.visa-preview--twir403 .vp-shd {
+  margin-bottom: var(--tw403-head-gap);
+  text-align: center;
+}
+
+.visa-preview--twir403 .vp-shd h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  text-wrap: balance;
+}
+
+.visa-preview--twir403 .vp-shd h2::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--vp-gold);
+}
+
+.visa-preview--twir403 .vp-blocks {
+  gap: 14px;
+}
+
+.visa-preview--twir403 .vp-body {
+  margin-top: 0;
+  line-height: 1.7;
+}
+
+.visa-preview--twir403 .vp-dtable-standalone {
+  margin-top: 0;
+}
+
+/* Tables: Key facts, Main streams, Visa application charge */
+.visa-preview--twir403 .vp-dtable {
+  border-radius: 16px;
+  border: 1px solid var(--vp-line);
+  box-shadow: 0 8px 24px -12px rgba(13, 42, 75, 0.12);
+}
+
+.visa-preview--twir403 .vp-dtable-cols2 .vp-dtable-head,
+.visa-preview--twir403 .vp-dtable-cols2 .vp-dtable-row {
+  grid-template-columns: minmax(180px, 240px) 1fr;
+}
+
+.visa-preview--twir403 .vp-dtable-row {
+  transition: background-color 0.15s ease;
+}
+
+.visa-preview--twir403 .vp-dtable-row:hover {
+  background: #eef5fc;
+}
+
+.visa-preview--twir403 .vp-dtable-c0 {
+  font-weight: 600;
+  color: var(--vp-navy);
+}
+
+/* Check you are on the right page: editorial card with blue left accent */
+.visa-preview--twir403 #check-you-are-on-the-right-page .vp-blocks {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-left: 5px solid var(--vp-blue);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 20px -12px rgba(13, 42, 75, 0.1);
+}
+
+/* Carded sections with 2-col tinted tiles */
+.visa-preview--twir403 #what-must-be-in-place .vp-blocks,
+.visa-preview--twir403 #documents-you-may-need .vp-blocks,
+.visa-preview--twir403 #common-mistakes .vp-blocks,
+.visa-preview--twir403 #visa-conditions .vp-blocks {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 22px -12px rgba(13, 42, 75, 0.1);
+}
+
+.visa-preview--twir403 #check-you-are-on-the-right-page .vp-ticks,
+.visa-preview--twir403 #what-must-be-in-place .vp-ticks,
+.visa-preview--twir403 #documents-you-may-need .vp-ticks,
+.visa-preview--twir403 #common-mistakes .vp-ticks,
+.visa-preview--twir403 #visa-conditions .vp-ticks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.visa-preview--twir403 #check-you-are-on-the-right-page .vp-ticks li,
+.visa-preview--twir403 #what-must-be-in-place .vp-ticks li,
+.visa-preview--twir403 #documents-you-may-need .vp-ticks li,
+.visa-preview--twir403 #common-mistakes .vp-ticks li,
+.visa-preview--twir403 #visa-conditions .vp-ticks li {
+  padding: 14px 16px;
+  background: var(--vp-blue-wash);
+  border: 1px solid var(--vp-line);
+  border-radius: 12px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.visa-preview--twir403 #check-you-are-on-the-right-page .vp-ticks li:hover,
+.visa-preview--twir403 #what-must-be-in-place .vp-ticks li:hover,
+.visa-preview--twir403 #documents-you-may-need .vp-ticks li:hover,
+.visa-preview--twir403 #common-mistakes .vp-ticks li:hover,
+.visa-preview--twir403 #visa-conditions .vp-ticks li:hover {
+  border-color: var(--vp-blue);
+  background: #eef5fc;
+}
+
+@media (min-width: 721px) {
+  .visa-preview--twir403 #common-mistakes .vp-ticks li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .visa-preview--twir403 #check-you-are-on-the-right-page .vp-ticks,
+  .visa-preview--twir403 #what-must-be-in-place .vp-ticks,
+  .visa-preview--twir403 #documents-you-may-need .vp-ticks,
+  .visa-preview--twir403 #common-mistakes .vp-ticks,
+  .visa-preview--twir403 #visa-conditions .vp-ticks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* How a 403 application works: elevated step cards */
+.visa-preview--twir403 .vp-steps {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+
+.visa-preview--twir403 .vp-steps li {
+  padding: 20px 24px 20px 72px;
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.08);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.visa-preview--twir403 .vp-steps li:last-child {
+  padding-bottom: 20px;
+}
+
+.visa-preview--twir403 .vp-steps li:hover {
+  border-color: var(--vp-blue);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -10px rgba(13, 42, 75, 0.14);
+}
+
+.visa-preview--twir403 .vp-steps .vp-step-n {
+  left: 20px;
+  top: 20px;
+  width: 36px;
+  height: 36px;
+  font-size: 15px;
+  background: linear-gradient(135deg, var(--vp-navy), var(--vp-blue));
+  box-shadow: 0 0 0 4px var(--vp-blue-tint);
+}
+
+/* Costs prose note & What comes next */
+.visa-preview--twir403 #costs-and-timing .vp-blocks > .vp-body {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.visa-preview--twir403 #what-comes-next .vp-blocks {
+  background: var(--vp-blue-wash);
+  border: 1px solid var(--vp-line);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* Related pages: unified 960px 3-col card grid */
+.visa-preview--twir403 .vp-related {
+  max-width: var(--tw403-col-max);
+  margin-inline: auto;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.visa-preview--twir403 .vp-rel-card {
+  padding: 20px 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.08);
+}
+
+.visa-preview--twir403 .vp-rel-card .vp-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.visa-preview--twir403 .vp-rel-card:hover .vp-tile {
+  background: var(--vp-blue);
+  border-color: var(--vp-blue);
+  color: #fff;
+}
+
+.visa-preview--twir403 .vp-rel-card h3 {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .visa-preview--twir403 .vp-related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .visa-preview--twir403 .vp-sec,
+  .visa-preview--twir403 .vp-faq-sec {
+    padding-block: 1.75rem;
+  }
+
+  .visa-preview--twir403 .vp-dtable-cols2 .vp-dtable-head,
+  .visa-preview--twir403 .vp-dtable-cols2 .vp-dtable-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visa-preview--twir403 .vp-steps li {
+    padding: 18px 18px 18px 64px;
+  }
+
+  .visa-preview--twir403 .vp-steps .vp-step-n {
+    left: 16px;
+    top: 18px;
+  }
+
+  .visa-preview--twir403 .vp-related {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* FAQs: center heading */
+.visa-preview--twir403 .vp-faq-sec .vp-shd {
+  text-align: center;
+}

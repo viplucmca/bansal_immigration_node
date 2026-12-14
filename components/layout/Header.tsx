@@ -26,7 +26,7 @@ import {
   Landmark,
   X,
 } from 'lucide-react';
-import { COMPANY, CONTACT, TOOLS, VISA_GROUPS, type NavGroup } from '@/lib/nav';
+import { COMPANY, CONTACT, EXTRA_SEARCH_LINKS, TOOLS, VISA_GROUPS, type NavGroup } from '@/lib/nav';
 import { homePreviewShellEnabled, previewGoldHeaderCta } from '@/lib/site/homePreviewShell';
 import MobileActionBar from '@/components/layout/MobileActionBar';
 import type { NavLink } from '@/lib/nav';
@@ -106,6 +106,7 @@ function buildSearchIndex() {
   });
   TOOLS.forEach((l) => add(l, 'Tools'));
   COMPANY.forEach((l) => add(l, 'Company'));
+  EXTRA_SEARCH_LINKS.forEach((l) => add({ label: l.label, href: l.href }, l.ctx));
   return out;
 }
 
@@ -313,7 +314,7 @@ export default function Header() {
     timer.current = setTimeout(() => {
       setSearchOpen(false);
       setOpenMenu((prev) => {
-        if (prev === null) setActiveGroup(0);
+        if (prev !== id) setActiveGroup(0);
         return id;
       });
     }, 80);
@@ -391,6 +392,30 @@ export default function Header() {
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
       panelRef.current?.querySelector<HTMLElement>('a[href]')?.focus();
+    }
+  };
+
+  /** M6: ArrowDown from a top-level menu button opens it and moves focus into the panel. */
+  const onMenuTriggerKeyDown = (e: React.KeyboardEvent, id: MenuId) => {
+    if (e.key !== 'ArrowDown') return;
+    e.preventDefault();
+    if (timer.current) clearTimeout(timer.current);
+    setSearchOpen(false);
+    if (openMenu !== id) {
+      setActiveGroup(0);
+      setOpenMenu(id);
+    }
+    requestAnimationFrame(() => {
+      const panel = document.getElementById(`menu-${id}`);
+      panel?.querySelector<HTMLElement>('a[href], button:not([disabled])')?.focus();
+    });
+  };
+
+  /** M6: ArrowLeft inside the visa panel returns focus to the active category in the rail. */
+  const onPanelKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      railRefs.current[activeGroup]?.focus();
     }
   };
 
@@ -476,6 +501,7 @@ export default function Header() {
                   data-active={shellEnabled && visaActive ? 'true' : undefined}
                   data-open={shellEnabled && openMenu === 'visa' ? 'true' : undefined}
                   onClick={() => onMenuTriggerClick('visa')}
+                  onKeyDown={(e) => onMenuTriggerKeyDown(e, 'visa')}
                   className={triggerCls(visaActive, openMenu === 'visa')}
                 >
                   Visa services
@@ -492,6 +518,7 @@ export default function Header() {
                   data-active={shellEnabled && toolsActive ? 'true' : undefined}
                   data-open={shellEnabled && openMenu === 'tools' ? 'true' : undefined}
                   onClick={() => onMenuTriggerClick('tools')}
+                  onKeyDown={(e) => onMenuTriggerKeyDown(e, 'tools')}
                   className={triggerCls(toolsActive, openMenu === 'tools')}
                 >
                   Tools
@@ -508,6 +535,7 @@ export default function Header() {
                   data-active={shellEnabled && aboutActive ? 'true' : undefined}
                   data-open={shellEnabled && openMenu === 'about' ? 'true' : undefined}
                   onClick={() => onMenuTriggerClick('about')}
+                  onKeyDown={(e) => onMenuTriggerKeyDown(e, 'about')}
                   className={triggerCls(aboutActive, openMenu === 'about')}
                 >
                   About
@@ -526,7 +554,7 @@ export default function Header() {
             </nav>
 
             {/* Right side */}
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               <button
                 type="button"
                 aria-label="Search site"
@@ -535,6 +563,7 @@ export default function Header() {
                 onClick={() => {
                   if (timer.current) clearTimeout(timer.current);
                   setOpenMenu(null);
+                  setActiveGroup(0);
                   setSearchOpen((o) => !o);
                 }}
                 className={`hidden lg:inline-flex items-center justify-center w-12 h-12 rounded-lg ${
@@ -576,7 +605,7 @@ export default function Header() {
           <div className={menuWrap}>
             <div className="hp-mega-sheet bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-2xl flex overflow-hidden min-w-0">
               <ul
-                className="hp-mega-rail w-72 shrink-0 bg-slate-50 border-r border-slate-200 p-3"
+                className="hp-mega-rail w-72 shrink-0 bg-slate-50 border-r border-slate-200 p-2.5 space-y-0.5"
                 aria-label="Visa categories"
               >
                 {VISA_GROUPS.map((g, i) => (
@@ -594,7 +623,7 @@ export default function Header() {
                       onKeyDown={(e) => onRailKey(e, i)}
                       onClick={closeAll}
                       aria-current={i === activeGroup ? 'true' : undefined}
-                      className={`block w-full text-left px-3 py-2.5 rounded-lg min-h-12 ${focus} ${
+                      className={`block w-full text-left px-3 py-1.5 rounded-lg min-h-[44px] ${focus} ${
                         i === activeGroup ? 'bg-white shadow-sm ring-1 ring-slate-200' : 'hover:bg-white/70'
                       }`}
                     >
@@ -602,12 +631,12 @@ export default function Header() {
                         {g.label}
                         <ArrowRight aria-hidden="true" className={`w-4 h-4 text-brand-600 ${i === activeGroup ? 'opacity-100' : 'opacity-0'}`} />
                       </span>
-                      <span className="block text-xs text-slate-600 leading-snug mt-0.5">{g.blurb}</span>
+                      <span className="block text-[11px] text-slate-600 leading-tight mt-0.5">{g.blurb}</span>
                     </Link>
                   </li>
                 ))}
               </ul>
-              <div ref={panelRef} className="hp-mega-links flex-1 min-w-0 min-h-0 p-6 lg:p-8">
+              <div ref={panelRef} onKeyDown={onPanelKeyDown} className="hp-mega-links flex-1 min-w-0 min-h-0 p-6 lg:p-8">
                 <div className="flex items-center justify-between gap-4 mb-5 pb-4 border-b border-slate-200">
                   <Link
                     href={group.hub.href}
@@ -838,7 +867,7 @@ export default function Header() {
                           {g.hub.label}
                           <ArrowRight aria-hidden="true" className="w-4 h-4" />
                         </Link>
-                        {g.columns.map((c) => (
+                        {columnsWithoutHubDuplicates(g).map((c) => (
                           <div key={c.heading} className="mt-3">
                             <p className="px-3 text-xs font-bold uppercase tracking-wider text-slate-600">{c.heading}</p>
                             <ul>
