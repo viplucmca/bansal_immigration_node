@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ListChecks, Award, Compass } from 'lucide-react';
 import ToolPageShell from '@/components/layout/templates/ToolPageShell';
 import OccupationFinderClient from '@/components/tools/OccupationFinderClient';
+import '@/components/tools/tool-page-polish.css';
 import {
   container,
   sectionY,
@@ -98,10 +99,11 @@ const FAQS = [
 
 export default function OccupationFinderPage() {
   return (
-    <ToolPageShell
-      crumbs={[{ label: 'Tools & Calculators' }, { label: 'Occupation Finder' }]}
-      hero={<OccupationFinderClient />}
-    >
+    <div className="tool-polish">
+      <ToolPageShell
+        crumbs={[{ label: 'Tools & Calculators' }, { label: 'Occupation Finder' }]}
+        hero={<OccupationFinderClient />}
+      >
 
       {/* How to use */}
       <section className={`${sectionY} bg-white`}>
@@ -204,5 +206,6 @@ export default function OccupationFinderPage() {
         disclaimer="Lists and rules change. This tool gives general information only."
       />
     </ToolPageShell>
+    </div>
   );
 }

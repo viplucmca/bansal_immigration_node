@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Clock, ShieldCheck, Building, CheckCircle2, Mail, Phone, Calendar } from 'lucide-react';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 import OfficeVisitFormClient from '@/components/tools/OfficeVisitFormClient';
+import '@/components/tools/tool-page-polish.css';
 import {
   container,
   homeContainer,
@@ -101,7 +102,7 @@ const faqs = [
 
 export default function OfficeVisitFormPage() {
   return (
-    <div className="home-preview contact-preview bg-white">
+    <div className="home-preview contact-preview bg-white tool-polish">
       <div className="cp-crumbs">
         <Breadcrumbs
           items={[{ label: 'Contact', href: '/contact' }, { label: 'Office Visit Form' }]}
@@ -205,9 +206,9 @@ export default function OfficeVisitFormPage() {
       {/* Contact */}
       <section className={`${sectionY} bg-white`}>
         <div className={container}>
-          <div className={`${card} ${cardPad} max-w-4xl`}>
+          <div className={`${card} ${cardPad} max-w-[960px] mx-auto text-center`}>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-900 tracking-tight">Questions?</h2>
-            <p className="mt-3 text-base text-slate-600 leading-relaxed max-w-2xl">
+            <p className="mt-3 text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
               Call{' '}
               <a href="tel:+61396021330" className={linkText}>
                 +61 3 9602 1330
@@ -218,7 +219,7 @@ export default function OfficeVisitFormPage() {
               </a>
               . Hours: Monday to Friday, 9:30 am to 6:00 pm.
             </p>
-            <div className="mt-6 flex flex-col sm:flex-row gap-3">
+            <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
               <Link href="/book-an-appointment" className={`${btnPrimaryLight} w-full sm:w-auto`}>
                 <Calendar className="w-5 h-5" aria-hidden="true" />
                 Book an appointment

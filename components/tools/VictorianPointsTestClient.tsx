@@ -104,14 +104,14 @@ export default function VictorianPointsTestClient({ children }: { children?: Rea
         badge="Victoria state nomination, Live in Melbourne"
         title="Victorian Points Test (VPT) Calculator"
         below={
-          <ul className="mt-8 flex flex-wrap items-center gap-3 text-sm font-semibold text-slate-800 list-none">
-            <li className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200">
+          <ul className="mt-8 flex flex-wrap items-center justify-center gap-3 text-sm font-semibold text-slate-800 list-none">
+            <li className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
               <ShieldCheck className="w-4 h-4 text-brand-800" aria-hidden="true" /> 950 points maximum
             </li>
-            <li className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200">
+            <li className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
               <Building2 className="w-4 h-4 text-brand-800" aria-hidden="true" /> Victorian earnings tiers
             </li>
-            <li className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200">
+            <li className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
               <TrendingUp className="w-4 h-4 text-brand-800" aria-hidden="true" /> ROI invitation rounds
             </li>
           </ul>

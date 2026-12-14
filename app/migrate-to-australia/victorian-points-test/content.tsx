@@ -63,7 +63,7 @@ export function VptContent() {
               </li>
             ))}
           </ol>
-          <p className="mt-8 max-w-3xl text-slate-700 leading-relaxed">
+          <p className="mt-8 max-w-[960px] mx-auto text-center text-slate-700 leading-relaxed bg-slate-50 border border-[#d9e3f0] rounded-xl px-5 py-3.5">
             Finally, read your total, then use Copy Summary to share it with your agent.
           </p>
         </div>
@@ -76,25 +76,25 @@ export function VptContent() {
             title="How the Victorian Points Test works"
             lede="The Victorian Government uses the VPT to rank ROI candidates for nomination. It is separate from the federal points test used for SkillSelect. You need to meet both. The federal test has a minimum of 65 points."
           />
-          <div className={`${card} mt-12 overflow-x-auto max-w-2xl`}>
-            <table className="w-full text-left">
+          <div className="mt-8 max-w-[960px] mx-auto rounded-2xl border border-[#d9e3f0] bg-white shadow-[0_8px_24px_-12px_rgba(13,42,75,0.12)] overflow-x-auto">
+            <table className="w-full text-left border-collapse">
               <caption className="sr-only">Maximum points for each Victorian Points Test category</caption>
               <thead>
-                <tr className="bg-brand-50 text-brand-950 text-sm">
+                <tr className="bg-[#0d2a4b] text-white text-xs uppercase tracking-wider">
                   <th scope="col" className="px-6 py-4 font-bold">Category</th>
                   <th scope="col" className="px-6 py-4 font-bold text-right">Maximum</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#e6edf5]">
                 {cats.map(([c, m]) => (
-                  <tr key={c}>
-                    <th scope="row" className="px-6 py-3.5 font-semibold text-slate-900">{c}</th>
+                  <tr key={c} className="transition-colors hover:bg-[#eef5fc]">
+                    <th scope="row" className="px-6 py-3.5 font-semibold text-[#0d2a4b]">{c}</th>
                     <td className="px-6 py-3.5 text-right font-semibold text-slate-900 tabular-nums">{m}</td>
                   </tr>
                 ))}
-                <tr className="bg-slate-50">
-                  <th scope="row" className="px-6 py-4 font-extrabold text-slate-900">Total</th>
-                  <td className="px-6 py-4 text-right font-extrabold text-brand-900 tabular-nums">950</td>
+                <tr className="bg-[#f4f8fd] border-t-2 border-[#d9e3f0]">
+                  <th scope="row" className="px-6 py-4 font-extrabold text-[#0d2a4b]">Total</th>
+                  <td className="px-6 py-4 text-right font-extrabold text-[#0d2a4b] tabular-nums">950</td>
                 </tr>
               </tbody>
             </table>

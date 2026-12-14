@@ -73,17 +73,17 @@ export default function StudentVisaFinancialCalculatorClient({ content }: { cont
         badge="Student visa (Subclass 500)"
         title="Student Visa Financial Calculator (Subclass 500)"
         below={
-          <ul className="mt-8 flex flex-wrap items-center gap-3 text-sm font-semibold text-slate-800 list-none">
-            <li className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200">
+          <ul className="mt-8 flex flex-wrap items-center justify-center gap-3 text-sm font-semibold text-slate-800 list-none">
+            <li className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
               <CheckCircle2 className="w-4 h-4 text-brand-800" aria-hidden="true" /> Primary student: AUD $29,710 a year
             </li>
-            <li className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200">
+            <li className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
               <CheckCircle2 className="w-4 h-4 text-brand-800" aria-hidden="true" /> Accompanying partner: AUD $10,394 a year
             </li>
-            <li className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200">
+            <li className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
               <CheckCircle2 className="w-4 h-4 text-brand-800" aria-hidden="true" /> Child living costs: AUD $4,449 a year per child
             </li>
-            <li className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200">
+            <li className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
               <CheckCircle2 className="w-4 h-4 text-brand-800" aria-hidden="true" /> School-age child: AUD $13,502 a year per child
             </li>
           </ul>

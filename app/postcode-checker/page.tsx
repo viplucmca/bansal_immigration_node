@@ -4,6 +4,7 @@ import { Building2, Landmark, Trees, ListChecks } from 'lucide-react';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 import UnifiedContactForm from '@/components/forms/UnifiedContactForm';
 import PostcodeCheckerClient from '@/components/tools/PostcodeCheckerClient';
+import '@/components/tools/tool-page-polish.css';
 import {
   container,
   sectionY,
@@ -123,7 +124,7 @@ const RELATED = [
 
 export default function PostcodeCheckerPage() {
   return (
-    <div className="home-preview contact-preview bg-white">
+    <div className="home-preview contact-preview bg-white tool-polish">
       <div className="cp-crumbs">
         <Breadcrumbs
           items={[{ label: 'Tools & Calculators' }, { label: 'Postcode Checker' }]}
