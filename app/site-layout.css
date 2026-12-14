@@ -114,10 +114,10 @@ body {
   min-width: 0;
 }
 
-/* Mega menu: use viewport height, visible scroll (M3) */
+/* Mega menu: use viewport height below sticky header, visible scroll (M3) */
 .hp-mega-sheet {
-  height: calc(100dvh - 5.25rem);
-  max-height: calc(100dvh - 5.25rem);
+  height: auto;
+  max-height: calc(100dvh - 7.75rem);
 }
 
 .hp-mega-rail,

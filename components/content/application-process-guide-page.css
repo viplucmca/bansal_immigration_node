@@ -1,0 +1,181 @@
+/**
+ * Layout and UI overrides for Application Process Guide page only.
+ * Scoped to .visa-preview--appguide on VisaPreviewContent root.
+ */
+
+.visa-preview--appguide {
+  --appg-col-max: 960px;
+  --appg-sec-pad: clamp(1.75rem, 3vw, 2.5rem);
+  --appg-head-gap: 1.125rem;
+}
+
+.visa-preview--appguide .vp-hero {
+  padding: clamp(4rem, 8vw, 5.5rem) 0 clamp(4.5rem, 9vw, 6rem);
+}
+
+.visa-preview--appguide .vp-sec,
+.visa-preview--appguide .vp-faq-sec {
+  padding-block: var(--appg-sec-pad);
+}
+
+.visa-preview--appguide #overview.vp-sec {
+  padding-top: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.visa-preview--appguide .vp-shd,
+.visa-preview--appguide .vp-blocks,
+.visa-preview--appguide .vp-narrow,
+.visa-preview--appguide .vp-dtable,
+.visa-preview--appguide .vp-dtable-standalone,
+.visa-preview--appguide .vp-steps,
+.visa-preview--appguide .vp-arrow-links,
+.visa-preview--appguide .vp-faqs {
+  max-width: var(--appg-col-max);
+  margin-inline: auto;
+}
+
+.visa-preview--appguide .vp-shd {
+  margin-bottom: var(--appg-head-gap);
+  text-align: center;
+}
+
+.visa-preview--appguide .vp-shd h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  text-wrap: balance;
+}
+
+.visa-preview--appguide .vp-shd h2::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--vp-gold);
+}
+
+.visa-preview--appguide .vp-blocks {
+  gap: 14px;
+}
+
+.visa-preview--appguide .vp-body {
+  margin-top: 0;
+  line-height: 1.7;
+}
+
+.visa-preview--appguide #overview .vp-body.vp-body--center {
+  text-align: left;
+  max-width: none;
+  margin-inline: 0;
+}
+
+/* Overview: editorial card with blue left accent */
+.visa-preview--appguide #overview .vp-blocks {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-left: 5px solid var(--vp-blue);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 22px -12px rgba(13, 42, 75, 0.1);
+}
+
+/* Stage headings (bold-only lead-in paragraphs) */
+.visa-preview--appguide #overview .vp-body {
+  padding-top: 8px;
+  border-bottom: 2px solid var(--vp-blue-tint);
+  padding-bottom: 6px;
+}
+
+.visa-preview--appguide #overview .vp-body:first-child {
+  padding-top: 0;
+}
+
+.visa-preview--appguide #overview .vp-body strong {
+  color: var(--vp-navy);
+  font-size: 1.08rem;
+}
+
+/* Tinted 2-column tile lists */
+.visa-preview--appguide #overview .vp-ticks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.visa-preview--appguide #overview .vp-ticks li {
+  padding: 14px 16px;
+  background: var(--vp-blue-wash);
+  border: 1px solid var(--vp-line);
+  border-radius: 12px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.visa-preview--appguide #overview .vp-ticks li:hover {
+  border-color: var(--vp-blue);
+  background: #eef5fc;
+}
+
+@media (min-width: 721px) {
+  .visa-preview--appguide #overview .vp-ticks li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .visa-preview--appguide #overview .vp-ticks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Related pages: unified 960px 3-col card grid */
+.visa-preview--appguide .vp-related {
+  max-width: var(--appg-col-max);
+  margin-inline: auto;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.visa-preview--appguide .vp-rel-card {
+  padding: 20px 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.08);
+}
+
+.visa-preview--appguide .vp-rel-card .vp-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.visa-preview--appguide .vp-rel-card:hover .vp-tile {
+  background: var(--vp-blue);
+  border-color: var(--vp-blue);
+  color: #fff;
+}
+
+.visa-preview--appguide .vp-rel-card h3 {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .visa-preview--appguide .vp-related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .visa-preview--appguide .vp-sec,
+  .visa-preview--appguide .vp-faq-sec {
+    padding-block: 1.75rem;
+  }
+
+  .visa-preview--appguide .vp-related {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
