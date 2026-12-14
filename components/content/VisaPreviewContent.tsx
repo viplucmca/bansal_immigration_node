@@ -60,6 +60,7 @@ import './partner-subclasses-page.css';
 import './parent-subclasses-page.css';
 import './contributory-cost-page.css';
 import './family-other-page.css';
+import './hub-pages.css';
 
 const PAGE_VARIANT_CLASS: Record<string, string> = {
   '/migrate-to-australia/skilled-independent-189-hong-kong': 'visa-preview--189-hk',
@@ -133,6 +134,10 @@ const PAGE_VARIANT_CLASS: Record<string, string> = {
   '/family-visa/aged-dependent-114': 'visa-preview--family-rel',
   '/family-visa/orphan-relative-visa-837': 'visa-preview--family-rel',
   '/family-visa/new-zealand-citizen-family-relationship-visa-subclass-461': 'visa-preview--parent-sub',
+  '/study-australia': 'visa-preview--hub',
+  '/family-visa': 'visa-preview--hub',
+  '/skill-assessment': 'visa-preview--hub',
+  '/employer-sponsored': 'visa-preview--hub',
 };
 
 function HeroGraduateBadgeIcon() {
