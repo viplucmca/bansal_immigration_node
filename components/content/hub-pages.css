@@ -115,7 +115,15 @@
 /* Lead editorial card with blue left accent */
 .visa-preview--hub #overview .vp-blocks,
 .visa-preview--hub #who-are-family-visas-for .vp-blocks,
-.visa-preview--hub #is-this-page-for-you .vp-blocks {
+.visa-preview--hub #is-this-page-for-you .vp-blocks,
+.visa-preview--hub #is-skilled-migration-right-for-you .vp-blocks,
+.visa-preview--hub #visitor-services .vp-blocks,
+.visa-preview--hub #who .vp-blocks,
+.visa-preview--hub #what-the-eta-is .vp-blocks,
+.visa-preview--hub #why-extension-is-the-wrong-word .vp-blocks,
+.visa-preview--hub #status-notice .vp-blocks,
+.visa-preview--hub #what-the-188-was .vp-blocks,
+.visa-preview--hub #what-the-132-was .vp-blocks {
   border-left: 5px solid var(--vp-blue);
 }
 
