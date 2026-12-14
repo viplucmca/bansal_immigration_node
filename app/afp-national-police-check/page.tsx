@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import UnifiedContactForm from '@/components/forms/UnifiedContactForm';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
+import '@/components/tools/tool-page-polish.css';
 import {
   container,
   homeContainer,
@@ -137,7 +138,7 @@ const faqs = [
 
 export default function AfpPoliceCheckPage() {
   return (
-    <div className="home-preview contact-preview bg-white">
+    <div className="home-preview contact-preview bg-white tool-polish">
       <div className="cp-crumbs">
         <Breadcrumbs
           items={[{ label: 'Tools & Calculators' }, { label: 'AFP National Police Check' }]}
@@ -230,22 +231,22 @@ export default function AfpPoliceCheckPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-7">
               <SectionHeader title="The 100-point ID check" lede="You must include at least one primary document." />
-              <div className={`${card} mt-12 overflow-hidden`}>
+              <div className="mt-8 rounded-2xl border border-[#d9e3f0] bg-white shadow-[0_8px_24px_-12px_rgba(13,42,75,0.12)] overflow-hidden">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-base">
+                  <table className="w-full text-left text-base border-collapse">
                     <caption className="sr-only">100-point ID document matrix</caption>
-                    <thead className="bg-brand-50 text-brand-900">
+                    <thead className="bg-[#0d2a4b] text-white text-xs uppercase tracking-wider">
                       <tr>
                         <th scope="col" className="px-5 py-4 font-bold">Type</th>
                         <th scope="col" className="px-5 py-4 font-bold whitespace-nowrap">Points</th>
                         <th scope="col" className="px-5 py-4 font-bold min-w-56">Examples</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200">
+                    <tbody className="divide-y divide-[#e6edf5]">
                       {idMatrix.map((r) => (
-                        <tr key={r.type} className="align-top">
-                          <th scope="row" className="px-5 py-4 font-bold text-slate-900">{r.type}</th>
-                          <td className="px-5 py-4 font-bold text-brand-900 whitespace-nowrap">{r.points}</td>
+                        <tr key={r.type} className="align-top transition-colors hover:bg-[#eef5fc]">
+                          <th scope="row" className="px-5 py-4 font-bold text-[#0d2a4b]">{r.type}</th>
+                          <td className="px-5 py-4 font-bold text-[#1d5fa6] whitespace-nowrap">{r.points}</td>
                           <td className="px-5 py-4 text-slate-600 leading-relaxed">{r.examples}</td>
                         </tr>
                       ))}
@@ -257,7 +258,7 @@ export default function AfpPoliceCheckPage() {
 
             <div className="lg:col-span-5">
               <SectionHeader title="Fees" />
-              <div className={`${card} ${cardPad} mt-12`}>
+              <div className={`${card} ${cardPad} mt-8 border-l-4 border-l-[#1f5898] shadow-[0_8px_24px_-12px_rgba(13,42,75,0.12)]`}>
                 <dl className="text-base">
                   <div className="flex items-center justify-between gap-4 py-3 border-b border-slate-200">
                     <dt className="text-slate-700">Official AFP statutory fee</dt>
@@ -303,14 +304,15 @@ export default function AfpPoliceCheckPage() {
       {/* Form */}
       <section id="request-form" className={`${sectionY} bg-white scroll-mt-4`}>
         <div className={container}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <div className="lg:col-span-5">
+          <div className={`${card} max-w-[760px] mx-auto p-6 sm:p-10 shadow-[0_10px_28px_-12px_rgba(13,42,75,0.12)] border-t-4 border-t-[#1f5898]`}>
+            <div className="text-center max-w-2xl mx-auto mb-8">
               <SectionHeader
+                align="center"
                 title="Request your AFP police check"
                 lede="Fill in your details and our team will come back to you."
               />
-              <div className="mt-8 flex items-start gap-3 text-base text-slate-700">
-                <Mail className="w-5 h-5 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#f4f8fd] border border-[#d9e3f0] text-sm text-slate-700">
+                <Mail className="w-4 h-4 text-[#1d5fa6] shrink-0" aria-hidden="true" />
                 <span>
                   Help desk:{' '}
                   <a href="mailto:info@bansalimmigration.com.au" className={linkText}>
@@ -319,17 +321,13 @@ export default function AfpPoliceCheckPage() {
                 </span>
               </div>
             </div>
-            <div className="lg:col-span-7">
-              <div className={`${card} p-6 sm:p-8`}>
-                <UnifiedContactForm
-                  formSource="afp-police-check-intake"
-                  formVariant="full"
-                  showPhone={true}
-                  showSubject={true}
-                  formTitle=""
-                />
-              </div>
-            </div>
+            <UnifiedContactForm
+              formSource="afp-police-check-intake"
+              formVariant="full"
+              showPhone={true}
+              showSubject={true}
+              formTitle=""
+            />
           </div>
         </div>
       </section>
@@ -337,7 +335,7 @@ export default function AfpPoliceCheckPage() {
       {/* Privacy */}
       <section className="hp-sec hp-sec-alt">
         <div className={container}>
-          <div className={`${card} ${cardPad} flex flex-col sm:flex-row gap-6 items-start max-w-4xl mx-auto`}>
+          <div className={`${card} ${cardPad} flex flex-col sm:flex-row gap-6 items-start max-w-[960px] mx-auto border-l-4 border-l-[#1f5898]`}>
             <IconTile icon={FileText} />
             <div>
               <h2 className="text-2xl font-extrabold text-brand-900">How we handle your documents</h2>
@@ -368,7 +366,7 @@ export default function AfpPoliceCheckPage() {
       <section className="hp-sec hp-sec-alt border-t border-[#d9e3f0]">
         <div className={container}>
           <SectionHeader align="center" title="Related guides" />
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="mt-10 max-w-[960px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               { href: '/migrate-to-australia', title: 'Migrate to Australia' },
               { href: '/citizenship', title: 'Citizenship' },

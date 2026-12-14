@@ -61,7 +61,7 @@ export function ToolHero({
             <div className="mt-6 text-[18px] text-[#bccbe0] leading-[30px] max-w-[56ch] mx-auto">{children}</div>
           )}
         </div>
-        {below}
+        {below && <div className="max-w-[960px] mx-auto text-center">{below}</div>}
       </div>
     </section>
   );

@@ -123,7 +123,11 @@
 .visa-preview--hub #why-extension-is-the-wrong-word .vp-blocks,
 .visa-preview--hub #status-notice .vp-blocks,
 .visa-preview--hub #what-the-188-was .vp-blocks,
-.visa-preview--hub #what-the-132-was .vp-blocks {
+.visa-preview--hub #what-the-132-was .vp-blocks,
+.visa-preview--hub #the-deadline-is-in-your-decision-letter-find-it-first .vp-blocks,
+.visa-preview--hub #citizenship-by-conferral-the-main-requirements .vp-blocks,
+.visa-preview--hub #what-to-expect-from-us .vp-blocks,
+.visa-preview--hub #is-this-the-right-category-for-you .vp-blocks {
   border-left: 5px solid var(--vp-blue);
 }
 

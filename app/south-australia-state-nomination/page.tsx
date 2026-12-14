@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import UnifiedContactForm from '@/components/forms/UnifiedContactForm';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
+import '@/components/tools/tool-page-polish.css';
 import {
   container,
   homeContainer,
@@ -211,7 +212,7 @@ const RELATED = [
 
 export default function SouthAustraliaStateNominationPage() {
   return (
-    <div className="home-preview contact-preview bg-white">
+    <div className="home-preview contact-preview bg-white tool-polish">
       <div className="cp-crumbs">
         <Breadcrumbs
           items={[

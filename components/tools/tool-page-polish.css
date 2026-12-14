@@ -1,0 +1,72 @@
+/**
+ * Scoped frontend UI polish for dedicated tool & state nomination pages:
+ * - /migrate-to-australia/victorian-points-test
+ * - /occupation-finder
+ * - /postcode-checker
+ * - /afp-national-police-check
+ * - /south-australia-state-nomination
+ * Scoped to .tool-polish on the page root wrapper.
+ */
+
+.tool-polish section:not(:first-of-type),
+.tool-polish .hp-sec {
+  padding-block: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+/* Center standalone section headers and add the gold underline accent */
+.tool-polish section > div > div:first-child:has(> h2),
+.tool-polish #contact-form .space-y-3,
+.tool-polish #request-form .space-y-3 {
+  text-align: center;
+  margin-inline: auto;
+}
+
+.tool-polish section > div > div:first-child:has(> h2) > p:last-child {
+  margin-inline: auto;
+}
+
+.tool-polish section h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  text-wrap: balance;
+}
+
+.tool-polish section h2::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: #e09a1e;
+}
+
+/* Center FAQ containers */
+.tool-polish section div.max-w-3xl {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+/* Card elevation & hover polish */
+.tool-polish section ol > li,
+.tool-polish section .grid > div,
+.tool-polish section .grid > a {
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.08);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tool-polish section .grid > a:hover {
+  border-color: #1f5898;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -12px rgba(13, 42, 75, 0.16);
+}
+
+/* Enquiry / request form cards */
+.tool-polish #contact-form > div > div,
+.tool-polish #request-form > div > div {
+  max-width: 960px;
+  box-shadow: 0 10px 28px -12px rgba(13, 42, 75, 0.12);
+}

@@ -3,6 +3,7 @@ import Breadcrumbs from '@/components/common/Breadcrumbs';
 import VictorianPointsTestClient from '@/components/tools/VictorianPointsTestClient';
 import { CtaBand } from '@/components/ui/brand';
 import { VptContent } from './content';
+import '@/components/tools/tool-page-polish.css';
 
 export const metadata: Metadata = {
   title: 'Victorian Points Test Calculator | Bansal Immigration',
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function VictorianPointsTestPage() {
   return (
-    <div className="home-preview contact-preview bg-white">
+    <div className="home-preview contact-preview bg-white tool-polish">
       <div className="cp-crumbs">
         <Breadcrumbs
           items={[
