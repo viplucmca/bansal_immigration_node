@@ -38,38 +38,58 @@ import './jrp-assessment-page.css';
 import './sa-guide-page.css';
 import './sa-requirements-page.css';
 import './sa-timeline-page.css';
+import './sid-482-core-page.css';
+import './sid-482-specialist-page.css';
+import './ens-186-trt-page.css';
+import './ens-186-la-page.css';
+import './sr-494-page.css';
+import './dama-page.css';
+import './dama-sa-page.css';
+import './dama-vic-page.css';
+import './gtes-page.css';
 
-const HK_189_PATH = '/migrate-to-australia/skilled-independent-189-hong-kong';
-const VISA_190_PATH = '/migrate-to-australia/skilled-nominated-visa-subclass-190';
-const VISA_491_PATH = '/migrate-to-australia/skilled-work-regional-provisional-visa-subclass-491';
-const VISA_191_PATH = '/migrate-to-australia/permanent-residence-skilled-regional-visa-subclass-191';
-const HK_191_PATH = '/migrate-to-australia/permanent-residence-191-hong-kong';
-const VISA_887_PATH = '/migrate-to-australia/skilled-regional-visa-subclass-887';
-const HOW_POINTS_PATH = '/skilled-migration/how-points-are-calculated';
-const POINTS_ENGLISH_PATH = '/migrate-to-australia/points-for-english-score';
-const REGIONAL_POINTS_PATH = '/migrate-to-australia/how-to-claim-regional-points';
-const VICTORIA_PATH = '/migrate-to-australia/victoria-state-nomination';
-const NSW_PATH = '/migrate-to-australia/nsw-state-nomination';
-const QUEENSLAND_PATH = '/migrate-to-australia/queensland-state-nomination';
-const WA_PATH = '/migrate-to-australia/western-australia-state-nomination';
-const TASMANIA_PATH = '/migrate-to-australia/tasmania-state-nomination';
-const ACT_PATH = '/migrate-to-australia/act-state-nomination';
-const NT_PATH = '/migrate-to-australia/northern-territory-state-nomination';
-const NIV_858_PATH = '/migrate-to-australia/national-innovation-visa-858';
-const TEACHERS_PATH = '/skill-assessment/skills-assessment-for-teachers';
-const DOCTORS_PATH = '/skill-assessment/skills-assessment-for-doctors';
-const SOCIAL_WORKERS_PATH = '/skill-assessment/skills-assessment-for-social-workers';
-const ACS_PATH = '/skill-assessment/acs-skill-assessment';
-const VETASSESS_PATH = '/skill-assessment/vetassess-skill-assessment';
-const EA_PATH = '/skill-assessment/ea-skill-assessment';
-const ACCOUNTANT_PATH = '/skill-assessment/accountant-skill-assessment';
-const NURSING_PATH = '/skill-assessment/nursing-aphara-registration-and-anmac-skill-assessment';
-const TRA_PATH = '/skill-assessment/trades-recognition-australia';
-const TRADES_PATH = '/skill-assessment/skills-assessment-for-trades';
-const JRP_PATH = '/skill-assessment/job-ready-program';
-const SA_GUIDE_PATH = '/skill-assessment/guide';
-const SA_REQ_PATH = '/skill-assessment/requirements';
-const SA_TIMELINE_PATH = '/skill-assessment/timeline';
+const PAGE_VARIANT_CLASS: Record<string, string> = {
+  '/migrate-to-australia/skilled-independent-189-hong-kong': 'visa-preview--189-hk',
+  '/migrate-to-australia/skilled-nominated-visa-subclass-190': 'visa-preview--190',
+  '/migrate-to-australia/skilled-work-regional-provisional-visa-subclass-491': 'visa-preview--491',
+  '/migrate-to-australia/permanent-residence-skilled-regional-visa-subclass-191': 'visa-preview--191',
+  '/migrate-to-australia/permanent-residence-191-hong-kong': 'visa-preview--191-hk',
+  '/migrate-to-australia/skilled-regional-visa-subclass-887': 'visa-preview--887',
+  '/skilled-migration/how-points-are-calculated': 'visa-preview--how-points',
+  '/migrate-to-australia/points-for-english-score': 'visa-preview--points-english',
+  '/migrate-to-australia/how-to-claim-regional-points': 'visa-preview--regional-points',
+  '/migrate-to-australia/victoria-state-nomination': 'visa-preview--victoria',
+  '/migrate-to-australia/nsw-state-nomination': 'visa-preview--nsw',
+  '/migrate-to-australia/queensland-state-nomination': 'visa-preview--queensland',
+  '/migrate-to-australia/western-australia-state-nomination': 'visa-preview--wa',
+  '/migrate-to-australia/tasmania-state-nomination': 'visa-preview--tasmania',
+  '/migrate-to-australia/act-state-nomination': 'visa-preview--act',
+  '/migrate-to-australia/northern-territory-state-nomination': 'visa-preview--nt',
+  '/migrate-to-australia/national-innovation-visa-858': 'visa-preview--niv858',
+  '/skill-assessment/skills-assessment-for-teachers': 'visa-preview--teachers',
+  '/skill-assessment/skills-assessment-for-doctors': 'visa-preview--doctors',
+  '/skill-assessment/skills-assessment-for-social-workers': 'visa-preview--social-workers',
+  '/skill-assessment/acs-skill-assessment': 'visa-preview--acs',
+  '/skill-assessment/vetassess-skill-assessment': 'visa-preview--vetassess',
+  '/skill-assessment/ea-skill-assessment': 'visa-preview--ea',
+  '/skill-assessment/accountant-skill-assessment': 'visa-preview--accountant',
+  '/skill-assessment/nursing-aphara-registration-and-anmac-skill-assessment': 'visa-preview--nursing',
+  '/skill-assessment/trades-recognition-australia': 'visa-preview--tra',
+  '/skill-assessment/skills-assessment-for-trades': 'visa-preview--trades',
+  '/skill-assessment/job-ready-program': 'visa-preview--jrp',
+  '/skill-assessment/guide': 'visa-preview--sa-guide',
+  '/skill-assessment/requirements': 'visa-preview--sa-req',
+  '/skill-assessment/timeline': 'visa-preview--sa-timeline',
+  '/employer-sponsored/sid-482-core-skills': 'visa-preview--sid482-core',
+  '/employer-sponsored/sid-482-specialist-skills': 'visa-preview--sid482-spec',
+  '/employer-sponsored/ens-186-trt': 'visa-preview--ens186-trt',
+  '/employer-sponsored/ens-186-labour-agreement': 'visa-preview--ens186-la',
+  '/employer-sponsored/skilled-regional-494': 'visa-preview--sr494',
+  '/employer-sponsored/dama': 'visa-preview--dama',
+  '/employer-sponsored/dama-south-australia': 'visa-preview--dama-sa',
+  '/employer-sponsored/dama-victoria': 'visa-preview--dama-vic',
+  '/employer-sponsored/gtes': 'visa-preview--gtes',
+};
 
 function HeroGraduateBadgeIcon() {
   return (
@@ -629,70 +649,8 @@ export default function VisaPreviewContent({
     </section>
   );
 
-  const rootClass =
-    c.path === HK_189_PATH
-      ? 'visa-preview visa-preview--189-hk bg-white'
-      : c.path === VISA_190_PATH
-        ? 'visa-preview visa-preview--190 bg-white'
-        : c.path === VISA_491_PATH
-          ? 'visa-preview visa-preview--491 bg-white'
-          : c.path === VISA_191_PATH
-            ? 'visa-preview visa-preview--191 bg-white'
-            : c.path === HK_191_PATH
-              ? 'visa-preview visa-preview--191-hk bg-white'
-              : c.path === VISA_887_PATH
-                ? 'visa-preview visa-preview--887 bg-white'
-                : c.path === HOW_POINTS_PATH
-                  ? 'visa-preview visa-preview--how-points bg-white'
-                  : c.path === POINTS_ENGLISH_PATH
-                    ? 'visa-preview visa-preview--points-english bg-white'
-                    : c.path === REGIONAL_POINTS_PATH
-                      ? 'visa-preview visa-preview--regional-points bg-white'
-                      : c.path === VICTORIA_PATH
-                        ? 'visa-preview visa-preview--victoria bg-white'
-                        : c.path === NSW_PATH
-                          ? 'visa-preview visa-preview--nsw bg-white'
-                          : c.path === QUEENSLAND_PATH
-                            ? 'visa-preview visa-preview--queensland bg-white'
-                            : c.path === WA_PATH
-                              ? 'visa-preview visa-preview--wa bg-white'
-                              : c.path === TASMANIA_PATH
-                                ? 'visa-preview visa-preview--tasmania bg-white'
-                                : c.path === ACT_PATH
-                                  ? 'visa-preview visa-preview--act bg-white'
-                                  : c.path === NT_PATH
-                                    ? 'visa-preview visa-preview--nt bg-white'
-                                    : c.path === NIV_858_PATH
-                                      ? 'visa-preview visa-preview--niv858 bg-white'
-                                      : c.path === TEACHERS_PATH
-                                        ? 'visa-preview visa-preview--teachers bg-white'
-                                        : c.path === DOCTORS_PATH
-                                          ? 'visa-preview visa-preview--doctors bg-white'
-                                          : c.path === SOCIAL_WORKERS_PATH
-                                            ? 'visa-preview visa-preview--social-workers bg-white'
-                                            : c.path === ACS_PATH
-                                              ? 'visa-preview visa-preview--acs bg-white'
-                                              : c.path === VETASSESS_PATH
-                                                ? 'visa-preview visa-preview--vetassess bg-white'
-                                                : c.path === EA_PATH
-                                                  ? 'visa-preview visa-preview--ea bg-white'
-                                                  : c.path === ACCOUNTANT_PATH
-                                                    ? 'visa-preview visa-preview--accountant bg-white'
-                                                    : c.path === NURSING_PATH
-                                                      ? 'visa-preview visa-preview--nursing bg-white'
-                                                      : c.path === TRA_PATH
-                                                        ? 'visa-preview visa-preview--tra bg-white'
-                                                        : c.path === TRADES_PATH
-                                                          ? 'visa-preview visa-preview--trades bg-white'
-                                                          : c.path === JRP_PATH
-                                                            ? 'visa-preview visa-preview--jrp bg-white'
-                                                            : c.path === SA_GUIDE_PATH
-                                                              ? 'visa-preview visa-preview--sa-guide bg-white'
-                                                              : c.path === SA_REQ_PATH
-                                                                ? 'visa-preview visa-preview--sa-req bg-white'
-                                                                : c.path === SA_TIMELINE_PATH
-                                                                  ? 'visa-preview visa-preview--sa-timeline bg-white'
-                                                                  : 'visa-preview bg-white';
+  const variantClass = PAGE_VARIANT_CLASS[c.path];
+  const rootClass = variantClass ? `visa-preview ${variantClass} bg-white` : 'visa-preview bg-white';
 
   return (
     <div className={rootClass}>
