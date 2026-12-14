@@ -34,13 +34,36 @@ jobs:
       - name: Run Deployment Commands
         run: |
           ssh -p ${{ secrets.SSH_PORT }} \
-            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
-
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
             set -e
+            shopt -s expand_aliases
+            source ~/.bashrc
+
             cd ${{ secrets.DEPLOY_PATH }}
-            export PUBLIC_SITE_URL="${{ secrets.PUBLIC_SITE_URL }}"
-            chmod +x scripts/deploy-on-server.sh
-            bash scripts/deploy-on-server.sh
+
+            ensure_env_file=".env.local"
+            [ -f "$ensure_env_file" ] || ensure_env_file=".env"
+            [ -f "$ensure_env_file" ] || touch "$ensure_env_file"
+            if ! grep -qE '^ADMIN_SESSION_SECRET=.{16,}' "$ensure_env_file" 2>/dev/null; then
+              echo "ADMIN_SESSION_SECRET=$(openssl rand -base64 32 | tr -d '\n')" >> "$ensure_env_file"
+            fi
+            if ! grep -qE '^SITE_URL=https?://' "$ensure_env_file" 2>/dev/null; then
+              site_url="${{ secrets.PUBLIC_SITE_URL }}"
+              if [ -z "$site_url" ]; then
+                site_url="https://staging.bansallawyers.com.au"
+              fi
+              echo "SITE_URL=$site_url" >> "$ensure_env_file"
+            fi
+
+            pm224 stop staging-app 2>/dev/null || true
+
+            npm11 install
+            export NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=4096}"
+            next24 build
+
+            npm11 install pm2
+            pm224 delete staging-app 2>/dev/null || true
+            pm224 start ecosystem.config.cjs
 
             if [ -n "${{ secrets.ADMIN_PASSWORD_RESET }}" ]; then
               set -a
