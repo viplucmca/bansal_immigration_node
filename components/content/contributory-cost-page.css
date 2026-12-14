@@ -1,0 +1,214 @@
+/**
+ * Layout and UI overrides for Cost for Contributory Parent Visas page only.
+ * Scoped to .visa-preview--contrib-cost on VisaPreviewContent root.
+ */
+
+.visa-preview--contrib-cost {
+  --ccost-col-max: 960px;
+  --ccost-sec-pad: clamp(1.75rem, 3vw, 2.5rem);
+  --ccost-head-gap: 1.125rem;
+}
+
+.visa-preview--contrib-cost .vp-hero {
+  padding: clamp(4rem, 8vw, 5.5rem) 0 clamp(4.5rem, 9vw, 6rem);
+}
+
+.visa-preview--contrib-cost .vp-sec,
+.visa-preview--contrib-cost .vp-faq-sec {
+  padding-block: var(--ccost-sec-pad);
+}
+
+.visa-preview--contrib-cost #overview.vp-sec {
+  padding-top: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.visa-preview--contrib-cost .vp-shd,
+.visa-preview--contrib-cost .vp-blocks,
+.visa-preview--contrib-cost .vp-narrow,
+.visa-preview--contrib-cost .vp-dtable,
+.visa-preview--contrib-cost .vp-dtable-standalone,
+.visa-preview--contrib-cost .vp-steps,
+.visa-preview--contrib-cost .vp-arrow-links,
+.visa-preview--contrib-cost .vp-faqs {
+  max-width: var(--ccost-col-max);
+  margin-inline: auto;
+}
+
+.visa-preview--contrib-cost .vp-shd {
+  margin-bottom: var(--ccost-head-gap);
+  text-align: center;
+}
+
+.visa-preview--contrib-cost .vp-shd h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  text-wrap: balance;
+}
+
+.visa-preview--contrib-cost .vp-shd h2::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--vp-gold);
+}
+
+.visa-preview--contrib-cost .vp-blocks {
+  gap: 16px;
+}
+
+.visa-preview--contrib-cost .vp-body {
+  margin-top: 0;
+  line-height: 1.7;
+}
+
+.visa-preview--contrib-cost .vp-body strong {
+  color: var(--vp-navy);
+}
+
+.visa-preview--contrib-cost #overview .vp-body.vp-body--center {
+  text-align: left;
+  max-width: none;
+  margin-inline: 0;
+}
+
+/* Overview: editorial card with blue left accent */
+.visa-preview--contrib-cost #overview .vp-blocks {
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-left: 5px solid var(--vp-blue);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 6px 22px -12px rgba(13, 42, 75, 0.1);
+}
+
+/* Tinted 2-column tile lists */
+.visa-preview--contrib-cost #overview .vp-ticks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.visa-preview--contrib-cost #overview .vp-ticks li {
+  padding: 14px 16px;
+  background: var(--vp-blue-wash);
+  border: 1px solid var(--vp-line);
+  border-radius: 12px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.visa-preview--contrib-cost #overview .vp-ticks li:hover {
+  border-color: var(--vp-blue);
+  background: #eef5fc;
+}
+
+@media (min-width: 721px) {
+  .visa-preview--contrib-cost #overview .vp-ticks li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .visa-preview--contrib-cost #overview .vp-ticks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Ordered step cards */
+.visa-preview--contrib-cost .vp-steps {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+
+.visa-preview--contrib-cost .vp-steps li {
+  padding: 20px 24px 20px 72px;
+  background: #fff;
+  border: 1px solid var(--vp-line);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.08);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.visa-preview--contrib-cost .vp-steps li:last-child {
+  padding-bottom: 20px;
+}
+
+.visa-preview--contrib-cost .vp-steps li:hover {
+  border-color: var(--vp-blue);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -10px rgba(13, 42, 75, 0.14);
+}
+
+.visa-preview--contrib-cost .vp-steps .vp-step-n {
+  left: 20px;
+  top: 20px;
+  width: 36px;
+  height: 36px;
+  font-size: 15px;
+  background: linear-gradient(135deg, var(--vp-navy), var(--vp-blue));
+  box-shadow: 0 0 0 4px var(--vp-blue-tint);
+}
+
+/* Related pages: unified 960px 3-col card grid */
+.visa-preview--contrib-cost .vp-related {
+  max-width: var(--ccost-col-max);
+  margin-inline: auto;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.visa-preview--contrib-cost .vp-rel-card {
+  padding: 20px 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px -8px rgba(13, 42, 75, 0.08);
+}
+
+.visa-preview--contrib-cost .vp-rel-card .vp-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.visa-preview--contrib-cost .vp-rel-card:hover .vp-tile {
+  background: var(--vp-blue);
+  border-color: var(--vp-blue);
+  color: #fff;
+}
+
+.visa-preview--contrib-cost .vp-rel-card h3 {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .visa-preview--contrib-cost .vp-related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .visa-preview--contrib-cost .vp-sec,
+  .visa-preview--contrib-cost .vp-faq-sec {
+    padding-block: 1.75rem;
+  }
+
+  .visa-preview--contrib-cost .vp-steps li {
+    padding: 18px 18px 18px 64px;
+  }
+
+  .visa-preview--contrib-cost .vp-steps .vp-step-n {
+    left: 16px;
+    top: 18px;
+  }
+
+  .visa-preview--contrib-cost .vp-related {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

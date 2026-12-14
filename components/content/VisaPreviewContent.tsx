@@ -55,6 +55,11 @@ import './palm-403-page.css';
 import './sbs-page.css';
 import './nomination-process-page.css';
 import './application-process-guide-page.css';
+import './partner-visa-overview-page.css';
+import './partner-subclasses-page.css';
+import './parent-subclasses-page.css';
+import './contributory-cost-page.css';
+import './family-other-page.css';
 
 const PAGE_VARIANT_CLASS: Record<string, string> = {
   '/migrate-to-australia/skilled-independent-189-hong-kong': 'visa-preview--189-hk',
@@ -105,6 +110,29 @@ const PAGE_VARIANT_CLASS: Record<string, string> = {
   '/employer-sponsored/standard-business-sponsorship': 'visa-preview--sbs',
   '/employer-sponsored/nomination-process': 'visa-preview--nomproc',
   '/employer-sponsored/application-process-guide': 'visa-preview--appguide',
+  '/family-visa/partner-visa': 'visa-preview--partner-hub',
+  '/family-visa/partner-provisional-visa-subclass-820': 'visa-preview--partner-sub',
+  '/family-visa/partner-permanent-visa-subclass-801': 'visa-preview--partner-sub',
+  '/family-visa/partner-provisional-visa-subclass-309': 'visa-preview--partner-sub',
+  '/family-visa/partner-permanent-visa-subclass-100': 'visa-preview--partner-sub',
+  '/family-visa/prospective-marriage-visa-subclass-300': 'visa-preview--partner-sub',
+  '/family-visa/contributory-parent-visa-subclass-143': 'visa-preview--parent-sub',
+  '/family-visa/parent-visa-subclass-103': 'visa-preview--parent-sub',
+  '/family-visa/contributory-aged-parent-visa-subclass-864': 'visa-preview--parent-sub',
+  '/family-visa/aged-parent-visa-subclass-804': 'visa-preview--parent-sub',
+  '/family-visa/sponsored-parent-temporary-visa-subclass-870': 'visa-preview--parent-sub',
+  '/family-visa/contributory-parent-temporary-visa-subclass-173': 'visa-preview--parent-sub',
+  '/family-visa/contributory-aged-parent-temporary-visa-subclass-884': 'visa-preview--parent-sub',
+  '/family-visa/cost-for-contributory-visas': 'visa-preview--contrib-cost',
+  '/family-visa/child-visa-subclass-101': 'visa-preview--family-rel',
+  '/family-visa/child-visa-subclass-802': 'visa-preview--family-rel',
+  '/family-visa/dependent-child-visa': 'visa-preview--family-rel',
+  '/family-visa/adoption-visa': 'visa-preview--family-rel',
+  '/family-visa/carer-visa-offshore-subclass-116': 'visa-preview--family-rel',
+  '/family-visa/remaining-relative-visa-subclass-115': 'visa-preview--family-rel',
+  '/family-visa/aged-dependent-114': 'visa-preview--family-rel',
+  '/family-visa/orphan-relative-visa-837': 'visa-preview--family-rel',
+  '/family-visa/new-zealand-citizen-family-relationship-visa-subclass-461': 'visa-preview--parent-sub',
 };
 
 function HeroGraduateBadgeIcon() {
