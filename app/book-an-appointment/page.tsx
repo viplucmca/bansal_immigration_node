@@ -173,7 +173,7 @@ export default function BookAppointmentPage() {
       </nav>
 
       {/* Hero */}
-      <section className="hero solo">
+      <section className="hero solo nb-hero">
         <div className="wrap">
           <div>
             <span className="badge">
@@ -191,21 +191,17 @@ export default function BookAppointmentPage() {
               An adviser will confirm your time. Appointments are available in person, by phone and
               by video.
             </p>
-            <div className="btnrow">
-              <a className="btn btn-gold" href="#booking">
-                Book Your Consultation <ArrowRightIcon />
-              </a>
-              <a className="btn btn-light" href="tel:+61396021330">
-                <PhoneIcon /> Call +61 3 9602 1330
-              </a>
-            </div>
           </div>
         </div>
       </section>
 
       {/* Interactive 4-step booking wizard */}
-      <section className="sec" id="booking">
+      <section className="sec nb2-sec nb4-sec" id="booking">
         <div className="wrap">
+          <div className="nb2-intro nb4-intro">
+            <h2>Request your appointment</h2>
+            <p>Answer a few short questions. An adviser will confirm your time by email.</p>
+          </div>
           <BookingWizardClient />
         </div>
       </section>
