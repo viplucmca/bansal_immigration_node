@@ -21,12 +21,16 @@ const HELP_OPTIONS = [
 
 type Props = {
   embedded?: boolean;
-  location?: 'hero' | 'footer_final' | 'urgent_panel';
+  location?: 'hero' | 'footer_final' | 'urgent_panel' | 'contact';
   /** Hide “Book an appointment online” under the hero form (home handoff layout). */
   showAppointmentFooter?: boolean;
   hideSubmitIcon?: boolean;
   /** Homepage preview: gold submit + fcard field chrome (parent supplies `.hp-fcard`). */
   preview?: boolean;
+  /** Override submit button label (e.g. contact page uses “Submit”). */
+  submitLabel?: string;
+  /** Hide in-card title (e.g. contact page uses the section heading above). */
+  hideHeader?: boolean;
 };
 
 export default function HeroLeadForm({
@@ -35,6 +39,8 @@ export default function HeroLeadForm({
   showAppointmentFooter = true,
   hideSubmitIcon = false,
   preview = false,
+  submitLabel = 'Request a call back',
+  hideHeader = false,
 }: Props) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -70,8 +76,16 @@ export default function HeroLeadForm({
           email: email.trim(),
           phone: `${dial} ${phone.trim()}`,
           subject: `Callback Request: ${help}`,
-          message: `Visa / Service Enquiry: ${help}\nRequested from the home page.`,
-          form_source: location === 'footer_final' ? 'homepage_final' : 'homepage_hero',
+          message:
+            location === 'contact'
+              ? `Visa / Service Enquiry: ${help}\nRequested from the contact page.`
+              : `Visa / Service Enquiry: ${help}\nRequested from the home page.`,
+          form_source:
+            location === 'contact'
+              ? 'contact_page'
+              : location === 'footer_final'
+                ? 'homepage_final'
+                : 'homepage_hero',
           form_variant: 'callback',
           website_honeypot: honeypot,
           cf_turnstile_response: turnstileToken,
@@ -139,9 +153,9 @@ export default function HeroLeadForm({
           ? ''
           : 'rounded-2xl bg-white border border-slate-200 shadow-xl p-6 sm:p-8'
       }
-      aria-labelledby={embedded ? undefined : 'hero-form-title'}
+      aria-labelledby={embedded || hideHeader ? undefined : 'hero-form-title'}
     >
-      {!embedded && (
+      {!embedded && !hideHeader && (
         <>
           <h2
             id="hero-form-title"
@@ -155,7 +169,7 @@ export default function HeroLeadForm({
         </>
       )}
 
-      <div className={`space-y-4 ${embedded ? '' : 'mt-6'}`}>
+      <div className={`space-y-4 ${embedded || hideHeader ? '' : 'mt-6'}`}>
         <div>
           <label htmlFor={`hero-name-${location}`} className={preview ? undefined : fieldLabel}>
             Full name {reqMark}
@@ -255,7 +269,7 @@ export default function HeroLeadForm({
           disabled={loading}
           className={`${preview ? 'hp-btn-primary' : btnPrimaryLight} w-full disabled:opacity-60`}
         >
-          {loading ? 'Sending...' : 'Request a call back'}
+          {loading ? 'Sending...' : submitLabel}
           {!loading && preview && <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />}
           {!loading && !preview && !hideSubmitIcon && <Phone className="w-4 h-4" aria-hidden="true" />}
         </button>

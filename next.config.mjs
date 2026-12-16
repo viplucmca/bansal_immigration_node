@@ -12,6 +12,16 @@ const nextConfig = {
         hostname: "www.bansalimmigration.com.au",
         pathname: "/storage/**",
       },
+      {
+        protocol: "https",
+        hostname: "staging.bansallawyers.com.au",
+        pathname: "/storage/**",
+      },
+      {
+        protocol: "https",
+        hostname: "bansallawyers.com.au",
+        pathname: "/storage/**",
+      },
     ],
   },
   experimental: {

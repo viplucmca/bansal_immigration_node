@@ -3,7 +3,9 @@ export type GoogleReviewCategory =
   | 'student'
   | 'partner'
   | 'employer'
-  | 'family';
+  | 'family'
+  /** From Google Places when visa type is not tagged manually. */
+  | 'general';
 
 export interface GoogleReview {
   id: string;
@@ -20,6 +22,18 @@ export interface GoogleReview {
   /** Avatar background Tailwind class when no photo is available. */
   avatarClass: string;
   confirmed: boolean;
+  /** Unix seconds — newest first on the testimonials carousel. */
+  publishedAt?: number;
+}
+
+export const TESTIMONIALS_LATEST_LIMIT = 15;
+
+export function reviewPublishedAt(review: GoogleReview): number {
+  return review.publishedAt ?? 0;
+}
+
+export function sortReviewsByLatest(reviews: GoogleReview[]): GoogleReview[] {
+  return [...reviews].sort((a, b) => reviewPublishedAt(b) - reviewPublishedAt(a));
 }
 
 function initials(name: string): string {
@@ -44,6 +58,7 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     serviceHref: '/family-visa',
     date: 'November 2026',
     relativeTime: '2 weeks ago',
+    publishedAt: 1_765_152_000,
     rating: 5,
     confirmed: true,
     avatarClass: 'bg-rose-600',
@@ -59,11 +74,28 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     serviceHref: '/family-visa',
     date: 'November 2026',
     relativeTime: 'a week ago',
+    publishedAt: 1_765_584_000,
     rating: 5,
     confirmed: true,
     avatarClass: 'bg-violet-600',
     quote:
       'I have had the best experience with Bansal Immigration. Ajmeet Sir assisted me with both my TR and partner visa applications. I am truly grateful for the professional, patient and honest guidance at every step.',
+  },
+  {
+    id: 'rakshita',
+    name: 'Rakshita',
+    role: 'Google review',
+    category: 'general',
+    serviceLabel: 'Visa extension',
+    serviceHref: '/book-an-appointment',
+    date: 'December 2026',
+    relativeTime: '2 weeks ago',
+    publishedAt: 1_765_152_000,
+    rating: 5,
+    confirmed: true,
+    avatarClass: 'bg-indigo-600',
+    quote:
+      'I would like to express my sincere appreciation to Bansal Immigration for their outstanding support, professionalism, and assistance throughout my visa extension process. A special thanks for the excellent guidance and timely responses at every step.',
   },
   {
     id: 'ramandeep-kaur',
@@ -74,6 +106,7 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     serviceHref: '/migrate-to-australia',
     date: 'October 2026',
     relativeTime: 'a month ago',
+    publishedAt: 1_763_664_000,
     rating: 5,
     confirmed: true,
     avatarClass: 'bg-teal-600',
@@ -89,6 +122,7 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     serviceHref: '/migrate-to-australia',
     date: 'August 2026',
     relativeTime: '3 months ago',
+    publishedAt: 1_758_480_000,
     rating: 5,
     confirmed: true,
     avatarClass: 'bg-violet-600',
@@ -104,11 +138,44 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     serviceHref: '/study-australia',
     date: 'May 2026',
     relativeTime: '6 months ago',
+    publishedAt: 1_750_608_000,
     rating: 5,
     confirmed: true,
     avatarClass: 'bg-slate-500',
     quote:
       'I am extremely happy and grateful to Bansal Immigration Consultants for helping me successfully get my student visa grant. From start to finish, the team was professional, supportive, and very clear with every step of the process. They handled my application with care, answered all my questions patiently, and guided me with honesty and confidence.',
+  },
+  {
+    id: 'vipin-sharma',
+    name: 'Vipin Sharma',
+    role: 'Google review',
+    category: 'employer',
+    serviceLabel: 'Subclass 482 to ENS 186 PR',
+    serviceHref: '/employer-sponsored',
+    date: 'July 2026',
+    relativeTime: '5 months ago',
+    publishedAt: 1_753_200_000,
+    rating: 5,
+    confirmed: true,
+    avatarClass: 'bg-brand-800',
+    quote:
+      'Exceptional service from the team at Bansal Immigration. From initial consultation to visa grant, their guidance was transparent, professional, and reliable. Highly recommended for employer-sponsored and permanent residency visas.',
+  },
+  {
+    id: 'simranjit-singh',
+    name: 'Simranjit Singh',
+    role: 'Google review',
+    category: 'skilled',
+    serviceLabel: 'Graduate and skilled pathway',
+    serviceHref: '/migrate-to-australia',
+    date: 'June 2026',
+    relativeTime: '6 months ago',
+    publishedAt: 1_750_608_000,
+    rating: 5,
+    confirmed: true,
+    avatarClass: 'bg-slate-600',
+    quote:
+      "The best migration consultancy experience. They don't make false promises. They tell you the real legal pathway and prepare your documents with extreme care. Thank you to the whole team.",
   },
   {
     id: '3',
@@ -119,11 +186,44 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     serviceHref: '/migrate-to-australia',
     date: 'August 2026',
     relativeTime: '3 months ago',
+    publishedAt: 1_758_480_000,
     rating: 5,
     confirmed: true,
     avatarClass: 'bg-amber-500',
     quote:
       'I have been with Bansal Immigration for almost six years now and I am very happy with the services provided by them. I have achieved what I came to Australia for, with the excellent advice provided through Bansal Immigration. I have found worth for my every penny with them. I followed everything they asked me to and got the results I wanted for myself.',
+  },
+  {
+    id: 'vishnu-sharma',
+    name: 'vishnu sharma',
+    role: 'Google review',
+    category: 'employer',
+    serviceLabel: 'Employer Nomination (Subclass 186)',
+    serviceHref: '/employer-sponsored',
+    date: 'January 2026',
+    relativeTime: '11 months ago',
+    publishedAt: 1_737_360_000,
+    rating: 5,
+    confirmed: true,
+    avatarClass: 'bg-teal-700',
+    quote:
+      'I\'ve been with Bansal Immigration for the last 3 years and they have been incredible throughout my journey. They recently helped me secure my 186 visa in a surprisingly short time. The whole team is professional, honest and very responsive.',
+  },
+  {
+    id: 'nidhi-dhiman',
+    name: 'Nidhi Dhiman',
+    role: 'Google review',
+    category: 'general',
+    serviceLabel: 'Consultant guidance',
+    serviceHref: '/book-an-appointment',
+    date: 'January 2026',
+    relativeTime: '11 months ago',
+    publishedAt: 1_737_360_000,
+    rating: 5,
+    confirmed: true,
+    avatarClass: 'bg-rose-500',
+    quote:
+      'I had a really good experience with my consultant, especially Gagan Ma\'am. They were extremely supportive and patient, and always took the time to explain everything clearly. I\'m very grateful for their constant support, quick responses, and genuine care.',
   },
   {
     id: '4',

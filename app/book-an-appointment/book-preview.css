@@ -1800,7 +1800,15 @@
 .bk-preview .nb2-f input::placeholder,.bk-preview .nb2-f textarea::placeholder{color:#8a97a8}
 .bk-preview .nb2-f input:hover,.bk-preview .nb2-f select:hover,.bk-preview .nb2-f textarea:hover{border-color:var(--blue)}
 .bk-preview .nb2-f input:focus,.bk-preview .nb2-f select:focus,.bk-preview .nb2-f textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-tint)}
-.bk-preview .nb2-phone{display:grid;grid-template-columns:108px minmax(0,1fr);gap:8px}
+.bk-preview .nb2-phone{display:block;width:100%}
+.bk-preview .nb2-phone > .flex{display:grid;grid-template-columns:132px minmax(0,1fr);gap:8px;width:100%}
+.bk-preview .nb2-phone .nb2-phone-btn,.bk-preview .nb2-phone input[type=tel]{width:100%;min-width:0;height:48px;padding:0 14px;border:1px solid var(--line-strong);border-radius:var(--r-btn);background-color:#fff;font:inherit;font-size:15px;line-height:22px;color:var(--navy)}
+.bk-preview .nb2-phone .nb2-phone-btn{padding-right:32px}
+.bk-preview .nb2-phone .nb2-phone-btn:hover,.bk-preview .nb2-phone input[type=tel]:hover{border-color:var(--blue)}
+.bk-preview .nb2-phone .nb2-phone-btn:focus-visible,.bk-preview .nb2-phone input[type=tel]:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-tint)}
+.bk-preview .nb2-phone .nb2-phone-btn:hover,.bk-preview .nb2-phone .nb2-phone-btn:active{transform:none}
+.bk-preview .is-bad .nb2-phone input[type=tel]{border-color:var(--error)}
+@media (max-width:600px){.bk-preview .nb2-phone > .flex{grid-template-columns:116px minmax(0,1fr)}}
 .bk-preview .nb2-help{margin-top:8px;font-size:13px;line-height:18px;color:var(--hint)}
 .bk-preview .nb2-help:empty{display:none}
 .bk-preview .nb2-help.warn{color:var(--pri-text);background:var(--gold-tint);padding:8px 10px;border-radius:8px}
@@ -2008,7 +2016,7 @@
 .bk-preview .nb4 .nb2-f input:hover,.bk-preview .nb4 .nb2-f select:hover{border-color:var(--line-strong)}
 .bk-preview .nb4 .nb2-f input:focus,.bk-preview .nb4 .nb2-f select:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-tint)}
 .bk-preview .nb4 .nb2-f input::placeholder{color:#9aa6b5}
-.bk-preview .nb4 .nb2-phone select{background-color:var(--off)}
+.bk-preview .nb4 .nb2-phone .nb2-phone-btn{background-color:var(--off)}
 .bk-preview .nb4 .is-bad input{border-color:var(--error)}
 .bk-preview .nb4 .nb2-consent{padding:14px 16px;border-radius:12px;background:var(--off);font-size:14px;line-height:22px}
 .bk-preview .nb4 .nb2-consent input{width:18px;height:18px;margin-top:2px}
@@ -2091,8 +2099,7 @@
 .bk-preview .nb5 .nb2-f input,.bk-preview .nb5 .nb2-f select{height:50px;border:1px solid var(--line-strong);border-radius:var(--r-btn);font-size:16px}
 .bk-preview .nb5 .nb2-f input:hover,.bk-preview .nb5 .nb2-f select:hover{border-color:var(--blue)}
 .bk-preview .nb5 .nb2-f input:focus,.bk-preview .nb5 .nb2-f select:focus{border:2px solid var(--blue);padding:0 13px;box-shadow:none}
-.bk-preview .nb5 .nb2-phone{grid-template-columns:112px minmax(0,1fr)}
-.bk-preview .nb5 .nb2-phone select{background-color:#fff}
+.bk-preview .nb5 .nb2-phone .nb2-phone-btn{background-color:#fff}
 .bk-preview .nb5 .nb2-f input::placeholder{color:#8a97a8}
 .bk-preview .nb5 .is-bad input{border:2px solid var(--error);padding:0 13px}
 .bk-preview .nb5 .nb2-grid.c2{gap:22px 18px}

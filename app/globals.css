@@ -345,3 +345,9 @@ body {
     animation: none;
   }
 }
+
+.phone-flag-emoji {
+  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: 1.125rem;
+  line-height: 1;
+}

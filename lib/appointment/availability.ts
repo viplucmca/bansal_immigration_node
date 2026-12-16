@@ -1,6 +1,8 @@
 import type { RowDataPacket } from 'mysql2';
 import { getDb } from '@/lib/db';
 import { getEffectiveEnquiryTypeForBooking, isPaidService } from '@/lib/appointment/enquiryType';
+import { forwardToLaravel, publicCalendarClosed } from '@/lib/appointment/laravelApi';
+import { laravelSlotMatches, normalizeAppointmentTime } from '@/lib/appointment/timeFormat';
 
 const ADELAIDE_EDUCATION_TOURIST = new Set(['education', 'tourist']);
 
@@ -387,6 +389,13 @@ async function appointmentsBetween(startDate: string, endDate: string, location:
   return rows as Array<AppointmentRow & { appointment_date: string | Date }>;
 }
 
+function slotMatchesTime(slot: TimeSlot, normalized: string): boolean {
+  return (
+    normalizeAppointmentTime(slot.time) === normalized ||
+    normalizeAppointmentTime(slot.display) === normalized
+  );
+}
+
 export async function isSlotBookable(input: {
   date: string;
   time: string;
@@ -394,6 +403,11 @@ export async function isSlotBookable(input: {
   serviceType?: string | null;
   specificService?: string | null;
 }): Promise<{ ok: boolean; enquiryType: string; isPaid: boolean; duration: number }> {
+  const normalized = normalizeAppointmentTime(input.time);
+  if (!normalized) {
+    return { ok: false, enquiryType: '', isPaid: false, duration: 30 };
+  }
+
   const schedule = await resolveSchedule(input.location, input.serviceType, input.specificService);
   const result = await slotsForDate({
     date: input.date,
@@ -402,11 +416,56 @@ export async function isSlotBookable(input: {
     specificService: input.specificService,
     isPaid: schedule.isPaid,
   });
-  const match = result.available_slots.some((slot) => slot.time === input.time);
+  const match = result.available_slots.some((slot) => slotMatchesTime(slot, normalized));
   return {
     ok: match,
     enquiryType: schedule.enquiryType,
     isPaid: schedule.isPaid,
     duration: result.working_hours.interval,
   };
+}
+
+/** Same source as GET /api/appointments/available-slots (Laravel when open, else local DB). */
+export async function resolveSlotAvailability(input: {
+  date: string;
+  time: string;
+  location: string;
+  serviceType?: string | null;
+  specificService?: string | null;
+}): Promise<{ ok: boolean; enquiryType: string; isPaid: boolean; duration: number }> {
+  const normalized = normalizeAppointmentTime(input.time);
+  if (!normalized) {
+    return { ok: false, enquiryType: '', isPaid: false, duration: 30 };
+  }
+
+  const schedule = await resolveSchedule(input.location, input.serviceType, input.specificService);
+  const params = new URLSearchParams({
+    date: input.date,
+    location: input.location,
+    service_type: input.serviceType || '',
+    specific_service: input.specificService || '',
+    is_paid: schedule.isPaid ? '1' : '0',
+    enquiry_type: schedule.enquiryType,
+  });
+
+  const forwarded = await forwardToLaravel(`/api/appointments/available-slots?${params.toString()}`);
+  if (forwarded && !publicCalendarClosed(forwarded) && forwarded.ok) {
+    const data = (await forwarded.json().catch(() => ({}))) as {
+      available_slots?: unknown[];
+      working_hours?: { interval?: number };
+    };
+    const slots = Array.isArray(data.available_slots) ? data.available_slots : [];
+    const ok = slots.some((entry) => laravelSlotMatches(entry, normalized));
+    const interval =
+      Number(data.working_hours?.interval) || schedule.hours.interval || 30;
+    return {
+      ok,
+      enquiryType: schedule.enquiryType,
+      isPaid: schedule.isPaid,
+      duration: interval > 0 ? interval : 30,
+    };
+  }
+  await forwarded?.body?.cancel().catch(() => undefined);
+
+  return isSlotBookable({ ...input, time: normalized });
 }

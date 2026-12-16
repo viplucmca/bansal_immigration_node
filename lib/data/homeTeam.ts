@@ -39,6 +39,6 @@ export const HOME_TEAM_AGENTS: HomeTeamAgent[] = [
     marn: '2619664',
     languages: 'English, Hindi, Gujarati',
     profileHref: '/team/celesty-parmar',
-    image: '/img/team/celesty-parmar.svg',
+    image: '/img/team/celesty-parmar.avif',
   },
 ];

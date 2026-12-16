@@ -1,18 +1,55 @@
 import type { SuccessStoryRecord } from '@/lib/db';
+import { fallbackSuccessStories } from '@/lib/data/fallbackSuccessStories';
 
-const LIVE_ORIGIN = 'https://www.bansalimmigration.com.au';
+function normalizeSlug(slug: string): string {
+  return slug.trim().replace(/^-+/, '').toLowerCase();
+}
 
-/** Resolve legacy Laravel storage paths and uploads for Next.js `Image` / `<img>`. */
+function fallbackImageForSlug(slug?: string | null): string | null {
+  if (!slug?.trim()) return null;
+  const exact = fallbackSuccessStories.find((s) => s.slug === slug);
+  if (exact?.image) return exact.image;
+  const norm = normalizeSlug(slug);
+  const match = fallbackSuccessStories.find((s) => normalizeSlug(s.slug) === norm);
+  return match?.image ?? null;
+}
+
+/**
+ * Resolve legacy Laravel storage paths for public success-story images.
+ * Prefer same-origin `/storage/...` (files in `public/storage`) so staging and production both work.
+ */
 export function successStoryImageSrc(path?: string | null): string | null {
   if (!path || typeof path !== 'string') return null;
-  const trimmed = path.trim();
+  let trimmed = path.trim();
   if (!trimmed) return null;
-  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed;
-  if (trimmed.startsWith('/storage/')) {
-    return `${LIVE_ORIGIN}${trimmed}`;
+
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    try {
+      const { pathname } = new URL(trimmed);
+      if (pathname.startsWith('/storage/success-stories/')) {
+        trimmed = pathname;
+      } else {
+        return trimmed;
+      }
+    } catch {
+      return trimmed;
+    }
+  }
+
+  if (trimmed.startsWith('storage/')) {
+    trimmed = `/${trimmed}`;
+  }
+  if (!trimmed.startsWith('/') && trimmed.includes('success-stories/')) {
+    trimmed = `/storage/${trimmed.replace(/^\/+/, '')}`;
   }
   if (trimmed.startsWith('/')) return trimmed;
   return `/${trimmed}`;
+}
+
+function resolveStoryImagePath(row: SuccessStoryRecord): string | null {
+  const raw = typeof row.image === 'string' ? row.image.trim() : '';
+  if (raw) return raw;
+  return fallbackImageForSlug(row.slug);
 }
 
 function formatDisplayDate(value?: string | Date | null): string | null {
@@ -36,7 +73,8 @@ function defaultOutcome(story: SuccessStoryRecord): string {
 
 /** Align DB rows with fields the public success-story pages expect (same shape as fallback data). */
 export function presentSuccessStory(row: SuccessStoryRecord): SuccessStoryRecord {
-  const image = row.image ? successStoryImageSrc(row.image) : row.image;
+  const imagePath = resolveStoryImagePath(row);
+  const image = imagePath ? successStoryImageSrc(imagePath) : null;
   const date =
     (typeof row.date === 'string' && row.date.trim()) ||
     formatDisplayDate(row.success_date) ||

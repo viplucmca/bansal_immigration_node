@@ -30,9 +30,9 @@ export default function TeamAgentCard({ agent }: { agent: HomeTeamAgent }) {
           <Image
             src={agent.image}
             alt={`${agent.name}, ${agent.title}`}
-            width={400}
-            height={340}
+            fill
             sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
+            className="object-cover object-top"
             unoptimized
           />
         )}

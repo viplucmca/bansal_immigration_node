@@ -1,88 +1,44 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { GoogleReview, GoogleReviewCategory } from '@/lib/data/googleReviews';
+import { reviewInitials } from '@/lib/data/googleReviews';
+import { GOOGLE_RATING } from '@/lib/siteConfig';
 
-type FilterKey = 'all' | 'skilled' | 'student' | 'partner';
+type FilterKey = 'all' | GoogleReviewCategory;
 
-interface ReviewItem {
-  id: string;
-  cat: '' | 'skilled' | 'student' | 'partner';
-  when: string;
-  quote: string;
-  initials: string;
-  name: string;
-  visaLabel: string;
+const CATEGORY_LABELS: Record<GoogleReviewCategory, string> = {
+  skilled: 'Skilled Migration (189/190/491)',
+  student: 'Student Visas (500)',
+  partner: 'Partner Visas (820/801)',
+  employer: 'Employer Sponsored (482/186)',
+  family: 'Parent and Family Visas',
+  general: 'Other Google reviews',
+};
+
+const CAROUSEL_GAP_PX = 24;
+const CAROUSEL_AUTO_MS = 6_000;
+
+function filterOptionsForReviews(reviews: GoogleReview[]): { key: FilterKey; label: string }[] {
+  const options: { key: FilterKey; label: string }[] = [{ key: 'all', label: 'All reviews' }];
+  (Object.keys(CATEGORY_LABELS) as GoogleReviewCategory[]).forEach((key) => {
+    if (reviews.some((r) => r.category === key)) {
+      options.push({ key, label: CATEGORY_LABELS[key] });
+    }
+  });
+  return options;
 }
 
-const FILTER_OPTIONS: { key: FilterKey; label: string }[] = [
-  { key: 'all', label: 'All reviews' },
-  { key: 'skilled', label: 'Skilled Migration (189/190/491)' },
-  { key: 'student', label: 'Student Visas (500)' },
-  { key: 'partner', label: 'Partner Visas (820/801)' },
-];
+function formatGoogleTotal(count: number | null): string {
+  if (count == null) return 'many';
+  return count.toLocaleString('en-AU');
+}
 
-const REVIEWS: ReviewItem[] = [
-  {
-    id: 'rajdeep-kaur',
-    cat: 'partner',
-    when: '2 weeks ago',
-    quote:
-      "I would like to thank Agent Bansal from the bottom of my heart for helping us make our dream come true. My husband's visa has finally been granted, and we are extremely happy and grateful for the support and guidance we received throughout the process.",
-    initials: 'RK',
-    name: 'Rajdeep kaur',
-    visaLabel: 'Partner and family visa',
-  },
-  {
-    id: 'rashmeet-kaur',
-    cat: 'partner',
-    when: 'a week ago',
-    quote:
-      'I have had the best experience with Bansal Immigration. Ajmeet Sir assisted me with both my TR and partner visa applications. I am truly grateful for the professional, patient and honest guidance at every step.',
-    initials: 'RK',
-    name: 'Rashmeet kaur',
-    visaLabel: 'Temporary Graduate and partner visas',
-  },
-  {
-    id: 'ramandeep-kaur',
-    cat: '',
-    when: 'a month ago',
-    quote:
-      'We had a really good experience with Bansal Immigration while working on our visa application. The team was knowledgeable, responsive and made a complex process much clearer for us.',
-    initials: 'RK',
-    name: 'ramandeep kaur',
-    visaLabel: 'Visa application support',
-  },
-  {
-    id: 'ranjita-samyal',
-    cat: 'skilled',
-    when: '3 months ago',
-    quote:
-      'We had the privilege of working with Bansal Immigration. I cannot express enough gratitude for the exceptional support we received throughout our PR journey. The team demonstrated extraordinary empathy, understanding our situation in depth and tailoring their advice with precision.',
-    initials: 'RS',
-    name: 'Ranjita Samyal',
-    visaLabel: 'Skilled PR (Subclass 190)',
-  },
-  {
-    id: 'vik-singh',
-    cat: 'student',
-    when: '6 months ago',
-    quote:
-      'I am extremely happy and grateful to Bansal Immigration Consultants for helping me successfully get my student visa grant. From start to finish, the team was professional, supportive, and very clear with every step of the process. They handled my application with care, answered all my questions patiently, and guided me with honesty and confidence.',
-    initials: 'VS',
-    name: 'Vik Singh',
-    visaLabel: 'Student Visa (Subclass 500)',
-  },
-  {
-    id: 'shipra-sharma',
-    cat: 'skilled',
-    when: '3 months ago',
-    quote:
-      'I have been with Bansal Immigration for almost six years now and I am very happy with the services provided by them. I have achieved what I came to Australia for, with the excellent advice provided through Bansal Immigration. I have found worth for my every penny with them. I followed everything they asked me to and got the results I wanted for myself.',
-    initials: 'SS',
-    name: 'Shipra Sharma',
-    visaLabel: 'General Skilled Migration',
-  },
-];
+function perViewForWidth(width: number): number {
+  if (width >= 1024) return 3;
+  if (width >= 640) return 2;
+  return 1;
+}
 
 export interface FaqItem {
   question: string;
@@ -103,21 +59,223 @@ function StarRow() {
   );
 }
 
-export function TestimonialsReviewsClient() {
-  const [filter, setFilter] = useState<FilterKey>('all');
+function ReviewCard({
+  review,
+  isOpen,
+  onToggle,
+}: {
+  review: GoogleReview;
+  isOpen: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <article className={`card rv${isOpen ? ' open' : ''}`}>
+      <div className="top">
+        <StarRow />
+        <span className="when">{review.relativeTime}</span>
+      </div>
+      <q>{review.quote}</q>
+      <button className="x-more" type="button" aria-expanded={isOpen} onClick={onToggle}>
+        {isOpen ? 'Show less' : 'Read more'}
+      </button>
+      <footer>
+        <span className="av">{reviewInitials(review)}</span>
+        <div>
+          <strong>{review.name}</strong>
+          <span>{review.serviceLabel}</span>
+        </div>
+      </footer>
+    </article>
+  );
+}
+
+function ReviewsCarousel({ reviews }: { reviews: GoogleReview[] }) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const pausedRef = useRef(false);
+  const [index, setIndex] = useState(0);
+  const [perView, setPerView] = useState(1);
+  const [paused, setPaused] = useState(false);
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
-  const visibleReviews =
-    filter === 'all' ? REVIEWS : REVIEWS.filter((r) => r.cat === filter);
+  const maxIndex = Math.max(0, reviews.length - perView);
+  const pageCount = maxIndex + 1;
+  const canMove = maxIndex > 0;
+
+  const scrollToIndex = useCallback((next: number, behavior: ScrollBehavior = 'smooth') => {
+    const el = trackRef.current;
+    if (!el) return;
+    const slide = el.querySelector<HTMLElement>('[data-carousel-slide]');
+    if (!slide) return;
+    const step = slide.offsetWidth + CAROUSEL_GAP_PX;
+    el.scrollTo({ left: next * step, behavior });
+  }, []);
+
+  const syncIndex = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const slide = el.querySelector<HTMLElement>('[data-carousel-slide]');
+    if (!slide) return;
+    const step = slide.offsetWidth + CAROUSEL_GAP_PX;
+    const i = Math.round(el.scrollLeft / step);
+    setIndex(Math.min(i, maxIndex));
+  }, [maxIndex]);
+
+  useEffect(() => {
+    setIndex(0);
+    scrollToIndex(0, 'auto');
+    setExpandedIds({});
+  }, [reviews, scrollToIndex]);
+
+  useEffect(() => {
+    const update = () => setPerView(perViewForWidth(window.innerWidth));
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  useEffect(() => {
+    const cap = Math.max(0, reviews.length - perView);
+    setIndex((i) => {
+      const clamped = Math.min(i, cap);
+      scrollToIndex(clamped, 'auto');
+      return clamped;
+    });
+  }, [perView, reviews.length, scrollToIndex]);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
+
+  useEffect(() => {
+    if (!canMove) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduced.matches) return;
+
+    const tick = () => {
+      if (pausedRef.current) return;
+      setIndex((current) => {
+        const next = current >= maxIndex ? 0 : current + 1;
+        scrollToIndex(next);
+        return next;
+      });
+    };
+
+    const id = window.setInterval(tick, CAROUSEL_AUTO_MS);
+    return () => window.clearInterval(id);
+  }, [canMove, maxIndex, scrollToIndex]);
+
+  const go = (dir: -1 | 1) => {
+    setIndex((current) => {
+      const next =
+        dir === 1 ? (current >= maxIndex ? 0 : current + 1) : current <= 0 ? maxIndex : current - 1;
+      scrollToIndex(next);
+      return next;
+    });
+  };
 
   const toggleExpand = (id: string) => {
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   return (
+    <div
+      className="x-carousel"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node)) setPaused(false);
+      }}
+    >
+      {canMove && (
+        <div className="x-carousel-nav">
+          <button
+            type="button"
+            className="x-carousel-btn"
+            aria-label="Show previous reviews"
+            onClick={() => go(-1)}
+          >
+            <span className="i s20" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </span>
+          </button>
+          <button
+            type="button"
+            className="x-carousel-btn"
+            aria-label="Show next reviews"
+            onClick={() => go(1)}
+          >
+            <span className="i s20" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      )}
+
+      <div className="x-carousel-viewport">
+        <div
+          ref={trackRef}
+          className="x-carousel-track"
+          onScroll={syncIndex}
+          aria-live="polite"
+          aria-roledescription="carousel"
+          aria-label="Latest Google client reviews"
+        >
+          {reviews.map((review) => (
+            <div key={review.id} className="x-carousel-slide" data-carousel-slide>
+              <ReviewCard
+                review={review}
+                isOpen={!!expandedIds[review.id]}
+                onToggle={() => toggleExpand(review.id)}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {canMove && (
+        <div className="x-carousel-dots" role="tablist" aria-label="Review slides">
+          {Array.from({ length: pageCount }).map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              role="tab"
+              aria-selected={index === i}
+              aria-label={`Go to review slide ${i + 1} of ${pageCount}`}
+              className={index === i ? 'is-active' : undefined}
+              onClick={() => {
+                setIndex(i);
+                scrollToIndex(i);
+              }}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+type ReviewsProps = {
+  reviews: GoogleReview[];
+  totalOnGoogle: number | null;
+};
+
+export function TestimonialsReviewsClient({ reviews, totalOnGoogle }: ReviewsProps) {
+  const [filter, setFilter] = useState<FilterKey>('all');
+
+  const filterOptions = useMemo(() => filterOptionsForReviews(reviews), [reviews]);
+
+  const visibleReviews =
+    filter === 'all' ? reviews : reviews.filter((r) => r.category === filter);
+
+  return (
     <>
       <div className="x-filter" role="group" aria-label="Filter reviews by visa type">
-        {FILTER_OPTIONS.map((opt) => (
+        {filterOptions.map((opt) => (
           <button
             key={opt.key}
             type="button"
@@ -129,43 +287,18 @@ export function TestimonialsReviewsClient() {
         ))}
       </div>
 
-      <div className="x-resultbar">
-        <span aria-live="polite">
-          Showing <strong>{visibleReviews.length}</strong> of {REVIEWS.length} reviews
-        </span>
-        <span>Reviews are a selection. The full list is on Google.</span>
-      </div>
+      <p className="x-resultbar" aria-live="polite">
+        Rated <strong>{GOOGLE_RATING}</strong> out of 5 on Google
+        {totalOnGoogle != null ? (
+          <>
+            {' '}
+            · <strong>{formatGoogleTotal(totalOnGoogle)}</strong> reviews
+          </>
+        ) : null}
+      </p>
 
       {visibleReviews.length > 0 ? (
-        <div className="grid g3">
-          {visibleReviews.map((rv) => {
-            const isOpen = !!expandedIds[rv.id];
-            return (
-              <article key={rv.id} className={`card rv${isOpen ? ' open' : ''}`}>
-                <div className="top">
-                  <StarRow />
-                  <span className="when">{rv.when}</span>
-                </div>
-                <q>{rv.quote}</q>
-                <button
-                  className="x-more"
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => toggleExpand(rv.id)}
-                >
-                  {isOpen ? 'Show less' : 'Read more'}
-                </button>
-                <footer>
-                  <span className="av">{rv.initials}</span>
-                  <div>
-                    <strong>{rv.name}</strong>
-                    <span>{rv.visaLabel}</span>
-                  </div>
-                </footer>
-              </article>
-            );
-          })}
-        </div>
+        <ReviewsCarousel reviews={visibleReviews} />
       ) : (
         <div className="x-empty show">
           No reviews in this group on this page yet. See all reviews on Google.
