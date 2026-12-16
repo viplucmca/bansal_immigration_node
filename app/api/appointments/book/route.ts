@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { clientIp, verifyTurnstile } from '@/lib/turnstile';
-import { isSlotBookable, melbourneToday } from '@/lib/appointment/availability';
+import { melbourneToday, resolveSlotAvailability } from '@/lib/appointment/availability';
+import { normalizeAppointmentTime } from '@/lib/appointment/timeFormat';
 import { forwardToLaravel } from '@/lib/appointment/laravelApi';
 import { formatBookingReference, insertEnhancedAppointment } from '@/lib/appointment/storeBooking';
 import {
@@ -113,7 +114,8 @@ export async function POST(req: NextRequest) {
     const specificService = String(body.specific_service || '');
     const details = String(body.enquiry_details || '').trim();
     const date = String(body.appointment_date || '');
-    const time = String(body.appointment_time || '');
+    const timeRaw = String(body.appointment_time || '');
+    const time = normalizeAppointmentTime(timeRaw);
 
     if (fullName.length < 2 || !/^[a-zA-Z\s'-]+$/.test(fullName)) {
       return NextResponse.json({ success: false, message: 'Please enter your full name.' }, { status: 422 });
@@ -151,7 +153,7 @@ export async function POST(req: NextRequest) {
         { status: 422 }
       );
     }
-    if (!/^\d{2}:\d{2}$/.test(time)) {
+    if (!time) {
       return NextResponse.json({ success: false, message: 'Please select a valid appointment time.' }, { status: 422 });
     }
 
@@ -175,7 +177,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const slot = await isSlotBookable({
+    const slot = await resolveSlotAvailability({
       date,
       time,
       location,

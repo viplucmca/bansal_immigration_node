@@ -891,7 +891,7 @@
   margin-top: var(--sp-48);
 }
 
-.bl-preview .x-pager a,
+.bl-preview .x-pager a.pg,
 .bl-preview .x-pager span.pg {
   display: inline-grid;
   place-items: center;
@@ -905,16 +905,17 @@
   background: #fff;
 }
 
-.bl-preview .x-pager a:hover {
+.bl-preview .x-pager a.pg:hover {
   border-color: var(--blue);
   text-decoration: none;
   background: var(--blue-wash);
 }
 
-.bl-preview .x-pager .cur {
+.bl-preview .x-pager span.pg.cur {
   background: var(--navy);
   border-color: var(--navy);
   color: #fff;
+  box-shadow: 0 2px 8px rgba(13, 42, 75, 0.22);
 }
 
 .bl-preview .x-pager .dis {

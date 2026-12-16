@@ -22,10 +22,9 @@ export default function TeamDirectory() {
                 <Image
                   src={agent.image}
                   alt={`${agent.name}, ${agent.roleLabel}`}
-                  width={640}
-                  height={480}
+                  fill
                   sizes="(max-width: 600px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                  className="h-full w-full object-cover object-top"
+                  className="object-cover object-top"
                 />
               )}
             </div>

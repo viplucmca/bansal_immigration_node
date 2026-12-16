@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import Link from 'next/link';
-import { GOOGLE_PROFILE_URL } from '@/lib/siteConfig';
+import { getTestimonialsPageReviews } from '@/lib/data/getTestimonialsPageReviews';
+import { GOOGLE_PROFILE_URL, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '@/lib/siteConfig';
 import {
   TESTIMONIALS_PAGE_SEO,
   buildTestimonialsPageMetadata,
@@ -102,7 +103,9 @@ const REVIEWS_LD_JSON = {
   ],
 };
 
-export default function TestimonialsPage() {
+export default async function TestimonialsPage() {
+  const { reviews, totalOnGoogle } = await getTestimonialsPageReviews(GOOGLE_REVIEW_COUNT);
+
   const googleLinkProps = GOOGLE_PROFILE_URL
     ? {
         href: GOOGLE_PROFILE_URL,
@@ -179,7 +182,8 @@ export default function TestimonialsPage() {
         <div className="wrap">
           <div className="x-rate">
             <div className="big">
-              4.9<small> / 5</small>
+              {GOOGLE_RATING}
+              <small> / 5</small>
             </div>
             <div>
               <span className="stars" aria-hidden="true">
@@ -220,7 +224,7 @@ export default function TestimonialsPage() {
             </p>
           </div>
 
-          <TestimonialsReviewsClient />
+          <TestimonialsReviewsClient reviews={reviews} totalOnGoogle={totalOnGoogle} />
 
           <div className="x-center">
             <Link className="btn btn-outline" href="/success-stories">

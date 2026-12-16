@@ -88,7 +88,6 @@ export const TEAM_AGENTS: TeamAgent[] = [
     office: 'Melbourne',
     focus: 'Student visas, Temporary Graduate visas, skills assessment guidance and skilled migration.',
     tags: ['Student visas (500)', 'Temporary Graduate (485)', 'Skills assessment guidance', 'Skilled migration'],
-    image: '/img/team/celesty-parmar.svg',
-    photoPlaceholder: { initials: 'CP', label: 'Photo of Celesty Parmar to come' },
+    image: '/img/team/celesty-parmar.avif',
   },
 ];

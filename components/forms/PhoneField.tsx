@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import CountryFlag from '@/components/forms/CountryFlag';
 import {
   PHONE_COUNTRIES,
   cleanDigits,
@@ -11,27 +12,6 @@ import {
   guessIsoFromBrowser,
   type PhoneCountry,
 } from '@/components/forms/phoneData';
-
-function CountryFlag({ iso, className = '' }: { iso: string; className?: string }) {
-  const code = iso.toLowerCase();
-  return (
-    <span
-      className={`inline-flex w-6 h-4 shrink-0 overflow-hidden rounded-sm border border-slate-200/80 bg-slate-100 ${className}`}
-      aria-hidden="true"
-    >
-      <img
-        src={`https://flagcdn.com/w40/${code}.png`}
-        srcSet={`https://flagcdn.com/w80/${code}.png 2x`}
-        width={24}
-        height={16}
-        alt=""
-        className="h-full w-full object-cover"
-        loading="lazy"
-        decoding="async"
-      />
-    </span>
-  );
-}
 
 interface PhoneFieldProps {
   /** Dial code held by the parent form, e.g. "+61". */

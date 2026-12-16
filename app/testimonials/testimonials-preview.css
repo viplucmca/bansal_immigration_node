@@ -597,18 +597,150 @@
 }
 
 .tm-preview .x-resultbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--sp-16);
-  flex-wrap: wrap;
-  margin-bottom: var(--sp-24);
+  margin: 0 0 var(--sp-24);
   font-size: 15px;
+  line-height: 22px;
   color: var(--muted);
 }
 
 .tm-preview .x-resultbar strong {
   color: var(--navy);
+}
+
+/* Reviews carousel */
+.tm-preview .x-carousel {
+  position: relative;
+  margin-top: var(--sp-8);
+}
+
+.tm-preview .x-carousel-viewport {
+  position: relative;
+  margin: 0 -4px;
+  padding: 4px 0 var(--sp-8);
+}
+
+.tm-preview .x-carousel-viewport::before,
+.tm-preview .x-carousel-viewport::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: var(--sp-8);
+  width: 40px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tm-preview .x-carousel-viewport::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--white) 15%, transparent);
+}
+
+.tm-preview .x-carousel-viewport::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--white) 15%, transparent);
+}
+
+.tm-preview .x-carousel-track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-24);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 0 4px var(--sp-4);
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.tm-preview .x-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.tm-preview .x-carousel-slide {
+  flex: 0 0 min(88vw, 100%);
+  scroll-snap-align: start;
+  min-width: 0;
+  display: flex;
+}
+
+@container fr (min-width: 640px) {
+  .tm-preview .x-carousel-slide {
+    flex-basis: calc((100% - var(--sp-24)) / 2);
+  }
+}
+
+@container fr (min-width: 1024px) {
+  .tm-preview .x-carousel-slide {
+    flex-basis: calc((100% - var(--sp-24) * 2) / 3);
+  }
+}
+
+.tm-preview .x-carousel-slide .card.rv {
+  height: 100%;
+  width: 100%;
+}
+
+.tm-preview .x-carousel-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-12);
+  margin-bottom: var(--sp-16);
+}
+
+.tm-preview .x-carousel-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--navy);
+  box-shadow: var(--shadow-1);
+  cursor: pointer;
+  transition: border-color var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease),
+    transform var(--t-base) var(--ease);
+}
+
+.tm-preview .x-carousel-btn:hover {
+  border-color: var(--blue);
+  box-shadow: var(--shadow-2);
+  transform: translateY(-1px);
+}
+
+.tm-preview .x-carousel-btn:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.tm-preview .x-carousel-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: var(--sp-8);
+}
+
+.tm-preview .x-carousel-dots button {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: #c5d0e0;
+  cursor: pointer;
+  transition: width var(--t-base) var(--ease), background var(--t-base) var(--ease);
+}
+
+.tm-preview .x-carousel-dots button.is-active {
+  width: 28px;
+  background: var(--navy);
+}
+
+.tm-preview .x-carousel-dots button:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
 }
 
 /* Cards & Grid (stationary hover) */
@@ -1012,8 +1144,11 @@
 @media (prefers-reduced-motion: reduce) {
   .tm-preview .btn,
   .tm-preview .btn::after,
-  .tm-preview .card {
+  .tm-preview .card,
+  .tm-preview .x-carousel-btn,
+  .tm-preview .x-carousel-track {
     transition: none !important;
     animation: none !important;
+    scroll-behavior: auto;
   }
 }

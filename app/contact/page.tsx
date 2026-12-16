@@ -11,7 +11,7 @@ import {
   Users,
 } from 'lucide-react';
 import { homeContainer, SectionHeader } from '@/components/ui/brand';
-import MainContactForm from '@/components/contact/MainContactForm';
+import ContactPageLeadForm from '@/components/contact/ContactPageLeadForm';
 import ContactFaqAccordion from '@/components/contact/ContactFaqAccordion';
 import ContactJsonLd from '@/components/contact/ContactJsonLd';
 import { CONTACT } from '@/lib/nav';
@@ -106,16 +106,6 @@ export default function ContactPage() {
               Tell us what you need. A registered migration agent reads every enquiry and replies within one business day.
               If your matter is urgent, please call.
             </p>
-            <div className="hp-btnrow mt-8 flex flex-wrap justify-center gap-4">
-              <Link href="/book-an-appointment" className="hp-btn-primary">
-                Book a Consultation
-                <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
-              </Link>
-              <a href={CONTACT.phoneHref} className="hp-btn-light">
-                <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
-                Call {CONTACT.phone}
-              </a>
-            </div>
           </div>
         </div>
       </section>
@@ -130,7 +120,9 @@ export default function ContactPage() {
             lede="Give us a short summary of your situation. Your details are kept private and are read by our migration team."
           />
           <div className="cp-enqgrid">
-            <MainContactForm preview />
+            <div className="hp-card hp-fcard cp-enq">
+              <ContactPageLeadForm />
+            </div>
             <div className="cp-dside">
               {contactChannels.map((c) => {
                 const Icon = c.icon;

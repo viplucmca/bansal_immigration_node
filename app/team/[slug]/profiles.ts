@@ -379,7 +379,7 @@ export const PROFILES: Record<string, Profile> = {
       'student visa subclass 500 advice',
     ],
     line: 'Celesty Parmar is a registered migration agent (MARN 2619664) at Bansal Immigration Consultants in Melbourne.',
-    image: '/img/team/celesty-parmar.svg',
+    image: '/img/team/celesty-parmar.avif',
     facts: [
       { label: 'Role', value: 'Registered Migration Agent' },
       { label: 'Office', value: 'Melbourne' },

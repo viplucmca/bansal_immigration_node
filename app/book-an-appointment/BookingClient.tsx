@@ -3,6 +3,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { getEffectiveEnquiryTypeForBooking } from '@/lib/appointment/enquiryType';
+import { displayAppointmentTime, normalizeAppointmentTime } from '@/lib/appointment/timeFormat';
+import PhoneField from '@/components/forms/PhoneField';
 import { TurnstileField, useTurnstileSiteKey } from '@/components/forms/TurnstileField';
 
 type OfficeOption = 'Melbourne Head Office' | 'Adelaide Office';
@@ -342,27 +344,48 @@ export function BookingWizardClient() {
       .then((slotsData) => {
         if (cancelled) return;
         if (Array.isArray(slotsData?.available_slots) && slotsData.available_slots.length > 0) {
-          const mapped: SlotOption[] = slotsData.available_slots.map((slot: unknown) => {
-            if (typeof slot === 'string') {
-              return { value: slot, label: slot };
-            }
-            const s = slot as { time?: string; value?: string; display?: string; label?: string };
-            const val = s.time || s.value || s.display || s.label || '';
-            const lbl = s.display || s.label || s.time || s.value || '';
-            return { value: val, label: lbl };
-          });
-          setTimeSlots(mapped);
-          setTime((prev) =>
-            mapped.some((mItem) => mItem.label === prev || mItem.value === prev)
-              ? prev
-              : mapped[0].label
-          );
+          const mapped: SlotOption[] = slotsData.available_slots
+            .map((slot: unknown) => {
+              if (typeof slot === 'string') {
+                const normalized = normalizeAppointmentTime(slot);
+                if (!normalized) return null;
+                return {
+                  value: normalized,
+                  label: displayAppointmentTime(normalized),
+                };
+              }
+              const s = slot as { time?: string; value?: string; display?: string; label?: string };
+              const raw = s.time || s.value || s.display || s.label || '';
+              const normalized = normalizeAppointmentTime(raw);
+              if (!normalized) return null;
+              const lbl =
+                s.display ||
+                s.label ||
+                (normalizeAppointmentTime(s.time || '') ? displayAppointmentTime(normalized) : raw);
+              return { value: normalized, label: lbl };
+            })
+            .filter((s): s is SlotOption => s !== null);
+          if (mapped.length > 0) {
+            setTimeSlots(mapped);
+            setTime((prev) =>
+              mapped.some((mItem) => mItem.label === prev || mItem.value === prev)
+                ? prev
+                : mapped[0].label
+            );
+          } else {
+            setTimeSlots([]);
+            setTime('');
+          }
         } else {
-          setTimeSlots(DEFAULT_TIME_SLOTS);
+          setTimeSlots([]);
+          setTime('');
         }
       })
       .catch(() => {
-        if (!cancelled) setTimeSlots(DEFAULT_TIME_SLOTS);
+        if (!cancelled) {
+          setTimeSlots([]);
+          setTime('');
+        }
       });
 
     return () => {
@@ -400,6 +423,10 @@ export function BookingWizardClient() {
       errors.date = true;
       firstInvalidEl = firstInvalidEl || document.getElementById('f-cal');
     }
+    const slotOk = timeSlots.some((s) => s.label === time || s.value === time);
+    if (!slotOk) {
+      errors.time = true;
+    }
     if (!consent) {
       errors.consent = true;
       firstInvalidEl = firstInvalidEl || document.getElementById('f-consent');
@@ -423,6 +450,14 @@ export function BookingWizardClient() {
       return;
     }
 
+    const slotForSubmit = timeSlots.find((s) => s.label === time || s.value === time);
+    if (!date || !slotForSubmit || !normalizeAppointmentTime(slotForSubmit.value)) {
+      setSubmitError('Please choose an available appointment time for your selected date.');
+      setStep(3);
+      scrollToForm();
+      return;
+    }
+
     setSubmitting(true);
     setSubmitError('');
 
@@ -433,8 +468,7 @@ export function BookingWizardClient() {
         ? 'international-migration'
         : topicObj.apiServiceType;
 
-    const selectedSlotObj = timeSlots.find((s) => s.label === time || s.value === time);
-    const appointmentTimeVal = selectedSlotObj ? selectedSlotObj.value : time;
+    const appointmentTimeVal = slotForSubmit.value;
 
     const detailParts: string[] = [
       `Location now: ${whereNow}`,
@@ -830,29 +864,20 @@ export function BookingWizardClient() {
                 Phone <span className="req">*</span>
               </label>
               <div className="nb2-phone">
-                <select
-                  id="f-cc"
-                  aria-label="Country code"
-                  value={countryCode}
-                  onChange={(e) => setCountryCode(e.target.value)}
-                >
-                  <option value="+61">+61 AU</option>
-                  <option value="+91">+91 IN</option>
-                  <option value="+63">+63 PH</option>
-                  <option value="+44">+44 UK</option>
-                  <option value="+1">+1 US/CA</option>
-                  <option value="+64">+64 NZ</option>
-                </select>
-                <input
+                <PhoneField
                   id="f-phone"
-                  type="tel"
-                  autoComplete="tel-national"
-                  placeholder="400 000 000"
+                  required
+                  autoDetect={false}
+                  showIsoCode
+                  dial={countryCode}
+                  onDialChange={setCountryCode}
                   value={phone}
-                  onChange={(e) => {
-                    setPhone(e.target.value);
+                  onValueChange={(v) => {
+                    setPhone(v);
                     if (fieldErrors.phone) setFieldErrors((p) => ({ ...p, phone: false }));
                   }}
+                  selectClassName="nb2-phone-btn hp-phone-btn"
+                  inputClassName="w-full min-w-0"
                 />
               </div>
               <p className="nb2-err">Please enter a phone number we can reach you on.</p>

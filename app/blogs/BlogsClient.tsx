@@ -258,7 +258,7 @@ export default function BlogsClient({
               Previous
             </span>
           ) : (
-            <Link href={buildPageHref(currentPage - 1)}>
+            <Link className="pg" href={buildPageHref(currentPage - 1)}>
               <span className="i s16" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
                   <path d="m15 18-6-6 6-6" />
@@ -274,7 +274,7 @@ export default function BlogsClient({
                 {pageNum}
               </span>
             ) : (
-              <Link key={pageNum} href={buildPageHref(pageNum)}>
+              <Link key={pageNum} className="pg" href={buildPageHref(pageNum)}>
                 {pageNum}
               </Link>
             )
@@ -290,7 +290,7 @@ export default function BlogsClient({
               </span>
             </span>
           ) : (
-            <Link href={buildPageHref(currentPage + 1)}>
+            <Link className="pg" href={buildPageHref(currentPage + 1)}>
               Next{' '}
               <span className="i s16" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
