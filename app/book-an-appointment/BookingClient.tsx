@@ -345,7 +345,7 @@ export function BookingWizardClient() {
         if (cancelled) return;
         if (Array.isArray(slotsData?.available_slots) && slotsData.available_slots.length > 0) {
           const mapped: SlotOption[] = slotsData.available_slots
-            .map((slot: unknown) => {
+            .map((slot: unknown): SlotOption | null => {
               if (typeof slot === 'string') {
                 const normalized = normalizeAppointmentTime(slot);
                 if (!normalized) return null;
@@ -364,7 +364,7 @@ export function BookingWizardClient() {
                 (normalizeAppointmentTime(s.time || '') ? displayAppointmentTime(normalized) : raw);
               return { value: normalized, label: lbl };
             })
-            .filter((s): s is SlotOption => s !== null);
+            .filter((item: SlotOption | null): item is SlotOption => item !== null);
           if (mapped.length > 0) {
             setTimeSlots(mapped);
             setTime((prev) =>

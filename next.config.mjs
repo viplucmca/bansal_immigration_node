@@ -71,6 +71,8 @@ const nextConfig = {
         destination: "/employer-sponsored/gtes",
         permanent: true,
       },
+      { source: "/success_stories", destination: "/success-stories", permanent: true },
+      { source: "/success_stories/:path*", destination: "/success-stories/:path*", permanent: true },
       { source: "/our-team", destination: "/team", permanent: true },
       { source: "/people", destination: "/team", permanent: true },
       { source: "/staff", destination: "/team", permanent: true },
