@@ -58,15 +58,12 @@ jobs:
             npm11 install
             export NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=4096}"
 
-            pm224 stop staging-app 2>/dev/null || true
-            if next24 build; then
-              npm11 install pm2
-              pm224 delete staging-app 2>/dev/null || true
-              pm224 start ecosystem.config.cjs
-            else
-              pm224 start ecosystem.config.cjs 2>/dev/null || pm224 resurrect 2>/dev/null || true
+            if ! next24 build; then
               exit 1
             fi
+            npm11 install pm2
+            pm224 delete staging-app 2>/dev/null || true
+            pm224 start ecosystem.config.cjs
 
             if [ -n "${{ secrets.ADMIN_PASSWORD_RESET }}" ]; then
               set -a
