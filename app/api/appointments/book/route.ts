@@ -3,6 +3,7 @@ import { clientIp, verifyTurnstile } from '@/lib/turnstile';
 import { melbourneToday, resolveSlotAvailability } from '@/lib/appointment/availability';
 import { normalizeAppointmentTime } from '@/lib/appointment/timeFormat';
 import { forwardToLaravel } from '@/lib/appointment/laravelApi';
+import { buildPaymentRedirectUrl } from '@/lib/appointment/paymentRedirect';
 import { formatBookingReference, insertEnhancedAppointment } from '@/lib/appointment/storeBooking';
 import {
   getEffectiveEnquiryTypeForBooking,
@@ -35,56 +36,6 @@ const SERVICES = new Set([
   'citizenship',
   'international-migration',
 ]);
-
-const NATURE_OF_ENQUIRY: Record<string, number> = {
-  'permanent-residency': 1,
-  'temporary-residency': 2,
-  'jrp-skill-assessment': 3,
-  'tourist-visa': 4,
-  'education-visa': 5,
-  'complex-matters': 6,
-  'visa-cancellation': 7,
-  'international-migration': 8,
-  'eoi-roi': 9,
-  'employer-sponsored-visas': 10,
-  'family-visas': 11,
-  citizenship: 12,
-};
-
-/** Shape expected by the public guest booking route. */
-function publicBookingBody(input: {
-  fullName: string;
-  email: string;
-  phone: string;
-  location: string;
-  meetingType: string;
-  language: string;
-  serviceType: string;
-  specificService: string;
-  details: string;
-  date: string;
-  time: string;
-}) {
-  const serviceId =
-    input.specificService === 'paid-consultation' ? 2 : input.specificService === 'overseas-enquiry' ? 3 : 1;
-  const appointmentDetails = input.meetingType === 'phone' ? 1 : input.meetingType === 'video-call' ? 3 : 2;
-  const preferredLanguage = input.language === 'hindi' ? 2 : input.language === 'punjabi' ? 3 : 1;
-
-  return {
-    noe_id: NATURE_OF_ENQUIRY[input.serviceType],
-    service_id: serviceId,
-    appoint_date: input.date,
-    appoint_time: input.time,
-    description: input.details,
-    appointment_details: appointmentDetails,
-    preferred_language: preferredLanguage,
-    inperson_address: input.location === 'adelaide' ? 1 : 2,
-    full_name: input.fullName,
-    email: input.email,
-    phone: input.phone,
-    timezone: input.location === 'adelaide' ? 'Australia/Adelaide' : 'Australia/Melbourne',
-  };
-}
 
 export async function POST(req: NextRequest) {
   try {
@@ -198,8 +149,9 @@ export async function POST(req: NextRequest) {
     const userAgent = (req.headers.get('user-agent') || '').slice(0, 255);
 
     let appointmentId: number;
+    let confirmationToken: string;
     try {
-      appointmentId = await insertEnhancedAppointment({
+      const inserted = await insertEnhancedAppointment({
         fullName,
         email,
         phone,
@@ -218,6 +170,8 @@ export async function POST(req: NextRequest) {
         ip,
         userAgent,
       });
+      appointmentId = inserted.id;
+      confirmationToken = inserted.confirmationToken;
     } catch (dbError) {
       console.error('book appointment database insert', dbError);
       return NextResponse.json(
@@ -238,51 +192,61 @@ export async function POST(req: NextRequest) {
 
     const bookingReference = formatBookingReference(appointmentId);
     const successMessage = paid
-      ? 'Appointment created. The $150 consultation fee is due before this booking is confirmed.'
+      ? 'Appointment created! Please complete payment to confirm your booking.'
       : 'Thank you. An adviser will email you to confirm your time, usually within one business day.';
 
-    const forwarded = await forwardToLaravel('/api/appointments/add-appointment-without-login', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        'X-Requested-With': 'XMLHttpRequest',
-      },
-      body: JSON.stringify(
-        publicBookingBody({
-          fullName,
+    if (process.env.APPOINTMENT_CRM_FORWARD === '1') {
+      const forwarded = await forwardToLaravel('/api/crm/appointments/add-appointment', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          'X-Requested-With': 'XMLHttpRequest',
+        },
+        body: JSON.stringify({
+          full_name: fullName,
           email,
           phone,
           location,
-          meetingType,
-          language,
-          serviceType,
-          specificService,
-          details,
-          date,
-          time,
-        })
-      ),
-    });
+          meeting_type: meetingType,
+          preferred_language: language,
+          enquiry_type: enquiryType,
+          service_type: serviceType,
+          specific_service: specificService,
+          enquiry_details: details,
+          appointment_date: date,
+          appointment_time: time,
+          duration_minutes: slot.duration,
+          is_paid: paid,
+        }),
+      });
 
-    if (forwarded && !forwarded.ok) {
-      const data = await forwarded.json().catch(() => ({}));
-      console.warn(
-        'Laravel appointment sync failed',
-        forwarded.status,
-        typeof data?.message === 'string' ? data.message : ''
-      );
+      if (forwarded && !forwarded.ok) {
+        const data = await forwarded.json().catch(() => ({}));
+        console.warn(
+          'Laravel CRM appointment sync failed',
+          forwarded.status,
+          typeof data?.message === 'string' ? data.message : ''
+        );
+      }
     }
 
-    return NextResponse.json({
+    const response: Record<string, unknown> = {
       success: true,
       appointment_id: appointmentId,
       booking_reference: bookingReference,
       reference: bookingReference,
+      confirmation_token: confirmationToken,
       payment_required: paid,
       amount,
       message: successMessage,
-    });
+    };
+
+    if (paid) {
+      response.redirect = buildPaymentRedirectUrl(appointmentId, confirmationToken);
+    }
+
+    return NextResponse.json(response);
   } catch (error) {
     console.error('book appointment', error);
     return NextResponse.json(

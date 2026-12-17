@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { slotsForDate } from '@/lib/appointment/availability';
-import { forwardToLaravel, publicCalendarClosed } from '@/lib/appointment/laravelApi';
+import {
+  fetchLaravelCalendarJson,
+  shouldFallbackToLocalCalendar,
+} from '@/lib/appointment/laravelCalendarProxy';
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -18,20 +21,25 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const forwarded = await forwardToLaravel(`/api/appointments/available-slots?${searchParams.toString()}`);
-    if (forwarded && !publicCalendarClosed(forwarded)) {
-      const data = await forwarded.json().catch(() => ({ success: false, message: 'Could not load appointment times.' }));
-      return NextResponse.json(data, { status: forwarded.status });
-    }
-    await forwarded?.body?.cancel().catch(() => undefined);
+    const local = () =>
+      slotsForDate({
+        date,
+        location,
+        serviceType,
+        specificService,
+        isPaid,
+      });
 
-    const data = await slotsForDate({
-      date,
-      location,
-      serviceType,
-      specificService,
-      isPaid,
-    });
+    if (process.env.APPOINTMENT_CALENDAR_SOURCE !== 'local') {
+      const forwarded = await fetchLaravelCalendarJson(
+        `/api/appointments/available-slots?${searchParams.toString()}`
+      );
+      if (forwarded && !shouldFallbackToLocalCalendar(forwarded.response, forwarded.data)) {
+        return NextResponse.json(forwarded.data, { status: forwarded.response.status });
+      }
+    }
+
+    const data = await local();
     return NextResponse.json(data);
   } catch (error) {
     console.error('available-slots', error);
