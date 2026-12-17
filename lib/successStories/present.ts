@@ -1,5 +1,9 @@
 import type { SuccessStoryRecord } from '@/lib/db';
 import { fallbackSuccessStories } from '@/lib/data/fallbackSuccessStories';
+import {
+  extractYouTubeVideoId,
+  youtubeNocookieEmbedSrc,
+} from '@/lib/youtube/embed';
 
 function normalizeSlug(slug: string): string {
   return slug.trim().replace(/^-+/, '').toLowerCase();
@@ -81,13 +85,17 @@ export function presentSuccessStory(row: SuccessStoryRecord): SuccessStoryRecord
     formatDisplayDate(row.created_at) ||
     null;
   const outcome = (typeof row.outcome === 'string' && row.outcome.trim()) || defaultOutcome(row);
-  const has_youtube = Boolean(row.youtube_url);
+  const youtube_url = youtubeNocookieEmbedSrc(row.youtube_url);
+  const youtube_video_id = extractYouTubeVideoId(row.youtube_url);
+  const has_youtube = Boolean(youtube_video_id || youtube_url);
 
   return {
     ...row,
     image,
     date,
     outcome,
+    youtube_url,
+    youtube_video_id,
     has_youtube,
   };
 }
