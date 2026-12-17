@@ -136,6 +136,50 @@ function isoOf(d: Date): string {
   return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 }
 
+function fmtDateTimesHeading(v: string): string {
+  if (!v) return '';
+  const dt = new Date(`${v}T00:00:00`);
+  if (Number.isNaN(dt.getTime())) return v;
+  return dt.toLocaleDateString('en-AU', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  });
+}
+
+function isMorningSlotValue(value: string): boolean {
+  const normalized = normalizeAppointmentTime(value);
+  if (!normalized) return true;
+  const hour = parseInt(normalized.split(':')[0], 10);
+  return hour < 12;
+}
+
+type CalCell = { dayNum: number; dt: Date; iso: string };
+
+function buildCalendarWeeks(
+  viewYear: number,
+  viewMonth: number,
+  leadBlanks: number,
+  daysInMonth: number
+): Array<Array<CalCell | null>> {
+  const weeks: Array<Array<CalCell | null>> = [];
+  let row: Array<CalCell | null> = [];
+  for (let i = 0; i < leadBlanks; i += 1) row.push(null);
+  for (let dayNum = 1; dayNum <= daysInMonth; dayNum += 1) {
+    const dt = new Date(viewYear, viewMonth, dayNum);
+    row.push({ dayNum, dt, iso: isoOf(dt) });
+    if (row.length === 7) {
+      weeks.push(row);
+      row = [];
+    }
+  }
+  if (row.length > 0) {
+    while (row.length < 7) row.push(null);
+    weeks.push(row);
+  }
+  return weeks;
+}
+
 function fmtDate(v: string, mode: 'short' | 'mid' | 'long'): string {
   if (!v) return '';
   const dt = new Date(`${v}T00:00:00`);
@@ -368,9 +412,7 @@ export function BookingWizardClient() {
           if (mapped.length > 0) {
             setTimeSlots(mapped);
             setTime((prev) =>
-              mapped.some((mItem) => mItem.label === prev || mItem.value === prev)
-                ? prev
-                : mapped[0].label
+              mapped.some((mItem) => mItem.label === prev || mItem.value === prev) ? prev : ''
             );
           } else {
             setTimeSlots([]);
@@ -426,6 +468,7 @@ export function BookingWizardClient() {
     const slotOk = timeSlots.some((s) => s.label === time || s.value === time);
     if (!slotOk) {
       errors.time = true;
+      firstInvalidEl = firstInvalidEl || document.getElementById('f-time-panel') || document.getElementById('f-cal');
     }
     if (!consent) {
       errors.consent = true;
@@ -573,6 +616,10 @@ export function BookingWizardClient() {
     if (blockedDates.includes(iso)) return false;
     return true;
   };
+
+  const calendarWeeks = buildCalendarWeeks(viewYear, viewMonth, leadBlanks, daysInMonth);
+  const morningSlots = timeSlots.filter((s) => isMorningSlotValue(s.value));
+  const afternoonSlots = timeSlots.filter((s) => !isMorningSlotValue(s.value));
 
   const step1Summary = `${office.replace(' Head Office', '').replace(' Office', '')} · ${meet} · ${lang}`;
   const step2Summary = `${activeService.shortName} · ${topic.split(' (')[0]}`;
@@ -905,130 +952,185 @@ export function BookingWizardClient() {
             </div>
           </fieldset>
 
-          <div className="dt">
-            <fieldset className="rg dt-cal">
-              <legend>
-                Preferred date <span className="req">*</span>
-              </legend>
-              <input type="hidden" id="f-date" value={date} />
-              <div className="cal" id="f-cal" tabIndex={-1}>
-                <div className="cal-head">
-                  <button
-                    type="button"
-                    className="cal-nav"
-                    id="cal-prev"
-                    aria-label="Previous month"
-                    disabled={isPrevDisabled}
-                    onClick={() => {
-                      const prev = new Date(viewYear, viewMonth - 1, 1);
-                      setViewYear(prev.getFullYear());
-                      setViewMonth(prev.getMonth());
-                    }}
-                  >
-                    <svg viewBox="0 0 24 24">
-                      <path d="m15 18-6-6 6-6" />
-                    </svg>
-                  </button>
-                  <strong id="cal-title" aria-live="polite">
-                    {calTitle}
-                  </strong>
-                  <button
-                    type="button"
-                    className="cal-nav"
-                    id="cal-next"
-                    aria-label="Next month"
-                    disabled={isNextDisabled}
-                    onClick={() => {
-                      const next = new Date(viewYear, viewMonth + 1, 1);
-                      setViewYear(next.getFullYear());
-                      setViewMonth(next.getMonth());
-                    }}
-                  >
-                    <svg viewBox="0 0 24 24">
-                      <path d="m9 18 6-6-6-6" />
-                    </svg>
-                  </button>
-                </div>
-                <div className="cal-wk" aria-hidden="true">
-                  <span>Mo</span>
-                  <span>Tu</span>
-                  <span>We</span>
-                  <span>Th</span>
-                  <span>Fr</span>
-                  <span>Sa</span>
-                  <span>Su</span>
-                </div>
-                <div className="cal-days" id="cal-days">
-                  {Array.from({ length: leadBlanks }).map((_, i) => (
-                    <span key={`b-${i}`} />
-                  ))}
-                  {Array.from({ length: daysInMonth }).map((_, idx) => {
-                    const dayNum = idx + 1;
-                    const dt = new Date(viewYear, viewMonth, dayNum);
-                    const iso = isoOf(dt);
-                    const ok = isDaySelectable(dt, iso);
-                    const isSel = date === iso;
-                    const isToday = dt.getTime() === today.getTime();
-                    const cls = [isSel ? 'sel' : '', isToday ? 'today' : '']
-                      .filter(Boolean)
-                      .join(' ');
-                    return (
-                      <button
-                        key={iso}
-                        type="button"
-                        data-d={iso}
-                        disabled={!ok}
-                        className={cls || undefined}
-                        aria-pressed={isSel}
-                        aria-label={`${dt.toLocaleDateString('en-AU', {
-                          weekday: 'long',
-                          day: 'numeric',
-                          month: 'long',
-                        })}${ok ? '' : ' (unavailable)'}`}
-                        onClick={() => {
-                          if (!ok) return;
-                          setDate(iso);
-                          setBlockedDateError('');
-                          if (fieldErrors.date) setFieldErrors((p) => ({ ...p, date: false }));
-                        }}
-                      >
-                        {dayNum}
-                      </button>
-                    );
-                  })}
-                </div>
+          <fieldset className="rg dt-picker">
+            <legend>
+              Choose a date and time <span className="req">*</span>
+            </legend>
+            <p className="dt-hint">
+              Tap a date, then pick a time just below it. Times are Melbourne / Adelaide time.
+            </p>
+            <input type="hidden" id="f-date" value={date} />
+            <div className="cal cal-v2" id="f-cal" tabIndex={-1}>
+              <div className="cal-head">
+                <button
+                  type="button"
+                  className="cal-nav"
+                  id="cal-prev"
+                  aria-label="Previous month"
+                  disabled={isPrevDisabled}
+                  onClick={() => {
+                    const prev = new Date(viewYear, viewMonth - 1, 1);
+                    setViewYear(prev.getFullYear());
+                    setViewMonth(prev.getMonth());
+                  }}
+                >
+                  <svg viewBox="0 0 24 24">
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+                <strong id="cal-title" aria-live="polite">
+                  {calTitle}
+                </strong>
+                <button
+                  type="button"
+                  className="cal-nav"
+                  id="cal-next"
+                  aria-label="Next month"
+                  disabled={isNextDisabled}
+                  onClick={() => {
+                    const next = new Date(viewYear, viewMonth + 1, 1);
+                    setViewYear(next.getFullYear());
+                    setViewMonth(next.getMonth());
+                  }}
+                >
+                  <svg viewBox="0 0 24 24">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
               </div>
-              <p className="cal-note">Weekends and public holidays are closed.</p>
-              <p className={`nb2-err${fieldErrors.date || blockedDateError ? ' show' : ''}`} id="f-date-err">
-                {blockedDateError || 'Please choose a date.'}
-              </p>
-            </fieldset>
-
-            <fieldset className="rg dt-time">
-              <legend>
-                Preferred time <span className="req">*</span>
-              </legend>
-              <p className={`dt-sel${date ? ' on' : ''}`} id="dt-sel">
-                {date ? `Times for ${fmtDate(date, 'mid')}` : 'Choose a date first'}
-              </p>
-              <div className="rg-opts cl c3">
-                {timeSlots.map((slot) => (
-                  <label key={slot.value} className="ro">
-                    <input
-                      type="radio"
-                      name="time"
-                      value={slot.label}
-                      checked={time === slot.label || time === slot.value}
-                      onChange={() => setTime(slot.label)}
-                    />
-                    <span className="dot" />
-                    <span className="t">{slot.label}</span>
-                  </label>
+              <div className="cal-wk cal-wk-v2" aria-hidden="true">
+                {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => (
+                  <span key={d}>{d}</span>
                 ))}
               </div>
-              <p className="cal-note">Melbourne / Adelaide office time</p>
-            </fieldset>
-          </div>
+              <div className="cal-body">
+                {calendarWeeks.map((week, weekIdx) => {
+                  const showTimes = Boolean(date && week.some((cell) => cell?.iso === date));
+                  return (
+                    <React.Fragment key={`w-${weekIdx}`}>
+                      <div className="cal-week">
+                        {week.map((cell, cellIdx) => {
+                          if (!cell) {
+                            return <span key={`e-${weekIdx}-${cellIdx}`} className="cal-empty" />;
+                          }
+                          const { dayNum, dt, iso } = cell;
+                          const ok = isDaySelectable(dt, iso);
+                          const isSel = date === iso;
+                          const isToday = dt.getTime() === today.getTime();
+                          const isClosed = !ok;
+                          const cls = [
+                            isSel ? 'sel' : '',
+                            isToday ? 'today' : '',
+                            isClosed ? 'closed' : 'open',
+                          ]
+                            .filter(Boolean)
+                            .join(' ');
+                          return (
+                            <button
+                              key={iso}
+                              type="button"
+                              data-d={iso}
+                              disabled={!ok}
+                              className={cls}
+                              aria-pressed={isSel}
+                              aria-label={`${dt.toLocaleDateString('en-AU', {
+                                weekday: 'long',
+                                day: 'numeric',
+                                month: 'long',
+                              })}${ok ? '' : ' (unavailable)'}`}
+                              onClick={() => {
+                                if (!ok) return;
+                                setDate(iso);
+                                setTime('');
+                                setBlockedDateError('');
+                                if (fieldErrors.date) setFieldErrors((p) => ({ ...p, date: false }));
+                                if (fieldErrors.time) setFieldErrors((p) => ({ ...p, time: false }));
+                              }}
+                            >
+                              {dayNum}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      {showTimes ? (
+                        <div className="cal-times" id="f-time-panel" role="group" aria-labelledby="cal-times-label">
+                          <p className="cal-times-h" id="cal-times-label">
+                            Times on {fmtDateTimesHeading(date)}
+                          </p>
+                          {timeSlots.length === 0 ? (
+                            <p className="cal-times-empty">No times available on this date. Choose another day.</p>
+                          ) : (
+                            <>
+                              {morningSlots.length > 0 ? (
+                                <div className="cal-times-group">
+                                  <p className="cal-times-k">Morning</p>
+                                  <div className="cal-time-pills">
+                                    {morningSlots.map((slot) => (
+                                      <button
+                                        key={slot.value}
+                                        type="button"
+                                        className={`cal-time-pill${
+                                          time === slot.label || time === slot.value ? ' sel' : ''
+                                        }`}
+                                        aria-pressed={time === slot.label || time === slot.value}
+                                        onClick={() => {
+                                          setTime(slot.label);
+                                          if (fieldErrors.time) setFieldErrors((p) => ({ ...p, time: false }));
+                                        }}
+                                      >
+                                        {slot.label}
+                                      </button>
+                                    ))}
+                                  </div>
+                                </div>
+                              ) : null}
+                              {afternoonSlots.length > 0 ? (
+                                <div className="cal-times-group">
+                                  <p className="cal-times-k">Afternoon</p>
+                                  <div className="cal-time-pills">
+                                    {afternoonSlots.map((slot) => (
+                                      <button
+                                        key={slot.value}
+                                        type="button"
+                                        className={`cal-time-pill${
+                                          time === slot.label || time === slot.value ? ' sel' : ''
+                                        }`}
+                                        aria-pressed={time === slot.label || time === slot.value}
+                                        onClick={() => {
+                                          setTime(slot.label);
+                                          if (fieldErrors.time) setFieldErrors((p) => ({ ...p, time: false }));
+                                        }}
+                                      >
+                                        {slot.label}
+                                      </button>
+                                    ))}
+                                  </div>
+                                </div>
+                              ) : null}
+                            </>
+                          )}
+                        </div>
+                      ) : null}
+                    </React.Fragment>
+                  );
+                })}
+              </div>
+              <div className="cal-legend" aria-hidden="true">
+                <span>
+                  <i className="sw open" /> Available
+                </span>
+                <span>
+                  <i className="sw closed" /> Closed (weekends and public holidays)
+                </span>
+              </div>
+            </div>
+            <p className={`nb2-err${fieldErrors.date || blockedDateError ? ' show' : ''}`} id="f-date-err">
+              {blockedDateError || 'Please choose a date.'}
+            </p>
+            <p className={`nb2-err${fieldErrors.time ? ' show' : ''}`} id="f-time-err">
+              Please choose a time.
+            </p>
+          </fieldset>
 
           <label className="nb2-consent nb4-consent">
             <input
