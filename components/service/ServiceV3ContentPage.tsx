@@ -1,0 +1,1 @@
+export { MigrateV3ContentPage as ServiceV3ContentPage } from '@/app/migrate-to-australia/MigrateV3ContentPage';
