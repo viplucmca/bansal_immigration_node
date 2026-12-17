@@ -2,11 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { Inter } from 'next/font/google';
 import { CheckCircle2, AlertCircle, ArrowRight, Phone, RefreshCw, MapPin } from 'lucide-react';
-import Breadcrumbs from '@/components/common/Breadcrumbs';
+import '../migrate-v3.css';
 import { PrContent } from './content';
 import {
-  ToolHero,
   StepHeader,
   ResultHeader,
   Row,
@@ -18,6 +18,12 @@ import {
   toolSecondaryBtn,
   toolCheckbox,
 } from '@/components/tools/ToolUI';
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+});
 
 export default function PRPointCalculatorPage() {
   // Use unique string keys to prevent React select snapping bug
@@ -145,28 +151,83 @@ export default function PRPointCalculatorPage() {
 
 
   return (
-    <div className="home-preview contact-preview bg-white text-[#33445c] antialiased">
+    <div className={`migrate-v3 ${inter.className}`}>
       {/* Breadcrumb Navigation Bar */}
-      <div className="cp-crumbs">
-        <Breadcrumbs
-          items={[
-            { label: 'Tools & Calculators' },
-            { label: 'PR Points Calculator' },
-          ]}
-          className="hp-wrap"
-        />
-      </div>
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <div className="wrap">
+          <ol>
+            <li>
+              <Link href="/">Home</Link>
+            </li>
+            <li>
+              <Link href="/migrate-to-australia">Skilled Migration</Link>
+            </li>
+            <li>
+              <span aria-current="page">PR Points Calculator</span>
+            </li>
+          </ol>
+        </div>
+      </nav>
 
-      {/* Hero Section */}
-      <ToolHero
-        badge="Free tool. General Skilled Migration points test"
-        title="Australian PR Points Calculator for Visas 189, 190 and 491"
-      >
-        Estimate your points for the Skilled Independent (189), Skilled Nominated (190) and Skilled Work Regional (491) visas. Choose your visa, answer six questions and see your score and a breakdown straight away. It takes about two minutes.
-      </ToolHero>
+      {/* V3 Hero */}
+      <section className="v-hero">
+        <div className="v-wrap">
+          <p className="v-eyebrow">Free tool · General Skilled Migration points test</p>
+          <h1>Australian PR Points Calculator for Visas 189, 190 and 491</h1>
+          <p className="v-lead">
+            Estimate your points for the Skilled Independent (189), Skilled Nominated (190) and Skilled Work
+            Regional (491) visas. Choose your visa, answer six questions and see your score and a breakdown
+            straight away. It takes about two minutes.
+          </p>
+          <div className="v-btns">
+            <a className="btn btn-gold" href="#calculator">
+              Calculate my points
+            </a>
+            <a className="v-link" href="#how-it-works">
+              How the points test works
+              <span className="i" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </span>
+            </a>
+          </div>
+          <dl className="v-facts" aria-label="Quick facts">
+            <div>
+              <dt>Pass mark</dt>
+              <dd>
+                <b>65 points</b>
+                <small>Minimum to lodge an EOI</small>
+              </dd>
+            </div>
+            <div>
+              <dt>Subclass 189</dt>
+              <dd>
+                <b>+0 points</b>
+                <small>No sponsor or nomination</small>
+              </dd>
+            </div>
+            <div>
+              <dt>Subclass 190</dt>
+              <dd>
+                <b>+5 points</b>
+                <small>State or territory nomination</small>
+              </dd>
+            </div>
+            <div>
+              <dt>Subclass 491</dt>
+              <dd>
+                <b>+15 points</b>
+                <small>Regional state or family sponsor</small>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
 
       {/* Main Interactive Grid */}
-      <main id="calculator" className="bg-[#f3f4f6] scroll-mt-4"><div className="max-w-[1248px] mx-auto px-4 sm:px-6 lg:px-6 py-12 lg:py-16">
+      <main id="calculator" className="bg-[#f4f8fd] border-b border-[#d9e3f0] scroll-mt-4"><div className="max-w-[1248px] mx-auto px-4 sm:px-6 lg:px-6 py-12 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left Column: Form Sections (7 cols on lg) */}
           <div className="lg:col-span-7 space-y-5">
@@ -184,7 +245,7 @@ export default function PRPointCalculatorPage() {
                   <button
                     key={stream.id}
                     type="button"
-                    onClick={() => setVisaStream(stream.id as any)}
+                    onClick={() => setVisaStream(stream.id as '189' | '190' | '491')}
                     aria-pressed={visaStream === stream.id}
                     className={`p-4 min-h-12 rounded-xl border text-left transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 ${
                       visaStream === stream.id

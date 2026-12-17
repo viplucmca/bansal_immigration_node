@@ -27,17 +27,50 @@ function ArrowIcon() {
 
 function splitFact(raw: string): { main: string; sub?: string } {
   const clean = plainText(raw).trim();
+  const lower = clean.toLowerCase();
+
+  if (lower === 'check the home affairs guide') {
+    return { main: 'Varies', sub: 'Check the Home Affairs guide' };
+  }
+  if (lower.startsWith('no set time')) {
+    return { main: 'No set time', sub: "Check the Department's guide" };
+  }
+  if (lower.includes('pathway to australian citizenship')) {
+    return { main: 'Citizenship', sub: 'Pathway to Australian citizenship' };
+  }
+  if (lower.includes('australian citizenship after permanent residence')) {
+    return { main: 'Citizenship', sub: 'After permanent residence' };
+  }
+  if (lower.includes('subclass 191')) {
+    return { main: 'Subclass 191', sub: 'Pathway to permanent residence' };
+  }
+  if (lower.includes('pathway to permanent residen')) {
+    return { main: 'Permanent Residency', sub: 'Subject to eligibility' };
+  }
+  if (lower.includes('not the aud 630')) {
+    return { main: 'See pricing table', sub: 'Separate from AUD 630 charge' };
+  }
+
+  const audPairMatch = clean.match(/^(AUD\s*\$?[\d,]+)\s+for\s+[^,]+,\s*or\s+(AUD\s*\$?[\d,]+)/i);
+  if (audPairMatch) {
+    return { main: `From ${audPairMatch[1]}`, sub: `${audPairMatch[2]} onshore from 28 Nov 2026` };
+  }
+
   const audMatch = clean.match(/^(AUD\s*\$?[\d,]+)\s+(.+)$/i);
   if (audMatch) {
     return { main: audMatch[1], sub: audMatch[2] };
   }
+
+  const parenMatch = clean.match(/^([^(]+)\s*\(([^)]+)\)$/);
+  if (parenMatch) {
+    return { main: parenMatch[1].trim(), sub: parenMatch[2].trim() };
+  }
+
   const dotIdx = clean.indexOf('. ');
   if (dotIdx > 0) {
     return { main: clean.slice(0, dotIdx), sub: clean.slice(dotIdx + 2) };
   }
-  if (clean.length > 26) {
-    return { main: clean.slice(0, 24).trimEnd() + '…', sub: clean };
-  }
+
   return { main: clean };
 }
 
@@ -134,6 +167,55 @@ function renderBlock(block: Block, index: number, sectionKind: string) {
           </table>
         </div>
       );
+    case 'buttons':
+      return (
+        <div key={index} className="v-btns" style={{ marginTop: '20px' }}>
+          {(block.items || []).map((item, idx) => (
+            <Link
+              key={idx}
+              href={item.href || '/book-an-appointment'}
+              className={idx === 0 ? 'btn btn-primary' : 'btn btn-gold'}
+            >
+              {item.label || item.x}
+            </Link>
+          ))}
+        </div>
+      );
+    case 'cards': {
+      const items = block.cards || block.items || [];
+      if (items.length === 0) return null;
+      return (
+        <div key={index} className="c-rows">
+          {items.map((item, idx) => {
+            const title = 'title' in item ? item.title : item.label || item.x || '';
+            const desc = 'desc' in item ? item.desc : '';
+            const best = 'best' in item ? item.best : '';
+            const href = 'href' in item ? item.href : undefined;
+            const cta = 'cta' in item ? item.cta : '';
+            return (
+              <div key={idx}>
+                <h3>{href ? <Link href={href}>{title}</Link> : <RichText text={title} />}</h3>
+                <p>
+                  {best ? (
+                    <>
+                      <strong>{best}</strong>{' '}
+                    </>
+                  ) : null}
+                  {desc ? <RichText text={desc} /> : null}
+                  {!desc && 'x' in item && item.x ? <RichText text={item.x} /> : null}
+                  {href && cta ? (
+                    <>
+                      {' '}
+                      <Link href={href}>{cta}</Link>
+                    </>
+                  ) : null}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      );
+    }
     default:
       return null;
   }
@@ -143,10 +225,14 @@ export function MigrateV3ContentPage({
   c,
   eyebrow = 'Skilled migration · Australia',
   formSource,
+  categoryLabel = 'Skilled Migration',
+  categoryHref = '/migrate-to-australia',
 }: {
   c: ContentPageData;
   eyebrow?: string;
   formSource: string;
+  categoryLabel?: string;
+  categoryHref?: string;
 }) {
   const keyfactsSection = c.sections.find((s) => s.kind === 'keyfacts');
   const keyfactRows = (keyfactsSection?.blocks?.[0]?.rows || []).slice(0, 4);
@@ -183,7 +269,7 @@ export function MigrateV3ContentPage({
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: 'Skilled Migration', item: `${SITE}/migrate-to-australia` },
+      { '@type': 'ListItem', position: 2, name: categoryLabel, item: `${SITE}${categoryHref}` },
       { '@type': 'ListItem', position: 3, name: c.name, item: `${SITE}${c.path}` },
     ],
   };
@@ -234,7 +320,7 @@ export function MigrateV3ContentPage({
               <Link href="/">Home</Link>
             </li>
             <li>
-              <Link href="/migrate-to-australia">Skilled Migration</Link>
+              <Link href={categoryHref}>{categoryLabel}</Link>
             </li>
             <li>
               <span aria-current="page">{c.name}</span>
@@ -357,13 +443,23 @@ export function MigrateV3ContentPage({
             <section className="s s-rel" id={relatedSection.id}>
               <h3 className="s-sub">{relatedSection.h2}</h3>
               <ul className="c-rel">
+                {(relatedSection.blocks[0]?.cards || []).map((card, idx) => (
+                  <li key={`c-${idx}`}>
+                    <Link href={card.href}>
+                      {card.title}
+                      <ArrowIcon />
+                    </Link>
+                  </li>
+                ))}
                 {(relatedSection.blocks[0]?.items || []).map((item, idx) => {
-                  const match = item.x.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-                  if (!match) return null;
+                  const match = item.x?.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+                  const href = item.href || match?.[2];
+                  const label = item.label || match?.[1] || item.x;
+                  if (!href) return null;
                   return (
-                    <li key={idx}>
-                      <Link href={match[2]}>
-                        {match[1]}
+                    <li key={`i-${idx}`}>
+                      <Link href={href}>
+                        {label}
                         <ArrowIcon />
                       </Link>
                     </li>
