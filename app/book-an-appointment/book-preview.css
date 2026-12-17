@@ -2137,3 +2137,40 @@
 .bk-preview .nb5 .dt-time .cl .ro:has(input:checked){padding:10px 12px}
 .bk-preview .nb5 .cl .ro:has(input:focus-visible){outline:2px solid #8a97a8;outline-offset:2px}
 .bk-preview .nb5 .cal-days button:focus-visible{outline:2px solid #8a97a8}
+
+/* v2 date + time picker (inline times under selected week) */
+.bk-preview .nb5 .dt-picker{margin-top:8px}
+.bk-preview .nb5 .dt-hint{margin:0 0 14px;font-size:14px;line-height:21px;color:var(--hint)}
+.bk-preview .nb5 .cal-v2{padding:18px 16px 14px;border:1px solid var(--line-strong);border-radius:14px;background:#fff}
+.bk-preview .nb5 .cal-v2 .cal-head strong{font-size:17px;line-height:24px;font-weight:700;color:var(--navy)}
+.bk-preview .nb5 .cal-wk-v2{margin-bottom:6px}
+.bk-preview .nb5 .cal-wk-v2 span{font-size:11px;line-height:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--hint)}
+.bk-preview .nb5 .cal-body{display:flex;flex-direction:column;gap:0}
+.bk-preview .nb5 .cal-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.bk-preview .nb5 .cal-week .cal-empty{min-height:42px}
+.bk-preview .nb5 .cal-week button{position:relative;min-height:42px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;font-size:15px;font-weight:600;color:var(--navy);cursor:pointer;transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast)}
+.bk-preview .nb5 .cal-week button.open:hover:not(:disabled){border-color:var(--blue);background:var(--blue-wash)}
+.bk-preview .nb5 .cal-week button.closed:disabled{background:#eef1f5;border-color:#e2e8f0;color:#b8c2d0;cursor:not-allowed;font-weight:500}
+.bk-preview .nb5 .cal-week button.today:not(.sel){box-shadow:inset 0 0 0 1px var(--blue)}
+.bk-preview .nb5 .cal-week button.sel{background:var(--navy);border-color:var(--navy);color:#fff;z-index:1}
+.bk-preview .nb5 .cal-week button.sel::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:7px solid var(--navy)}
+.bk-preview .nb5 .cal-times{margin:4px 0 10px;padding:14px 14px 12px;border-radius:10px;background:var(--blue-wash);border:1px solid #dbe7f5}
+.bk-preview .nb5 .cal-times-h{margin:0 0 12px;font-size:15px;line-height:22px;font-weight:700;color:var(--navy)}
+.bk-preview .nb5 .cal-times-empty{margin:0;font-size:14px;line-height:21px;color:var(--hint)}
+.bk-preview .nb5 .cal-times-group+.cal-times-group{margin-top:12px}
+.bk-preview .nb5 .cal-times-k{margin:0 0 8px;font-size:11px;line-height:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--hint)}
+.bk-preview .nb5 .cal-time-pills{display:flex;flex-wrap:wrap;gap:8px}
+.bk-preview .nb5 .cal-time-pill{min-height:38px;padding:0 14px;border:1px solid var(--line-strong);border-radius:999px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--navy);cursor:pointer;transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast)}
+.bk-preview .nb5 .cal-time-pill:hover{border-color:var(--blue);background:#fff}
+.bk-preview .nb5 .cal-time-pill.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.bk-preview .nb5 .cal-time-pill:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.bk-preview .nb5 .cal-legend{display:flex;flex-wrap:wrap;gap:16px 22px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
+.bk-preview .nb5 .cal-legend>span{display:inline-flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:var(--hint)}
+.bk-preview .nb5 .cal-legend .sw{display:inline-block;width:18px;height:18px;border-radius:4px;border:1px solid var(--line-strong);background:#fff}
+.bk-preview .nb5 .cal-legend .sw.closed{background:#eef1f5;border-color:#e2e8f0}
+@media (max-width:480px){
+  .bk-preview .nb5 .cal-v2{padding:14px 12px}
+  .bk-preview .nb5 .cal-week{gap:4px}
+  .bk-preview .nb5 .cal-week button{min-height:38px;font-size:14px}
+  .bk-preview .nb5 .cal-time-pill{font-size:13px;padding:0 12px}
+}
