@@ -803,7 +803,11 @@ export function BookingWizardClient() {
                 const meta = SERVICE_META[key];
                 const disabled = key === 'free' && isFreeDisabled;
                 return (
-                  <label key={key} className="ro ro-lg" data-svc={key}>
+                  <label
+                    key={key}
+                    className="ro ro-lg"
+                    data-svc={key}
+                  >
                     <input
                       type="radio"
                       name="svc"
@@ -815,7 +819,10 @@ export function BookingWizardClient() {
                     <span className="dot" />
                     <span className="t">
                       <b>
-                        {meta.shortName} <em>{meta.duration}</em>
+                        <span>
+                          {meta.shortName} <em>{meta.duration}</em>
+                        </span>
+                        {key === 'advice' ? <span className="svc-rec">Recommended</span> : null}
                       </b>
                       <small>{meta.description}</small>
                     </span>
