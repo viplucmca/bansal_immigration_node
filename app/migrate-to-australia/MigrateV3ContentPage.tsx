@@ -90,6 +90,11 @@ function splitFact(raw: string): { main: string; sub?: string } {
     return { main: clean.slice(0, dotIdx), sub: clean.slice(dotIdx + 2) };
   }
 
+  const commaIdx = clean.indexOf(', ');
+  if (commaIdx > 0 && commaIdx <= 24) {
+    return { main: clean.slice(0, commaIdx), sub: clean.slice(commaIdx + 2) };
+  }
+
   return { main: clean };
 }
 
@@ -235,6 +240,36 @@ function renderBlock(block: Block, index: number, sectionKind: string) {
         </div>
       );
     }
+    case 'whyprocess':
+      return (
+        <div key={index}>
+          {block.why && block.why.length > 0 ? (
+            <>
+              {block.whyTitle ? <h3 className="s-sub">{block.whyTitle}</h3> : null}
+              <ul className="c-check c-2">
+                {block.why.map((w, idx) => (
+                  <li key={idx}>
+                    <strong>{w.title}</strong> {w.desc}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+          {block.steps && block.steps.length > 0 ? (
+            <>
+              {block.stepsTitle ? <h3 className="s-sub">{block.stepsTitle}</h3> : null}
+              <ol className="c-steps">
+                {block.steps.map((s, idx) => (
+                  <li key={idx}>
+                    <h3>{s.title}</h3>
+                    <p>{s.desc}</p>
+                  </li>
+                ))}
+              </ol>
+            </>
+          ) : null}
+        </div>
+      );
     default:
       return null;
   }
@@ -286,11 +321,16 @@ export function MigrateV3ContentPage({
   const breadcrumbLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: categoryLabel, item: `${SITE}${categoryHref}` },
-      { '@type': 'ListItem', position: 3, name: c.name, item: `${SITE}${c.path}` },
-    ],
+    itemListElement: c.isHub
+      ? [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+          { '@type': 'ListItem', position: 2, name: c.name, item: `${SITE}${c.path}` },
+        ]
+      : [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+          { '@type': 'ListItem', position: 2, name: categoryLabel, item: `${SITE}${categoryHref}` },
+          { '@type': 'ListItem', position: 3, name: c.name, item: `${SITE}${c.path}` },
+        ],
   };
 
   const tocItems = [
@@ -338,9 +378,11 @@ export function MigrateV3ContentPage({
             <li>
               <Link href="/">Home</Link>
             </li>
-            <li>
-              <Link href={categoryHref}>{categoryLabel}</Link>
-            </li>
+            {!c.isHub ? (
+              <li>
+                <Link href={categoryHref}>{categoryLabel}</Link>
+              </li>
+            ) : null}
             <li>
               <span aria-current="page">{c.name}</span>
             </li>
