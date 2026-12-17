@@ -44,5 +44,5 @@ jobs:
             npm11 install
             next24 build
             npm11 install pm2
-            pm224 restart staging-app
+            pm224 restart prod-app
           EOF
