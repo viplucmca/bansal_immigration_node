@@ -2166,6 +2166,9 @@
 .bk-preview .nb5 .cal-times{margin:4px 0 10px;padding:14px 14px 12px;border-radius:10px;background:var(--blue-wash);border:1px solid #dbe7f5}
 .bk-preview .nb5 .cal-times-h{margin:0 0 12px;font-size:15px;line-height:22px;font-weight:700;color:var(--navy)}
 .bk-preview .nb5 .cal-times-empty{margin:0;font-size:14px;line-height:21px;color:var(--hint)}
+.bk-preview .nb5 .cal-times-paused{color:var(--navy)}
+.bk-preview .nb5 .cal-times-paused a{font-weight:600;color:var(--blue)}
+.bk-preview .nb5 .ro-lg.ro-disabled{opacity:.55;pointer-events:none;cursor:not-allowed}
 .bk-preview .nb5 .cal-times-group+.cal-times-group{margin-top:12px}
 .bk-preview .nb5 .cal-times-k{margin:0 0 8px;font-size:11px;line-height:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--hint)}
 .bk-preview .nb5 .cal-time-pills{display:flex;flex-wrap:wrap;gap:8px}
