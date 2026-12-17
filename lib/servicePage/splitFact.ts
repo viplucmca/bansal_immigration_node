@@ -64,6 +64,22 @@ export function splitFact(raw: string): { main: string; sub?: string } {
     return { main: 'Closed', sub: clean.length > 7 ? clean : 'To new applications' };
   }
 
+  const labourStreamMatch = clean.match(/^Labour Agreement stream of (.+)$/i);
+  if (labourStreamMatch) {
+    return { main: labourStreamMatch[1].trim(), sub: 'Labour Agreement stream' };
+  }
+
+  if (lower.startsWith('an employer endorsed for ')) {
+    return {
+      main: 'Endorsed employer',
+      sub: clean.slice('An employer endorsed for '.length).trim(),
+    };
+  }
+
+  if (lower.startsWith('only if that agreement includes')) {
+    return { main: 'When included', sub: 'If the agreement allows it for the occupation' };
+  }
+
   const parenMatch = clean.match(/^([^(]+)\s*\(([^)]+)\)$/);
   if (parenMatch) {
     return { main: parenMatch[1].trim(), sub: parenMatch[2].trim() };
@@ -79,6 +95,17 @@ export function splitFact(raw: string): { main: string; sub?: string } {
     const afterComma = clean.charAt(commaIdx + 2);
     if (!/\d/.test(afterComma)) {
       return { main: clean.slice(0, commaIdx), sub: clean.slice(commaIdx + 2) };
+    }
+  }
+
+  if (clean.length > 36) {
+    const punctBreak = clean.search(/[.;]\s/);
+    if (punctBreak > 0 && punctBreak <= 40) {
+      return { main: clean.slice(0, punctBreak), sub: clean.slice(punctBreak + 2) };
+    }
+    const wordBreak = clean.lastIndexOf(' ', 34);
+    if (wordBreak > 12) {
+      return { main: clean.slice(0, wordBreak), sub: clean.slice(wordBreak + 1) };
     }
   }
 

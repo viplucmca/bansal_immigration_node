@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect } from 'react';
+import { elementFromHashHref } from '@/lib/dom/elementFromHashHref';
 
 export function MigrateV3Tracker() {
   useEffect(() => {
     const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.migrate-v3 .v-toc a'));
     const secs = links.map((a) => {
       const href = a.getAttribute('href');
-      return href ? document.querySelector<HTMLElement>(href) : null;
+      return href ? elementFromHashHref(href) : null;
     });
     const bar = document.getElementById('v-progress');
     const art = document.querySelector<HTMLElement>('.migrate-v3 .v-art');

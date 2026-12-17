@@ -1,9 +1,6 @@
 import { Metadata } from 'next';
-import Breadcrumbs from '@/components/common/Breadcrumbs';
 import StudentVisaFinancialCalculatorClient from '@/components/tools/StudentVisaFinancialCalculatorClient';
-import { CtaBand } from '@/components/ui/brand';
 import { StudentContent } from './content';
-import './svfc-page.css';
 
 export const metadata: Metadata = {
   title: 'Student Visa Funds Calculator (Subclass 500)',
@@ -23,25 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function StudentVisaCalculatorPage() {
-  return (
-    <div className="home-preview contact-preview bg-white svfc-page">
-      <div className="cp-crumbs">
-        <Breadcrumbs
-          items={[
-            { label: 'Study in Australia', href: '/study-australia' },
-            { label: 'Financial Calculator' },
-          ]}
-          className="hp-wrap"
-        />
-      </div>
-
-      <StudentVisaFinancialCalculatorClient content={<StudentContent />} />
-
-      <CtaBand
-        title="Need help with your student visa?"
-        text="Our team can guide you on course selection, your Confirmation of Enrolment, the Genuine Student statement and financial documents."
-        disclaimer="This calculator is indicative. Only the Department of Home Affairs decides student visa applications."
-      />
-    </div>
-  );
+  return <StudentVisaFinancialCalculatorClient content={<StudentContent />} />;
 }
