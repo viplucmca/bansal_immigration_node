@@ -1,12 +1,12 @@
 /**
  * In-memory sliding-window rate limit per client IP.
- * Default: 3 requests per 60 second window (configurable via env).
+ * Default: 60 requests per 60 second window (configurable via env).
  *
  * Note: counts are per Node/edge worker process. Behind one PM2 instance this is
  * sufficient; for multi-instance fleets use a shared store (e.g. Redis).
  */
 
-const DEFAULT_MAX_PER_WINDOW = 3;
+const DEFAULT_MAX_PER_WINDOW = 60;
 const WINDOW_MS = 60_000;
 
 type Bucket = number[];

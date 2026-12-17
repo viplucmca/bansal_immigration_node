@@ -26,8 +26,10 @@ export type StoredBookingInput = {
   userAgent: string;
 };
 
+export type InsertedBooking = { id: number; confirmationToken: string };
+
 /** Persist a public website booking in `enhanced_appointments` (Node admin + calendar). */
-export async function insertEnhancedAppointment(input: StoredBookingInput): Promise<number> {
+export async function insertEnhancedAppointment(input: StoredBookingInput): Promise<InsertedBooking> {
   const token = randomBytes(32).toString('hex');
   const db = getDb();
 
@@ -86,5 +88,6 @@ export async function insertEnhancedAppointment(input: StoredBookingInput): Prom
     ]
   );
 
-  return Number((result as { insertId?: number }).insertId || 0);
+  const id = Number((result as { insertId?: number }).insertId || 0);
+  return { id, confirmationToken: token };
 }

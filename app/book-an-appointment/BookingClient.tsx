@@ -3,7 +3,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { getEffectiveEnquiryTypeForBooking } from '@/lib/appointment/enquiryType';
-import { displayAppointmentTime, normalizeAppointmentTime } from '@/lib/appointment/timeFormat';
+import { mapAvailableSlotsFromApi } from '@/lib/appointment/mapAvailableSlots';
+import { normalizeAppointmentTime } from '@/lib/appointment/timeFormat';
 import PhoneField from '@/components/forms/PhoneField';
 import { TurnstileField, useTurnstileSiteKey } from '@/components/forms/TurnstileField';
 
@@ -279,6 +280,8 @@ export function BookingWizardClient() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, boolean>>({});
   const [blockedDateError, setBlockedDateError] = useState('');
   const [timeSlots, setTimeSlots] = useState<SlotOption[]>(DEFAULT_TIME_SLOTS);
+  const [slotsLoading, setSlotsLoading] = useState(false);
+  const [slotsMessage, setSlotsMessage] = useState('');
   const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [bookingRef, setBookingRef] = useState('');
@@ -383,51 +386,39 @@ export function BookingWizardClient() {
       date,
     });
 
+    setSlotsLoading(true);
+    setSlotsMessage('');
+
     fetch(`/api/appointments/available-slots?${params.toString()}`)
       .then((r) => r.json())
       .then((slotsData) => {
         if (cancelled) return;
-        if (Array.isArray(slotsData?.available_slots) && slotsData.available_slots.length > 0) {
-          const mapped: SlotOption[] = slotsData.available_slots
-            .map((slot: unknown): SlotOption | null => {
-              if (typeof slot === 'string') {
-                const normalized = normalizeAppointmentTime(slot);
-                if (!normalized) return null;
-                return {
-                  value: normalized,
-                  label: displayAppointmentTime(normalized),
-                };
-              }
-              const s = slot as { time?: string; value?: string; display?: string; label?: string };
-              const raw = s.time || s.value || s.display || s.label || '';
-              const normalized = normalizeAppointmentTime(raw);
-              if (!normalized) return null;
-              const lbl =
-                s.display ||
-                s.label ||
-                (normalizeAppointmentTime(s.time || '') ? displayAppointmentTime(normalized) : raw);
-              return { value: normalized, label: lbl };
-            })
-            .filter((item: SlotOption | null): item is SlotOption => item !== null);
-          if (mapped.length > 0) {
-            setTimeSlots(mapped);
-            setTime((prev) =>
-              mapped.some((mItem) => mItem.label === prev || mItem.value === prev) ? prev : ''
-            );
-          } else {
-            setTimeSlots([]);
-            setTime('');
-          }
-        } else {
-          setTimeSlots([]);
-          setTime('');
+        const mapped = mapAvailableSlotsFromApi(slotsData);
+        if (mapped.length > 0) {
+          setTimeSlots(mapped);
+          setSlotsMessage('');
+          setTime((prev) =>
+            mapped.some((mItem) => mItem.label === prev || mItem.value === prev) ? prev : ''
+          );
+          return;
         }
+        setTimeSlots([]);
+        setTime('');
+        const msg =
+          typeof slotsData?.message === 'string' && slotsData.message.trim()
+            ? slotsData.message.trim()
+            : '';
+        setSlotsMessage(msg);
       })
       .catch(() => {
         if (!cancelled) {
           setTimeSlots([]);
           setTime('');
+          setSlotsMessage('Could not load times. Please try another date or refresh the page.');
         }
+      })
+      .finally(() => {
+        if (!cancelled) setSlotsLoading(false);
       });
 
     return () => {
@@ -1064,8 +1055,13 @@ export function BookingWizardClient() {
                           <p className="cal-times-h" id="cal-times-label">
                             Times on {fmtDateTimesHeading(date)}
                           </p>
-                          {timeSlots.length === 0 ? (
-                            <p className="cal-times-empty">No times available on this date. Choose another day.</p>
+                          {slotsLoading ? (
+                            <p className="cal-times-empty">Loading available times…</p>
+                          ) : timeSlots.length === 0 ? (
+                            <p className="cal-times-empty">
+                              {slotsMessage ||
+                                'No times available on this date. Choose another day.'}
+                            </p>
                           ) : (
                             <>
                               {morningSlots.length > 0 ? (

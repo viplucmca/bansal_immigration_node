@@ -6,7 +6,11 @@ import { rateLimitExceededResponse } from "@/lib/rate-limit/response";
 
 /** Paths that skip IP throttling (monitoring, static build probes). */
 function isExemptPath(pathname: string): boolean {
-  return pathname.startsWith("/api/health");
+  if (pathname.startsWith("/api/health")) return true;
+  // Read-only public calendar; the booking UI loads these on every month/date change.
+  if (pathname === "/api/appointments/available-slots") return true;
+  if (pathname === "/api/appointments/check-blocked-dates") return true;
+  return false;
 }
 
 export function middleware(request: NextRequest) {
