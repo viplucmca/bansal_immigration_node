@@ -2,6 +2,13 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import {
+  BOOKING_OFFICE_PHONE,
+  BOOKING_OFFICE_PHONE_HREF,
+  bookingPausedDateMessage,
+  bookingPausedSubmitMessage,
+  isOnlineBookingPaused,
+} from '@/lib/appointment/bookingPause';
 import { getEffectiveEnquiryTypeForBooking } from '@/lib/appointment/enquiryType';
 import { mapAvailableSlotsFromApi } from '@/lib/appointment/mapAvailableSlots';
 import { normalizeAppointmentTime } from '@/lib/appointment/timeFormat';
@@ -294,18 +301,28 @@ export function BookingWizardClient() {
   const [turnstileToken, setTurnstileToken] = useState('');
   const [turnstileKey, setTurnstileKey] = useState(0);
 
+  const bookingPaused = isOnlineBookingPaused();
   const activeService = SERVICE_META[svc];
   const isVideo = meet === 'Video call';
   const isOutsideAu = whereNow === 'Outside Australia';
   const isFreeDisabled = isVideo || isOutsideAu;
+  const paidBookingDisabled = bookingPaused;
 
   const syncServiceForConstraints = (nextMeet: MeetingOption, nextWhere: 'In Australia' | 'Outside Australia') => {
     const nextVideo = nextMeet === 'Video call';
     const nextOut = nextWhere === 'Outside Australia';
+    if (bookingPaused) return;
     if ((nextVideo || nextOut) && svc === 'free') {
       setSvc(nextOut ? 'overseas' : 'advice');
     }
   };
+
+  useEffect(() => {
+    if (!bookingPaused) return;
+    if ((svc === 'advice' || svc === 'overseas') && !isFreeDisabled) {
+      setSvc('free');
+    }
+  }, [bookingPaused, svc, isFreeDisabled]);
 
   const handleMeetingChange = (nextMeet: MeetingOption) => {
     setMeet(nextMeet);
@@ -364,6 +381,13 @@ export function BookingWizardClient() {
   // Fetch available time slots when a date is chosen
   useEffect(() => {
     if (!date) return;
+    if (bookingPaused) {
+      setTimeSlots([]);
+      setTime('');
+      setSlotsLoading(false);
+      setSlotsMessage(bookingPausedDateMessage());
+      return;
+    }
 
     let cancelled = false;
     const officeApi = getOfficeApiValue(office);
@@ -424,7 +448,7 @@ export function BookingWizardClient() {
     return () => {
       cancelled = true;
     };
-  }, [date, office, topic, svc, activeService.isPaid, activeService.specificService]);
+  }, [date, office, topic, svc, activeService.isPaid, activeService.specificService, bookingPaused]);
 
   const scrollToForm = () => {
     if (typeof window !== 'undefined') {
@@ -437,6 +461,12 @@ export function BookingWizardClient() {
   };
 
   const validateStep3 = (): boolean => {
+    if (bookingPaused) {
+      setSubmitError(bookingPausedSubmitMessage());
+      scrollToForm();
+      return false;
+    }
+
     const errors: Record<string, boolean> = {};
     let firstInvalidEl: HTMLElement | null = null;
 
@@ -479,6 +509,10 @@ export function BookingWizardClient() {
   };
 
   const handleConfirmSubmit = async () => {
+    if (bookingPaused) {
+      setSubmitError(bookingPausedSubmitMessage());
+      return;
+    }
     if (turnstileSiteKey && !turnstileToken) {
       setSubmitError('Please complete the security check before confirming.');
       return;
@@ -792,11 +826,13 @@ export function BookingWizardClient() {
             <div className="rg-opts cl c1">
               {(['free', 'advice', 'overseas'] as ServiceKey[]).map((key) => {
                 const meta = SERVICE_META[key];
-                const disabled = key === 'free' && isFreeDisabled;
+                const disabled =
+                  (key === 'free' && isFreeDisabled) ||
+                  (paidBookingDisabled && key !== 'free');
                 return (
                   <label
                     key={key}
-                    className="ro ro-lg"
+                    className={`ro ro-lg${disabled ? ' ro-disabled' : ''}`}
                     data-svc={key}
                   >
                     <input
@@ -823,14 +859,16 @@ export function BookingWizardClient() {
               })}
             </div>
             <p
-              className={`nb2-help${isVideo || isOutsideAu ? ' warn' : ''}`}
+              className={`nb2-help${bookingPaused || isVideo || isOutsideAu ? ' warn' : ''}`}
               id="f-svc-help"
             >
-              {isVideo
-                ? 'Video calls are paid appointments, so the free consultation is not available.'
-                : isOutsideAu
-                  ? 'The free consultation is only for clients currently in Australia.'
-                  : ''}
+              {bookingPaused
+                ? `Christmas break: online booking is paused and paid appointments are not available. Please call ${BOOKING_OFFICE_PHONE}.`
+                : isVideo
+                  ? 'Video calls are paid appointments, so the free consultation is not available.'
+                  : isOutsideAu
+                    ? 'The free consultation is only for clients currently in Australia.'
+                    : ''}
             </p>
           </fieldset>
 
@@ -955,8 +993,17 @@ export function BookingWizardClient() {
               Choose a date and time <span className="req">*</span>
             </legend>
             <p className="dt-hint">
-              Tap a date, then pick a time just below it. Times are Melbourne / Adelaide time.
+              {bookingPaused
+                ? 'During our Christmas break, times cannot be selected online. Tap a date for how to book by phone.'
+                : 'Tap a date, then pick a time just below it. Times are Melbourne / Adelaide time.'}
             </p>
+            {bookingPaused ? (
+              <p className="nb2-help warn" role="status">
+                Online booking is paused for the Christmas break. Paid appointments are not available
+                online. Call{' '}
+                <a href={BOOKING_OFFICE_PHONE_HREF}>{BOOKING_OFFICE_PHONE}</a> to arrange an appointment.
+              </p>
+            ) : null}
             <input type="hidden" id="f-date" value={date} />
             <div className="cal cal-v2" id="f-cal" tabIndex={-1}>
               <div className="cal-head">
@@ -1053,9 +1100,16 @@ export function BookingWizardClient() {
                       {showTimes ? (
                         <div className="cal-times" id="f-time-panel" role="group" aria-labelledby="cal-times-label">
                           <p className="cal-times-h" id="cal-times-label">
-                            Times on {fmtDateTimesHeading(date)}
+                            {bookingPaused
+                              ? `Appointments — ${fmtDateTimesHeading(date)}`
+                              : `Times on ${fmtDateTimesHeading(date)}`}
                           </p>
-                          {slotsLoading ? (
+                          {bookingPaused ? (
+                            <p className="cal-times-empty cal-times-paused">
+                              {bookingPausedDateMessage()}{' '}
+                              <a href={BOOKING_OFFICE_PHONE_HREF}>{BOOKING_OFFICE_PHONE}</a>.
+                            </p>
+                          ) : slotsLoading ? (
                             <p className="cal-times-empty">Loading available times…</p>
                           ) : timeSlots.length === 0 ? (
                             <p className="cal-times-empty">
