@@ -383,6 +383,7 @@
 }
 
 .migrate-v3 .v-facts > div {
+  min-width: 0;
   padding: 20px 24px;
   border-left: 1px solid var(--line);
 }
@@ -411,7 +412,8 @@
   line-height: 26px;
   font-weight: 700;
   color: var(--navy);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .migrate-v3 .v-facts small {

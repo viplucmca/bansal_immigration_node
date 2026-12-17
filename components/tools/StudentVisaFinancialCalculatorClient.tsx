@@ -2,9 +2,16 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import UnifiedContactForm from '@/components/forms/UnifiedContactForm';
-import { ShieldCheck, CheckCircle2, ArrowRight, RefreshCw } from 'lucide-react';
-import { ToolHero, toolCard, toolInput, toolLabel, toolPrimaryBtn } from '@/components/tools/ToolUI';
+import { Inter } from 'next/font/google';
+import { ShieldCheck, ArrowRight, RefreshCw } from 'lucide-react';
+import { toolCard, toolInput, toolLabel, toolPrimaryBtn } from '@/components/tools/ToolUI';
+import '@/app/migrate-to-australia/migrate-v3.css';
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+});
 
 const toolHint = 'text-sm text-slate-600 mt-1.5 leading-relaxed';
 
@@ -67,33 +74,95 @@ export default function StudentVisaFinancialCalculatorClient({ content }: { cont
   };
 
   return (
-    <div>
-      {/* Hero Header */}
-      <ToolHero
-        badge="Student visa (Subclass 500)"
-        title="Student Visa Financial Calculator (Subclass 500)"
-        below={
-          <ul className="mt-8 flex flex-wrap items-center justify-center gap-3 text-sm font-semibold text-slate-800 list-none">
-            <li className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
-              <CheckCircle2 className="w-4 h-4 text-brand-800" aria-hidden="true" /> Primary student: AUD $29,710 a year
+    <div className={`migrate-v3 ${inter.className}`}>
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <div className="wrap">
+          <ol>
+            <li>
+              <Link href="/">Home</Link>
             </li>
-            <li className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
-              <CheckCircle2 className="w-4 h-4 text-brand-800" aria-hidden="true" /> Accompanying partner: AUD $10,394 a year
+            <li>
+              <Link href="/study-australia">Study in Australia</Link>
             </li>
-            <li className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
-              <CheckCircle2 className="w-4 h-4 text-brand-800" aria-hidden="true" /> Child living costs: AUD $4,449 a year per child
+            <li>
+              <span aria-current="page">Financial Calculator</span>
             </li>
-            <li className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
-              <CheckCircle2 className="w-4 h-4 text-brand-800" aria-hidden="true" /> School-age child: AUD $13,502 a year per child
-            </li>
-          </ul>
-        }
-      >
-        Work out how much money you may need to show for your Australian student visa. Enter your course length, tuition, partner and children, and the calculator adds tuition, living costs, school costs and travel into one estimate.
-      </ToolHero>
+          </ol>
+        </div>
+      </nav>
 
-      <div className="bg-slate-50">
-      <div id="calculator" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <section className="v-hero">
+        <div className="v-wrap">
+          <p className="v-eyebrow">Free tool · Student visa (Subclass 500)</p>
+          <h1>Student Visa Financial Calculator (Subclass 500)</h1>
+          <p className="v-lead">
+            Work out how much money you may need to show for your Australian student visa. Enter your course
+            length, tuition, partner and children. The calculator adds tuition, living costs, school costs and
+            travel into one estimate.
+          </p>
+          <div className="v-btns">
+            <a className="btn btn-gold" href="#calculator">
+              Estimate my funds
+            </a>
+            <a className="v-link" href="#how-to-use">
+              How to use the calculator
+              <span className="i" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </span>
+            </a>
+          </div>
+          <dl className="v-facts" aria-label="Quick facts">
+            <div>
+              <dt>Primary student</dt>
+              <dd>
+                <b>AUD $29,710</b>
+                <small>Living benchmark per year</small>
+              </dd>
+            </div>
+            <div>
+              <dt>Partner</dt>
+              <dd>
+                <b>AUD $10,394</b>
+                <small>Per accompanying partner per year</small>
+              </dd>
+            </div>
+            <div>
+              <dt>Child living</dt>
+              <dd>
+                <b>AUD $4,449</b>
+                <small>Per child per year</small>
+              </dd>
+            </div>
+            <div>
+              <dt>School-age child</dt>
+              <dd>
+                <b>AUD $13,502</b>
+                <small>School fees per child per year</small>
+              </dd>
+            </div>
+          </dl>
+          <p className="v-meta">
+            Check the Department of Home Affairs{' '}
+            <a
+              href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              current visa pricing table
+            </a>{' '}
+            before you apply. Figures in this tool are indicative only.
+          </p>
+        </div>
+      </section>
+
+      <main
+        id="calculator"
+        className="bg-[#f4f8fd] border-b border-[#d9e3f0] scroll-mt-4"
+      >
+        <div className="max-w-[1248px] mx-auto px-4 sm:px-6 lg:px-6 py-12 lg:py-16">
         {/* Main Two-Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left Column: Interactive Form (7 cols) */}
@@ -424,33 +493,10 @@ export default function StudentVisaFinancialCalculatorClient({ content }: { cont
           </div>
         </div>
 
-      </div>
-      </div>
+        </div>
+      </main>
 
       {content}
-
-      {/* Enquiry form */}
-      <section id="contact-form" className="bg-white py-16 lg:py-24 scroll-mt-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-[0_1px_2px_rgba(26,26,43,0.04)] p-6 sm:p-10 space-y-6">
-            <div className="space-y-3">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">Student visa assistance</p>
-              <h2 className="text-3xl font-extrabold text-brand-900 tracking-tight">Send us an enquiry</h2>
-              <p className="text-base text-slate-600 leading-relaxed">
-                Tell us about your course and family. We will come back to you about your funds and documents.
-              </p>
-            </div>
-
-            <UnifiedContactForm
-              formSource="student-visa-financial-calculator"
-              formVariant="compact"
-              showPhone={true}
-              showSubject={false}
-              formTitle=""
-            />
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
