@@ -1,5 +1,6 @@
 import pagesJson from '@/content/pages.json';
 import indexJson from '@/content/index.json';
+import { employerNomination186Overview } from '@/lib/content/employerNomination186Overview';
 
 export interface Block {
   t: 'p' | 'h3' | 'ul' | 'ol' | 'table' | 'quote' | 'note' | 'buttons' | 'cards' | 'whyprocess';
@@ -81,8 +82,12 @@ export function isSoloContentPreviewPath(pathname: string): boolean {
   return SOLO_CONTENT_PATHS.has(pathname);
 }
 
+const SUPPLEMENTAL_CONTENT: Record<string, ContentPageData> = {
+  [employerNomination186Overview.path]: employerNomination186Overview,
+};
+
 export function getContent(path: string): ContentPageData | null {
-  return pages[path] ?? null;
+  return pages[path] ?? SUPPLEMENTAL_CONTENT[path] ?? null;
 }
 
 export function getChildren(category: string): IndexEntry[] {
