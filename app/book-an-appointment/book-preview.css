@@ -2073,7 +2073,16 @@
 .bk-preview .nb5 .ro-lg:has(input:checked){padding:15px}
 .bk-preview .nb5 .ro-lg .dot{margin-top:1px}
 .bk-preview .nb5 .ro-lg .t{flex:1;gap:4px}
-.bk-preview .nb5 .ro-lg .t b{display:block;font-size:16px;line-height:22px;font-weight:700}
+.bk-preview .nb5 .ro-lg .t b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:16px;line-height:22px;font-weight:700}
+.bk-preview .nb5 .ro-lg .svc-rec{
+  display:inline-flex;align-items:center;
+  padding:3px 10px;
+  border-radius:6px;
+  background:var(--gold);
+  color:var(--pri-text);
+  font-size:11px;line-height:16px;font-weight:600;
+  white-space:nowrap;
+}
 .bk-preview .nb5 .ro-lg .t em{display:inline;margin-left:6px;padding:0;background:none;font-style:normal;font-size:14px;font-weight:500;color:var(--muted)}
 .bk-preview .nb5 .ro-lg .t em:before{content:"(";}
 .bk-preview .nb5 .ro-lg .t em:after{content:")";}
