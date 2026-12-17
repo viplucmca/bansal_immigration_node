@@ -161,7 +161,7 @@ export default function HeroLeadForm({
             id="hero-form-title"
             className={preview ? undefined : 'text-2xl font-extrabold tracking-tight text-slate-900'}
           >
-            Request a call back11
+            Request a call back
           </h2>
           <p className={preview ? 'hp-fsub' : 'mt-1.5 text-sm text-slate-600'}>
             Tell us how to reach you. We reply within one business day.
