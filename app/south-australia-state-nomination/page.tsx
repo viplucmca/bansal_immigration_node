@@ -1,33 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  MapPin,
-  GraduationCap,
-  Briefcase,
-  Globe2,
-  CheckCircle2,
-  Phone,
-  Calendar,
-  ArrowRight,
-  FileText,
-} from 'lucide-react';
-import UnifiedContactForm from '@/components/forms/UnifiedContactForm';
-import Breadcrumbs from '@/components/common/Breadcrumbs';
-import '@/components/tools/tool-page-polish.css';
-import {
-  container,
-  homeContainer,
-  card,
-  cardPad,
-  linkText,
-  btnPrimaryDark,
-  btnGhostDark,
-  SectionHeader,
-  IconTile,
-  PageHero,
-  CtaBand,
-  FaqList,
-} from '@/components/ui/brand';
+import { Inter } from 'next/font/google';
+import '../migrate-to-australia/migrate-v3.css';
+import { MigrateV3Tracker } from '../migrate-to-australia/MigrateV3Tracker';
+import { MigrateCallbackForm } from '../migrate-to-australia/MigrateCallbackForm';
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'South Australia State Nomination (190 and 491)',
@@ -47,14 +29,6 @@ export const metadata: Metadata = {
   },
 };
 
-const KEY_FACTS = [
-  { k: '190 visa', v: 'Permanent residence. State nomination adds 5 points.' },
-  { k: '491 visa', v: 'Provisional, five years, regional. Nomination adds 15 points.' },
-  { k: 'Where', v: 'South Australia is treated as regional for many purposes. Use the Postcode Checker to see how a specific postcode is classified.' },
-  { k: 'Streams', v: 'Graduates, skilled employment, outer regional, offshore.' },
-  { k: 'Who nominates', v: 'Migration SA. The Department of Home Affairs decides the visa.' },
-];
-
 const SUITS = [
   'You study or work in South Australia now.',
   'You have a positive skills assessment in an occupation South Australia nominates.',
@@ -66,7 +40,6 @@ const SUITS = [
 const SA_STREAMS = [
   {
     title: 'South Australian Graduates',
-    icon: GraduationCap,
     desc: 'For international graduates of a South Australian higher education or VET provider.',
     requirements: [
       'Completed an eligible qualification in SA at a CRICOS-registered provider (minimum 46 CRICOS weeks).',
@@ -78,7 +51,6 @@ const SA_STREAMS = [
   },
   {
     title: 'Skilled Employment in South Australia',
-    icon: Briefcase,
     desc: 'For temporary visa holders (such as 482, 485 or 408) who live and work in SA.',
     requirements: [
       'At least six months of skilled work in SA (three months for regional SA).',
@@ -90,7 +62,6 @@ const SA_STREAMS = [
   },
   {
     title: 'Outer Regional South Australia',
-    icon: MapPin,
     desc: 'For skilled workers living and working outside Greater Adelaide.',
     requirements: [
       'Living and working in designated outer regional SA for at least six months.',
@@ -102,7 +73,6 @@ const SA_STREAMS = [
   },
   {
     title: 'Offshore Skilled Stream',
-    icon: Globe2,
     desc: 'For overseas applicants who register interest in moving to South Australia.',
     requirements: [
       'Substantial overseas experience in an occupation on the SA skilled list.',
@@ -173,7 +143,7 @@ const FAQS = [
     a: (
       <>
         You need at least 65 federal points. Competitiveness varies. Try the{' '}
-        <Link href="/migrate-to-australia/pr-point-calculator" className={linkText}>PR Points Calculator</Link>.
+        <Link href="/migrate-to-australia/pr-point-calculator">PR Points Calculator</Link>.
       </>
     ),
   },
@@ -186,7 +156,7 @@ const FAQS = [
     q: 'Is Adelaide regional?',
     a: (
       <>
-        See our <Link href="/postcode-checker" className={linkText}>Postcode Checker</Link>.
+        See our <Link href="/postcode-checker">Postcode Checker</Link>.
       </>
     ),
   },
@@ -210,257 +180,287 @@ const RELATED = [
   { href: '/team/vipul-goyal', t: 'Vipul Goyal, South Australian nominations' },
 ];
 
+const TOC_ITEMS = [
+  { href: '#who-this-suits', num: '01', label: 'Is South Australia right for you?' },
+  { href: '#streams', num: '02', label: 'Nomination streams' },
+  { href: '#priority-sectors', num: '03', label: 'Priority sectors' },
+  { href: '#process', num: '04', label: 'How nomination works' },
+  { href: '#costs', num: '05', label: 'Costs and timing' },
+  { href: '#mistakes', num: '06', label: 'Common mistakes' },
+  { href: '#faqs', num: '07', label: 'FAQs' },
+];
+
+function ArrowIcon() {
+  return (
+    <span className="i" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </svg>
+    </span>
+  );
+}
+
 export default function SouthAustraliaStateNominationPage() {
   return (
-    <div className="home-preview contact-preview bg-white tool-polish">
-      <div className="cp-crumbs">
-        <Breadcrumbs
-          items={[
-            { label: 'Migrate to Australia', href: '/migrate-to-australia' },
-            { label: 'South Australia State Nomination' },
-          ]}
-          className={homeContainer}
-        />
-      </div>
+    <div className={`migrate-v3 ${inter.className}`}>
+      {/* Breadcrumb */}
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <div className="wrap">
+          <ol>
+            <li>
+              <Link href="/">Home</Link>
+            </li>
+            <li>
+              <Link href="/migrate-to-australia">Migrate to Australia</Link>
+            </li>
+            <li>
+              <span aria-current="page">South Australia State Nomination</span>
+            </li>
+          </ol>
+        </div>
+      </nav>
 
-      <PageHero
-        badge="Migration SA skilled migration program"
-        title="South Australia State Nomination for the 190 and 491 Visas"
-        intro="South Australia can nominate skilled people for the Skilled Nominated visa (subclass 190, permanent) and the Skilled Work Regional visa (subclass 491, provisional). This guide explains the four nomination streams, what each asks for and the steps from skills assessment to visa. Our Adelaide-based agents can check which stream fits you."
-        actions={
-          <>
-            <Link href="/book-an-appointment" className={btnPrimaryDark}>
-              <Calendar className="w-5 h-5" aria-hidden="true" />
+      {/* Hero */}
+      <section className="v-hero">
+        <div className="v-wrap">
+          <p className="v-eyebrow">State nomination · Migration SA skilled migration program</p>
+          <h1>South Australia State Nomination for the 190 and 491 Visas</h1>
+          <p className="v-lead">
+            South Australia can nominate skilled people for the Skilled Nominated visa (subclass 190,
+            permanent) and the Skilled Work Regional visa (subclass 491, provisional). This guide explains
+            the four nomination streams, what each asks for and the steps from skills assessment to visa.
+            Our Adelaide-based agents can check which stream fits you.
+          </p>
+          <div className="v-btns">
+            <Link className="btn btn-gold" href="/book-an-appointment">
               Book a Consultation
             </Link>
-            <a href="tel:+61396021330" className={btnGhostDark}>
-              <Phone className="w-4 h-4" aria-hidden="true" />
-              Call +61 3 9602 1330
+            <a className="v-link" href="#streams">
+              Explore nomination streams <ArrowIcon />
             </a>
-          </>
-        }
-      />
-
-      {/* Key facts */}
-      <section className="py-10 sm:py-12 bg-white">
-        <div className={container}>
-          <div className="max-w-[960px] mx-auto">
-            <SectionHeader align="center" eyebrow="Key facts" title="190 and 491 visas in South Australia" />
-            <dl className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {KEY_FACTS.map((f, idx) => (
-                <div
-                  key={f.k}
-                  className={`${card} ${cardPad} border-[#d9e3f0] border-t-4 border-t-[#f5a623] hover:border-[#1d5fa6] transition-colors ${idx === KEY_FACTS.length - 1 ? 'sm:col-span-2 lg:col-span-2' : ''}`}
-                >
-                  <dt className="text-xs font-bold uppercase tracking-wider text-brand-700">{f.k}</dt>
-                  <dd className="mt-2 text-slate-700 leading-relaxed">{f.v}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
-        </div>
-      </section>
-
-      {/* Who this suits */}
-      <section className="py-10 sm:py-12 bg-[#f3f4f6]">
-        <div className={container}>
-          <div className="max-w-[960px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            <div className="lg:col-span-5">
-              <SectionHeader
-                eyebrow="Who this suits"
-                title="Is South Australia right for you?"
-                lede="Not sure? Read the next section for each stream."
-              />
+          <dl className="v-facts" aria-label="Quick facts">
+            <div>
+              <dt>190 visa</dt>
+              <dd>
+                <b>Permanent</b>
+                <small>State nomination adds 5 points</small>
+              </dd>
             </div>
-            <div className="lg:col-span-7">
-              <p className="text-slate-800 font-semibold">You may suit South Australian nomination if:</p>
-              <ul className="mt-4 space-y-3">
-                {SUITS.map((s) => (
-                  <li key={s} className={`${card} border-[#d9e3f0] px-5 py-4 flex items-start gap-3 hover:border-[#1d5fa6] transition-colors`}>
-                    <CheckCircle2 className="w-5 h-5 text-[#1d5fa6] shrink-0 mt-0.5" aria-hidden="true" />
-                    <span className="text-slate-700 leading-relaxed">{s}</span>
-                  </li>
-                ))}
-              </ul>
+            <div>
+              <dt>491 visa</dt>
+              <dd>
+                <b>Provisional (5 yrs)</b>
+                <small>Regional nomination adds 15 points</small>
+              </dd>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Streams */}
-      <section className="py-10 sm:py-12 bg-white">
-        <div className={container}>
-          <div className="max-w-[960px] mx-auto">
-            <SectionHeader
-              align="center"
-              eyebrow="Nomination streams"
-              title="South Australian nomination streams"
-              lede="Requirements change often. Confirm the current details on the Migration SA website before you apply."
-            />
-            <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-5">
-              {SA_STREAMS.map((stream) => (
-                <div key={stream.title} className={`${card} ${cardPad} lg:p-7 border-[#d9e3f0] hover:border-[#1d5fa6] hover:shadow-md transition-all flex flex-col`}>
-                  <IconTile icon={stream.icon} />
-                  <h3 className="mt-5 text-xl font-bold text-[#0d2a4b]">{stream.title}</h3>
-                  <p className="mt-2 text-slate-600 leading-relaxed">{stream.desc}</p>
-                  <ul className="mt-5 pt-5 border-t border-slate-100 space-y-2.5">
-                    {stream.requirements.map((req) => (
-                      <li key={req} className="flex items-start gap-2.5 text-slate-700 leading-relaxed">
-                        <CheckCircle2 className="w-5 h-5 text-[#1d5fa6] shrink-0 mt-0.5" aria-hidden="true" />
-                        <span>{req}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-auto pt-6">
-                    <span className="block bg-[#f4f8fd] border border-[#d9e3f0] rounded-xl px-4 py-3 text-slate-700 leading-relaxed">
-                      <span className="font-bold text-[#0d2a4b]">Best for: </span>
-                      {stream.suitableFor}
-                    </span>
-                  </p>
-                </div>
-              ))}
+            <div>
+              <dt>Streams</dt>
+              <dd>
+                <b>Four pathways</b>
+                <small>Graduates, skilled, outer regional, offshore</small>
+              </dd>
             </div>
-          </div>
+            <div>
+              <dt>Who nominates</dt>
+              <dd>
+                <b>Migration SA</b>
+                <small>Home Affairs decides the visa</small>
+              </dd>
+            </div>
+          </dl>
+          <p className="v-meta">
+            South Australia is treated as regional for many purposes. Use the{' '}
+            <Link href="/postcode-checker">Postcode Checker</Link> to see how a specific postcode is
+            classified.
+          </p>
         </div>
       </section>
 
-      {/* Priority sectors (single navy band, CtaBand is the closing one) */}
-      <section className="py-10 sm:py-12 bg-brand-50">
-        <div className={container}>
-          <div className="max-w-[960px] mx-auto">
-            <SectionHeader
-              align="center"
-              eyebrow="Priority sectors"
-              title="Industries South Australia targets"
-              lede="South Australia has focused on these sectors. A positive skills assessment in one of them may help your case. The list can change, so check Migration SA."
-            />
-            <ul className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {PRIORITY_SECTORS.map((sector) => (
-                <li key={sector} className={`${card} border-[#d9e3f0] px-5 py-4 flex items-center gap-3 font-semibold text-[#0d2a4b] hover:border-[#1d5fa6] hover:-translate-y-0.5 transition-all`}>
-                  <CheckCircle2 className="w-5 h-5 text-[#1d5fa6] shrink-0" aria-hidden="true" />
-                  <span>{sector}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Process */}
-      <section className="py-10 sm:py-12 bg-white">
-        <div className={container}>
-          <div className="max-w-[960px] mx-auto">
-            <SectionHeader align="center" eyebrow="Process" title="How nomination works" />
-            <ol className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {STEPS.map((s, i) => (
-                <li key={s.t} className={`${card} ${cardPad} border-[#d9e3f0] hover:border-[#1d5fa6] hover:-translate-y-0.5 transition-all flex flex-col`}>
-                  <span className="w-9 h-9 rounded-full bg-gradient-to-br from-[#0d2a4b] to-[#1d5fa6] ring-4 ring-[#e3edf9] text-white text-sm font-bold flex items-center justify-center" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <h3 className="mt-5 text-lg font-bold text-[#0d2a4b]">{s.t}</h3>
-                  <p className="mt-2 text-slate-600 leading-relaxed">{s.d}</p>
+      {/* 3-Column Content Layout */}
+      <div className="v-layout v-wrap">
+        <nav className="v-toc" aria-label="On this page">
+          <details open>
+            <summary>On this page</summary>
+            <ol>
+              {TOC_ITEMS.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href}>
+                    <span>{item.num}</span>
+                    {item.label}
+                  </a>
                 </li>
               ))}
             </ol>
-          </div>
-        </div>
-      </section>
+          </details>
+        </nav>
 
-      {/* Costs and mistakes */}
-      <section className="py-10 sm:py-12 bg-slate-50">
-        <div className={container}>
-          <div className="max-w-[960px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div className={`${card} ${cardPad} lg:p-8 border-[#d9e3f0] border-l-4 border-l-[#f5a623]`}>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0d2a4b]">Costs and timing</h2>
-              <dl className="mt-6 divide-y divide-slate-100">
-                {COSTS.map((c) => (
-                  <div key={c.k} className="py-4 first:pt-0 last:pb-0">
-                    <dt className="font-bold text-[#0d2a4b]">{c.k}</dt>
-                    <dd className="mt-1 text-slate-600 leading-relaxed">{c.v}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <div className={`${card} ${cardPad} lg:p-8 border-[#d9e3f0] border-l-4 border-l-[#1d5fa6]`}>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0d2a4b]">Common mistakes to avoid</h2>
-              <ul className="mt-6 space-y-3">
-                {MISTAKES.map((m) => (
-                  <li key={m} className="flex items-start gap-2.5 text-slate-700 leading-relaxed">
-                    <CheckCircle2 className="w-5 h-5 text-[#1d5fa6] shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>{m}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+        <article className="v-art">
+          {/* 01 WHO THIS SUITS */}
+          <section className="s" id="who-this-suits">
+            <header className="s-h">
+              <span className="s-n">01</span>
+              <h2>Is South Australia Right for You?</h2>
+            </header>
+            <p>You may suit South Australian nomination if:</p>
+            <ul className="c-check">
+              {SUITS.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          </section>
 
-      {/* FAQs */}
-      <section className="py-10 sm:py-12 bg-white">
-        <div className={container}>
-          <div className="max-w-[960px] mx-auto">
-            <SectionHeader align="center" eyebrow="FAQs" title="South Australia nomination questions" />
-            <div className="mt-7">
-              <FaqList items={FAQS} />
-            </div>
-          </div>
-        </div>
-      </section>
+          {/* 02 STREAMS */}
+          <section className="s" id="streams">
+            <header className="s-h">
+              <span className="s-n">02</span>
+              <h2>South Australian Nomination Streams</h2>
+            </header>
+            <p>
+              Requirements change often. Confirm the current details on the Migration SA website before you
+              apply.
+            </p>
+            {SA_STREAMS.map((stream) => (
+              <div key={stream.title}>
+                <h3 className="s-sub">{stream.title}</h3>
+                <p>{stream.desc}</p>
+                <ul className="c-check">
+                  {stream.requirements.map((req) => (
+                    <li key={req}>{req}</li>
+                  ))}
+                </ul>
+                <p className="c-info">
+                  <strong>Best for:</strong> {stream.suitableFor}
+                </p>
+              </div>
+            ))}
+          </section>
 
-      {/* Related */}
-      <section className="py-10 sm:py-12 bg-[#f3f4f6]">
-        <div className={container}>
-          <div className="max-w-[960px] mx-auto">
-            <SectionHeader align="center" title="Related visa guides and tools" />
-            <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {RELATED.map((r) => (
-                <Link
-                  key={r.href}
-                  href={r.href}
-                  className="group flex flex-col items-start gap-3 px-[22px] py-5 rounded-[14px] bg-white border border-[#d9e3f0] shadow-[0_4px_14px_-8px_rgba(13,42,75,0.08)] hover:border-[#1d5fa6] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(16,38,64,0.22)] transition-all"
-                >
-                  <span className="w-11 h-11 rounded-xl grid place-items-center bg-[#e3edf9] border border-[#bfcce0] text-[#1d5fa6] group-hover:bg-[#1d5fa6] group-hover:border-[#1d5fa6] group-hover:text-white transition-colors" aria-hidden="true">
-                    <FileText className="w-5 h-5" />
-                  </span>
-                  <h3 className="text-[17px] leading-[1.4] font-semibold text-[#0d2a4b]">{r.t}</h3>
-                  <span className="mt-auto text-[#1d5fa6] transition-transform group-hover:translate-x-1" aria-hidden="true">
-                    <ArrowRight className="w-5 h-5" />
-                  </span>
-                </Link>
+          {/* 03 PRIORITY SECTORS */}
+          <section className="s" id="priority-sectors">
+            <header className="s-h">
+              <span className="s-n">03</span>
+              <h2>Industries South Australia Targets</h2>
+            </header>
+            <p>
+              South Australia has focused on these sectors. A positive skills assessment in one of them may
+              help your case. The list can change, so check Migration SA.
+            </p>
+            <ul className="c-check c-2">
+              {PRIORITY_SECTORS.map((sector) => (
+                <li key={sector}>{sector}</li>
+              ))}
+            </ul>
+          </section>
+
+          {/* 04 PROCESS */}
+          <section className="s" id="process">
+            <header className="s-h">
+              <span className="s-n">04</span>
+              <h2>How Nomination Works</h2>
+            </header>
+            <ol className="c-steps">
+              {STEPS.map((s) => (
+                <li key={s.t}>
+                  <h3>{s.t}</h3>
+                  <p>{s.d}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {/* 05 COSTS */}
+          <section className="s" id="costs">
+            <header className="s-h">
+              <span className="s-n">05</span>
+              <h2>Costs and Timing</h2>
+            </header>
+            <div className="c-rows">
+              {COSTS.map((c) => (
+                <div key={c.k}>
+                  <h3>{c.k}</h3>
+                  <p>{c.v}</p>
+                </div>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      {/* Enquiry form */}
-      <section className="py-10 sm:py-12 bg-[#f3f4f6]">
-        <div className={container}>
-          <div className="max-w-3xl mx-auto">
-            <SectionHeader
-              align="center"
-              eyebrow="Enquiry"
-              title="Check your South Australia nomination options"
-              lede="Speak with our registered migration agents about your occupation, points and SA study or work history."
-            />
-            <div className={`${card} p-6 sm:p-8 mt-7`}>
-              <UnifiedContactForm
-                formSource="south-australia-state-nomination"
-                formVariant="compact"
-                showPhone={true}
-                showSubject={false}
-                formTitle=""
-              />
+          {/* 06 MISTAKES */}
+          <section className="s" id="mistakes">
+            <header className="s-h">
+              <span className="s-n">06</span>
+              <h2>Common Mistakes to Avoid</h2>
+            </header>
+            <ul className="c-check c-2 c-x">
+              {MISTAKES.map((m) => (
+                <li key={m}>{m}</li>
+              ))}
+            </ul>
+          </section>
+
+          {/* 07 FAQs */}
+          <section className="s" id="faqs">
+            <header className="s-h">
+              <span className="s-n">07</span>
+              <h2>South Australia Nomination Questions</h2>
+            </header>
+            <div className="c-faq">
+              {FAQS.map((faq) => (
+                <details key={faq.q}>
+                  <summary>{faq.q}</summary>
+                  <div className="c-faq-body">
+                    <p>{faq.a}</p>
+                  </div>
+                </details>
+              ))}
             </div>
-          </div>
-        </div>
-      </section>
+            <p className="c-note">
+              This guide is general. Migration SA sets its own rules, which change. Visa decisions are made
+              by the Department of Home Affairs.
+            </p>
+          </section>
 
-      <CtaBand
-        title="Check your South Australia nomination options"
-        text="Speak with our registered migration agents about your occupation, points and SA study or work history."
-        disclaimer="This guide is general. Migration SA sets its own rules, which change. Visa decisions are made by the Department of Home Affairs."
+          {/* Related */}
+          <section className="s s-rel">
+            <h3 className="s-sub">Related visa guides and tools</h3>
+            <ul className="c-rel">
+              {RELATED.map((r) => (
+                <li key={r.href}>
+                  <Link href={r.href}>
+                    {r.t}
+                    <ArrowIcon />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </article>
+
+        {/* Right Sticky Sidebar */}
+        <aside className="v-side" aria-label="Book a consultation">
+          <div className="v-card">
+            <p className="v-card-k">Speak to an expert</p>
+            <h3>Check your South Australia nomination options</h3>
+            <p>
+              Speak with our registered migration agents about your occupation, points and SA study or work
+              history.
+            </p>
+            <Link className="btn btn-gold" href="/book-an-appointment">
+              Book a Consultation
+            </Link>
+            <a className="v-call" href="tel:+61396021330">
+              or call +61 3 9602 1330
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <MigrateV3Tracker />
+      <MigrateCallbackForm
+        subject="Callback Request: South Australia State Nomination (190 and 491)"
+        message="Callback requested from South Australia State Nomination page."
+        formSource="sa_state_nomination_callback"
       />
     </div>
   );
