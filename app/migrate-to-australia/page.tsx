@@ -1,42 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  Calculator,
-  Search,
-  MapPin,
-  GraduationCap,
-  Briefcase,
-  Wrench,
-  ShieldCheck,
-  CheckCircle2,
-  Clock,
-  Wallet,
-  HelpCircle,
-  Users,
-  Compass,
-} from 'lucide-react';
+import { Inter } from 'next/font/google';
 import { notFound } from 'next/navigation';
-import MarketingPageShell from '@/components/layout/templates/MarketingPageShell';
+import './migrate-v3.css';
 import RichText from '@/components/content/RichText';
-import {
-  container,
-  homeContainer,
-  card,
-  cardHover,
-  cardPad,
-  btnPrimaryDark,
-  btnGhostDark,
-  btnPrimaryLight,
-  focusRing,
-  SectionHeader,
-  IconTile,
-  PageHero,
-  CtaBand,
-  FaqList,
-} from '@/components/ui/brand';
 import { getContent, plainText } from '@/lib/content';
 import { SKILLED_PAGE_REVIEWER, SKILLED_PAGE_UPDATED } from '@/lib/siteConfig';
+import { MigrateV3Tracker } from './MigrateV3Tracker';
+import { MigrateCallbackForm } from './MigrateCallbackForm';
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+});
 
 /** This hub is a file in content/pages.json, built with the rest of the visa pages. */
 export const dynamic = 'force-static';
@@ -62,7 +39,13 @@ export const metadata: Metadata = {
     'registered migration agent Adelaide',
   ],
   alternates: { canonical: `${SITE}${PATH}` },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE}${PATH}`, type: 'website', images: ['/img/team/team-bansal-960.jpg'] },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: `${SITE}${PATH}`,
+    type: 'website',
+    images: ['/img/team/team-bansal-960.jpg'],
+  },
 };
 
 /* ---------------- content ---------------- */
@@ -149,21 +132,18 @@ const startHere = [
 
 const whoFor = [
   {
-    icon: GraduationCap,
     title: 'Graduates studying or working in Australia',
     desc: 'You may hold a Temporary Graduate visa (subclass 485). You can use Australian study points, regional study points and a state nomination.',
     href: '/migrate-to-australia/temporary-graduate-visa-subclass-485',
     link: 'Temporary Graduate visa (485)',
   },
   {
-    icon: Briefcase,
     title: 'Skilled professionals overseas',
     desc: 'You have a degree and several years in fields such as health, engineering, IT, teaching or accounting. You will need a skills assessment before you can be invited.',
-    href: '/migrate-to-australia#check-you-are-ready',
+    href: '#check-you-are-ready',
     link: 'Check you are ready',
   },
   {
-    icon: Wrench,
     title: 'Tradespeople',
     desc: 'Electricians, chefs, mechanics, carpenters and plumbers need a trade skills assessment from the assessing authority for your occupation.',
     href: '/occupation-finder',
@@ -172,12 +152,42 @@ const whoFor = [
 ];
 
 const readiness = [
-  { title: 'Your occupation', desc: 'It must be on the Skilled Occupation List that applies to your visa.', href: '/occupation-finder', link: 'Use the Occupation Finder' },
-  { title: 'A skills assessment', desc: 'The assessing authority for your occupation confirms your qualification and experience.', href: '/skill-assessment', link: 'How assessments work' },
-  { title: 'An English test', desc: 'Competent English is the minimum. Test results expire, so check the dates.', href: '/migrate-to-australia/points-for-english-score', link: 'English points' },
-  { title: 'Your age', desc: 'You must be under 45 when you are invited.', href: '/skilled-migration/how-points-are-calculated', link: 'Age points' },
-  { title: 'Your points', desc: 'You need at least 65 points to lodge an Expression of Interest. Invitations often go to higher scores.', href: '/migrate-to-australia/pr-point-calculator', link: 'Check my points' },
-  { title: 'An Expression of Interest', desc: 'You lodge it in SkillSelect. It is not a visa application.', href: '#how-the-pathway-runs', link: 'How the pathway runs' },
+  {
+    title: 'Your occupation',
+    desc: 'It must be on the Skilled Occupation List that applies to your visa.',
+    href: '/occupation-finder',
+    link: 'Use the Occupation Finder',
+  },
+  {
+    title: 'A skills assessment',
+    desc: 'The assessing authority for your occupation confirms your qualification and experience.',
+    href: '/skill-assessment',
+    link: 'How assessments work',
+  },
+  {
+    title: 'An English test',
+    desc: 'Competent English is the minimum. Test results expire, so check the dates.',
+    href: '/migrate-to-australia/points-for-english-score',
+    link: 'English points',
+  },
+  {
+    title: 'Your age',
+    desc: 'You must be under 45 when you are invited.',
+    href: '/skilled-migration/how-points-are-calculated',
+    link: 'Age points',
+  },
+  {
+    title: 'Your points',
+    desc: 'You need at least 65 points to lodge an Expression of Interest. Invitations often go to higher scores.',
+    href: '/migrate-to-australia/pr-point-calculator',
+    link: 'Check my points',
+  },
+  {
+    title: 'An Expression of Interest',
+    desc: 'You lodge it in SkillSelect. It is not a visa application.',
+    href: '#how-the-pathway-runs',
+    link: 'How the pathway runs',
+  },
 ];
 
 const timeline = [
@@ -251,9 +261,18 @@ const states = [
 const costTypes = [
   { title: 'Skills assessment fee', desc: 'Paid to the assessing authority for your occupation.' },
   { title: 'English test fee', desc: 'Paid to the test provider.' },
-  { title: 'Visa application charge', desc: 'Paid to the Department of Home Affairs. Check the Department’s website for the current figure.' },
-  { title: 'Health checks and police certificates', desc: 'Paid to the clinic or the police authority for you and any family on the application.' },
-  { title: 'State nomination, where it applies', desc: 'A state may have its own requirements and fees. Check the state’s website.' },
+  {
+    title: 'Visa application charge',
+    desc: 'Paid to the Department of Home Affairs. Check the Department’s website for the current figure.',
+  },
+  {
+    title: 'Health checks and police certificates',
+    desc: 'Paid to the clinic or the police authority for you and any family on the application.',
+  },
+  {
+    title: 'State nomination, where it applies',
+    desc: 'A state may have its own requirements and fees. Check the state’s website.',
+  },
   { title: 'Professional fees', desc: 'Our fees are agreed with you in writing before you proceed.' },
 ];
 
@@ -265,11 +284,11 @@ const notInvited = [
 ];
 
 const tools = [
-  { title: 'PR Points Calculator', desc: 'Estimates your points for 189, 190 and 491.', href: '/migrate-to-australia/pr-point-calculator', icon: Calculator },
-  { title: 'Occupation Finder', desc: 'Searches occupations, codes and assessing authorities.', href: '/occupation-finder', icon: Search },
-  { title: 'Regional Postcode Checker', desc: 'Shows whether a postcode is regional.', href: '/postcode-checker', icon: MapPin },
-  { title: 'How points are calculated', desc: 'The full points table and a worked example.', href: '/skilled-migration/how-points-are-calculated', icon: Compass },
-  { title: 'How the pathway runs', desc: 'Six stages, from the skills assessment to the Department’s decision.', href: '#how-the-pathway-runs', icon: Clock },
+  { title: 'PR Points Calculator', href: '/migrate-to-australia/pr-point-calculator' },
+  { title: 'Occupation Finder', href: '/occupation-finder' },
+  { title: 'Regional Postcode Checker', href: '/postcode-checker' },
+  { title: 'How points are calculated', href: '/skilled-migration/how-points-are-calculated' },
+  { title: 'How the pathway runs', href: '#how-the-pathway-runs' },
 ];
 
 const agents = [
@@ -287,10 +306,38 @@ const whyUs = [
   'We keep you updated on requests, deadlines and decisions as they happen.',
 ];
 
-const textLink = `font-bold text-brand-800 hover:text-brand-950 underline underline-offset-4 decoration-brand-600 decoration-2 rounded ${focusRing}`;
+const tocItems = [
+  { href: '#compare', num: '01', label: 'Compare 189, 190 & 491' },
+  { href: '#which-visa', num: '02', label: 'Which visa first?' },
+  { href: '#is-it-right-for-you', num: '03', label: 'Who it is for' },
+  { href: '#check-you-are-ready', num: '04', label: 'Check you are ready' },
+  { href: '#how-the-pathway-runs', num: '05', label: 'How the pathway runs' },
+  { href: '#from-study-to-pr', num: '06', label: 'Study to PR pathway' },
+  { href: '#which-state', num: '07', label: 'States & territories' },
+  { href: '#costs', num: '08', label: 'Costs' },
+  { href: '#invitations', num: '09', label: 'Invitations & family' },
+  { href: '#why-us', num: '10', label: 'Tools & why Bansal' },
+  { href: '#faqs', num: '11', label: 'FAQs' },
+];
 
 function formatDate(iso: string) {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+function ArrowIcon() {
+  return (
+    <span className="i" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </svg>
+    </span>
+  );
 }
 
 /* ---------------- page ---------------- */
@@ -337,423 +384,457 @@ export default function Page() {
   };
 
   return (
-    <MarketingPageShell crumbs={[{ label: 'Skilled Migration' }]}>
+    <div className={`migrate-v3 ${inter.className}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }} />
 
-      {/* 1. HERO */}
-      <PageHero
-        badge="Skilled Migration"
-        title="Skilled Migration to Australia: Choose Your Visa Pathway"
-        intro="Australia invites skilled people to live and work here permanently. Compare the 189, 190 and 491, check your points and see your next step with registered migration agents in Melbourne and Adelaide."
-        actions={
-          <>
-            <Link href="/migrate-to-australia/pr-point-calculator" className={btnPrimaryDark}>
-              <Calculator className="w-5 h-5" aria-hidden="true" />
+      {/* Breadcrumb */}
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <div className="wrap">
+          <ol>
+            <li>
+              <Link href="/">Home</Link>
+            </li>
+            <li>
+              <span aria-current="page">Skilled Migration</span>
+            </li>
+          </ol>
+        </div>
+      </nav>
+
+      {/* Hero */}
+      <section className="v-hero">
+        <div className="v-wrap">
+          <p className="v-eyebrow">Skilled migration · Australia</p>
+          <h1>
+            Skilled Migration to Australia:
+            <br />
+            Choose Your Visa Pathway
+          </h1>
+          <p className="v-lead">
+            Australia invites skilled people to live and work here permanently. Compare the 189, 190 and 491,
+            check your points and see your next step with registered migration agents in Melbourne and Adelaide.
+          </p>
+          <div className="v-btns">
+            <Link className="btn btn-gold" href="/migrate-to-australia/pr-point-calculator">
               Check my points
             </Link>
-            <Link href="/occupation-finder" className={btnGhostDark}>
-              <Search className="w-5 h-5" aria-hidden="true" />
-              Find my occupation
+            <Link className="v-link" href="/occupation-finder">
+              Find my occupation <ArrowIcon />
             </Link>
-          </>
-        }
-        aside={
-          <div className={`${card} ${cardPad}`}>
-            <h2 className="text-lg font-bold text-slate-900">The three main visas at a glance</h2>
-            <ul className="mt-4 divide-y divide-slate-100">
-              {mainVisas.map((v) => (
-                <li key={v.id}>
-                  <a href={`#${v.id}`} className={`group flex items-center justify-between gap-3 py-3 ${focusRing}`}>
-                    <span>
-                      <span className="block text-base font-bold text-slate-900">{v.sub}</span>
-                      <span className="block text-sm text-slate-600">
-                        {v.kind}. {v.sponsor}.
-                      </span>
-                    </span>
-                    <ArrowRight className="w-4 h-4 shrink-0 text-brand-800 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+          </div>
+          <dl className="v-facts" aria-label="Quick facts">
+            <div>
+              <dt>Subclass 189</dt>
+              <dd>
+                <b>Permanent</b>
+                <small>No sponsor · 0 extra points</small>
+              </dd>
+            </div>
+            <div>
+              <dt>Subclass 190</dt>
+              <dd>
+                <b>Permanent</b>
+                <small>State nomination · +5 points</small>
+              </dd>
+            </div>
+            <div>
+              <dt>Subclass 491</dt>
+              <dd>
+                <b>Up to 5 years</b>
+                <small>Regional · +15 points</small>
+              </dd>
+            </div>
+            <div>
+              <dt>Minimum points</dt>
+              <dd>
+                <b>65 points</b>
+                <small>SkillSelect EOI threshold</small>
+              </dd>
+            </div>
+          </dl>
+          <p className="v-meta">
+            Last updated <time dateTime={SKILLED_PAGE_UPDATED}>{formatDate(SKILLED_PAGE_UPDATED)}</time>.
+            {SKILLED_PAGE_REVIEWER ? ` Reviewed by ${SKILLED_PAGE_REVIEWER}.` : ''} Figures come from the{' '}
+            <a
+              href="https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Department of Home Affairs
+            </a>{' '}
+            and are checked on the dates shown.
+          </p>
+        </div>
+      </section>
+
+      {/* 3-Column Content Layout */}
+      <div className="v-layout v-wrap">
+        <nav className="v-toc" aria-label="On this page">
+          <details open>
+            <summary>On this page</summary>
+            <ol>
+              {tocItems.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href}>
+                    <span>{item.num}</span>
+                    {item.label}
                   </a>
                 </li>
               ))}
-            </ul>
-          </div>
-        }
-        below={
-          <p className="mt-8 text-sm text-[#bccbe0]">
-            Last updated <time dateTime={SKILLED_PAGE_UPDATED}>{formatDate(SKILLED_PAGE_UPDATED)}</time>.
-            {SKILLED_PAGE_REVIEWER ? ` Reviewed by ${SKILLED_PAGE_REVIEWER}.` : ''} Figures come from the Department of Home Affairs and are checked on the dates shown.
-          </p>
-        }
-      />
+            </ol>
+          </details>
+        </nav>
 
-      {/* 2. COMPARE */}
-      <section id="compare" className="hp-sec scroll-mt-24">
-        <div className={container}>
-          <SectionHeader preview align="center"
-            title="Compare the three main skilled visas"
-            lede="All three are points-tested. They differ in who sponsors you, how many extra points you get and where you live."
-          />
-          <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {mainVisas.map((v) => (
-              <article key={v.id} id={v.id} className={`${card} ${cardPad} flex flex-col scroll-mt-24`}>
-                <p className="text-sm font-bold text-brand-800">{v.sub}</p>
-                <h3 className="mt-1 text-xl font-bold text-slate-900">{v.name}</h3>
-                <dl className="mt-5 space-y-3 text-sm">
-                  {[
-                    ['Visa type', v.kind],
-                    ['Sponsor', v.sponsor],
-                    ['Points from nomination', v.points],
-                    ['Where you live', v.where],
-                  ].map(([k, val]) => (
-                    <div key={k} className="grid grid-cols-5 gap-3">
-                      <dt className="col-span-2 font-semibold text-slate-900">{k}</dt>
-                      <dd className="col-span-3 text-slate-700">{val}</dd>
-                    </div>
+        <article className="v-art">
+          {/* 01 COMPARE */}
+          <section className="s" id="compare">
+            <header className="s-h">
+              <span className="s-n">01</span>
+              <h2>Compare the Three Main Skilled Visas</h2>
+            </header>
+            <p>
+              All three are points-tested. They differ in who sponsors you, how many extra points you get and
+              where you live.
+            </p>
+            <div className="c-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Visa</th>
+                    <th>Type</th>
+                    <th>Sponsor</th>
+                    <th>Extra points</th>
+                    <th>Where you live</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {mainVisas.map((v) => (
+                    <tr key={v.id} id={v.id}>
+                      <td>
+                        <b>{v.sub}</b> — {v.name}
+                        <br />
+                        <Link href={v.href}>{v.link}</Link>
+                      </td>
+                      <td data-l="Type">{v.kind}</td>
+                      <td data-l="Sponsor">{v.sponsor}</td>
+                      <td data-l="Extra points">
+                        <b>{v.points}</b>
+                      </td>
+                      <td data-l="Where you live">{v.where}</td>
+                    </tr>
                   ))}
-                </dl>
-                <p className="mt-5 text-sm leading-relaxed text-slate-600 flex-1">
-                  <span className="font-semibold text-slate-900">Best for: </span>
-                  {v.best}
-                </p>
-                <Link href={v.href} className={`mt-6 inline-flex items-center gap-1.5 ${textLink}`}>
-                  {v.link}
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              </article>
-            ))}
-          </div>
+                </tbody>
+              </table>
+            </div>
+            <h3 className="s-sub">Other skilled pathways</h3>
+            <div className="c-rows">
+              {otherPathways.map((p) => (
+                <div key={p.href}>
+                  <h3>
+                    <Link href={p.href}>{p.name}</Link>
+                  </h3>
+                  <p>{p.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
 
-          <h3 className="mt-14 text-xl font-bold text-slate-900">Other skilled pathways</h3>
-          <ul className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-5">
-            {otherPathways.map((p) => (
-              <li key={p.href} className="flex">
-                <Link href={p.href} className={`group ${card} ${cardHover} p-5 w-full ${focusRing}`}>
-                  <span className="block text-base font-bold text-slate-900">{p.name}</span>
-                  <span className="mt-1.5 block text-sm text-slate-600 leading-relaxed">{p.desc}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+          {/* 02 WHICH VISA FIRST */}
+          <section className="s" id="which-visa">
+            <header className="s-h">
+              <span className="s-n">02</span>
+              <h2>Which Visa Should You Look At First?</h2>
+            </header>
+            <p>Find the line that sounds most like you. It is a starting point, not advice.</p>
+            <div className="c-rows">
+              {startHere.map((r) => (
+                <div key={r.start}>
+                  <h3>
+                    <Link href={r.href}>{r.start}</Link>
+                  </h3>
+                  <p>{r.situation}</p>
+                </div>
+              ))}
+            </div>
+            <p className="c-info">
+              <strong>Still unsure?</strong>{' '}
+              <Link href="/#pathways">Browse visa pathways on the home page</Link> or{' '}
+              <Link href="/book-an-appointment">book a consultation</Link>.
+            </p>
+          </section>
 
-      {/* 3. START HERE */}
-      <section id="which-visa" className="hp-sec hp-sec-alt scroll-mt-24">
-        <div className={container}>
-          <SectionHeader preview align="center"
-            title="Which visa should you look at first?"
-            lede="Find the line that sounds most like you. It is a starting point, not advice."
-          />
-          <ul className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5">
-            {startHere.map((r) => (
-              <li key={r.start} className="flex">
-                <Link href={r.href} className={`group ${card} ${cardHover} p-6 w-full flex items-center justify-between gap-4 ${focusRing}`}>
+          {/* 03 WHO IT IS FOR */}
+          <section className="s" id="is-it-right-for-you">
+            <header className="s-h">
+              <span className="s-n">03</span>
+              <h2>Is Skilled Migration Right for You?</h2>
+            </header>
+            <p>
+              It suits you if you have a qualification and work experience in an occupation Australia needs.
+              Most people fall into one of three groups.
+            </p>
+            <ul className="c-check">
+              {whoFor.map((w) => (
+                <li key={w.title}>
+                  <strong>{w.title}.</strong> {w.desc}{' '}
+                  <Link href={w.href}>{w.link}</Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* 04 CHECK YOU ARE READY */}
+          <section className="s" id="check-you-are-ready">
+            <header className="s-h">
+              <span className="s-n">04</span>
+              <h2>Check You Are Ready</h2>
+            </header>
+            <p>Six things decide whether you can lodge an Expression of Interest. Work through them in this order.</p>
+            <ol className="c-steps">
+              {readiness.map((r) => (
+                <li key={r.title}>
+                  <h3>{r.title}</h3>
+                  <p>
+                    {r.desc} <Link href={r.href}>{r.link}</Link>
+                  </p>
+                </li>
+              ))}
+            </ol>
+            <p className="c-note">
+              Minimum of 65 points: Department of Home Affairs, checked 12 November 2026. Tools give an estimate
+              only. A registered agent can confirm your result.
+            </p>
+          </section>
+
+          {/* 05 HOW THE PATHWAY RUNS */}
+          <section className="s" id="how-the-pathway-runs">
+            <header className="s-h">
+              <span className="s-n">05</span>
+              <h2>How the Pathway Runs</h2>
+            </header>
+            <p>
+              Six stages, in order. How long each takes depends on the assessing authority, invitation rounds
+              and Department processing, so we do not promise times.
+            </p>
+            <ol className="c-road">
+              {timeline.map((t) => (
+                <li key={t.title}>
                   <span>
-                    <span className="block text-sm font-semibold text-slate-600">If this is you</span>
-                    <span className="mt-1 block text-base font-bold text-slate-900 leading-snug">{r.situation}</span>
-                    <span className="mt-3 block text-sm text-slate-600">
-                      Start with <strong className="text-brand-900">{r.start}</strong>
-                    </span>
+                    <strong>{t.title}:</strong> {t.desc}
                   </span>
-                  <ArrowRight className="w-5 h-5 shrink-0 text-brand-800 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {/* 06 FROM STUDY TO PR */}
+          <section className="s" id="from-study-to-pr">
+            <header className="s-h">
+              <span className="s-n">06</span>
+              <h2>From Study to Permanent Residency</h2>
+            </header>
+            <p>
+              Many people reach PR through study in Australia first. A 485 does not lead to PR on its own. It
+              gives you time and work experience to build points.
+            </p>
+            <ol className="c-steps">
+              {studyPath.map((s) => (
+                <li key={s.title}>
+                  <h3>
+                    <Link href={s.href}>{s.title}</Link>
+                  </h3>
+                  <p>{s.desc}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {/* 07 WHICH STATE OR TERRITORY */}
+          <section className="s" id="which-state">
+            <header className="s-h">
+              <span className="s-n">07</span>
+              <h2>Which State or Territory?</h2>
+            </header>
+            <p>
+              For the 190 and 491, a state or territory nominates you. Each publishes its own occupation list
+              and requirements, and they can differ from the national list.
+            </p>
+            <div className="c-rows">
+              {states.map((s) => (
+                <div key={s.name}>
+                  <h3>
+                    <Link href={s.href}>{s.name}</Link>
+                  </h3>
+                  <p>{s.desc}</p>
+                </div>
+              ))}
+            </div>
+            <p className="c-note">
+              State rules change. Check the state’s website, use the{' '}
+              <Link href="/postcode-checker">Postcode Checker</Link> for regional areas, or{' '}
+              <Link href="/book-an-appointment">ask an adviser</Link>.
+            </p>
+          </section>
+
+          {/* 08 COSTS */}
+          <section className="s" id="costs">
+            <header className="s-h">
+              <span className="s-n">08</span>
+              <h2>What Skilled Migration Can Cost</h2>
+            </header>
+            <p>
+              Costs come from several places. We list the types here and not the amounts, because government
+              figures change. Each visa page tells you where to check the current charge.
+            </p>
+            <div className="c-rows">
+              {costTypes.map((t) => (
+                <div key={t.title}>
+                  <h3>{t.title}</h3>
+                  <p>{t.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* 09 INVITATIONS & FAMILY */}
+          <section className="s" id="invitations">
+            <header className="s-h">
+              <span className="s-n">09</span>
+              <h2>Not Invited Yet &amp; Including Family</h2>
+            </header>
+            <p>If you have lodged an Expression of Interest and haven&apos;t been invited yet, here is why:</p>
+            <ul className="c-dots">
+              {notInvited.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+            <div className="c-pair">
+              <div>
+                <h3>Your partner and children</h3>
+                <p>
+                  Usually you can include them as secondary applicants. Your partner may also add points if
+                  they meet the criteria. Everyone on the application must meet health and character
+                  requirements.
+                </p>
+              </div>
+              <div>
+                <h3>Partner applying separately?</h3>
+                <p>
+                  If your partner will apply in their own right, read about{' '}
+                  <Link href="/family-visa">partner and family visas</Link>.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* 10 TOOLS & WHY BANSAL */}
+          <section className="s" id="why-us">
+            <header className="s-h">
+              <span className="s-n">10</span>
+              <h2>Guides, Tools &amp; Why Bansal Immigration</h2>
+            </header>
+            <p>Get a quick answer before you book, or work with our registered migration agents.</p>
+            <ul className="c-check c-2">
+              {whyUs.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+
+            <h3 className="s-sub">Guides and tools</h3>
+            <ul className="c-rel">
+              {tools.map((t) => (
+                <li key={t.title}>
+                  <Link href={t.href}>
+                    {t.title}
+                    <ArrowIcon />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="s-sub">Your registered migration agents</h3>
+            <div className="c-rows">
+              {agents.map((a) => (
+                <div key={a.name}>
+                  <h3>
+                    <Link href={a.href}>{a.name}</Link>
+                  </h3>
+                  <p>MARN {a.marn} — Appointments in Melbourne and Adelaide, or by phone or video.</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* 11 FAQs */}
+          <section className="s" id="faqs">
+            <header className="s-h">
+              <span className="s-n">11</span>
+              <h2>Skilled Migration FAQs</h2>
+            </header>
+            <div className="c-faq">
+              {c.faqs.map((f, idx) => (
+                <details key={idx}>
+                  <summary>{plainText(f.q)}</summary>
+                  <div className="c-faq-body">
+                    {f.a.split('\n').map((line, i) => (
+                      <p key={i}>
+                        <RichText text={line.startsWith('- ') ? line.slice(2) : line} />
+                      </p>
+                    ))}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          {/* Related visa guides */}
+          <section className="s s-rel">
+            <h3 className="s-sub">Related visa guides</h3>
+            <ul className="c-rel">
+              <li>
+                <Link href="/migrate-to-australia/skilled-independent-visa-subclass-189">
+                  Skilled Independent (subclass 189)
+                  <ArrowIcon />
                 </Link>
               </li>
-            ))}
-          </ul>
-          <p className="mt-8 text-slate-700">
-            Still unsure?{' '}
-            <Link href="/#pathways" className={textLink}>
-              browse visa pathways on the home page
-            </Link>{' '}
-            or{' '}
-            <Link href="/book-an-appointment" className={textLink}>
-              book a consultation
+              <li>
+                <Link href="/migrate-to-australia/skilled-nominated-visa-subclass-190">
+                  Skilled Nominated (subclass 190)
+                  <ArrowIcon />
+                </Link>
+              </li>
+              <li>
+                <Link href="/book-an-appointment">
+                  Book a consultation
+                  <ArrowIcon />
+                </Link>
+              </li>
+            </ul>
+          </section>
+        </article>
+
+        {/* Right Sticky Sidebar */}
+        <aside className="v-side" aria-label="Book a consultation">
+          <div className="v-card">
+            <p className="v-card-k">Speak to an expert</p>
+            <h3>Not sure which visa fits?</h3>
+            <p>
+              Our registered migration agents can check your occupation, points score and state nomination
+              options.
+            </p>
+            <Link className="btn btn-gold" href="/book-an-appointment">
+              Book a Consultation
             </Link>
-            .
-          </p>
-        </div>
-      </section>
-
-      {/* 4. WHO IT IS FOR */}
-      <section id="is-it-right-for-you" className="hp-sec scroll-mt-24">
-        <div className={container}>
-          <SectionHeader preview align="center"
-            title="Is skilled migration right for you?"
-            lede="It suits you if you have a qualification and work experience in an occupation Australia needs. Most people fall into one of three groups."
-          />
-          <ul className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {whoFor.map((w) => (
-              <li key={w.title} className="flex">
-                <div className={`${card} ${cardPad} w-full flex flex-col`}>
-                  <IconTile icon={w.icon} />
-                  <h3 className="mt-5 text-lg font-bold text-slate-900 leading-snug">{w.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600 flex-1">{w.desc}</p>
-                  <Link href={w.href} className={`mt-5 inline-flex items-center gap-1.5 text-sm ${textLink}`}>
-                    {w.link}
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 5. READINESS */}
-      <section id="check-you-are-ready" className="hp-sec hp-sec-alt scroll-mt-24">
-        <div className={container}>
-          <SectionHeader preview align="center"
-            title="Check you are ready"
-            lede="Six things decide whether you can lodge an Expression of Interest. Work through them in this order."
-          />
-          <ol className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {readiness.map((r, i) => (
-              <li key={r.title} className={`${card} p-6 flex flex-col`}>
-                <span className="flex items-center gap-3">
-                  <span className="w-9 h-9 rounded-full bg-brand-700 text-white font-extrabold text-sm flex items-center justify-center" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <h3 className="text-base font-bold text-slate-900">{r.title}</h3>
-                </span>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600 flex-1">{r.desc}</p>
-                <Link href={r.href} className={`mt-4 inline-flex items-center gap-1.5 text-sm ${textLink}`}>
-                  {r.link}
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-6 text-sm text-slate-600">
-            Minimum of 65 points: Department of Home Affairs, checked 12 November 2026. Tools give an estimate only. A registered agent can confirm your result.
-          </p>
-        </div>
-      </section>
-
-      {/* 6. TIMELINE */}
-      <section id="how-the-pathway-runs" className="hp-sec scroll-mt-24">
-        <div className={container}>
-          <SectionHeader preview align="center"
-            title="How the pathway runs"
-            lede="Six stages, in order. How long each takes depends on the assessing authority, invitation rounds and Department processing, so we do not promise times."
-          />
-          <ol className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6 relative">
-            <div aria-hidden="true" className="hidden lg:block absolute top-5 left-[6%] right-[6%] h-px bg-brand-200" />
-            {timeline.map((t, i) => (
-              <li key={t.title} className="relative">
-                <span className="relative z-10 w-10 h-10 rounded-full bg-brand-700 text-white font-extrabold flex items-center justify-center ring-8 ring-white">
-                  {i + 1}
-                </span>
-                <h3 className="mt-4 text-base font-bold text-slate-900">{t.title}</h3>
-                <p className="mt-1 text-sm text-slate-600 leading-relaxed">{t.desc}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* 7. STUDY TO PR */}
-      <section id="from-study-to-pr" className="hp-sec hp-sec-alt scroll-mt-24">
-        <div className={container}>
-          <SectionHeader preview align="center"
-            title="From study to permanent residency"
-            lede="Many people reach PR through study in Australia first. A 485 does not lead to PR on its own. It gives you time and work experience to build points."
-          />
-          <ol className="mt-12 grid grid-cols-1 md:grid-cols-5 gap-5">
-            {studyPath.map((s, i) => (
-              <li key={s.title} className="flex">
-                <Link href={s.href} className={`group ${card} ${cardHover} p-5 w-full flex flex-col ${focusRing}`}>
-                  <span className="text-sm font-extrabold text-brand-700">Step {i + 1}</span>
-                  <span className="mt-2 block text-base font-bold text-slate-900 leading-snug">{s.title}</span>
-                  <span className="mt-2 block text-sm text-slate-600 leading-relaxed">{s.desc}</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* 8. STATES */}
-      <section id="which-state" className="hp-sec scroll-mt-24">
-        <div className={container}>
-          <SectionHeader preview align="center"
-            title="Which state or territory?"
-            lede="For the 190 and 491, a state or territory nominates you. Each publishes its own occupation list and requirements, and they can differ from the national list."
-          />
-          <ul className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {states.map((s) => (
-              <li key={s.name} className="flex">
-                <div className={`${card} ${cardPad} w-full flex flex-col`}>
-                  <h3 className="text-lg font-bold text-slate-900">{s.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600 flex-1">{s.desc}</p>
-                  <Link href={s.href} className={`mt-5 inline-flex items-center gap-1.5 text-sm ${textLink}`}>
-                    {s.link}
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-sm text-slate-600">
-            State rules change. Check the state’s website, use the{' '}
-            <Link href="/postcode-checker" className={textLink}>Postcode Checker</Link> for regional areas, or{' '}
-            <Link href="/book-an-appointment" className={textLink}>ask an adviser</Link>.
-          </p>
-        </div>
-      </section>
-
-      {/* 9. COSTS */}
-      <section id="costs" className="hp-sec hp-sec-alt scroll-mt-24">
-        <div className={container}>
-          <SectionHeader preview align="center"
-            title="What skilled migration can cost"
-            lede="Costs come from several places. We list the types here and not the amounts, because government figures change. Each visa page tells you where to check the current charge."
-          />
-          <ul className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {costTypes.map((t) => (
-              <li key={t.title} className={`${card} p-6 flex items-start gap-4`}>
-                <IconTile icon={Wallet} />
-                <div>
-                  <h3 className="text-base font-bold text-slate-900 leading-snug">{t.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{t.desc}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 10. NOT INVITED + FAMILY */}
-      <section id="invitations" className="hp-sec scroll-mt-24">
-        <div className={container}>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
-            <div>
-              <SectionHeader preview title="Not invited yet? Why that happens" />
-              <ul className="mt-8 space-y-4">
-                {notInvited.map((t) => (
-                  <li key={t} className="flex items-start gap-3 text-slate-700 leading-relaxed">
-                    <HelpCircle className="w-5 h-5 mt-0.5 shrink-0 text-brand-700" aria-hidden="true" />
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <SectionHeader preview title="Your partner and children" />
-              <p className="mt-8 flex items-start gap-3 text-slate-700 leading-relaxed">
-                <Users className="w-5 h-5 mt-0.5 shrink-0 text-brand-700" aria-hidden="true" />
-                <span>
-                  Usually you can include them as secondary applicants. Your partner may also add points if they meet the criteria.
-                  Everyone on the application must meet health and character requirements.
-                </span>
-              </p>
-              <p className="mt-4 text-slate-700 leading-relaxed">
-                If your partner will apply in their own right, read about{' '}
-                <Link href="/family-visa" className={textLink}>partner and family visas</Link>.
-              </p>
-            </div>
+            <a className="v-call" href="tel:+61396021330">
+              or call +61 3 9602 1330
+            </a>
           </div>
-        </div>
-      </section>
+        </aside>
+      </div>
 
-      {/* 11. TOOLS */}
-      <section id="tools" className="hp-sec hp-sec-alt scroll-mt-24">
-        <div className={container}>
-          <SectionHeader preview align="center"
-            title="Guides and tools"
-            lede="Get a quick answer before you book. Tools give an estimate only."
-          />
-          <ul className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-            {tools.map((t) => (
-              <li key={t.title} className="flex">
-                <Link href={t.href} className={`group ${card} ${cardHover} p-6 w-full flex flex-col ${focusRing}`}>
-                  <IconTile icon={t.icon} />
-                  <h3 className="mt-5 text-base font-bold text-slate-900 leading-snug">{t.title}</h3>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed flex-1">{t.desc}</p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand-800 group-hover:text-brand-950">
-                    Open
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 12. WHY US */}
-      <section id="why-us" className="hp-sec scroll-mt-24">
-        <div className={container}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-            <div className="lg:col-span-6">
-              <SectionHeader preview title="Why people choose us for skilled migration" />
-              <ul className="mt-8 space-y-4">
-                {whyUs.map((t) => (
-                  <li key={t} className="flex items-start gap-3 text-slate-700 leading-relaxed">
-                    <CheckCircle2 className="w-5 h-5 mt-0.5 shrink-0 text-brand-700" aria-hidden="true" />
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className={`lg:col-span-6 ${card} ${cardPad}`}>
-              <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-                <ShieldCheck className="w-5 h-5 text-brand-800" aria-hidden="true" />
-                Your registered migration agents
-              </h3>
-              <ul className="mt-4 divide-y divide-slate-100">
-                {agents.map((a) => (
-                  <li key={a.name}>
-                    <Link href={a.href} className={`group flex items-center justify-between gap-3 py-3 ${focusRing}`}>
-                      <span>
-                        <span className="block text-base font-bold text-slate-900 group-hover:underline underline-offset-4 decoration-gold-400 decoration-2">{a.name}</span>
-                        {a.marn && <span className="block text-sm text-slate-600">MARN {a.marn}</span>}
-                      </span>
-                      <ArrowRight className="w-4 h-4 text-brand-800" aria-hidden="true" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-sm text-slate-600">Appointments in Melbourne and Adelaide, or by phone or video.</p>
-              <Link href="/book-an-appointment" className={`${btnPrimaryLight} mt-5 w-full sm:w-auto`}>
-                Book a Consultation
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 13. FAQ */}
-      <section id="faq" className="hp-sec hp-sec-alt scroll-mt-24">
-        <div className={container}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-            <div className="lg:col-span-4">
-              <SectionHeader preview title="Frequently asked questions" lede="Straight answers to what people ask us most." />
-              <p className="mt-4 text-sm text-slate-600">
-                Still unsure?{' '}
-                <Link href="/contact" className={textLink}>Send us an enquiry</Link>.
-              </p>
-            </div>
-            <div className="lg:col-span-8">
-              <FaqList
-                items={c.faqs.map((f) => ({
-                  q: plainText(f.q),
-                  a: (
-                    <div className="space-y-3">
-                      {f.a.split('\n').map((line, i) => (
-                        <p key={i}>
-                          <RichText text={line.startsWith('- ') ? line.slice(2) : line} />
-                        </p>
-                      ))}
-                    </div>
-                  ),
-                }))}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CtaBand title={c.cta.title} text={c.cta.text} />
-    </MarketingPageShell>
+      <MigrateV3Tracker />
+      <MigrateCallbackForm />
+    </div>
   );
 }
