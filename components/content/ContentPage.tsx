@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import { getCategoryLabel } from '@/components/common/Breadcrumbs';
-import VisaPreviewContent from '@/components/content/VisaPreviewContent';
+import { ServiceV3ContentPage } from '@/components/service/ServiceV3ContentPage';
 import { getContent, plainText, type ContentPageData } from '@/lib/content';
+import { migrateV3PropsForPage } from '@/lib/servicePage/migrateV3Props';
 
 const SITE = 'https://www.bansalimmigration.com.au';
 
@@ -26,44 +26,6 @@ export function contentMetadata(path: string): Metadata | null {
 }
 
 export default function ContentPage({ c }: { c: ContentPageData }) {
-  const label = getCategoryLabel(c.category);
-  const crumbs = c.isHub
-    ? [{ label: c.name.replace(/:.*$/, '') }]
-    : [{ label, href: `/${c.category}` }, { label: c.name.replace(/:.*$/, '') }];
-
-  const formSection = c.sections.find((s) => s.kind === 'form');
-
-  const updatedLd = c.updated
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'WebPage',
-        name: c.hero.h1,
-        url: `${SITE}${c.path}`,
-        dateModified: c.updated,
-      }
-    : null;
-
-  const faqLd = c.faqs.length
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: c.faqs.map((f) => ({
-          '@type': 'Question',
-          name: plainText(f.q),
-          acceptedAnswer: { '@type': 'Answer', text: plainText(f.a).replace(/\n- /g, ' ') },
-        })),
-      }
-    : null;
-
-  return (
-    <>
-      {updatedLd && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(updatedLd) }} />
-      )}
-      {faqLd && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-      )}
-      <VisaPreviewContent c={c} crumbs={crumbs} formSection={formSection} />
-    </>
-  );
+  const v3 = migrateV3PropsForPage(c);
+  return <ServiceV3ContentPage c={c} {...v3} />;
 }
