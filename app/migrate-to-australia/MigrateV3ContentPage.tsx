@@ -217,7 +217,12 @@ export function MigrateV3ContentPage({
   categoryHref?: string;
 }) {
   const keyfactsSection = c.sections.find((s) => s.kind === 'keyfacts');
-  const keyfactRows = (keyfactsSection?.blocks?.[0]?.rows || []).slice(0, 4);
+  const keyfactRows = (keyfactsSection?.blocks?.[0]?.rows || [])
+    .slice(0, 4)
+    .filter(([, value]) => {
+      const v = plainText(value || '').trim();
+      return v.length > 0 && v !== '—' && v !== '-';
+    });
 
   const contentSections: ContentSection[] = c.sections.filter(
     (s) => s.kind !== 'keyfacts' && s.kind !== 'related' && s.kind !== 'form',
