@@ -56,9 +56,28 @@ function splitFact(raw: string): { main: string; sub?: string } {
     return { main: `From ${audPairMatch[1]}`, sub: `${audPairMatch[2]} onshore from 28 Nov 2026` };
   }
 
+  const audCommaMatch = clean.match(/^(AUD\s*\$?[\d,]+),\s*(.+)$/i);
+  if (audCommaMatch) {
+    return { main: audCommaMatch[1], sub: audCommaMatch[2] };
+  }
+
   const audMatch = clean.match(/^(AUD\s*\$?[\d,]+)\s+(.+)$/i);
   if (audMatch) {
     return { main: audMatch[1], sub: audMatch[2] };
+  }
+
+  const daysMatch = clean.match(/^(\d+\s+days)\s+(.+)$/i);
+  if (daysMatch) {
+    return { main: daysMatch[1], sub: daysMatch[2] };
+  }
+
+  const placesMatch = clean.match(/^(\d+)\s+for\s+([^,]+),/i);
+  if (placesMatch) {
+    return { main: `${placesMatch[1]} places`, sub: `${placesMatch[2]} allocation` };
+  }
+
+  if (lower.startsWith('closed')) {
+    return { main: 'Closed', sub: clean.length > 7 ? clean : 'To new applications' };
   }
 
   const parenMatch = clean.match(/^([^(]+)\s*\(([^)]+)\)$/);
@@ -442,30 +461,51 @@ export function MigrateV3ContentPage({
           {relatedSection ? (
             <section className="s s-rel" id={relatedSection.id}>
               <h3 className="s-sub">{relatedSection.h2}</h3>
-              <ul className="c-rel">
-                {(relatedSection.blocks[0]?.cards || []).map((card, idx) => (
-                  <li key={`c-${idx}`}>
-                    <Link href={card.href}>
-                      {card.title}
-                      <ArrowIcon />
-                    </Link>
-                  </li>
-                ))}
-                {(relatedSection.blocks[0]?.items || []).map((item, idx) => {
-                  const match = item.x?.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-                  const href = item.href || match?.[2];
-                  const label = item.label || match?.[1] || item.x;
-                  if (!href) return null;
+              {relatedSection.blocks.map((block, bIdx) => {
+                if (block.t === 'p') {
                   return (
-                    <li key={`i-${idx}`}>
-                      <Link href={href}>
-                        {label}
-                        <ArrowIcon />
-                      </Link>
-                    </li>
+                    <p key={bIdx}>
+                      <RichText text={block.x || ''} />
+                    </p>
                   );
-                })}
-              </ul>
+                }
+                if (block.t === 'h3') {
+                  return (
+                    <h3 key={bIdx} className="s-sub">
+                      <RichText text={block.x || ''} />
+                    </h3>
+                  );
+                }
+                if (block.t === 'ul' || block.t === 'cards') {
+                  return (
+                    <ul key={bIdx} className="c-rel">
+                      {(block.cards || []).map((card, idx) => (
+                        <li key={`c-${idx}`}>
+                          <Link href={card.href}>
+                            {card.title}
+                            <ArrowIcon />
+                          </Link>
+                        </li>
+                      ))}
+                      {(block.items || []).map((item, idx) => {
+                        const match = item.x?.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+                        const href = item.href || match?.[2];
+                        const label = item.label || match?.[1] || item.x;
+                        if (!href) return null;
+                        return (
+                          <li key={`i-${idx}`}>
+                            <Link href={href}>
+                              {label}
+                              <ArrowIcon />
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  );
+                }
+                return null;
+              })}
             </section>
           ) : null}
         </article>
