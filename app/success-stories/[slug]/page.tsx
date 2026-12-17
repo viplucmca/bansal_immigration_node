@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { getSuccessStory, getSuccessStories } from '@/lib/db';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
+import SuccessStoryVideo from '@/components/success-stories/SuccessStoryVideo';
 
 export async function generateMetadata({
   params,
@@ -118,15 +119,12 @@ export default async function SuccessStoryDetailPage({
             <div className="lg:col-span-8 space-y-8">
               
               {/* Media: YouTube Video or Image */}
-              {story.youtube_url ? (
+              {story.youtube_video_id ? (
                 <div className="bg-black rounded-2xl overflow-hidden shadow-lg border border-slate-200">
                   <div className="relative aspect-video">
-                    <iframe
-                      src={story.youtube_url}
+                    <SuccessStoryVideo
+                      youtubeId={story.youtube_video_id}
                       title={story.title}
-                      className="w-full h-full border-0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
                     />
                   </div>
                   <div className="p-3 bg-slate-900 text-slate-300 text-xs flex items-center gap-2">

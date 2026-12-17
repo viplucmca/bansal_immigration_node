@@ -245,6 +245,7 @@ export interface SuccessStoryRecord {
   order?: number;
   created_at?: string;
   youtube_url?: string | null;
+  youtube_video_id?: string | null;
   date?: string | null;
   has_youtube?: boolean;
   outcome?: string | null;
@@ -275,17 +276,29 @@ export async function getSuccessStories(): Promise<SuccessStoryRecord[]> {
 export async function getSuccessStory(slug: string): Promise<SuccessStoryRecord | null> {
   try {
     const db = getDb();
-    const [rows] = await db.query<any[]>(
-      'SELECT * FROM success_stories WHERE slug = ? AND status = 1 LIMIT 1',
-      [slug]
-    );
-    if (rows && rows.length > 0) {
-      return presentSuccessStory(rows[0] as SuccessStoryRecord);
+    const slugCandidates = [
+      slug,
+      slug.replace(/^-+/, ''),
+      slug.startsWith('-') ? slug : `-${slug}`,
+    ].filter((s, i, arr) => s && arr.indexOf(s) === i);
+
+    for (const candidate of slugCandidates) {
+      const [rows] = await db.query<any[]>(
+        'SELECT * FROM success_stories WHERE slug = ? AND status = 1 LIMIT 1',
+        [candidate]
+      );
+      if (rows && rows.length > 0) {
+        return presentSuccessStory(rows[0] as SuccessStoryRecord);
+      }
     }
   } catch (error) {
     console.warn('Could not query success_story, using fallback:', error);
   }
-  const match = fallbackSuccessStories.find((s) => s.slug === slug);
+  const norm = slug.trim().replace(/^-+/, '');
+  const match = fallbackSuccessStories.find((s) => {
+    const sNorm = s.slug.trim().replace(/^-+/, '');
+    return s.slug === slug || sNorm === norm;
+  });
   return match ? presentSuccessStory(match as unknown as SuccessStoryRecord) : null;
 }
 
