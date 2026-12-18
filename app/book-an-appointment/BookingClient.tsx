@@ -336,7 +336,7 @@ export function BookingWizardClient({
   const isOutsideAu = whereNow === 'Outside Australia';
   const isFreeDisabled = isVideo || isOutsideAu;
   const paidBookingDisabled = bookingRules.paidBookingDisabled;
-  const showPublicNotice = paidBookingDisabled || publicSettings.pauseOnlineBooking;
+  const showPublicNotice = paidBookingDisabled || bookingRules.onlineBookingPaused;
   const selectedDatePaused = Boolean(date && bookingRules.pauseAppliesToDate(date));
 
   const syncServiceForConstraints = (nextMeet: MeetingOption, nextWhere: 'In Australia' | 'Outside Australia') => {
@@ -353,7 +353,10 @@ export function BookingWizardClient({
     if ((svc === 'advice' || svc === 'overseas') && !isFreeDisabled) {
       setSvc('free');
     }
-  }, [paidBookingDisabled, svc, isFreeDisabled]);
+    if (meet === 'Video call') {
+      setMeet('Phone call');
+    }
+  }, [paidBookingDisabled, svc, isFreeDisabled, meet]);
 
   const handleMeetingChange = (nextMeet: MeetingOption) => {
     setMeet(nextMeet);
@@ -808,11 +811,12 @@ export function BookingWizardClient({
                   In person<small>At our office</small>
                 </span>
               </label>
-              <label className="ro">
+              <label className={`ro${paidBookingDisabled ? ' ro-disabled' : ''}`}>
                 <input
                   type="radio"
                   name="meet"
                   value="Video call"
+                  disabled={paidBookingDisabled}
                   checked={meet === 'Video call'}
                   onChange={() => handleMeetingChange('Video call')}
                 />
@@ -1028,8 +1032,8 @@ export function BookingWizardClient({
               Choose a date and time <span className="req">*</span>
             </legend>
             <p className="dt-hint">
-              {publicSettings.pauseOnlineBooking
-                ? 'While online booking is paused, tap a date for how to book by phone.'
+              {bookingRules.onlineBookingPaused
+                ? 'During our Christmas break, times cannot be selected online. Tap a date for how to book by phone.'
                 : 'Tap a date, then pick a time just below it. Times are Melbourne / Adelaide time.'}
             </p>
             {showPublicNotice ? (

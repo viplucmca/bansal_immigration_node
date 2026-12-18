@@ -1,4 +1,4 @@
-import { BOOKING_OFFICE_PHONE } from '@/lib/appointment/bookingPause';
+import { BOOKING_OFFICE_PHONE, TEMP_CHRISTMAS_PAUSE_ALL_DATES } from '@/lib/appointment/bookingPause';
 
 export type BookingPublicSettings = {
   disablePaidOnline: boolean;
@@ -14,12 +14,11 @@ export type BookingPublicSettings = {
 export const DEFAULT_PUBLIC_NOTICE = `Christmas break: online booking is paused and paid appointments are not available. Please call ${BOOKING_OFFICE_PHONE}.`;
 
 export const DEFAULT_DATE_SELECTION_MESSAGE =
-  'We are on a break and online appointments are not available for this period. ' +
-  'Paid appointments cannot be booked online at this time. ' +
-  'To make an appointment, please call us on';
+  'For an appointment please call our number — we are on a Christmas break and online booking is unavailable. Call us on';
 
 export type BookingPublicRules = {
   paidBookingDisabled: boolean;
+  onlineBookingPaused: boolean;
   pauseAppliesToToday: boolean;
   pauseAppliesToDate: (ymd: string) => boolean;
   publicNotice: string;
@@ -105,17 +104,29 @@ export function evaluateBookingPublicRules(
   settings: BookingPublicSettings,
   today: string = melbourneTodayYmd()
 ): BookingPublicRules {
-  const publicNotice = settings.publicNotice || DEFAULT_PUBLIC_NOTICE;
-  const dateSelectionMessage = settings.dateSelectionMessage || DEFAULT_DATE_SELECTION_MESSAGE;
-  const submitBlockedMessage = `Online booking is unavailable for the selected period. Please call ${BOOKING_OFFICE_PHONE} to arrange an appointment.`;
+  const publicNotice = TEMP_CHRISTMAS_PAUSE_ALL_DATES
+    ? DEFAULT_PUBLIC_NOTICE
+    : settings.publicNotice || DEFAULT_PUBLIC_NOTICE;
+  const dateSelectionMessage = TEMP_CHRISTMAS_PAUSE_ALL_DATES
+    ? DEFAULT_DATE_SELECTION_MESSAGE
+    : settings.dateSelectionMessage || DEFAULT_DATE_SELECTION_MESSAGE;
+  const submitBlockedMessage = TEMP_CHRISTMAS_PAUSE_ALL_DATES
+    ? `For an appointment please call ${BOOKING_OFFICE_PHONE} — we are on a Christmas break and online booking is unavailable.`
+    : `Online booking is unavailable for the selected period. Please call ${BOOKING_OFFICE_PHONE} to arrange an appointment.`;
 
   const pauseAppliesToDate = (ymd: string) => {
+    if (TEMP_CHRISTMAS_PAUSE_ALL_DATES) return true;
     if (!settings.pauseOnlineBooking) return false;
     return dateInInclusiveRange(ymd, settings.pauseFromDate, settings.pauseUntilDate);
   };
 
+  const onlineBookingPaused =
+    TEMP_CHRISTMAS_PAUSE_ALL_DATES || settings.pauseOnlineBooking;
+
   return {
-    paidBookingDisabled: settings.disablePaidOnline,
+    paidBookingDisabled:
+      TEMP_CHRISTMAS_PAUSE_ALL_DATES || settings.disablePaidOnline,
+    onlineBookingPaused,
     pauseAppliesToToday: pauseAppliesToDate(today),
     pauseAppliesToDate,
     publicNotice,
