@@ -30,20 +30,20 @@ export default function StickyMobileBar() {
           covered ? 'translate-y-full' : ''
         }`}
       >
-        <div className="flex gap-3 px-4 py-3">
+        <div className="flex gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
           <Link
             href="/book-an-appointment"
-            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[10px] bg-[#f5a623] px-4 text-sm font-semibold text-[#3a2500] shadow-sm transition-colors hover:bg-[#e8961a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d2a4b]"
+            className="inline-flex min-h-11 sm:min-h-12 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[10px] bg-[#f5a623] px-3 sm:px-4 text-[13px] sm:text-sm font-semibold text-[#3a2500] shadow-sm transition-colors hover:bg-[#e8961a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d2a4b]"
           >
-            Book a Consultation
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <span className="truncate">Book consultation</span>
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Link>
           <a
             href={CONTACT.phoneHref}
-            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-[10px] border-[1.5px] border-[#bfcce0] bg-white px-4 text-sm font-semibold text-[#0d2a4b] transition-colors hover:bg-[#0d2a4b] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d2a4b]"
+            className="inline-flex min-h-11 sm:min-h-12 w-[4.25rem] sm:w-auto shrink-0 items-center justify-center gap-1.5 rounded-[10px] border-[1.5px] border-[#bfcce0] bg-white px-3 sm:px-4 text-[13px] sm:text-sm font-semibold text-[#0d2a4b] transition-colors hover:bg-[#0d2a4b] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d2a4b]"
           >
-            <Phone className="h-4 w-4" aria-hidden="true" />
-            Call
+            <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="sr-only sm:not-sr-only sm:inline">Call</span>
           </a>
         </div>
       </div>

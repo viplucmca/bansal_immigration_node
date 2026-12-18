@@ -100,8 +100,31 @@ body {
   height: auto;
 }
 
+/* Header CTA is desktop-only; .hp-btn-primary display must not override hidden on mobile */
+.hp-shell .hp-hdr .hp-header-book-cta {
+  display: none !important;
+}
+
+@media (min-width: 1024px) {
+  .hp-shell .hp-hdr .hp-header-book-cta {
+    display: inline-flex !important;
+  }
+}
+
 .hp-shell .hp-util .hp-wrap {
   font-size: clamp(0.8125rem, 0.5vw + 0.75rem, 0.875rem);
+}
+
+@media (max-width: 380px) {
+  .hp-shell .hp-util .hp-wrap {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    line-height: 1.35;
+  }
+
+  .hp-shell .hp-util .hp-dot {
+    display: none;
+  }
 }
 
 /* Mega menus align with page content */

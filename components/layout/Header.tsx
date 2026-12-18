@@ -379,8 +379,8 @@ export default function Header() {
   );
 
   const headerCtaCls = goldHeaderCta
-    ? 'hidden lg:inline-flex hp-btn-primary'
-    : `hidden lg:inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm whitespace-nowrap shadow-sm transition-colors motion-reduce:transition-none ${focus}`;
+    ? 'hp-header-book-cta hp-btn-primary'
+    : `hp-header-book-cta hidden lg:inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm whitespace-nowrap shadow-sm transition-colors motion-reduce:transition-none ${focus}`;
 
   const onRailKey = (e: React.KeyboardEvent, i: number) => {
     const n = VISA_GROUPS.length;
@@ -554,7 +554,7 @@ export default function Header() {
             </nav>
 
             {/* Right side */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0 min-w-0">
               <button
                 type="button"
                 aria-label="Search site"
@@ -583,7 +583,7 @@ export default function Header() {
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-drawer"
                 onClick={() => setMobileOpen(true)}
-                className={`lg:hidden inline-flex items-center justify-center w-12 h-12 rounded-lg ${
+                className={`lg:hidden inline-flex shrink-0 items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-lg border border-slate-200 bg-white shadow-sm ${
                   shellEnabled ? 'text-[var(--hp-navy)] hover:bg-[var(--hp-off)]' : 'text-brand-900 hover:bg-slate-50'
                 } ${focus}`}
               >

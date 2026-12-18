@@ -157,7 +157,7 @@ export default async function HomePage() {
                 Get clear, honest advice on your skilled, student, partner or employer visa from OMARA-registered migration
                 agents. From first question to final decision, we guide you through each step of your visa pathway.
               </p>
-              <div className="hp-btnrow mt-8 flex flex-wrap gap-4">
+              <div className="hp-btnrow mt-8 hidden flex-wrap gap-4 lg:flex">
                 <Link href="/book-an-appointment" className="hp-btn-primary">
                   Book a Consultation
                   <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
