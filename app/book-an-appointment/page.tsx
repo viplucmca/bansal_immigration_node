@@ -6,6 +6,7 @@ import {
   buildBookAppointmentPageMetadata,
 } from '@/lib/seo/bookAppointmentPageSeo';
 import { ORG_ID, SITE_ORIGIN, WEBSITE_ID } from '@/lib/site/offices';
+import { bookingPublicSettingsToApi, loadBookingPublicSettings } from '@/lib/appointment/bookingPublicSettings';
 import './book-preview.css';
 import { BookingFaqClient, BookingWizardClient } from './BookingClient';
 
@@ -150,7 +151,9 @@ function ChecklistTick() {
   );
 }
 
-export default function BookAppointmentPage() {
+export default async function BookAppointmentPage() {
+  const publicBookingSettings = bookingPublicSettingsToApi(await loadBookingPublicSettings());
+
   return (
     <div className={`bk-preview ${inter.variable}`}>
       <script
@@ -202,7 +205,7 @@ export default function BookAppointmentPage() {
             <h2>Request your appointment</h2>
             <p>Answer a few short questions. An adviser will confirm your time by email.</p>
           </div>
-          <BookingWizardClient />
+          <BookingWizardClient initialPublicSettings={publicBookingSettings} />
         </div>
       </section>
 

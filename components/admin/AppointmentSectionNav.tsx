@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 const LINKS = [
   { href: '/admin/appointments', label: 'Bookings' },
+  { href: '/admin/appointments/settings', label: 'Public booking' },
   { href: '/admin/appointments/blocked', label: 'Blocked times' },
   { href: '/admin/appointments/calendar', label: 'Calendar hours' },
 ];

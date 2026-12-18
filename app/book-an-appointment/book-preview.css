@@ -2185,4 +2185,8 @@
   .bk-preview .nb5 .cal-week{gap:4px}
   .bk-preview .nb5 .cal-week button{min-height:38px;font-size:14px}
   .bk-preview .nb5 .cal-time-pill{font-size:13px;padding:0 12px}
+  .bk-preview .nb5 .ro-lg{padding:14px 12px;gap:10px}
+  .bk-preview .nb5 .ro-lg:has(input:checked){padding:14px 12px}
+  .bk-preview .nb5 .ro-lg .fee{font-size:15px}
+  .bk-preview .nb2-phone > .flex{grid-template-columns:108px minmax(0,1fr)}
 }

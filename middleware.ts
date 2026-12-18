@@ -10,6 +10,7 @@ function isExemptPath(pathname: string): boolean {
   // Read-only public calendar; the booking UI loads these on every month/date change.
   if (pathname === "/api/appointments/available-slots") return true;
   if (pathname === "/api/appointments/check-blocked-dates") return true;
+  if (pathname === "/api/appointments/public-settings") return true;
   return false;
 }
 

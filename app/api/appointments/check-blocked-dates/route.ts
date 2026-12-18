@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { blockedDatesInRange } from '@/lib/appointment/availability';
 import {
+  blockedOnlineDatesInWindow,
+  loadBookingPublicSettings,
+} from '@/lib/appointment/bookingPublicSettings';
+import {
   fetchLaravelCalendarJson,
   shouldFallbackToLocalCalendar,
 } from '@/lib/appointment/laravelCalendarProxy';
@@ -27,7 +31,14 @@ export async function GET(req: NextRequest) {
         `/api/appointments/check-blocked-dates?${searchParams.toString()}`
       );
       if (forwarded && !shouldFallbackToLocalCalendar(forwarded.response, forwarded.data)) {
-        return NextResponse.json(forwarded.data, { status: forwarded.response.status });
+        const body = (forwarded.data ?? {}) as { blocked_dates?: string[]; success?: boolean };
+        const settings = await loadBookingPublicSettings();
+        const extra = blockedOnlineDatesInWindow(settings, startDate, endDate);
+        const merged = [...new Set([...(body.blocked_dates ?? []), ...extra])].sort();
+        return NextResponse.json(
+          { ...body, success: body.success ?? true, blocked_dates: merged },
+          { status: forwarded.response.status }
+        );
       }
     }
 
@@ -39,9 +50,13 @@ export async function GET(req: NextRequest) {
       specificService,
       isPaid,
     });
+    const settings = await loadBookingPublicSettings();
+    const adminBlocked = blockedOnlineDatesInWindow(settings, startDate, endDate);
+    const merged = [...new Set([...blocked, ...adminBlocked])].sort();
+
     return NextResponse.json({
       success: true,
-      blocked_dates: blocked,
+      blocked_dates: merged,
       start_date: startDate,
       end_date: endDate,
     });
