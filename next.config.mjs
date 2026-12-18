@@ -98,6 +98,7 @@ const nextConfig = {
       { source: "/mission-vision", destination: "/about#standards", permanent: true },
       { source: "/why-choose-us", destination: "/about", permanent: true },
       { source: "/why-choose", destination: "/about", permanent: true },
+      { source: "/google-ads-landing", destination: "/landing", permanent: true },
     ];
 
     for (const item of customRedirects) {

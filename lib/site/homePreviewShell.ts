@@ -4,6 +4,7 @@
  */
 export function homePreviewShellEnabled(pathname: string): boolean {
   if (pathname.startsWith('/admin')) return false;
+  if (pathname === '/landing' || pathname === '/google-ads-landing') return false;
   if (pathname === '/') {
     const forced = process.env.NEXT_PUBLIC_HOME_PREVIEW_SHELL;
     if (forced === '1') return true;
