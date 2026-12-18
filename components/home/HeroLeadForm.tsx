@@ -188,7 +188,7 @@ export default function HeroLeadForm({
 
         <div>
           <label htmlFor={`hero-email-${location}`} className={preview ? undefined : fieldLabel}>
-            Email ID {reqMark}
+            Email Address {reqMark}
           </label>
           <input
             id={`hero-email-${location}`}
