@@ -2,6 +2,8 @@
 
 import { usePathname } from 'next/navigation';
 import Header from '@/components/layout/Header';
+import LandingHeader from '@/components/landing/LandingHeader';
+import LandingCallbackFab from '@/components/landing/LandingCallbackFab';
 import Footer from '@/components/layout/Footer';
 import AnalyticsListener from '@/components/analytics/AnalyticsListener';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
@@ -20,11 +22,27 @@ type Props = {
 export default function RootChrome({ children, turnstileSiteKey }: Props) {
   const pathname = usePathname();
   const isAdmin = pathname.startsWith('/admin');
+  const isLanding = pathname === '/landing' || pathname === '/google-ads-landing';
 
   if (isAdmin) {
     return (
       <TurnstileSiteKeyProvider siteKey={turnstileSiteKey}>
         <div className="min-h-full">{children}</div>
+      </TurnstileSiteKeyProvider>
+    );
+  }
+
+  if (isLanding) {
+    return (
+      <TurnstileSiteKeyProvider siteKey={turnstileSiteKey}>
+        <GoogleAnalytics />
+        <AnalyticsListener />
+        <CookieConsent />
+        <LandingHeader />
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <LandingCallbackFab />
       </TurnstileSiteKeyProvider>
     );
   }
