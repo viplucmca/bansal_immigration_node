@@ -3,8 +3,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
-  BOOKING_OFFICE_PHONE,
   BOOKING_OFFICE_PHONE_HREF,
+  BOOKING_OFFICE_PHONE_LOCAL,
+  BOOKING_PAUSED_NOTICE,
   bookingPausedDateMessage,
   bookingPausedSubmitMessage,
   isOnlineBookingPaused,
@@ -863,7 +864,7 @@ export function BookingWizardClient() {
               id="f-svc-help"
             >
               {bookingPaused
-                ? `Christmas break: online booking is paused and paid appointments are not available. Please call ${BOOKING_OFFICE_PHONE}.`
+                ? BOOKING_PAUSED_NOTICE
                 : isVideo
                   ? 'Video calls are paid appointments, so the free consultation is not available.'
                   : isOutsideAu
@@ -994,14 +995,14 @@ export function BookingWizardClient() {
             </legend>
             <p className="dt-hint">
               {bookingPaused
-                ? 'During our Christmas break, times cannot be selected online. Tap a date for how to book by phone.'
+                ? 'Online appointments are paused until after 4 Jan 2027. Tap a date for how to book by phone.'
                 : 'Tap a date, then pick a time just below it. Times are Melbourne / Adelaide time.'}
             </p>
             {bookingPaused ? (
               <p className="nb2-help warn" role="status">
-                Online booking is paused for the Christmas break. Paid appointments are not available
-                online. Call{' '}
-                <a href={BOOKING_OFFICE_PHONE_HREF}>{BOOKING_OFFICE_PHONE}</a> to arrange an appointment.
+                Online appointments are paused and only available after 4 Jan 2027. If you need an
+                urgent appointment, please call{' '}
+                <a href={BOOKING_OFFICE_PHONE_HREF}>{BOOKING_OFFICE_PHONE_LOCAL}</a>.
               </p>
             ) : null}
             <input type="hidden" id="f-date" value={date} />
@@ -1107,7 +1108,7 @@ export function BookingWizardClient() {
                           {bookingPaused ? (
                             <p className="cal-times-empty cal-times-paused">
                               {bookingPausedDateMessage()}{' '}
-                              <a href={BOOKING_OFFICE_PHONE_HREF}>{BOOKING_OFFICE_PHONE}</a>.
+                              <a href={BOOKING_OFFICE_PHONE_HREF}>{BOOKING_OFFICE_PHONE_LOCAL}</a>.
                             </p>
                           ) : slotsLoading ? (
                             <p className="cal-times-empty">Loading available times…</p>

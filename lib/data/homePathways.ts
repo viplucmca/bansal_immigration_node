@@ -55,7 +55,7 @@ export const HOME_PATHWAYS: ServicePathway[] = [
   {
     title: 'Skills assessments',
     desc: 'Find the right assessing authority for your occupation.',
-    href: '/occupation-finder',
+    href: '/skill-assessment',
     icon: FileCheck,
     image: '/img/services/skills-640.webp',
     tint: 'bg-[#eef1f4]',

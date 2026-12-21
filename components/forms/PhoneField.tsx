@@ -127,7 +127,7 @@ export default function PhoneField({
       <div ref={pickerRef} className="relative shrink-0">
         <button
           type="button"
-          aria-label={`${visibleDial}, ${country.name}`}
+          aria-label={visibleDial}
           aria-expanded={pickerOpen}
           aria-haspopup="listbox"
           onClick={() => setPickerOpen((o) => !o)}
