@@ -18,7 +18,7 @@ import Breadcrumbs from '@/components/common/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
 import { getBlog, getRelatedBlogs } from '@/lib/db';
 import { buildArticleSchema } from '@/lib/seo/articleSchema';
-import { demoteDuplicateArticleH1 } from '@/lib/site/blogHtml';
+import { prepareBlogHtml } from '@/lib/site/blogHtml';
 
 /** A post is read from the database on each request so a new article does not wait for a rebuild. */
 export const dynamic = 'force-dynamic';
@@ -76,7 +76,7 @@ export default async function BlogDetailPage({
   if (!blog) notFound();
 
   const relatedBlogs = await getRelatedBlogs(blog.id, 3);
-  const bodyHtml = demoteDuplicateArticleH1(blog.description || '');
+  const bodyHtml = prepareBlogHtml(blog.description || '');
   const img = resolveBlogImage(blog.image);
   const wordCount = (blog.description || '').replace(/<[^>]+>/g, '').split(/\s+/).length;
   const readingTime = Math.max(1, Math.round(wordCount / 200));
