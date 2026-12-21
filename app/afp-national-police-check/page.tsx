@@ -39,7 +39,7 @@ import {
 export const metadata: Metadata = {
   title: 'AFP National Police Check for Visas | Bansal Immigration',
   description:
-    'Need an AFP police certificate for a visa or citizenship? We check your ID documents and help you lodge. Fee AUD 98. Start online.',
+    'Need an AFP police certificate for a visa or citizenship? We check your ID documents and help you lodge. Fee AUD 99. Start online.',
   keywords: [
     'AFP national police check for visa',
     'Australian police certificate for visa',
@@ -262,7 +262,7 @@ export default function AfpPoliceCheckPage() {
                 <dl className="text-base">
                   <div className="flex items-center justify-between gap-4 py-3 border-b border-slate-200">
                     <dt className="text-slate-700">Official AFP statutory fee</dt>
-                    <dd className="font-bold text-slate-900 whitespace-nowrap">AUD $56.00</dd>
+                    <dd className="font-bold text-slate-900 whitespace-nowrap">AUD $57.00</dd>
                   </div>
                   <div className="flex items-center justify-between gap-4 py-3 border-b border-slate-200">
                     <dt className="text-slate-700">Certified verification and handling</dt>
@@ -270,7 +270,7 @@ export default function AfpPoliceCheckPage() {
                   </div>
                   <div className="flex items-center justify-between gap-4 pt-4">
                     <dt className="font-bold text-slate-900">Total</dt>
-                    <dd className="text-2xl font-extrabold text-brand-900 whitespace-nowrap">AUD $98.00</dd>
+                    <dd className="text-2xl font-extrabold text-brand-900 whitespace-nowrap">AUD $99.00</dd>
                   </div>
                 </dl>
                 <p className="mt-5 text-sm text-slate-600 leading-relaxed">

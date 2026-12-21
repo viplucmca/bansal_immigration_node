@@ -7,6 +7,7 @@ import PhoneField from '@/components/forms/PhoneField';
 import { TurnstileField, useTurnstileSiteKey } from '@/components/forms/TurnstileField';
 import { btnPrimaryLight, fieldInput, fieldLabel, focusRing } from '@/components/ui/brand';
 import { trackEvent } from '@/lib/analytics/events';
+import { BOOKING_PAUSED_NOTICE, isOnlineBookingPaused } from '@/lib/appointment/bookingPause';
 
 const HELP_OPTIONS = [
   'Study in Australia',
@@ -293,17 +294,25 @@ export default function HeroLeadForm({
               : 'mt-3 pt-3 border-t border-slate-100 text-sm text-slate-600'
           }
         >
-          Prefer to choose a time?{' '}
-          <Link
-            href="/book-an-appointment"
-            className={
-              preview
-                ? 'hp-tlink'
-                : `font-bold text-brand-800 hover:text-brand-950 inline-flex items-center gap-1 rounded ${focusRing}`
-            }
-          >
-            Book an appointment online <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
+          {isOnlineBookingPaused() ? (
+            <>
+              {BOOKING_PAUSED_NOTICE}
+            </>
+          ) : (
+            <>
+              Prefer to choose a time?{' '}
+              <Link
+                href="/book-an-appointment"
+                className={
+                  preview
+                    ? 'hp-tlink'
+                    : `font-bold text-brand-800 hover:text-brand-950 inline-flex items-center gap-1 rounded ${focusRing}`
+                }
+              >
+                Book an appointment online <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </>
+          )}
         </p>
       )}
     </form>

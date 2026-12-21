@@ -1,6 +1,6 @@
 export const ENQUIRY_LABELS: Record<string, string> = {
   tr: 'JRP',
-  tourist: 'Vijay',
+  tourist: 'Tourist Visa',
   education: 'Education',
   kunal: 'Kunal (PR / GSM / EOI)',
   ajay: 'Ajay',
@@ -22,7 +22,7 @@ export const MELBOURNE_CALENDARS = [
   },
   {
     key: 'tourist',
-    title: 'Vijay',
+    title: 'Tourist',
     hover: 'Tourist Visa and TR: 485 visa. Free and paid.',
   },
   {

@@ -2,13 +2,12 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { BOOKING_OFFICE_PHONE_HREF } from '@/lib/appointment/bookingPause';
 import {
-  BOOKING_OFFICE_PHONE,
-  BOOKING_OFFICE_PHONE_HREF,
-  bookingPausedDateMessage,
-  bookingPausedSubmitMessage,
-  isOnlineBookingPaused,
-} from '@/lib/appointment/bookingPause';
+  bookingPublicSettingsFromApi,
+  evaluateBookingPublicRules,
+  type BookingPublicSettings,
+} from '@/lib/appointment/bookingPublicSettingsShared';
 import { getEffectiveEnquiryTypeForBooking } from '@/lib/appointment/enquiryType';
 import { mapAvailableSlotsFromApi } from '@/lib/appointment/mapAvailableSlots';
 import { normalizeAppointmentTime } from '@/lib/appointment/timeFormat';
@@ -109,7 +108,7 @@ const SERVICE_META: Record<
     name: 'Migration Advice – 30 min',
     shortName: 'Migration Advice',
     duration: '30 min',
-    fee: '$150',
+    fee: '$150 incl GST',
     isPaid: true,
     specificService: 'paid-consultation',
     description:
@@ -119,7 +118,7 @@ const SERVICE_META: Record<
     name: 'Overseas Applicant Enquiry – 30 min',
     shortName: 'Overseas Applicant Enquiry',
     duration: '30 min',
-    fee: '$150',
+    fee: '$150 incl GST',
     isPaid: true,
     specificService: 'paid-consultation',
     description:
@@ -251,7 +250,22 @@ function ArrowLeftIcon() {
   );
 }
 
-export function BookingWizardClient() {
+export type InitialPublicBookingSettings = {
+  disable_paid_online?: boolean;
+  pause_online_booking?: boolean;
+  pause_from_date?: string | null;
+  pause_until_date?: string | null;
+  block_online_from_date?: string | null;
+  block_online_until_date?: string | null;
+  public_notice?: string | null;
+  date_selection_message?: string | null;
+};
+
+export function BookingWizardClient({
+  initialPublicSettings,
+}: {
+  initialPublicSettings?: InitialPublicBookingSettings;
+}) {
   const [step, setStep] = useState<number>(1);
   const [office, setOffice] = useState<OfficeOption>('Melbourne Head Office');
   const [meet, setMeet] = useState<MeetingOption>('Phone call');
@@ -301,28 +315,48 @@ export function BookingWizardClient() {
   const [turnstileToken, setTurnstileToken] = useState('');
   const [turnstileKey, setTurnstileKey] = useState(0);
 
-  const bookingPaused = isOnlineBookingPaused();
+  const [publicSettings, setPublicSettings] = useState<BookingPublicSettings>(() =>
+    bookingPublicSettingsFromApi(initialPublicSettings ?? {})
+  );
+
+  useEffect(() => {
+    fetch('/api/appointments/public-settings')
+      .then((r) => r.json())
+      .then((data) => {
+        if (data?.settings) {
+          setPublicSettings(bookingPublicSettingsFromApi(data.settings));
+        }
+      })
+      .catch(() => undefined);
+  }, []);
+
+  const bookingRules = useMemo(() => evaluateBookingPublicRules(publicSettings), [publicSettings]);
   const activeService = SERVICE_META[svc];
   const isVideo = meet === 'Video call';
   const isOutsideAu = whereNow === 'Outside Australia';
   const isFreeDisabled = isVideo || isOutsideAu;
-  const paidBookingDisabled = bookingPaused;
+  const paidBookingDisabled = bookingRules.paidBookingDisabled;
+  const showPublicNotice = paidBookingDisabled || bookingRules.onlineBookingPaused;
+  const selectedDatePaused = Boolean(date && bookingRules.pauseAppliesToDate(date));
 
   const syncServiceForConstraints = (nextMeet: MeetingOption, nextWhere: 'In Australia' | 'Outside Australia') => {
     const nextVideo = nextMeet === 'Video call';
     const nextOut = nextWhere === 'Outside Australia';
-    if (bookingPaused) return;
+    if (paidBookingDisabled) return;
     if ((nextVideo || nextOut) && svc === 'free') {
       setSvc(nextOut ? 'overseas' : 'advice');
     }
   };
 
   useEffect(() => {
-    if (!bookingPaused) return;
+    if (!paidBookingDisabled) return;
     if ((svc === 'advice' || svc === 'overseas') && !isFreeDisabled) {
       setSvc('free');
     }
-  }, [bookingPaused, svc, isFreeDisabled]);
+    if (meet === 'Video call') {
+      setMeet('Phone call');
+    }
+  }, [paidBookingDisabled, svc, isFreeDisabled, meet]);
 
   const handleMeetingChange = (nextMeet: MeetingOption) => {
     setMeet(nextMeet);
@@ -381,11 +415,11 @@ export function BookingWizardClient() {
   // Fetch available time slots when a date is chosen
   useEffect(() => {
     if (!date) return;
-    if (bookingPaused) {
+    if (bookingRules.pauseAppliesToDate(date)) {
       setTimeSlots([]);
       setTime('');
       setSlotsLoading(false);
-      setSlotsMessage(bookingPausedDateMessage());
+      setSlotsMessage(bookingRules.dateSelectionMessage);
       return;
     }
 
@@ -448,7 +482,7 @@ export function BookingWizardClient() {
     return () => {
       cancelled = true;
     };
-  }, [date, office, topic, svc, activeService.isPaid, activeService.specificService, bookingPaused]);
+  }, [date, office, topic, svc, activeService.isPaid, activeService.specificService, bookingRules, publicSettings.pauseOnlineBooking]);
 
   const scrollToForm = () => {
     if (typeof window !== 'undefined') {
@@ -461,8 +495,8 @@ export function BookingWizardClient() {
   };
 
   const validateStep3 = (): boolean => {
-    if (bookingPaused) {
-      setSubmitError(bookingPausedSubmitMessage());
+    if (date && bookingRules.pauseAppliesToDate(date)) {
+      setSubmitError(bookingRules.submitBlockedMessage);
       scrollToForm();
       return false;
     }
@@ -509,8 +543,12 @@ export function BookingWizardClient() {
   };
 
   const handleConfirmSubmit = async () => {
-    if (bookingPaused) {
-      setSubmitError(bookingPausedSubmitMessage());
+    if (date && bookingRules.pauseAppliesToDate(date)) {
+      setSubmitError(bookingRules.submitBlockedMessage);
+      return;
+    }
+    if (paidBookingDisabled && activeService.isPaid) {
+      setSubmitError(bookingRules.publicNotice);
       return;
     }
     if (turnstileSiteKey && !turnstileToken) {
@@ -705,7 +743,7 @@ export function BookingWizardClient() {
         </ol>
         <div className="nb4-fee">
           <span>Consultation fee</span>
-          <strong id="nb4-fee">{svc === 'free' ? 'Free' : '$150 AUD'}</strong>
+          <strong id="nb4-fee">{svc === 'free' ? 'Free' : '$150 AUD incl GST'}</strong>
         </div>
         <div className="nb4-mbar" aria-hidden="true">
           <span id="nb4-mbar" style={{ width: `${step >= 5 ? 100 : step * 25}%` }} />
@@ -773,11 +811,12 @@ export function BookingWizardClient() {
                   In person<small>At our office</small>
                 </span>
               </label>
-              <label className="ro">
+              <label className={`ro${paidBookingDisabled ? ' ro-disabled' : ''}`}>
                 <input
                   type="radio"
                   name="meet"
                   value="Video call"
+                  disabled={paidBookingDisabled}
                   checked={meet === 'Video call'}
                   onChange={() => handleMeetingChange('Video call')}
                 />
@@ -859,11 +898,11 @@ export function BookingWizardClient() {
               })}
             </div>
             <p
-              className={`nb2-help${bookingPaused || isVideo || isOutsideAu ? ' warn' : ''}`}
+              className={`nb2-help${showPublicNotice || isVideo || isOutsideAu ? ' warn' : ''}`}
               id="f-svc-help"
             >
-              {bookingPaused
-                ? `Christmas break: online booking is paused and paid appointments are not available. Please call ${BOOKING_OFFICE_PHONE}.`
+              {showPublicNotice
+                ? bookingRules.publicNotice
                 : isVideo
                   ? 'Video calls are paid appointments, so the free consultation is not available.'
                   : isOutsideAu
@@ -993,15 +1032,13 @@ export function BookingWizardClient() {
               Choose a date and time <span className="req">*</span>
             </legend>
             <p className="dt-hint">
-              {bookingPaused
+              {bookingRules.onlineBookingPaused
                 ? 'During our Christmas break, times cannot be selected online. Tap a date for how to book by phone.'
                 : 'Tap a date, then pick a time just below it. Times are Melbourne / Adelaide time.'}
             </p>
-            {bookingPaused ? (
+            {showPublicNotice ? (
               <p className="nb2-help warn" role="status">
-                Online booking is paused for the Christmas break. Paid appointments are not available
-                online. Call{' '}
-                <a href={BOOKING_OFFICE_PHONE_HREF}>{BOOKING_OFFICE_PHONE}</a> to arrange an appointment.
+                {bookingRules.publicNotice}
               </p>
             ) : null}
             <input type="hidden" id="f-date" value={date} />
@@ -1100,14 +1137,14 @@ export function BookingWizardClient() {
                       {showTimes ? (
                         <div className="cal-times" id="f-time-panel" role="group" aria-labelledby="cal-times-label">
                           <p className="cal-times-h" id="cal-times-label">
-                            {bookingPaused
+                            {selectedDatePaused
                               ? `Appointments — ${fmtDateTimesHeading(date)}`
                               : `Times on ${fmtDateTimesHeading(date)}`}
                           </p>
-                          {bookingPaused ? (
+                          {selectedDatePaused ? (
                             <p className="cal-times-empty cal-times-paused">
-                              {bookingPausedDateMessage()}{' '}
-                              <a href={BOOKING_OFFICE_PHONE_HREF}>{BOOKING_OFFICE_PHONE}</a>.
+                              {bookingRules.dateSelectionMessage}{' '}
+                              <a href={BOOKING_OFFICE_PHONE_HREF}>+61 3 9602 1330</a>.
                             </p>
                           ) : slotsLoading ? (
                             <p className="cal-times-empty">Loading available times…</p>
@@ -1296,7 +1333,7 @@ export function BookingWizardClient() {
             </div>
             <div className="fee">
               <dt>Fee</dt>
-              <dd>{svc === 'free' ? 'Free' : '$150 AUD'}</dd>
+              <dd>{svc === 'free' ? 'Free' : '$150 AUD incl GST'}</dd>
             </div>
           </dl>
 
@@ -1374,7 +1411,7 @@ const BOOKING_FAQS: FaqItem[] = [
     id: 'fa0',
     question: 'Do I have to pay for the first appointment?',
     answer:
-      'The free appointment is only for clients currently in Australia, and only one free consultation is provided per client. If you are outside Australia, or the matter needs more than 10 minutes (including ART, visa cancellation, or protection visas), choose the $150 migration advice option.',
+      'The free appointment is only for clients currently in Australia, and only one free consultation is provided per client. If you are outside Australia, or the matter needs more than 10 minutes (including ART, visa cancellation, or protection visas), choose the $150 incl GST migration advice option.',
   },
   {
     id: 'fa1',

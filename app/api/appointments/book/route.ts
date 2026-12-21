@@ -5,7 +5,10 @@ import { normalizeAppointmentTime } from '@/lib/appointment/timeFormat';
 import { forwardToLaravel } from '@/lib/appointment/laravelApi';
 import { buildPaymentRedirectUrl } from '@/lib/appointment/paymentRedirect';
 import { formatBookingReference, insertEnhancedAppointment } from '@/lib/appointment/storeBooking';
-import { bookingPausedSubmitMessage, isOnlineBookingPaused } from '@/lib/appointment/bookingPause';
+import {
+  evaluateBookingPublicRules,
+  loadBookingPublicSettings,
+} from '@/lib/appointment/bookingPublicSettings';
 import {
   getEffectiveEnquiryTypeForBooking,
   hideOverseasPackage,
@@ -43,13 +46,6 @@ export async function POST(req: NextRequest) {
     const body = await req.json().catch(() => ({}));
     if (body.website_honeypot || body.bic_hp_field) {
       return NextResponse.json({ success: true, message: 'Appointment booked successfully.' });
-    }
-
-    if (isOnlineBookingPaused()) {
-      return NextResponse.json(
-        { success: false, message: bookingPausedSubmitMessage() },
-        { status: 503 }
-      );
     }
 
     const turnstileOk = await verifyTurnstile(
@@ -117,6 +113,25 @@ export async function POST(req: NextRequest) {
     }
 
     const paid = isPaidService(specificService);
+    const publicSettings = await loadBookingPublicSettings();
+    const publicRules = evaluateBookingPublicRules(publicSettings);
+
+    if (publicRules.paidBookingDisabled && paid) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: 'Paid appointments are not available online at the moment. Please call +61 3 9602 1330.',
+        },
+        { status: 422 }
+      );
+    }
+    if (publicRules.pauseAppliesToDate(date)) {
+      return NextResponse.json(
+        { success: false, message: publicRules.submitBlockedMessage },
+        { status: 503 }
+      );
+    }
+
     if (serviceRequiresPaidPackage(serviceType, meetingType) && !paid) {
       return NextResponse.json(
         { success: false, message: 'This appointment is available as a paid consultation only.' },

@@ -3,7 +3,21 @@
 import { redirect } from 'next/navigation';
 import { requireAdmin } from '@/lib/admin/auth';
 import { BLOCK_ENQUIRY_TYPES, STATUSES } from '@/lib/admin/appointments';
+import {
+  bookingPublicSettingsFromApi,
+  saveBookingPublicSettings,
+} from '@/lib/appointment/bookingPublicSettings';
 import { getDb } from '@/lib/db';
+
+function optionalDate(value: FormDataEntryValue | null): string | null {
+  const text = String(value || '').trim();
+  return /^\d{4}-\d{2}-\d{2}$/.test(text) ? text : null;
+}
+
+function optionalText(value: FormDataEntryValue | null): string | null {
+  const text = String(value || '').trim();
+  return text || null;
+}
 
 export async function updateAppointmentStatus(formData: FormData) {
   await requireAdmin();
@@ -123,4 +137,34 @@ export async function updateCalendarHours(formData: FormData) {
     [`${start}:00`, `${end}:00`, duration, JSON.stringify(days.length ? days : [1, 2, 3, 4, 5]), active, id]
   );
   redirect('/admin/appointments/calendar?saved=Calendar%20hours%20saved.%20New%20bookings%20use%20these%20times.');
+}
+
+export async function saveBookingPublicSettingsAction(formData: FormData) {
+  await requireAdmin();
+
+  const pauseFrom = optionalDate(formData.get('pause_from_date'));
+  const pauseUntil = optionalDate(formData.get('pause_until_date'));
+  const blockFrom = optionalDate(formData.get('block_online_from_date'));
+  const blockUntil = optionalDate(formData.get('block_online_until_date'));
+
+  if (pauseFrom && pauseUntil && pauseUntil < pauseFrom) {
+    redirect('/admin/appointments/settings?error=Pause%20end%20date%20must%20be%20on%20or%20after%20the%20start%20date.');
+  }
+  if (blockFrom && blockUntil && blockUntil < blockFrom) {
+    redirect('/admin/appointments/settings?error=Block%20end%20date%20must%20be%20on%20or%20after%20the%20start%20date.');
+  }
+
+  const settings = bookingPublicSettingsFromApi({
+    disable_paid_online: formData.get('disable_paid_online') === '1',
+    pause_online_booking: formData.get('pause_online_booking') === '1',
+    pause_from_date: pauseFrom,
+    pause_until_date: pauseUntil,
+    block_online_from_date: blockFrom,
+    block_online_until_date: blockUntil,
+    public_notice: optionalText(formData.get('public_notice')),
+    date_selection_message: optionalText(formData.get('date_selection_message')),
+  });
+
+  await saveBookingPublicSettings(settings);
+  redirect('/admin/appointments/settings?saved=Public%20booking%20settings%20saved.');
 }
