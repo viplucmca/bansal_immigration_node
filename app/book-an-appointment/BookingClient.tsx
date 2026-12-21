@@ -108,7 +108,7 @@ const SERVICE_META: Record<
     name: 'Migration Advice – 30 min',
     shortName: 'Migration Advice',
     duration: '30 min',
-    fee: '$150',
+    fee: '$150 incl GST',
     isPaid: true,
     specificService: 'paid-consultation',
     description:
@@ -118,7 +118,7 @@ const SERVICE_META: Record<
     name: 'Overseas Applicant Enquiry – 30 min',
     shortName: 'Overseas Applicant Enquiry',
     duration: '30 min',
-    fee: '$150',
+    fee: '$150 incl GST',
     isPaid: true,
     specificService: 'paid-consultation',
     description:
@@ -743,7 +743,7 @@ export function BookingWizardClient({
         </ol>
         <div className="nb4-fee">
           <span>Consultation fee</span>
-          <strong id="nb4-fee">{svc === 'free' ? 'Free' : '$150 AUD'}</strong>
+          <strong id="nb4-fee">{svc === 'free' ? 'Free' : '$150 AUD incl GST'}</strong>
         </div>
         <div className="nb4-mbar" aria-hidden="true">
           <span id="nb4-mbar" style={{ width: `${step >= 5 ? 100 : step * 25}%` }} />
@@ -1333,7 +1333,7 @@ export function BookingWizardClient({
             </div>
             <div className="fee">
               <dt>Fee</dt>
-              <dd>{svc === 'free' ? 'Free' : '$150 AUD'}</dd>
+              <dd>{svc === 'free' ? 'Free' : '$150 AUD incl GST'}</dd>
             </div>
           </dl>
 
@@ -1411,7 +1411,7 @@ const BOOKING_FAQS: FaqItem[] = [
     id: 'fa0',
     question: 'Do I have to pay for the first appointment?',
     answer:
-      'The free appointment is only for clients currently in Australia, and only one free consultation is provided per client. If you are outside Australia, or the matter needs more than 10 minutes (including ART, visa cancellation, or protection visas), choose the $150 migration advice option.',
+      'The free appointment is only for clients currently in Australia, and only one free consultation is provided per client. If you are outside Australia, or the matter needs more than 10 minutes (including ART, visa cancellation, or protection visas), choose the $150 incl GST migration advice option.',
   },
   {
     id: 'fa1',

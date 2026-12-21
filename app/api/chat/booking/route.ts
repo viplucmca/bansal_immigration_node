@@ -10,7 +10,7 @@ function replyFor(text: string): { reply: string; suggestions: string[] } {
   if (/fee|cost|price|150|consult/.test(t)) {
     return {
       reply:
-        'A free 10-minute initial assessment is available for clients already in Australia. Longer 30-minute consultations are $150. The price for your appointment type is shown when you book online.',
+        'A free 10-minute initial assessment is available for clients already in Australia. Longer 30-minute consultations are $150 incl GST. The price for your appointment type is shown when you book online.',
       suggestions: ['Book an appointment', 'Our offices and hours', 'Our services'],
     };
   }

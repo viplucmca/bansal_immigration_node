@@ -216,7 +216,7 @@ export function PaymentCheckoutClient({ summary }: { summary: Summary }) {
         <div className="mb-6 flex items-center justify-between rounded-lg bg-blue-50 p-4">
           <span className="text-lg font-medium">{enquiryLabel(summary.enquiryType)} consultation</span>
           <span className="text-2xl font-bold text-blue-600">
-            ${summary.amount.toFixed(2)} <span className="text-sm font-semibold text-slate-500">AUD</span>
+            ${summary.amount.toFixed(2)} <span className="text-sm font-semibold text-slate-500">AUD incl GST</span>
           </span>
         </div>
 

@@ -182,5 +182,8 @@
   "/business-visas/business-innovation-investment-permanent-888": "/business-visa/business-innovation-and-investment-permanent-visa-subclass-888",
   "/business-visas": "/business-visa",
   "/partner-visas": "/family-visa/partner-visa",
-  "/team/shaveena": "/team"
+  "/team/shaveena": "/team",
+  "/canada": "/other-countries/canada",
+  "/employer-nomination-scheme-subclass-186-trt": "/employer-sponsored/ens-186-trt",
+  "/public/core-sol.pdf": "https://immi.homeaffairs.gov.au/Documents/core-sol.pdf"
 }

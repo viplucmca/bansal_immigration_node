@@ -15,6 +15,7 @@
   --hp-gold: #f5a623;
   --hp-gold-hover: #e8961a;
   --hp-gold-press: #d18311;
+  --hp-gold-ink: #8a5a00;
   --hp-gold-text: #3a2500;
   --hp-gold-tint: #fff1d6;
   --hp-off: #f3f4f6;
@@ -453,7 +454,7 @@
 
 @media (max-width: 600px) {
   .home-preview .hp-hero {
-    padding: 64px 0 92px;
+    padding: 48px 0 6.5rem;
   }
 }
 
@@ -491,6 +492,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  max-width: 100%;
   padding: 8px 16px 8px 12px;
   border-radius: 999px;
   font-size: 13px;
@@ -499,6 +501,20 @@
   background: #ffffff;
   border: 1px solid #ffffff;
   color: var(--hp-navy);
+}
+
+@media (max-width: 600px) {
+  .home-preview .hp-hero .hp-badge {
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 0.04em;
+    padding: 6px 12px 6px 10px;
+  }
+
+  .home-preview .hp-hero .hp-badge svg {
+    width: 1rem;
+    height: 1rem;
+  }
 }
 
 .home-preview .hp-hero h1 {
@@ -513,7 +529,14 @@
 
 @media (max-width: 1023px) {
   .home-preview .hp-hero h1 {
-    max-width: 24ch;
+    max-width: none;
+    font-size: clamp(1.75rem, 7vw, 2.5rem);
+    line-height: 1.15;
+  }
+
+  .home-preview .hp-hero .hp-lead {
+    font-size: clamp(1rem, 4vw, 1.125rem);
+    line-height: 1.55;
   }
 }
 
@@ -1159,7 +1182,7 @@
   right: 16px;
   font-size: 14px;
   font-weight: 700;
-  color: var(--hp-gold);
+  color: var(--hp-gold-ink);
   letter-spacing: 0.06em;
 }
 
@@ -1319,6 +1342,20 @@
   font-weight: 700;
   color: var(--hp-navy);
   letter-spacing: -0.01em;
+}
+
+.home-preview .hp-fee-amt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.home-preview .hp-fee-amt small {
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .home-preview .hp-ftable-fb > div {
@@ -2453,7 +2490,7 @@
 }
 
 .hp-contact-dock .hp-fab--wa {
-  background: #55c360;
+  background: #0d6b45;
 }
 
 .hp-assistant-chat-wrap .hp-chat-panel {

@@ -34,6 +34,7 @@ import { homeContainer, SectionHeader } from "@/components/ui/brand";
 import { HOME_PATHWAYS } from "@/lib/data/homePathways";
 import { HOME_TEAM_AGENTS } from "@/lib/data/homeTeam";
 import { getPaginatedBlogs, getSuccessStories, type BlogRecord } from "@/lib/db";
+import { BOOKING_PAUSED_NOTICE, isOnlineBookingPaused } from "@/lib/appointment/bookingPause";
 import { buildHomePageMetadata, HOME_PAGE_SEO } from "@/lib/seo/homePageSeo";
 /** FAQs, news and success stories come from MySQL — refresh on each request. */
 export const dynamic = "force-dynamic";
@@ -58,7 +59,7 @@ const popularVisas = [
 const processSteps: { heading: string; desc: string; icon: LucideIcon }[] = [
   {
     heading: "Step 1: Book Consultation",
-    desc: "Book online in about two minutes, or request a call back. The fee for your appointment type is shown before you confirm.",
+    desc: "Request a call back, or book online in about two minutes. The fee for your appointment type is shown before you confirm.",
     icon: CalendarCheck,
   },
   {
@@ -137,6 +138,18 @@ export default async function HomePage() {
   const [successStories, blogs] = await Promise.all([getSuccessStories(), safeGetHomeBlogs()]);
   const videoStories = storiesToVideos(successStories);
   const hasNews = blogs.length > 0;
+  const bookingPaused = isOnlineBookingPaused();
+  const steps = bookingPaused
+    ? processSteps.map((step, idx) =>
+        idx === 0
+          ? {
+              ...step,
+              heading: "Step 1: Request a call back",
+              desc: `${BOOKING_PAUSED_NOTICE} Request a call back on this page, or call us to arrange an appointment.`,
+            }
+          : step,
+      )
+    : processSteps;
 
   return (
     <div className="home-preview">
@@ -157,15 +170,22 @@ export default async function HomePage() {
                 Get clear, honest advice on your skilled, student, partner or employer visa from OMARA-registered migration
                 agents. From first question to final decision, we guide you through each step of your visa pathway.
               </p>
-              <div className="hp-btnrow mt-8 flex flex-wrap gap-4">
-                <Link href="/book-an-appointment" className="hp-btn-primary">
-                  Book a Consultation
+              <div className="hp-btnrow mt-8 hidden flex-wrap gap-4 lg:flex">
+                <a href="#hero-lead" className="hp-btn-primary">
+                  Request a call back
                   <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
-                </Link>
+                </a>
+                {!bookingPaused && (
+                  <Link href="/book-an-appointment" className="hp-btn-light">
+                    Book a Consultation
+                  </Link>
+                )}
               </div>
               <p className="hp-reassure">
                 <Clock className="h-4 w-4 shrink-0 text-[var(--hp-gold)]" aria-hidden="true" />
-                Takes about two minutes. You see the fee before you confirm.
+                {bookingPaused
+                  ? "Online appointments are paused until after 4 Jan 2027. Request a call back and we will contact you."
+                  : "Takes about two minutes. You see the fee before you confirm."}
               </p>
             </div>
 
@@ -227,7 +247,7 @@ export default async function HomePage() {
             lede="Three clear steps, so you always know what happens next."
           />
           <ol className="hp-steps hp-steps-grid">
-            {processSteps.map((step, idx) => (
+            {steps.map((step, idx) => (
               <li key={step.heading} className="hp-card hp-step h-full">
                 <span className="sr-only">Step {idx + 1}</span>
                 <span className="hp-step-num" aria-hidden="true">
@@ -242,10 +262,10 @@ export default async function HomePage() {
             ))}
           </ol>
           <div className="hp-after">
-            <Link href="/book-an-appointment" className="hp-btn-primary">
-              Book a Consultation
+            <a href="#hero-lead" className="hp-btn-primary">
+              Request a call back
               <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
-            </Link>
+            </a>
           </div>
         </div>
       </section>

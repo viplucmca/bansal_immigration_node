@@ -19,10 +19,15 @@ export default function CookieConsent() {
   return (
     <div
       role="dialog"
+      aria-labelledby="cookie-consent-title"
+      aria-describedby="cookie-consent-text"
       aria-live="polite"
       className="fixed bottom-24 left-4 right-auto z-50 w-[min(100vw-2rem,22rem)] rounded-2xl border border-slate-200 bg-white p-5 shadow-xl md:bottom-6"
     >
-      <p className="text-sm text-slate-700 leading-relaxed">
+      <h2 id="cookie-consent-title" className="sr-only">
+        Cookie consent
+      </h2>
+      <p id="cookie-consent-text" className="text-sm text-slate-700 leading-relaxed">
         We use cookies for analytics to improve our website. See our{' '}
         <Link href="/cookie-policy" className="font-semibold text-brand-800 underline">
           cookie policy

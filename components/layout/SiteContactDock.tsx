@@ -81,7 +81,10 @@ export default function SiteContactDock() {
       const rect = heroForm.getBoundingClientRect();
       const visible = rect.bottom > 0 && rect.top < window.innerHeight;
       if (!visible) {
-        setDockPosition(undefined);
+        setDockPosition({
+          bottom: 'calc(5.25rem + env(safe-area-inset-bottom, 0px))',
+          top: 'auto',
+        });
         return;
       }
       const gap = 16;

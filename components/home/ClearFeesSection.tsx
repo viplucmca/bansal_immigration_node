@@ -53,7 +53,14 @@ export default function ClearFeesSection() {
                 {row.free}
               </div>
               <div className="hp-ftable-c2" role="cell" data-l={COL_PAID}>
-                {row.paid}
+                {row.fees ? (
+                  <span className="hp-fee-amt">
+                    {row.paid}
+                    <small>incl GST</small>
+                  </span>
+                ) : (
+                  row.paid
+                )}
               </div>
             </div>
           ))}
@@ -78,7 +85,7 @@ export default function ClearFeesSection() {
         <p className="hp-fineprint mx-auto max-w-2xl">
           Free assessments are available to clients already in Australia.
           <br />
-          Visa application fees and government charges are separate.
+          The $150 consultation fee includes GST. Visa application fees and government charges are separate.
         </p>
 
         <div className="hp-after mt-4">

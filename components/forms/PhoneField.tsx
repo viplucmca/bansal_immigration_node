@@ -120,12 +120,14 @@ export default function PhoneField({
     onValueChange(formatNational(cleanDigits(e.target.value, country), country));
   };
 
+  const visibleDial = showIsoCode ? `${country.iso} ${country.dial}` : country.dial;
+
   return (
     <div className="flex gap-2">
       <div ref={pickerRef} className="relative shrink-0">
         <button
           type="button"
-          aria-label={`Country code, ${country.name} ${country.dial}`}
+          aria-label={visibleDial}
           aria-expanded={pickerOpen}
           aria-haspopup="listbox"
           onClick={() => setPickerOpen((o) => !o)}
@@ -133,7 +135,7 @@ export default function PhoneField({
         >
           <CountryFlag iso={country.iso} />
           <span className="text-sm font-semibold text-slate-900 tabular-nums whitespace-nowrap">
-            {showIsoCode ? `${country.iso} ${country.dial}` : country.dial}
+            {visibleDial}
           </span>
           <ChevronDown
             aria-hidden="true"
