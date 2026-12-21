@@ -444,7 +444,7 @@
     "blocks": [
      {
       "t": "p",
-      "x": "Points are claimed in your EOI and checked at the time of invitation. Here is the overview. For the full table and a worked example, [read how points are calculated](/skilled-migration/how-points-are-calculated)."
+      "x": "Points are claimed in your EOI and checked at the time of invitation. Here is the current overview. A new points test starts on 1 July 2027. For both tables and a worked example, [read how points are calculated](/skilled-migration/how-points-are-calculated)."
      },
      {
       "t": "table",
@@ -485,7 +485,7 @@
      },
      {
       "t": "p",
-      "x": "Figures as per Department of Home Affairs points table."
+      "x": "Figures as per the current Department of Home Affairs points table. The new table from 1 July 2027 is explained on the [points calculator](/migrate-to-australia/pr-point-calculator) and in [how points are calculated](/skilled-migration/how-points-are-calculated)."
      },
      {
       "t": "p",
@@ -5362,7 +5362,7 @@
    "badge": "",
    "h1": "How the Australian Points Test Works",
    "intro": [
-    "Australia ranks skilled migration applicants on a points test. You need at least 65 points to lodge an Expression of Interest, and most invitations go to people with more. This guide explains every category in plain English. When you are ready, use [our free PR Points Calculator](/migrate-to-australia/pr-point-calculator)."
+    "Australia ranks skilled migration applicants on a points test. You need at least 65 points to lodge an Expression of Interest, and most invitations go to people with more. A new points test starts on 1 July 2027. This guide explains the current table and the coming table in plain English. When you are ready, use [our free PR Points Calculator](/migrate-to-australia/pr-point-calculator)."
    ],
    "buttons": [
     {
@@ -5396,7 +5396,11 @@
        ],
        [
         "Minimum score",
-        "65 points (Source: Department of Home Affairs, checked 12 November 2026)"
+        "65 points (Source: Department of Home Affairs, checked 12 November 2026). A new pass mark for 1 July 2027 has not been published."
+       ],
+       [
+        "New points test",
+        "Applies to 189, 190 and 491 applications lodged on or after 1 July 2027. Applications lodged by 30 June 2027 stay on the current test. SkillSelect opens for new or updated EOIs on 2 April 2027."
        ],
        [
         "When points are assessed",
@@ -5422,7 +5426,7 @@
     "blocks": [
      {
       "t": "p",
-      "x": "Figures below follow the Department of Home Affairs points table."
+      "x": "Figures below follow the current Department of Home Affairs points table. This table applies to applications lodged by 30 June 2027."
      },
      {
       "t": "p",
@@ -5648,6 +5652,90 @@
     ]
    },
    {
+    "id": "new-points-test-from-1-july-2027",
+    "name": "New points test from 1 July 2027",
+    "kind": "prose",
+    "h2": "New points test from 1 July 2027",
+    "blocks": [
+     {
+      "t": "p",
+      "x": "Home Affairs has published a new points table for subclass 189, 190 and 491 applications lodged on or after **1 July 2027**. Current points still apply to applications lodged by **30 June 2027**. SkillSelect opens for new or updated EOIs on **2 April 2027**."
+     },
+     {
+      "t": "p",
+      "x": "**Age (maximum 40)**"
+     },
+     {
+      "t": "table",
+      "head": [
+       "Age at invitation",
+       "Points from 1 July 2027"
+      ],
+      "rows": [
+       ["18 to 20", "35"],
+       ["21 to 29", "40"],
+       ["30 to 33", "32"],
+       ["34 to 36", "24"],
+       ["37 to 39", "16"],
+       ["40 or 41", "8"],
+       ["42 or 43", "4"],
+       ["44", "0"]
+      ]
+     },
+     {
+      "t": "p",
+      "x": "**English language (maximum 40).** Competent English scores 0. Proficient English scores 20. Superior English scores 40."
+     },
+     {
+      "t": "p",
+      "x": "**Skilled employment (maximum 20).** At least 24 months in the last 10 years in the nominated or closely related occupation scores 20 for ANZSCO Skill Level 1, or 10 for Skill Level 2. Australian and overseas work count the same. Extra years add no points."
+     },
+     {
+      "t": "p",
+      "x": "**Education or priority skills (highest one only, maximum 50).** A doctorate scores 50. A bachelor degree or higher scores 20. An Australian diploma, Australian trade qualification, or assessing-authority-recognised qualification scores 10. Meeting the priority skills requirement scores 50. Home Affairs has said this is aimed at tradespeople in priority housing construction occupations. The occupation list is not published yet."
+     },
+     {
+      "t": "p",
+      "x": "**Study and language.** Australian study scores 5. Credentialled community language scores 5. Regional study scores 5 on the 190 and 491 only. Professional Year (5) and specialist STEM education (10) are removed from 1 July 2027."
+     },
+     {
+      "t": "p",
+      "x": "**Partner points (maximum 20).** A skills assessment is no longer required. Single applicants, or applicants whose partner is an Australian citizen or permanent resident, score 20."
+     },
+     {
+      "t": "table",
+      "head": [
+       "Partner situation",
+       "Points from 1 July 2027"
+      ],
+      "rows": [
+       ["Single, or partner is an Australian citizen or permanent resident", "20"],
+       ["Partner has a doctorate and superior English", "20"],
+       ["Partner has a doctorate and proficient English", "15"],
+       ["Partner has a doctorate only", "10"],
+       ["Partner has a bachelor degree or higher and superior English", "15"],
+       ["Partner has a bachelor degree or higher and proficient English", "10"],
+       ["Partner has a bachelor degree or higher only", "5"],
+       ["Partner has superior English only", "10"],
+       ["Partner has proficient English only", "5"]
+      ]
+     },
+     {
+      "t": "p",
+      "x": "**190 and 491 nomination or family sponsorship.** From 1 July 2027 these visas add 5 to 25 points across five state or territory groups: Group 1 scores 5, Group 2 scores 10, Group 3 scores 15, Group 4 scores 20, and Group 5 scores 25. Home Affairs has not yet published which state or territory sits in each group."
+     },
+     {
+      "t": "buttons",
+      "items": [
+       {
+        "label": "Compare both scores in the calculator",
+        "href": "/migrate-to-australia/pr-point-calculator"
+       }
+      ]
+     }
+    ]
+   },
+   {
     "id": "a-worked-example",
     "name": "A worked example",
     "kind": "prose",
@@ -5655,50 +5743,60 @@
     "blocks": [
      {
       "t": "p",
-      "x": "Meet a hypothetical applicant, 28 years old and single, with a Bachelor degree, IELTS 7 in each band, 3 years of skilled work in Australia, and an Australian degree."
+      "x": "Meet a hypothetical applicant, 28 years old and single, with a Bachelor degree, IELTS 7 in each band, 3 years of skilled work in Australia in a Skill Level 1 occupation, and an Australian degree."
      },
      {
       "t": "table",
       "head": [
        "Category",
-       "Points"
+       "Current points",
+       "From 1 July 2027"
       ],
       "rows": [
        [
-        "Age (25 to 32)",
-        "30"
+        "Age (28)",
+        "30",
+        "40"
        ],
        [
         "English (Proficient)",
-        "10"
+        "10",
+        "20"
        ],
        [
         "Qualification (Bachelor)",
-        "15"
+        "15",
+        "20"
        ],
        [
-        "Skilled employment in Australia (3 years)",
-        "10"
+        "Skilled employment",
+        "10",
+        "20"
        ],
        [
         "Australian study requirement",
+        "5",
         "5"
        ],
        [
         "Single applicant",
-        "10"
+        "10",
+        "20"
        ],
        [
         "**Total for 189**",
-        "**80**"
+        "**80**",
+        "**125**"
        ],
        [
-        "Add state nomination for a 190",
-        "85"
+        "Add nomination for a 190",
+        "85",
+        "130 to 150, depending on the state group"
        ],
        [
-        "Add regional nomination for a 491",
-        "95"
+        "Add nomination for a 491",
+        "95",
+        "130 to 150, depending on the state group"
        ]
       ]
      },
@@ -5718,13 +5816,13 @@
       "t": "ul",
       "items": [
        {
-        "x": "**Improve your English.** Moving from Proficient to Superior adds 10 points."
+        "x": "**Improve your English.** Moving from Proficient to Superior adds 10 points now, and 20 points from 1 July 2027."
        },
        {
-        "x": "**Gain more experience.** Time in your occupation raises your points as you cross each band."
+        "x": "**Gain skilled experience.** On the current test, more years can raise your score. From 1 July 2027, 24 months is enough, and the skill level of the occupation sets the points."
        },
        {
-        "x": "**Complete a Professional Year** if you work in accounting, IT or engineering. See [Professional Year](/study-australia/professional-year-program)."
+        "x": "**Complete a Professional Year** if you work in accounting, IT or engineering and you expect to lodge by 30 June 2027. These 5 points end on 1 July 2027. See [Professional Year](/study-australia/professional-year-program)."
        },
        {
         "x": "**Get NAATI credentialed** in a community language."
@@ -5733,7 +5831,7 @@
         "x": "**Study in a regional area** where it suits your course plans. Check with the [Postcode Checker](/postcode-checker)."
        },
        {
-        "x": "**Consider nomination.** A 190 adds 5 and a 491 adds 15. See [190](/migrate-to-australia/skilled-nominated-visa-subclass-190) and [491](/migrate-to-australia/skilled-work-regional-provisional-visa-subclass-491)."
+        "x": "**Consider nomination.** Today a 190 adds 5 and a 491 adds 15. From 1 July 2027 both visas add 5 to 25, depending on the state group. See [190](/migrate-to-australia/skilled-nominated-visa-subclass-190) and [491](/migrate-to-australia/skilled-work-regional-provisional-visa-subclass-491)."
        },
        {
         "x": "**Check your partner's eligibility.** Their English and skills can change your score."
@@ -5868,7 +5966,11 @@
    },
    {
     "q": "How many points does a state nomination give?",
-    "a": "5 for the 190 and 15 for the 491."
+    "a": "Today, 5 for the 190 and 15 for the 491. From 1 July 2027, both visas add 5 to 25 points depending on the state or territory group. Those groups are not published yet."
+   },
+   {
+    "q": "When does the new points test start?",
+    "a": "The new table applies to 189, 190 and 491 applications lodged on or after 1 July 2027. Applications lodged by 30 June 2027 stay on the current test. SkillSelect opens for new or updated EOIs on 2 April 2027."
    },
    {
     "q": "How do I prove my points?",
