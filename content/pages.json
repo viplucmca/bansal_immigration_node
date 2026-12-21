@@ -4410,6 +4410,10 @@
      {
       "t": "p",
       "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries, Timor-Leste and ASEAN countries pay less for some visas."
+     },
+     {
+      "t": "p",
+      "x": "If an applicant aged 18 or over does not have functional English, a second instalment of AUD 4,890 can apply before the visa is granted, unless that instalment was already paid for the regional visa they hold. It is nil if they have functional English."
      }
     ]
    },
@@ -5175,7 +5179,7 @@
      },
      {
       "t": "p",
-      "x": "If an applicant aged 18 or over does not have functional English, a second charge of AUD 4,885 can apply before the visa is granted. It is nil if they have functional English."
+      "x": "If an applicant aged 18 or over does not have functional English, a second charge of AUD 4,890 can apply before the visa is granted. It is nil if they have functional English."
      }
     ]
    },
@@ -6522,7 +6526,11 @@
      },
      {
       "t": "p",
-      "x": "This is the visa application charge only. The employer also pays a nomination charge and the Skilling Australians Fund levy. Those are separate."
+      "x": "This is the visa application charge only. The employer also pays a nomination charge of AUD 330 and the Skilling Australians Fund levy of AUD 1,200 or AUD 1,800 per nominated year. Those are separate."
+     },
+     {
+      "t": "p",
+      "x": "A subsequent temporary application charge of AUD 700 per person can apply to a further subclass 482 application lodged in Australia. It is separate from any onshore application charge, and both can apply. It does not apply to a first substantive temporary visa application lodged in Australia, or to an application lodged outside Australia."
      }
     ]
    },
@@ -7790,11 +7798,11 @@
      },
      {
       "t": "p",
-      "x": "If an applicant aged 18 or over does not have functional English, a second charge of AUD 4,885 can apply before the visa is granted. It is nil if they have functional English."
+      "x": "If the main applicant does not have functional English, a second charge of AUD 9,800 is paid before the visa is granted. For each other applicant aged 18 or over, that second charge is AUD 4,890. It is nil for a person who has functional English."
      },
      {
       "t": "p",
-      "x": "The employer also pays a nomination charge and the Skilling Australians Fund levy."
+      "x": "The employer also pays the Skilling Australians Fund levy: a one-off AUD 3,000 if annual turnover is under AUD 10 million, or AUD 5,000 if turnover is AUD 10 million or more. A subclass 494 nomination has no separate nomination fee."
      }
     ]
    },
@@ -8191,6 +8199,10 @@
      {
       "t": "p",
       "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries, Timor-Leste and ASEAN countries pay less for some visas."
+     },
+     {
+      "t": "p",
+      "x": "A subsequent temporary application charge of AUD 700 per person can apply to a further subclass 408 application lodged in Australia. It is separate from the AUD 1,500 onshore application charge, and both can apply. It does not apply to a first substantive temporary visa application lodged in Australia, or to an application lodged outside Australia."
      }
     ]
    },
@@ -8987,6 +8999,10 @@
      {
       "t": "p",
       "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries, Timor-Leste and ASEAN countries pay less for some visas."
+     },
+     {
+      "t": "p",
+      "x": "A subsequent temporary application charge of AUD 700 per person can apply to a further subclass 407 application lodged in Australia. It is separate from the AUD 1,500 onshore application charge, and both can apply. It does not apply to a first substantive temporary visa application lodged in Australia, or to an application lodged outside Australia."
      }
     ]
    },
@@ -10797,22 +10813,22 @@
         "x": "Non-refundable even if nomination is refused"
        },
        {
-        "x": "Calculated based on visa length requested"
+        "x": "The 482 levy is charged for each nominated year. The 186 and 494 levies are one-off payments."
        },
        {
-        "x": "Regional 494: Higher levy ($3,000-$5,000 per year)"
+        "x": "**482:** AUD 1,200 per nominated year if annual turnover is under AUD 10 million, or AUD 1,800 per nominated year if turnover is AUD 10 million or more."
        },
        {
-        "x": "**186 Direct Entry:** $5,000 (small) or $10,000 (large) - one-time payment"
+        "x": "**186, including Temporary Residence Transition and Direct Entry:** a one-off AUD 3,000 if annual turnover is under AUD 10 million, or AUD 5,000 if turnover is AUD 10 million or more. A 186 nomination is not exempt from the SAF levy."
        },
        {
-        "x": "**186 TRT:** No SAF levy required"
+        "x": "**494:** a one-off AUD 3,000 or AUD 5,000, using the same turnover test. It is not charged per year. A 494 nomination has no separate nomination fee."
        }
       ]
      },
      {
       "t": "p",
-      "x": "In addition to SAF levy, there is a nomination fee of **$540** for all nominations."
+      "x": "The nomination fee is separate from the SAF levy. A subclass 482 nomination is **AUD 330**. A subclass 186 Direct Entry nomination is **AUD 540**. A subclass 186 Temporary Residence Transition or Labour Agreement nomination is **AUD 540**, or nil if the position is in regional Australia. A subclass 494 nomination has no nomination fee."
      },
      {
       "t": "p",
@@ -17503,7 +17519,7 @@
      },
      {
       "t": "p",
-      "x": "The base visa application charge for subclass 445 depends on the application. This page does not quote a base amount."
+      "x": "The base visa application charge for subclass 445 is AUD 4,040 for the main applicant. Each additional applicant aged 18 or over is AUD 2,020. Each additional applicant under 18 is AUD 1,015. From 28 November 2026, add the onshore application charge of AUD 1,500 for each person when the main applicant is in Australia, unless an exemption applies."
      },
      {
       "t": "p",
@@ -18204,6 +18220,10 @@
      {
       "t": "p",
       "x": "This visa is lodged while the applicant is outside Australia. The onshore application charge of AUD 1,500, for certain visas lodged in Australia on or after 28 November 2026, is not payable on this application."
+     },
+     {
+      "t": "p",
+      "x": "Before the visa is granted, each applicant pays a second instalment of AUD 2,065."
      }
     ]
    },
@@ -18580,6 +18600,10 @@
      {
       "t": "p",
       "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries, Timor-Leste and ASEAN countries pay less for some visas."
+     },
+     {
+      "t": "p",
+      "x": "Before the visa is granted, each applicant pays a second instalment of AUD 2,065."
      }
     ]
    },
@@ -19593,6 +19617,10 @@
      {
       "t": "p",
       "x": "This visa is lodged while the applicant is outside Australia. The onshore application charge of AUD 1,500, for certain visas lodged in Australia on or after 28 November 2026, is not payable on this application."
+     },
+     {
+      "t": "p",
+      "x": "Before the visa is granted, each applicant pays a second instalment of AUD 2,065. The second instalment is nil for a carer only where the Minister is satisfied that paying it has caused, or is likely to cause, severe financial hardship."
      }
     ]
    },
@@ -19951,6 +19979,10 @@
      {
       "t": "p",
       "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries, Timor-Leste and ASEAN countries pay less for some visas."
+     },
+     {
+      "t": "p",
+      "x": "Before the visa is granted, each applicant pays a second instalment of AUD 2,065. The second instalment is nil for a carer only where the Minister is satisfied that paying it has caused, or is likely to cause, severe financial hardship."
      }
     ]
    },
@@ -20282,7 +20314,7 @@
      },
      {
       "t": "p",
-      "x": "Both visas are permanent and both are capped. The wait for a place can be many years. An Assurance of Support is usually required before grant. Paying the visa application charge does not speed the queue up."
+      "x": "Both visas are permanent and both are capped. The wait for a place can be many years. An Assurance of Support is usually required before grant. Paying the visa application charge does not speed the queue up. Before the visa is granted, each applicant also pays a second instalment of AUD 2,065."
      },
      {
       "t": "p",
@@ -20737,6 +20769,10 @@
      {
       "t": "p",
       "x": "This visa is lodged while the applicant is outside Australia. The onshore application charge of AUD 1,500, for certain visas lodged in Australia on or after 28 November 2026, is not payable on this application."
+     },
+     {
+      "t": "p",
+      "x": "Before the visa is granted, each applicant pays a second instalment of AUD 2,065."
      }
     ]
    }
@@ -20989,6 +21025,10 @@
      {
       "t": "p",
       "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries, Timor-Leste and ASEAN countries pay less for some visas."
+     },
+     {
+      "t": "p",
+      "x": "Before the visa is granted, each applicant pays a second instalment of AUD 2,065."
      }
     ]
    },
@@ -21994,6 +22034,10 @@
      {
       "t": "p",
       "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries, Timor-Leste and ASEAN countries pay less for some visas."
+     },
+     {
+      "t": "p",
+      "x": "A subsequent temporary application charge of AUD 700 per person can apply to a further subclass 600 application lodged in Australia. It is separate from any onshore application charge, and both can apply. It does not apply to a first substantive temporary visa application lodged in Australia, or to an application lodged outside Australia."
      }
     ]
    },
@@ -22191,7 +22235,7 @@
     "blocks": [
      {
       "t": "p",
-      "x": "Subclass 462 is for young adults from eligible countries who want an extended holiday with short-term work and study options. You must apply with a valid passport, meet health/character and financial requirements, and not be accompanied by dependent children. China, India, and Vietnam passport holders must first be selected via a pre-application ballot. A granted WHM visa will cease if another substantive visa is granted later (which can stop you working), so declare your location correctly at lodgement."
+      "x": "Subclass 462 is for young adults from eligible countries who want an extended holiday with short-term work and study options. You must apply with a valid passport, meet health/character and financial requirements, and not be accompanied by dependent children. For a first visa, China, India, Vietnam, Indonesia and the Philippines passport holders must first register for a ballot and be selected. Registration costs AUD 25. From 1 March 2027, a second or third subclass 462 visa also needs registration and an invitation, except for UK passport holders. That registration opened on 1 December 2026 and costs AUD 25. Until 28 February 2027, eligible applicants can still apply directly if they finish the required specified work and lodge by that date. UK passport holders are exempt from the registration process and from the specified work requirement for a second or third visa. A granted WHM visa will cease if another substantive visa is granted later (which can stop you working), so declare your location correctly at lodgement."
      }
     ]
    },
@@ -22223,10 +22267,10 @@
         "x": "Meet education/English requirements if applicable to your country."
        },
        {
-        "x": "For Second 462: complete 3 months of specified 462 work."
+        "x": "For a second 462: complete 3 months (88 days) of specified work if you lodge by 28 February 2027. From 1 March 2027, the requirement is 4 months (120 days), and non-UK applicants must first be invited after registering."
        },
        {
-        "x": "For Third 462: complete 6 months of specified 462 work."
+        "x": "For a third 462: complete 6 months of specified 462 work. From 1 March 2027, non-UK applicants must also register and be invited before they apply."
        },
        {
         "x": "Apply onshore/offshore per stream rules; declare location accurately."
@@ -22587,7 +22631,7 @@
     "blocks": [
      {
       "t": "p",
-      "x": "Subclass 417 is designed for young travellers from eligible countries/jurisdictions seeking an extended Australian holiday with the flexibility to work and study short‑term. You must not be accompanied by dependent children, must meet health/character and financial requirements, and must accurately declare whether you’re onshore or offshore at lodgement. If another substantive visa is granted later, your WHM visa ceases, which can end work rights. Each grant allows up to 12 months in Australia; second and third grants require 3 and 6 months of specified 417 work respectively. Processing times vary—don’t book travel until you receive a written grant notice."
+      "x": "Subclass 417 is designed for young travellers from eligible countries/jurisdictions seeking an extended Australian holiday with the flexibility to work and study short‑term. You must not be accompanied by dependent children, must meet health/character and financial requirements, and must accurately declare whether you’re onshore or offshore at lodgement. If another substantive visa is granted later, your WHM visa ceases, which can end work rights. Each grant allows up to 12 months in Australia. From 1 March 2027, a second or third subclass 417 visa needs registration and an invitation, except for UK passport holders. Registration opened on 1 December 2026 and costs AUD 25. Until 28 February 2027, eligible applicants can still apply directly if they finish the required specified work and lodge by that date. A second visa needs 3 months (88 days) of specified work if lodged by 28 February 2027, and 4 months (120 days) from 1 March 2027. A third visa still needs 6 months of specified work. UK passport holders are exempt from the registration process and from the specified work requirement for a second or third visa. Processing times vary—don’t book travel until you receive a written grant notice."
      }
     ]
    },
@@ -22619,10 +22663,10 @@
         "x": "Have sufficient funds and evidence of onward travel or funds to depart."
        },
        {
-        "x": "For Second 417: complete 3 months of specified 417 work on your first visa."
+        "x": "For a second 417: complete 3 months (88 days) of specified 417 work if you lodge by 28 February 2027. From 1 March 2027, the requirement is 4 months (120 days), and non-UK applicants must first be invited after registering."
        },
        {
-        "x": "For Third 417: complete 6 months of specified 417 work on your second visa."
+        "x": "For a third 417: complete 6 months of specified 417 work on your second visa. From 1 March 2027, non-UK applicants must also register and be invited before they apply."
        },
        {
         "x": "Accurately declare your location (onshore/offshore) when you apply."
@@ -30885,7 +30929,7 @@
     "blocks": [
      {
       "t": "p",
-      "x": "This is a temporary visa that allows you to stay in Australia for a specific period, which will depend on your individual circumstances and the details of your visa grant. The application is free if you apply from outside Australia, but costs AUD 380 if you apply while already in Australia (unless you represent a foreign government, in which case it's also free). While there are no fixed processing times, you can use the Department’s visa processing time guide to get an indication of how long recently decided applications have taken, though this is only a general guide and not specific to your own application."
+      "x": "This is a temporary visa that allows you to stay in Australia for a specific period, which will depend on your individual circumstances and the details of your visa grant. The application is free if you apply from outside Australia, but costs AUD 480 if you apply while already in Australia (unless you represent a foreign government, in which case it's also free). While there are no fixed processing times, you can use the Department’s visa processing time guide to get an indication of how long recently decided applications have taken, though this is only a general guide and not specific to your own application."
      },
      {
       "t": "p",
@@ -30951,7 +30995,7 @@
         "x": "Gather documents."
        },
        {
-        "x": "Lodge your application online (or from outside Australia, follow the online instructions). If you are in Australia and apply, pay the AUD 380 fee unless you are exempt."
+        "x": "Lodge your application online (or from outside Australia, follow the online instructions). If you are in Australia and apply, pay the AUD 480 fee unless you are exempt."
        },
        {
         "x": "Wait for a decision and follow any conditions shown on your visa grant (including travel entry conditions)."
@@ -31179,7 +31223,7 @@
         "x": "Pacific Engagement stream for eligible nationals of Pacific Island countries and Timor‑Leste."
        },
        {
-        "x": "Treaty stream (Tuvalu) for Tuvalu nationals under the Australia‑Tuvalu treaty. Note: Ballots are used to select who can apply. For example, the 2025–26 Pacific Engagement ballot closed on 25 August 2025 and the Treaty ballot for Tuvalu closed on 18 July 2025 (these dates are examples of past intakes — check current ballot dates when applying)."
+        "x": "Treaty stream (Tuvalu) for Tuvalu nationals under the Australia‑Tuvalu treaty. Ballots are used to select who can apply. The 2026–27 Pacific Engagement ballot opened on 1 July 2026 and closed on 29 July 2026. Selections run from 5 August 2026 to 26 February 2027. Check current ballot dates before you register."
        }
       ]
      },
@@ -31452,7 +31496,7 @@
       "t": "ul",
       "items": [
        {
-        "x": "Cost: From AUD 4,805.00 (check the Department site for the exact fee for your case)."
+        "x": "Cost: AUD 6,005 for the main applicant. Eligible Pacific Island and Timor-Leste passport holders pay AUD 4,925. Each additional applicant aged 18 or over is AUD 3,000, and each additional applicant under 18 is AUD 1,500."
        }
       ]
      },
@@ -31512,7 +31556,7 @@
      },
      {
       "t": "p",
-      "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries, Timor-Leste and ASEAN countries pay less for some visas."
+      "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Eligible Pacific Island and Timor-Leste passport holders pay a lower base charge of AUD 4,925."
      }
     ]
    },
@@ -33650,7 +33694,7 @@
     "blocks": [
      {
       "t": "p",
-      "x": "The Student Dependent Visa (Subclass 500) allows eligible family members of a primary Student visa holder to live, work, and study in Australia for the duration of the primary visa. Eligible dependents include a spouse or de facto partner and dependent children under 18. You can apply from inside or outside Australia via ImmiAccount, and you must hold Overseas Student Health Cover (OSHC), meet health and character requirements, and demonstrate financial capacity. Work rights are generally up to 48 hours per fortnight, with no cap if the primary student is enrolled in a master’s by research or a doctoral degree."
+      "x": "The Student Dependent Visa (Subclass 500) allows eligible family members of a primary Student visa holder to live, work, and study in Australia for the duration of the primary visa. Eligible dependents include a spouse or de facto partner and dependent children under 18. From 2 October 2026, family members can be included only in limited cases, such as doctoral students, DFAT or Defence sponsored students, foreign government scholarship recipients, and eligible students from Pacific countries and ASEAN member countries. They must apply at the same time and in the same place as the student, and they can no longer be added after the student visa is granted. You must hold Overseas Student Health Cover (OSHC), meet health and character requirements, and demonstrate financial capacity. Work rights are generally up to 48 hours per fortnight, with no cap if the primary student is enrolled in a master’s by research or a doctoral degree."
      }
     ]
    },
@@ -33670,7 +33714,7 @@
         "x": "You are in the primary student’s family unit (spouse/partner/child)."
        },
        {
-        "x": "Listed in the primary student’s application or permitted as subsequent entrant."
+        "x": "Included in the primary student’s application at the same time and in the same place. From 2 October 2026, family members cannot be added after the student visa is granted."
        },
        {
         "x": "Provide proof of relationship and dependency (for children)."
@@ -33688,7 +33732,7 @@
         "x": "Meet any English language requirements (if applicable)."
        },
        {
-        "x": "Apply online via ImmiAccount from in or outside Australia."
+        "x": "Apply online via ImmiAccount. The family member and the student must be in the same location when the application is lodged."
        },
        {
         "x": "Provide biometrics/health checks if requested."
@@ -34080,7 +34124,7 @@
     "blocks": [
      {
       "t": "p",
-      "x": "To continue studying past your current visa end date, you must extend your enrolment and health cover, then submit a new Subclass 500 application via Immi Account. The essentials are a new Confirmation of Enrolment (CoE), proof of extended OSHC covering the entire intended stay, a valid passport, a Genuine Student (GS) statement, and evidence of financial capacity. Start early to allow processing time and avoid any gap in lawful stay. If you apply onshore before your current visa expires, you will typically receive a bridging visa to remain lawfully in Australia while your application is processed."
+      "x": "To continue studying past your current visa end date, you must extend your enrolment and health cover, then submit a new Subclass 500 application via Immi Account. The essentials are a new Confirmation of Enrolment (CoE), proof of extended OSHC covering the entire intended stay, a valid passport, a Genuine Student (GS) statement, and evidence of financial capacity. From 2 October 2026, most current Student visa holders must be outside Australia when they lodge and when the visa is granted, unless an exemption applies. Exemptions include school students, doctoral students, DFAT or Defence sponsored students, students who need up to 12 more months to finish the same course, students moving to a higher AQF level, and provider-default cases. Holders of subclass 400, 407, 408, 417, 462 or 482 visas must also apply from outside Australia. A bridging visa is available only if a valid application can be lodged in Australia."
      }
     ]
    },
@@ -34094,7 +34138,7 @@
       "t": "ul",
       "items": [
        {
-        "x": "Hold a valid current Student visa (or be onshore before it expires)."
+        "x": "Hold a valid current Student visa. From 2 October 2026, lodge from outside Australia unless an onshore exemption applies."
        },
        {
         "x": "Have a new, valid CoE covering your extended study period."
@@ -34405,7 +34449,7 @@
     "blocks": [
      {
       "t": "p",
-      "x": "Subclass 590 is a temporary visa linked to the student’s course duration or until the student turns 18, whichever comes first. It can be applied for onshore or offshore via ImmiAccount. The base visa application charge is AUD 2,500. From 28 November 2026, the main applicant pays AUD 4,000 where the onshore application charge applies. Use the Visa Pricing Estimator for the total. A reduced charge has applied from 22 March 2025 for eligible Pacific Island and Timor-Leste citizens. Processing times vary; check the visa processing time guide. With this visa, you can live in Australia to provide accommodation, welfare, and day-to-day support for the student. Work and study rights are generally not granted (limited study may be possible; no work unless exceptional circumstances)."
+      "x": "Subclass 590 is a temporary visa linked to the student’s course duration or until the student turns 18, whichever comes first. From 2 October 2026, most temporary visa holders must be outside Australia when they lodge a Student Guardian application and when the visa is granted. A person who already holds a subclass 590 visa can still lodge a further Student Guardian application in Australia. The base visa application charge is AUD 2,500. From 28 November 2026, the main applicant pays AUD 4,000 where the onshore application charge applies. Use the Visa Pricing Estimator for the total. A reduced charge has applied from 22 March 2025 for eligible Pacific Island and Timor-Leste citizens. Processing times vary; check the visa processing time guide. With this visa, you can live in Australia to provide accommodation, welfare, and day-to-day support for the student. Work and study rights are generally not granted (limited study may be possible; no work unless exceptional circumstances)."
      }
     ]
    },
@@ -34471,7 +34515,7 @@
         "x": "Multiple-entry travel while the visa remains valid."
        },
        {
-        "x": "Flexibility to apply from inside or outside Australia."
+        "x": "From 2 October 2026, most new applications must be lodged from outside Australia. A current subclass 590 holder can lodge a further application in Australia."
        },
        {
         "x": "Visa length aligned to the student’s visa and age."
@@ -34632,6 +34676,10 @@
      {
       "t": "p",
       "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries, Timor-Leste and ASEAN countries pay less for some visas."
+     },
+     {
+      "t": "p",
+      "x": "A subsequent temporary application charge of AUD 700 per person can apply to a further subclass 590 application lodged in Australia. It is separate from the AUD 1,500 onshore application charge, and both can apply. It does not apply to a first substantive temporary visa application lodged in Australia, or to an application lodged outside Australia."
      }
     ]
    },
@@ -34893,7 +34941,7 @@
      },
      {
       "t": "p",
-      "x": "From 2 October 2026 there are extra limits on who can apply for a Student visa while in Australia, and on including family members. Read the current [Home Affairs student visa page](https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500) before you lodge."
+      "x": "From 2 October 2026, most temporary visa holders, including current Student visa holders, must be outside Australia when they lodge a Student visa application and when the visa is granted. Current Student visa holders can still apply in Australia in limited cases: school study, a PhD, DFAT or Defence sponsorship, up to 12 more months to finish the same course, progression to a higher AQF level, or a provider default. Holders of subclass 400, 407, 408, 417, 462 or 482 visas must apply from outside Australia. Family members can be included only in limited cases, such as doctoral students, DFAT or Defence sponsored students, foreign government scholarship recipients, and eligible Pacific or ASEAN students. They must apply at the same time and in the same place as the student, and they cannot be added after the visa is granted. Read the current [Home Affairs student visa rules](https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-student-visa-application-rules-500-590) before you lodge."
      }
     ]
    },
@@ -34991,7 +35039,11 @@
      },
      {
       "t": "p",
-      "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing), checked November 2026. Some passport holders pay a lower charge. Tuition, OSHC and living costs are separate. Include family members in the first application if they need a visa."
+      "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing), checked November 2026. Some passport holders pay a lower charge. Tuition, OSHC and living costs are separate. From 2 October 2026, family members can be included only in limited cases, and they must be included in the same application."
+     },
+     {
+      "t": "p",
+      "x": "A subsequent temporary application charge of AUD 700 per person can apply to a further subclass 500 application lodged in Australia. It is separate from the AUD 1,500 onshore application charge, and both can apply. It does not apply to a first substantive temporary visa application lodged in Australia, or to an application lodged outside Australia."
      }
     ]
    },
@@ -35365,7 +35417,7 @@
      },
      {
       "t": "p",
-      "x": "Include family members in the first application if they need a visa. Do not assume they can apply later."
+      "x": "From 2 October 2026, family members can be included only in limited cases, and they must be included in the same application. They cannot be added after the visa is granted."
      },
      {
       "t": "p",
@@ -41762,7 +41814,7 @@
       "rows": [
        [
         "Application Fee",
-        "AUD280"
+        "AUD 290"
        ],
        [
         "Processing",
@@ -41935,7 +41987,7 @@
       "rows": [
        [
         "Application Fee",
-        "AUD280",
+        "AUD 290",
         ""
        ]
       ]
@@ -43720,6 +43772,10 @@
      {
       "t": "p",
       "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries, Timor-Leste and ASEAN countries pay less for some visas."
+     },
+     {
+      "t": "p",
+      "x": "If an applicant aged 18 or over does not have functional English, a second instalment of AUD 4,890 can apply before the visa is granted. It is nil if they have functional English."
      }
     ]
    },
@@ -46225,7 +46281,7 @@
        ],
        [
         "Cost",
-        "Not the AUD 630 regional provisional charge. Check the pricing table"
+        "AUD 6,135 for the main applicant"
        ],
        [
         "Processing Time",
@@ -46408,11 +46464,40 @@
     "blocks": [
      {
       "t": "p",
-      "x": "The 491 and 494 stream of subclass 191 is AUD 630 for the main applicant on our [191 page](/migrate-to-australia/permanent-residence-skilled-regional-visa-subclass-191). The Hong Kong stream has a different fee. Do not use the AUD 630 figure for this stream until you have checked the pricing table."
+      "x": "The 491 and 494 stream of subclass 191 is AUD 630 for the main applicant on our [191 page](/migrate-to-australia/permanent-residence-skilled-regional-visa-subclass-191). The Hong Kong stream has a different fee."
+     },
+     {
+      "t": "table",
+      "head": [
+       "Item",
+       "Amount",
+       "What it covers"
+      ],
+      "rows": [
+       [
+        "Base application charge",
+        "AUD 6,135",
+        "Main applicant"
+       ],
+       [
+        "Additional applicant, 18 or over",
+        "AUD 3,065",
+        "Each extra applicant aged 18 or over"
+       ],
+       [
+        "Additional applicant, under 18",
+        "AUD 1,535",
+        "Each extra applicant under 18"
+       ]
+      ]
      },
      {
       "t": "p",
-      "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing). Charges can change. Check the table before you apply. Some citizens of Pacific Island countries, Timor-Leste and ASEAN countries pay less for some visas."
+      "x": "If an applicant aged 18 or over does not have functional English, a second instalment of AUD 4,885 can apply before the visa is granted. It is nil if they have functional English."
+     },
+     {
+      "t": "p",
+      "x": "These amounts are from the Department of Home Affairs [current visa pricing table](https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing) and the Migration Regulations. Charges can change. Check the table before you apply. Some citizens of Pacific Island countries and Timor-Leste pay less for this stream."
      }
     ]
    },

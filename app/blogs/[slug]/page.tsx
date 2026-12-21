@@ -223,7 +223,7 @@ export default async function BlogDetailPage({
                       href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`${blog.title} - ${currentUrl}`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition"
+                      className="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition"
                     >
                       WhatsApp
                     </a>
@@ -266,28 +266,28 @@ export default async function BlogDetailPage({
                     className="p-3.5 rounded-2xl bg-slate-50 hover:bg-brand-50 text-slate-800 hover:text-brand-900 font-semibold transition border border-slate-200 flex items-center justify-between"
                   >
                     <span>General Skilled Migration (189, 190, 491)</span>
-                    <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-slate-600 shrink-0" />
                   </Link>
                   <Link
                     href="/study-australia"
                     className="p-3.5 rounded-2xl bg-slate-50 hover:bg-brand-50 text-slate-800 hover:text-brand-900 font-semibold transition border border-slate-200 flex items-center justify-between"
                   >
                     <span>Student Visa (Subclass 500)</span>
-                    <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-slate-600 shrink-0" />
                   </Link>
                   <Link
                     href="/family-visa"
                     className="p-3.5 rounded-2xl bg-slate-50 hover:bg-brand-50 text-slate-800 hover:text-brand-900 font-semibold transition border border-slate-200 flex items-center justify-between"
                   >
                     <span>Partner &amp; Family Visas (820/801)</span>
-                    <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-slate-600 shrink-0" />
                   </Link>
                   <Link
                     href="/visitor-visa"
                     className="p-3.5 rounded-2xl bg-slate-50 hover:bg-brand-50 text-slate-800 hover:text-brand-900 font-semibold transition border border-slate-200 flex items-center justify-between"
                   >
                     <span>Visitor Visas (Subclass 600)</span>
-                    <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-slate-600 shrink-0" />
                   </Link>
                 </div>
               </div>
@@ -332,21 +332,21 @@ export default async function BlogDetailPage({
                 </h3>
                 <div className="space-y-3 text-xs">
                   <div>
-                    <span className="block font-semibold uppercase text-slate-400">Author</span>
+                    <span className="block font-semibold uppercase text-slate-600">Author</span>
                     <p className="text-slate-900 font-bold mt-0.5">{displayAuthor}</p>
                   </div>
                   <div>
-                    <span className="block font-semibold uppercase text-slate-400">Date Published</span>
+                    <span className="block font-semibold uppercase text-slate-600">Date Published</span>
                     <p className="text-slate-900 font-semibold mt-0.5">
                       {formatFullDate(blog.published_at || blog.created_at)}
                     </p>
                   </div>
                   <div>
-                    <span className="block font-semibold uppercase text-slate-400">Estimated Reading Time</span>
+                    <span className="block font-semibold uppercase text-slate-600">Estimated Reading Time</span>
                     <p className="text-slate-900 font-semibold mt-0.5">{readingTime} minutes</p>
                   </div>
                   <div>
-                    <span className="block font-semibold uppercase text-slate-400">Regulatory Standard</span>
+                    <span className="block font-semibold uppercase text-slate-600">Regulatory Standard</span>
                     <p className="text-emerald-700 font-semibold mt-0.5 flex items-center gap-1">
                       <Check className="w-3.5 h-3.5 stroke-[3]" /> OMARA Code Compliant
                     </p>
