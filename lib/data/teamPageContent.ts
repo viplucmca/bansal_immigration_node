@@ -123,7 +123,7 @@ export const TEAM_FAQS = [
   {
     question: 'How much does it cost to speak to an agent?',
     answer:
-      'A free 10-minute initial assessment is available for clients already in Australia. Longer 30-minute appointments are $150. The price for your appointment type is shown when you book. If you later ask us to act for you, we agree the work and fees in writing first.',
+      'A free 10-minute initial assessment is available for clients already in Australia. Longer 30-minute appointments are $150 incl GST. The price for your appointment type is shown when you book. If you later ask us to act for you, we agree the work and fees in writing first.',
   },
   {
     question: 'Can an agent guarantee my visa?',

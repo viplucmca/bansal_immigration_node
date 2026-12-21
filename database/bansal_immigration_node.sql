@@ -24,7 +24,7 @@ INSERT INTO `home_faqs` (`question`, `answer`, `sort_order`, `status`) VALUES
 ('Are your migration agents registered?',
  'Yes. Our agents are registered with the Office of the Migration Agents Registration Authority (OMARA). Each agent’s MARN is shown on their profile, so you can check it on the official register before you book.', 1, 1),
 ('How much does a consultation cost?',
- 'A free 10-minute initial assessment is available for clients already in Australia. Longer 30-minute appointments are $150. The price for your appointment type is shown when you book. If you later ask us to act for you, we agree the work and fees in writing first.', 2, 1),
+ 'A free 10-minute initial assessment is available for clients already in Australia. Longer 30-minute appointments are $150 incl GST. The price for your appointment type is shown when you book. If you later ask us to act for you, we agree the work and fees in writing first.', 2, 1),
 ('What happens at the first consultation?',
  'We listen to your situation, explain the visa options that may fit, and tell you what evidence and steps are involved. You decide whether to go ahead. There is no obligation to sign anything on the day.', 3, 1),
 ('Can you guarantee my visa?',

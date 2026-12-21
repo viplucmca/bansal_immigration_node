@@ -65,7 +65,7 @@ const jsonLd = {
           name: 'Do I have to pay for the first appointment?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'The free appointment is only for clients currently in Australia, and only one free consultation is provided per client. If you are outside Australia, or the matter needs more than 10 minutes (including ART, visa cancellation, or protection visas), choose the $150 migration advice option.',
+            text: 'The free appointment is only for clients currently in Australia, and only one free consultation is provided per client. If you are outside Australia, or the matter needs more than 10 minutes (including ART, visa cancellation, or protection visas), choose the $150 incl GST migration advice option.',
           },
         },
         {
@@ -547,12 +547,12 @@ export default function BookAppointmentPage() {
             <article className="card x-info">
               <div className="top">
                 <h3>Overseas Applicant Enquiry</h3>
-                <span className="x-fee">$150</span>
+                <span className="x-fee">$150 incl GST</span>
               </div>
               <p>
                 The free first appointment is only for clients currently in Australia. If you are
                 outside Australia, or asking for someone who is, choose Migration Advice and pay the
-                $150 consultation fee. Send a detailed resume and your questions so they can be
+                $150 incl GST consultation fee. Send a detailed resume and your questions so they can be
                 reviewed before the call.
               </p>
             </article>
@@ -560,10 +560,10 @@ export default function BookAppointmentPage() {
             <article className="card x-info">
               <div className="top">
                 <h3>Migration Advice (Paid Service)</h3>
-                <span className="x-fee">$150</span>
+                <span className="x-fee">$150 incl GST</span>
               </div>
               <p>
-                The fee is $150 for most migration advice, including ART, visa cancellation, and
+                The fee is $150 incl GST for most migration advice, including ART, visa cancellation, and
                 protection visa matters, or anything that needs more than 10 minutes. Only one free
                 consultation is provided per client.
               </p>

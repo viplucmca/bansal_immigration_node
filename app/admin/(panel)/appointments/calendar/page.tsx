@@ -99,7 +99,7 @@ export default async function CalendarHoursPage({
     <div>
       <h1 className="text-2xl font-semibold text-slate-900">Calendar hours</h1>
       <p className="mt-1 text-sm text-slate-600">
-        Adelaide has one office calendar plus an education and tourist calendar. Melbourne has a calendar for JRP, Vijay, Education, Ajay, and Arun. Free and paid consultations can use different lengths.
+        Adelaide has one office calendar plus an education and tourist calendar. Melbourne has a calendar for JRP, Tourist, Education, Ajay, and Arun. Free and paid consultations can use different lengths.
       </p>
       <AppointmentSectionNav current="/admin/appointments/calendar" />
       <Notice error={params.error} saved={params.saved} />
@@ -129,7 +129,7 @@ export default async function CalendarHoursPage({
         <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
           <div className="bg-blue-700 px-5 py-4 text-white">
             <h2 className="text-lg font-semibold">Melbourne Office</h2>
-            <p className="mt-1 text-sm text-blue-100">Separate timing for JRP, Vijay, Education, Ajay, and Arun.</p>
+            <p className="mt-1 text-sm text-blue-100">Separate timing for JRP, Tourist, Education, Ajay, and Arun.</p>
           </div>
           <div className="grid gap-6 p-5">
             {MELBOURNE_CALENDARS.map((calendar) => (

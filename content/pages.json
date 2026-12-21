@@ -26047,7 +26047,7 @@
    },
    {
     "q": "How much does a review cost?",
-    "a": "The ART charges an application fee and our fees depend on your case."
+    "a": "Most migration reviews cost AUD 3,727. A protection review lodged on or after 1 November 2026 costs AUD 1,863.50. A character review costs AUD 1,195, or AUD 100 if a reduced fee applies. Our professional fee is separate and quoted in writing. See [ART appeals](/appeals/art-appeals)."
    },
    {
     "q": "How long do I have to apply for review?",
@@ -26063,7 +26063,7 @@
    "text": "Bring your decision letter and we will tell you what the deadline is and what your options are."
   },
   "form": true,
-  "updated": "2026-11-18"
+  "updated": "2026-12-21"
  },
  "/appeals/art-appeals": {
   "path": "/appeals/art-appeals",
@@ -26082,14 +26082,14 @@
   "pageType": "Appeals subpage",
   "seo": {
    "title": "Administrative Review Tribunal (ART) Review | Bansal Immigration",
-   "description": "The Administrative Review Tribunal (ART) can review certain Australian immigration, refugee protection, character-related visa, citizenship, nomination.",
+   "description": "If the Department refused or cancelled a visa, or made a related decision, the Administrative Review Tribunal may review it on the merits. Check the letter for review rights and the deadline.",
    "h1": "ART Appeals"
   },
   "hero": {
    "badge": "",
    "h1": "ART Appeals",
    "intro": [
-    "The Administrative Review Tribunal (ART) can review certain Australian immigration, refugee protection, character-related visa, citizenship, nomination, and sponsorship decisions made by the Department of Home Affairs or the relevant Ministers. It helps people who disagree with a decision seek a merits review."
+    "If a Department decision went against you, the Administrative Review Tribunal may be able to look at it again on the merits. Review is only available where the law allows it, and the time limit is usually in your letter. We check that letter before you lodge."
    ],
    "buttons": [
     {
@@ -26107,84 +26107,37 @@
     "h2": "Overview",
     "blocks": [
      {
-      "t": "h3",
-      "x": "What the Tribunal can review"
-     },
-     {
       "t": "p",
-      "x": "The ART can review some though not all decisions made by the Department of Home Affairs and the Ministers for Home Affairs and Immigration. These include refusals and cancellations across visas and citizenship, as well as employer-related decisions like nominations and sponsorships."
+      "x": "A Tribunal review is a fresh look at a Department decision, where the Migration Act allows it. Your letter should say whether you can apply, who can apply, and how long you have. Read that before you pay a fee or send documents."
      },
      {
       "t": "h3",
-      "x": "Migration visa refusals or cancellations"
+      "x": "Start with the decision letter"
      },
      {
       "t": "p",
-      "x": "If your application for a migration visa was refused, or your visa was cancelled, you may be able to ask the Tribunal to reconsider the decision. This can apply to various visa subclasses and circumstances depending on eligibility and time limits."
+      "x": "The letter names the decision and any review rights. [Visa refusal](/appeals/visa-refusal) and [visa cancellation](/appeals/visa-cancellation) explain what those notices usually cover. If the letter is silent on review, do not assume the Tribunal can hear the case."
      },
      {
       "t": "h3",
-      "x": "Protection (refugee) visa refusals or cancellations"
+      "x": "What a review can cover"
      },
      {
       "t": "p",
-      "x": "Applicants whose protection (refugee) visas are refused or cancelled can seek review. The Tribunal reassesses the merits of the case, considering country information and any new relevant evidence permitted by law."
+      "x": "Where review is available, it can include some visa refusals and cancellations, some protection visa decisions, some character decisions, and some citizenship, nomination and sponsorship decisions. Many decisions made while the applicant was outside Australia cannot be reviewed. A decision the Minister made personally often cannot either."
      },
      {
       "t": "h3",
-      "x": "Character-related visa decisions"
+      "x": "Lodge on time"
      },
      {
       "t": "p",
-      "x": "Where a visa is refused or cancelled on character grounds (for example, under section 501 of the Migration Act), the ART may review the decision. Reviews assess whether the original decision was the correct and preferable one in light of the evidence."
+      "x": "You apply to the Tribunal and pay the fee within the time limit in the letter. The Tribunal generally cannot accept a late application. After lodgement the case may be decided on the papers or listed for a hearing. See [review process](/appeals/review-process) for how the later steps fit together."
      },
      {
-      "t": "h3",
-      "x": "Australian citizenship refusals or cancellations"
-     },
-     {
-      "t": "p",
-      "x": "If your citizenship application was refused, or your citizenship was cancelled, you may be eligible for Tribunal review. The ART examines the decision against relevant criteria, including good character and residency requirements."
-     },
-     {
-      "t": "h3",
-      "x": "Nomination refusals"
-     },
-     {
-      "t": "p",
-      "x": "Employers and applicants can seek review of decisions refusing the nomination of an occupation, activity, or position associated with employer-sponsored visas. The Tribunal considers whether the nominated role and employer meet the program’s requirements."
-     },
-     {
-      "t": "h3",
-      "x": "Sponsorship decisions"
-     },
-     {
-      "t": "p",
-      "x": "The ART can review decisions to bar a sponsor, refuse to approve a sponsorship, or cancel an existing approval. This provides sponsors an avenue to challenge findings and present supporting evidence."
-     },
-     {
-      "t": "h3",
-      "x": "Applying, managing your case, and daily listings"
-     },
-     {
-      "t": "p",
-      "x": "You can apply for a review online, manage your case through the ART portal, and check daily listings to see hearing schedules and outcomes. Strict application deadlines apply refer to your decision notice for the time limit."
-     },
-     {
-      "t": "h3",
-      "x": "Language help and website translation"
-     },
-     {
-      "t": "p",
-      "x": "The website offers a translation feature for people who speak languages other than English. Important notes about accuracy and limitations are provided before using this tool to ensure you understand critical information."
-     },
-     {
-      "t": "h3",
-      "x": "Acknowledgement of Country"
-     },
-     {
-      "t": "p",
-      "x": "The Administrative Review Tribunal acknowledges the Traditional Owners and Custodians of Country throughout Australia, recognizing their ongoing connection to land, waters, and communities, and paying respects to Elders past and present."
+      "t": "note",
+      "label": "Note",
+      "x": "General information only. It is not legal advice for your situation. The ART, the Department of Home Affairs, the Minister and the courts decide outcomes."
      }
     ]
    },
@@ -26218,6 +26171,47 @@
      {
       "t": "p",
       "x": "You apply online through the Tribunal, pay the fee, and then the case is either decided on the papers or listed for a hearing. You can usually send new evidence. New evidence should answer the reason for refusal. A second copy of the original file does not."
+     }
+    ]
+   },
+   {
+    "id": "art-fees",
+    "name": "ART fees",
+    "kind": "prose",
+    "h2": "ART application fees",
+    "blocks": [
+     {
+      "t": "p",
+      "x": "The Tribunal fee depends on the decision. Pay it by the deadline in your letter, unless a no-fee rule applies. Check the [ART fees page](https://www.art.gov.au/help-and-resources/fees) before you lodge. Figures checked 21 December 2026."
+     },
+     {
+      "t": "table",
+      "head": [
+       "Review",
+       "Fee"
+      ],
+      "rows": [
+       [
+        "Most migration decisions under Part 5 of the Migration Act, including many visa, nomination and sponsorship reviews",
+        "AUD 3,727. Hardship reduction is 50 percent if accepted. You still pay at least half before the deadline."
+       ],
+       [
+        "Protection visa refusal or cancellation, or a section 197D decision, lodged on or after 1 November 2026",
+        "AUD 1,863.50. No fee if every applicant is in immigration detention, or if the application is combined with another where a fee has already been paid."
+       ],
+       [
+        "Character-related visa decisions, including section 501, and citizenship reviews that use the standard fee",
+        "AUD 1,195. Reduced fee is AUD 100 if you are eligible."
+       ],
+       [
+        "Bridging visa decision that resulted in immigration detention, or refusal of a subclass 070 visa without one or more prescribed conditions",
+        "No fee"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "x": "For most migration and protection reviews, the fee must be paid before the deadline or the application is invalid. A character or citizenship review is different: you pay when you apply, and the Tribunal may dismiss the case if the fee is still unpaid after 6 weeks. A successful protection review lodged from 1 November 2026 is refunded in full. A successful migration review usually refunds 50 percent of the fee you paid."
      }
     ]
    },
@@ -26294,6 +26288,10 @@
    {
     "q": "Can you appear for me?",
     "a": "A registered migration agent can represent you in many Tribunal reviews. A court case after the Tribunal is a lawyer's job."
+   },
+   {
+    "q": "How much is the ART fee?",
+    "a": "Most migration reviews cost AUD 3,727. A protection review lodged on or after 1 November 2026 costs AUD 1,863.50. A character or citizenship review costs AUD 1,195, or AUD 100 if a reduced fee applies. Some bridging visa reviews have no fee. Check the [ART fees page](https://www.art.gov.au/help-and-resources/fees) before you lodge."
    }
   ],
   "cta": {
@@ -26301,7 +26299,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": true,
-  "updated": "2026-11-18"
+  "updated": "2026-12-21"
  },
  "/appeals/federal-court-appeals": {
   "path": "/appeals/federal-court-appeals",
@@ -27017,7 +27015,7 @@
    },
    {
     "q": "How much does a review cost?",
-    "a": "The Tribunal publishes a fee and it changes. You must pay it, or have a reduction approved, by the lodgement deadline. Our professional fee is separate and quoted in writing."
+    "a": "Most migration reviews cost AUD 3,727. A protection review lodged on or after 1 November 2026 costs AUD 1,863.50. A character review costs AUD 1,195, or AUD 100 if a reduced fee applies. You must pay the fee, or have a reduction approved, by the lodgement deadline. Our professional fee is separate and quoted in writing. See [ART appeals](/appeals/art-appeals)."
    }
   ],
   "cta": {
@@ -27025,7 +27023,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": true,
-  "updated": "2026-11-18"
+  "updated": "2026-12-21"
  },
  "/appeals/visa-refusal": {
   "path": "/appeals/visa-refusal",
@@ -27098,7 +27096,7 @@
      },
      {
       "t": "p",
-      "x": "For many visa refusals, you can apply for a merits review by the Administrative Review Tribunal (ART). The ART reviews the decision afresh and can affirm, vary, or set aside the original decision. Read the deadline in the refusal letter. For most refusals it is 28 days after notification, or 14 days if you are in immigration detention. The fee for most migration reviews is AUD 3,727 and must be paid before that deadline."
+      "x": "For many visa refusals, you can apply for a merits review by the Administrative Review Tribunal (ART). The ART reviews the decision afresh and can affirm, vary, or set aside the original decision. Read the deadline in the refusal letter. For most refusals it is 28 days after notification, or 14 days if you are in immigration detention. The fee for most migration reviews is AUD 3,727 and must be paid before that deadline. A protection visa review lodged on or after 1 November 2026 is AUD 1,863.50."
      },
      {
       "t": "h3",
@@ -27148,7 +27146,36 @@
      },
      {
       "t": "p",
-      "x": "The fee for a review of most migration decisions under Part 5 of the Migration Act is AUD 3,727. You must pay it before the deadline. In cases of financial hardship the Tribunal may reduce it by 50 percent, and you still have to pay at least half before the deadline. A bridging visa decision that resulted in immigration detention has no fee. A character-related review uses a different fee, currently AUD 1,195. Check the [ART fees page](https://www.art.gov.au/help-and-resources/fees) before you lodge. Figures checked November 2026."
+      "x": "The ART fee depends on the decision. Pay the right fee by the deadline in your letter. Check the [ART fees page](https://www.art.gov.au/help-and-resources/fees) before you lodge. Figures checked 21 December 2026."
+     },
+     {
+      "t": "table",
+      "head": [
+       "Review",
+       "Fee"
+      ],
+      "rows": [
+       [
+        "Most migration decisions under Part 5 of the Migration Act",
+        "AUD 3,727. If financial hardship is accepted, the fee is 50 percent, and you still pay at least half before the deadline."
+       ],
+       [
+        "Protection visa refusal or cancellation, or a section 197D decision, lodged on or after 1 November 2026",
+        "AUD 1,863.50. No fee if every applicant is in immigration detention, or if the application is combined with another where a fee has already been paid."
+       ],
+       [
+        "Character-related visa decisions, including section 501",
+        "AUD 1,195. Reduced fee is AUD 100 if you are eligible."
+       ],
+       [
+        "Bridging visa decision that resulted in immigration detention, or refusal of a subclass 070 visa without one or more prescribed conditions",
+        "No fee"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "x": "For most migration and protection reviews, an unpaid fee by the deadline makes the application invalid. A character review is different: you pay when you apply, and the Tribunal may dismiss the case if the fee is still unpaid after 6 weeks. If a protection review lodged from 1 November 2026 succeeds, or the Tribunal finds the application invalid, the fee is refunded in full. If a migration review succeeds, the Tribunal usually refunds 50 percent of the fee you paid."
      }
     ]
    },
@@ -27266,7 +27293,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": true,
-  "updated": "2026-11-18"
+  "updated": "2026-12-21"
  },
  "/appeals/visa-cancellation": {
   "path": "/appeals/visa-cancellation",
@@ -27339,7 +27366,7 @@
      },
      {
       "t": "p",
-      "x": "You can often apply for a merits review of a visa cancellation decision with the Administrative Review Tribunal (ART). The ART will reconsider the decision and can affirm, vary, or set aside the cancellation based on the merits of your case."
+      "x": "You can often apply for a merits review of a visa cancellation decision with the Administrative Review Tribunal (ART). The ART will reconsider the decision and can affirm, vary, or set aside the cancellation based on the merits of your case. Most migration cancellation reviews cost AUD 3,727. A character cancellation review costs AUD 1,195, or AUD 100 if a reduced fee applies. See [ART appeals](/appeals/art-appeals) for the current fee list."
      },
      {
       "t": "h3",
@@ -27515,7 +27542,7 @@
    "text": "Book a consultation or call +61 3 9602 1330."
   },
   "form": true,
-  "updated": "2026-11-18"
+  "updated": "2026-12-21"
  },
  "/appeals/notice-of-intention-to-consider-cancellation": {
   "path": "/appeals/notice-of-intention-to-consider-cancellation",
@@ -35536,11 +35563,6 @@
         "Shubam Kumar",
         "Registered Migration Agent",
         "2619683"
-       ],
-       [
-        "Vijay Patel",
-        "Registered Migration Agent",
-        ""
        ],
        [
         "Celesty Parmar",
