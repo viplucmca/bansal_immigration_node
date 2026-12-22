@@ -2,7 +2,8 @@
 
 import { redirect } from 'next/navigation';
 import { requireAdmin } from '@/lib/admin/auth';
-import { BLOCK_ENQUIRY_TYPES, STATUSES } from '@/lib/admin/appointments';
+import { ALLOWED_BLOCK_ENQUIRY_TYPES, STATUSES } from '@/lib/admin/appointments';
+import { BLOCK_TYPES, RECURRENCE_TYPES } from '@/lib/admin/blockedTimes';
 import {
   bookingPublicSettingsFromApi,
   saveBookingPublicSettings,
@@ -60,59 +61,129 @@ export async function saveAppointmentNotes(formData: FormData) {
   redirect(`/admin/appointments/${id}?saved=Notes%20saved`);
 }
 
-export async function createBlockedTime(formData: FormData) {
-  const admin = await requireAdmin();
+function blockedFormValues(formData: FormData) {
   const title = String(formData.get('title') || '').trim();
   const date = String(formData.get('blocked_date') || '');
   const allDay = formData.get('is_all_day') === '1';
   const start = String(formData.get('start_time') || '');
   const end = String(formData.get('end_time') || '');
   const blockType = String(formData.get('block_type') || 'unavailable');
-  const location = String(formData.get('location') || '');
-  const enquiry = String(formData.get('enquiry_type') || '');
-  if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !['unavailable', 'busy', 'holiday', 'maintenance'].includes(blockType)) {
-    redirect('/admin/appointments/blocked?error=Enter%20a%20title%20and%20a%20valid%20date.');
+  const locations = [...new Set(formData.getAll('location').map((value) => String(value || '').trim()).filter(Boolean))];
+  const enquiries = [...new Set(formData.getAll('enquiry_type').map((value) => String(value || '').trim()).filter(Boolean))];
+  const recurrenceType = String(formData.get('recurrence_type') || 'none');
+  const recurrenceEnd = String(formData.get('recurrence_end_date') || '').trim();
+  return { title, date, allDay, start, end, blockType, locations, enquiries, recurrenceType, recurrenceEnd };
+}
+
+function blockedFormError(values: ReturnType<typeof blockedFormValues>) {
+  if (!values.title || !/^\d{4}-\d{2}-\d{2}$/.test(values.date) || !BLOCK_TYPES.includes(values.blockType as (typeof BLOCK_TYPES)[number])) {
+    return 'Enter a title and a valid date.';
   }
-  if (!allDay && (!/^\d{2}:\d{2}$/.test(start) || !/^\d{2}:\d{2}$/.test(end) || end <= start)) {
-    redirect('/admin/appointments/blocked?error=Enter%20a%20start%20and%20end%20time%2C%20or%20mark%20the%20block%20as%20all%20day.');
+  if (!values.allDay && (!/^\d{2}:\d{2}$/.test(values.start) || !/^\d{2}:\d{2}$/.test(values.end) || values.end <= values.start)) {
+    return 'Enter a start and end time, or mark the block as all day.';
   }
-  if (location && location !== 'melbourne' && location !== 'adelaide') {
-    redirect('/admin/appointments/blocked?error=Choose%20a%20valid%20office.');
+  if (values.locations.some((location) => location !== 'melbourne' && location !== 'adelaide')) {
+    return 'Choose a valid office.';
   }
-  if (enquiry && !BLOCK_ENQUIRY_TYPES.includes(enquiry as (typeof BLOCK_ENQUIRY_TYPES)[number])) {
-    redirect('/admin/appointments/blocked?error=Choose%20a%20valid%20calendar.');
+  if (values.enquiries.some((enquiry) => !ALLOWED_BLOCK_ENQUIRY_TYPES.includes(enquiry as (typeof ALLOWED_BLOCK_ENQUIRY_TYPES)[number]))) {
+    return 'Choose a valid calendar.';
   }
+  if (!RECURRENCE_TYPES.includes(values.recurrenceType as (typeof RECURRENCE_TYPES)[number])) {
+    return 'Choose a valid recurrence.';
+  }
+  if (values.recurrenceType !== 'none') {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(values.recurrenceEnd) || values.recurrenceEnd <= values.date) {
+      return 'Enter a recurrence end date after the block date.';
+    }
+  }
+  return '';
+}
+
+function blockedJson(values: string[]) {
+  return values.length ? JSON.stringify(values) : null;
+}
+
+function blockedReturnPath(value: FormDataEntryValue | null, fallback: string) {
+  const text = String(value || '');
+  if (text === '/admin/appointments/blocked' || /^\/admin\/appointments\/blocked\/\d+$/.test(text)) return text;
+  return fallback;
+}
+
+export async function createBlockedTime(formData: FormData) {
+  const admin = await requireAdmin();
+  const values = blockedFormValues(formData);
+  const error = blockedFormError(values);
+  if (error) redirect(`/admin/appointments/blocked/new?error=${encodeURIComponent(error)}`);
 
   const db = getDb();
   await db.query(
     `INSERT INTO blocked_times (
       title, description, blocked_date, start_time, end_time, is_all_day,
-      recurrence_type, blocked_enquiry_types, blocked_locations, is_active, block_type, created_by, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, 'none', ?, ?, 1, ?, ?, NOW(), NOW())`,
+      recurrence_type, recurrence_end_date, blocked_enquiry_types, blocked_locations, is_active, block_type, created_by, created_at, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, NOW(), NOW())`,
     [
-      title.slice(0, 255),
+      values.title.slice(0, 255),
       String(formData.get('description') || '').trim() || null,
-      date,
-      allDay ? null : `${start}:00`,
-      allDay ? null : `${end}:00`,
-      allDay ? 1 : 0,
-      enquiry ? JSON.stringify([enquiry]) : null,
-      location ? JSON.stringify([location]) : null,
-      blockType,
+      values.date,
+      values.allDay ? null : `${values.start}:00`,
+      values.allDay ? null : `${values.end}:00`,
+      values.allDay ? 1 : 0,
+      values.recurrenceType,
+      values.recurrenceType === 'none' ? null : values.recurrenceEnd,
+      blockedJson(values.enquiries),
+      blockedJson(values.locations),
+      values.blockType,
       admin.id,
     ]
   );
   redirect('/admin/appointments/blocked?saved=Time%20blocked.%20The%20public%20calendar%20will%20hide%20it.');
 }
 
+export async function updateBlockedTime(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get('id'));
+  if (!Number.isInteger(id) || id <= 0) redirect('/admin/appointments/blocked?error=Block%20not%20found.');
+  const values = blockedFormValues(formData);
+  const error = blockedFormError(values);
+  if (error) redirect(`/admin/appointments/blocked/${id}/edit?error=${encodeURIComponent(error)}`);
+
+  const db = getDb();
+  const [rows] = await db.query<any[]>('SELECT id FROM blocked_times WHERE id = ? LIMIT 1', [id]);
+  if (!rows[0]) redirect('/admin/appointments/blocked?error=Block%20not%20found.');
+
+  await db.query(
+    `UPDATE blocked_times
+     SET title = ?, description = ?, blocked_date = ?, start_time = ?, end_time = ?, is_all_day = ?,
+         recurrence_type = ?, recurrence_end_date = ?, blocked_enquiry_types = ?, blocked_locations = ?,
+         block_type = ?, updated_at = NOW()
+     WHERE id = ?`,
+    [
+      values.title.slice(0, 255),
+      String(formData.get('description') || '').trim() || null,
+      values.date,
+      values.allDay ? null : `${values.start}:00`,
+      values.allDay ? null : `${values.end}:00`,
+      values.allDay ? 1 : 0,
+      values.recurrenceType,
+      values.recurrenceType === 'none' ? null : values.recurrenceEnd,
+      blockedJson(values.enquiries),
+      blockedJson(values.locations),
+      values.blockType,
+      id,
+    ]
+  );
+  redirect(`/admin/appointments/blocked/${id}?saved=Blocked%20time%20updated`);
+}
+
 export async function toggleBlockedTime(formData: FormData) {
   await requireAdmin();
   const id = Number(formData.get('id'));
   const active = formData.get('is_active') === '1' ? 0 : 1;
+  const back = blockedReturnPath(formData.get('return_to'), '/admin/appointments/blocked');
   if (!Number.isInteger(id) || id <= 0) redirect('/admin/appointments/blocked?error=Block%20not%20found.');
   const db = getDb();
   await db.query('UPDATE blocked_times SET is_active = ?, updated_at = NOW() WHERE id = ?', [active, id]);
-  redirect(`/admin/appointments/blocked?saved=${active ? 'Block%20turned%20on' : 'Block%20turned%20off'}`);
+  redirect(`${back}?saved=${active ? 'Block%20turned%20on' : 'Block%20turned%20off'}`);
 }
 
 export async function updateCalendarHours(formData: FormData) {

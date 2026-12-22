@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Eye } from 'lucide-react';
 import { AppointmentSectionNav } from '@/components/admin/AppointmentSectionNav';
 import { Notice, Pager, secondaryButtonClass } from '@/components/admin/ui';
 import { clock, dayLabel, ENQUIRY_FILTERS, enquiryLabel, serviceLabel, statusLabel, STATUSES } from '@/lib/admin/appointments';
@@ -176,12 +177,13 @@ export default async function AppointmentsPage({
               <th className="px-3 py-3 font-medium">Office</th>
               <th className="px-3 py-3 font-medium">Service</th>
               <th className="px-3 py-3 font-medium">Status</th>
+              <th className="px-3 py-3 font-medium">Actions</th>
             </tr>
           </thead>
           <tbody>
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-3 py-8 text-center text-slate-500">
+                <td colSpan={6} className="px-3 py-8 text-center text-slate-500">
                   No appointments match this filter.
                 </td>
               </tr>
@@ -206,6 +208,16 @@ export default async function AppointmentsPage({
                     </div>
                   </td>
                   <td className="px-3 py-3">{statusLabel(row.status)}</td>
+                  <td className="px-3 py-3">
+                    <Link
+                      href={`/admin/appointments/${row.id}`}
+                      className="inline-flex text-brand-800 hover:text-brand-900"
+                      title="View"
+                      aria-label={`View appointment for ${row.full_name}`}
+                    >
+                      <Eye className="h-4 w-4" />
+                    </Link>
+                  </td>
                 </tr>
               ))
             )}
