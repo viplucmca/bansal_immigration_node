@@ -6,7 +6,7 @@ import { SITE_ORIGIN } from '@/lib/site/offices';
  * Schema: WebPage with BreadcrumbList, FAQPage.
  */
 export const ENS_186_PAGE_SEO = {
-  title: 'ENS 186 Visa: Streams, Cost and Eligibility | Bansal',
+  title: 'ENS 186 Visa: Streams and Eligibility | Bansal Immigration',
   description:
     'Understand the ENS 186 permanent visa: Transition and Direct Entry streams, salary, age, English, costs and how to apply. Updated for 2026 to 2027.',
   h1: 'Employer Nomination Scheme (ENS) Subclass 186 Visa',

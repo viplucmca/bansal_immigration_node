@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/migrate-to-australia/skilled-work-regional-provisional-visa-subclass-491';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'Skilled Work Regional Visa (491) | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'Skilled Work Regional Visa (491)' };
 }
 
 export default function SkilledWorkRegional491Page() {

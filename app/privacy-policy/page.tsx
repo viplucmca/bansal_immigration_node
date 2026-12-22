@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import LegalDocument from '@/components/legal/LegalDocument';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy - Bansal Immigration Consultants',
+  title: 'Privacy Policy',
   description: 'Read our privacy policy to understand how Bansal Immigration Consultants collects, uses, and protects your personal information.',
   alternates: { canonical: 'https://www.bansalimmigration.com.au/privacy-policy' },
 };

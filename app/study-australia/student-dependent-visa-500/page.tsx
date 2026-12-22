@@ -9,7 +9,7 @@ const PATH = '/study-australia/student-dependent-visa-500';
 export function generateMetadata(): Metadata {
   return (
     contentMetadata(PATH) ?? {
-      title: 'Student Dependent Visa (500) | Bansal Immigration',
+      title: 'Student Dependent Visa (500)',
     }
   );
 }

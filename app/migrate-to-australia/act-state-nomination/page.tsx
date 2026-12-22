@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/migrate-to-australia/act-state-nomination';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'ACT State Nomination | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'ACT State Nomination' };
 }
 
 export default function ActStateNominationPage() {

@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/skilled-migration/temporary-graduate-visa-extension';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'Second Temporary Graduate Visa (485) | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'Second Temporary Graduate Visa (485)' };
 }
 
 export default function TemporaryGraduateExtensionPage() {
@@ -21,7 +21,7 @@ export default function TemporaryGraduateExtensionPage() {
       eyebrow="Skilled migration · Second 485"
       formSource="visa_485_extension_callback"
       categoryLabel="Skilled Migration"
-      categoryHref="/skilled-migration"
+      categoryHref="/migrate-to-australia"
     />
   );
 }

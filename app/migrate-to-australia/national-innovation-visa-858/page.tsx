@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/migrate-to-australia/national-innovation-visa-858';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'National Innovation Visa (858) | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'National Innovation Visa (858)' };
 }
 
 export default function NationalInnovationVisa858Page() {

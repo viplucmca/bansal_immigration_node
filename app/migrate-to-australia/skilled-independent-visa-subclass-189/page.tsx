@@ -9,7 +9,7 @@ const PATH = '/migrate-to-australia/skilled-independent-visa-subclass-189';
 export function generateMetadata(): Metadata {
   return (
     contentMetadata(PATH) ?? {
-      title: 'Skilled Independent Visa (189) | Bansal Immigration',
+      title: 'Skilled Independent Visa (189)',
     }
   );
 }

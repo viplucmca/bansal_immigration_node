@@ -30,14 +30,15 @@ import WhyChooseSection from "@/components/home/WhyChooseSection";
 import ClearFeesSection from "@/components/home/ClearFeesSection";
 import ClickToLoadVideo from "@/components/home/ClickToLoadVideo";
 import HearFromClientsSection from "@/components/home/HearFromClientsSection";
+import DeferUntilVisible from "@/components/common/DeferUntilVisible";
 import { homeContainer, SectionHeader } from "@/components/ui/brand";
 import { HOME_PATHWAYS } from "@/lib/data/homePathways";
 import { HOME_TEAM_AGENTS } from "@/lib/data/homeTeam";
 import { getPaginatedBlogs, getSuccessStories, type BlogRecord } from "@/lib/db";
 import { BOOKING_PAUSED_NOTICE, isOnlineBookingPaused } from "@/lib/appointment/bookingPause";
 import { buildHomePageMetadata, HOME_PAGE_SEO } from "@/lib/seo/homePageSeo";
-/** FAQs, news and success stories come from MySQL — refresh on each request. */
-export const dynamic = "force-dynamic";
+/** ISR window (seconds). Keep in sync with lib/cache/publicPages.ts */
+export const revalidate = 3600;
 
 export const metadata: Metadata = buildHomePageMetadata();
 
@@ -197,6 +198,8 @@ export default async function HomePage() {
       </section>
 
       <HeroProofStrip />
+
+      <DeferUntilVisible minHeight="720px">
       <PartnerLogosMarquee />
 
       {/* 3. WHAT DO YOU NEED HELP WITH */}
@@ -372,6 +375,7 @@ export default async function HomePage() {
       </Suspense>
 
       <HomeFinalCta />
+      </DeferUntilVisible>
     </div>
   );
 }

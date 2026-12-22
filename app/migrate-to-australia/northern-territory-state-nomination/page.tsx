@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/migrate-to-australia/northern-territory-state-nomination';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'Northern Territory State Nomination | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'Northern Territory State Nomination' };
 }
 
 export default function NorthernTerritoryStateNominationPage() {

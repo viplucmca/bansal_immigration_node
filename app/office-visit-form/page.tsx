@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/brand';
 
 export const metadata: Metadata = {
-  title: 'Office Visit Registration Form | Bansal Immigration',
+  title: 'Office Visit Registration Form',
   description:
     'Fill in this short form before your appointment at our Melbourne or Adelaide office so your agent has your details ready.',
   keywords: [

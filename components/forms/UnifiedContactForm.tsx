@@ -46,7 +46,7 @@ export default function UnifiedContactForm({
   const honeypotId = useId();
 
   const reqMark = (
-    <span className={previewLead ? 'text-red-700' : 'text-red-500'} aria-hidden="true">
+    <span className={previewLead ? 'text-red-700' : 'text-red-600'} aria-hidden="true">
       {' '}
       *
     </span>

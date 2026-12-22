@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import "./site-layout.css";
 import "./home-preview.css";
-import "./about-preview.css";
-import "./contact-preview.css";
 import RootChrome from "@/components/layout/RootChrome";
+import { BRAND, DEFAULT_OG_IMAGES } from "@/lib/seo/pageMeta";
+import { BIC_COOKIE_CONSENT_KEY } from "@/lib/site/cookieConsent";
 import { getTurnstileSiteKey } from "@/lib/turnstile";
 
 const inter = Inter({
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.bansalimmigration.com.au"),
   title: {
     default:
-      "Registered Migration Agents Melbourne & Adelaide | Bansal Immigration",
+      "Migration Agents Melbourne & Adelaide | Bansal Immigration",
     template: "%s | Bansal Immigration",
   },
   description:
@@ -28,6 +29,12 @@ export const metadata: Metadata = {
   icons: {
     icon: "/img/logo/favicon.webp",
     apple: "/img/logo/favicon.png",
+  },
+  openGraph: {
+    siteName: BRAND,
+    locale: "en_AU",
+    type: "website",
+    images: DEFAULT_OG_IMAGES,
   },
   robots: isProduction
     ? { index: true, follow: true }
@@ -56,6 +63,7 @@ export default function RootLayout({
         className="min-h-full flex flex-col font-sans antialiased text-gray-900 bg-white pb-16 lg:pb-0"
         suppressHydrationWarning
       >
+        <Script id="bic-cookie-consent-init" strategy="beforeInteractive">{`try{if(localStorage.getItem(${JSON.stringify(BIC_COOKIE_CONSENT_KEY)}))document.documentElement.classList.add('bic-cookie-dismissed')}catch(e){}`}</Script>
         <RootChrome turnstileSiteKey={getTurnstileSiteKey()}>
           {children}
         </RootChrome>

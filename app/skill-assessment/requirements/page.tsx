@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/skill-assessment/requirements';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'Assessment Requirements | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'Assessment Requirements' };
 }
 
 export default function SkillAssessmentRequirementsPage() {

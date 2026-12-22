@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/skilled-migration/how-points-are-calculated';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'How PR Points Are Calculated | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'How PR Points Are Calculated' };
 }
 
 export default function HowPointsAreCalculatedPage() {
@@ -21,7 +21,7 @@ export default function HowPointsAreCalculatedPage() {
       eyebrow="Skilled migration · Points test"
       formSource="how_points_calculated_callback"
       categoryLabel="Skilled Migration"
-      categoryHref="/skilled-migration"
+      categoryHref="/migrate-to-australia"
     />
   );
 }

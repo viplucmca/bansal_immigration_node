@@ -23,9 +23,13 @@ import {
   focusRing,
 } from '@/components/ui/brand';
 import { ORG_ID, SITE_ORIGIN } from '@/lib/site/offices';
+import { DEFAULT_OG_IMAGES } from '@/lib/seo/pageMeta';
 import { PROFILES, PROFILE_SLUGS, omaraUrl } from './profiles';
 
 const SITE = SITE_ORIGIN;
+
+/** Profiles with a real photo. The others share the default branded image. */
+const TEAM_OG_PHOTOS = new Set(['arun-bansal', 'vipul-goyal', 'mamta-puri', 'celesty-parmar']);
 
 export function generateStaticParams() {
   return PROFILE_SLUGS.map((slug) => ({ slug }));
@@ -40,14 +44,22 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const p = PROFILES[slug];
-  if (!p) return { title: 'Team member not found | Bansal Immigration' };
+  if (!p) return { title: 'Team member not found' };
   const url = `${SITE}/team/${p.slug}`;
   return {
     title: p.seoTitle,
     description: p.seoDescription,
     keywords: p.keywords,
     alternates: { canonical: url },
-    openGraph: { title: p.seoTitle, description: p.seoDescription, url, type: 'profile' },
+    openGraph: {
+      title: p.seoTitle,
+      description: p.seoDescription,
+      url,
+      type: 'profile',
+      images: TEAM_OG_PHOTOS.has(p.slug)
+        ? [{ url: `/img/og/team-${p.slug}-1200x630.jpg`, width: 1200, height: 630, alt: p.name }]
+        : DEFAULT_OG_IMAGES,
+    },
   };
 }
 

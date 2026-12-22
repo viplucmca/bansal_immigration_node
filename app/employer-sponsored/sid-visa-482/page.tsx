@@ -7,7 +7,7 @@ export const dynamic = 'force-static';
 const PATH = '/employer-sponsored/sid-visa-482';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'Skills in Demand Visa (482) | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'Skills in Demand Visa (482)' };
 }
 
 export default function SidVisa482Page() {

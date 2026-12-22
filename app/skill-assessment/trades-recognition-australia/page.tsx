@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/skill-assessment/trades-recognition-australia';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'Trades Recognition Australia (TRA) | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'Trades Recognition Australia (TRA)' };
 }
 
 export default function TradesRecognitionAustraliaPage() {

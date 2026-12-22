@@ -37,7 +37,7 @@ import {
 } from '@/components/ui/brand';
 
 export const metadata: Metadata = {
-  title: 'AFP National Police Check for Visas | Bansal Immigration',
+  title: 'AFP National Police Check for Visas',
   description:
     'Need an AFP police certificate for a visa or citizenship? We check your ID documents and help you lodge. Fee AUD 99. Start online.',
   keywords: [

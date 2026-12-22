@@ -25,34 +25,38 @@ export default function ClearFeesSection() {
           lede="Choose the right consultation for your migration needs."
         />
 
-        <div className="hp-ftable" role="table" aria-label="Consultation fees compared">
+        <div className="hp-ftable">
           <span className="hp-ftable-rec">RECOMMENDED</span>
 
-          <div className="hp-ftable-fh" role="row">
-            <div className="hp-ftable-c0" role="columnheader">
+          <table className="hp-ftable-t" role="table" aria-label="Consultation fees compared">
+          <thead role="rowgroup">
+          <tr className="hp-ftable-fh" role="row">
+            <th className="hp-ftable-c0" role="columnheader" scope="col">
               What&apos;s included
-            </div>
-            <div className="hp-ftable-c1" role="columnheader">
+            </th>
+            <th className="hp-ftable-c1" role="columnheader" scope="col">
               {COL_FREE}
-            </div>
-            <div className="hp-ftable-c2" role="columnheader">
+            </th>
+            <th className="hp-ftable-c2" role="columnheader" scope="col">
               {COL_PAID}
-            </div>
-          </div>
+            </th>
+          </tr>
+          </thead>
+          <tbody role="rowgroup">
 
           {FEE_ROWS.map((row) => (
-            <div
+            <tr
               key={row.label}
               className={row.fees ? 'hp-ftable-fr hp-ftable-fr-top' : 'hp-ftable-fr'}
               role="row"
             >
-              <div className="hp-ftable-c0" role="rowheader">
+              <th className="hp-ftable-c0" role="rowheader" scope="row">
                 {row.label}
-              </div>
-              <div className="hp-ftable-c1" role="cell" data-l={COL_FREE}>
+              </th>
+              <td className="hp-ftable-c1" role="cell" data-l={COL_FREE}>
                 {row.free}
-              </div>
-              <div className="hp-ftable-c2" role="cell" data-l={COL_PAID}>
+              </td>
+              <td className="hp-ftable-c2" role="cell" data-l={COL_PAID}>
                 {row.fees ? (
                   <span className="hp-fee-amt">
                     {row.paid}
@@ -61,25 +65,29 @@ export default function ClearFeesSection() {
                 ) : (
                   row.paid
                 )}
-              </div>
-            </div>
+              </td>
+            </tr>
           ))}
 
-          <div className="hp-ftable-fr hp-ftable-fb" role="row">
-            <div className="hp-ftable-c0" aria-hidden="true" />
-            <div className="hp-ftable-c1">
+          <tr className="hp-ftable-fr hp-ftable-fb" role="row">
+            <th className="hp-ftable-c0" role="rowheader" scope="row">
+              <span className="sr-only">Book</span>
+            </th>
+            <td className="hp-ftable-c1" role="cell">
               <Link href="/book-an-appointment" className="hp-btn-outline hp-ftable-btn">
                 Book Free Assessment
                 <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
               </Link>
-            </div>
-            <div className="hp-ftable-c2">
+            </td>
+            <td className="hp-ftable-c2" role="cell">
               <Link href="/book-an-appointment" className="hp-btn-primary hp-ftable-btn">
                 Book Consultation
                 <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
               </Link>
-            </div>
-          </div>
+            </td>
+          </tr>
+          </tbody>
+          </table>
         </div>
 
         <p className="hp-fineprint mx-auto max-w-2xl">

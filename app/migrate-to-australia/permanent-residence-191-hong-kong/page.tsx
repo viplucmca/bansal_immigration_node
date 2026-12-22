@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/migrate-to-australia/permanent-residence-191-hong-kong';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: '191 Hong Kong Stream | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: '191 Hong Kong Stream' };
 }
 
 export default function PermanentResidence191HongKongPage() {

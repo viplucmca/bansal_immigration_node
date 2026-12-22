@@ -1,264 +1,33 @@
-import React from 'react';
-import fs from 'fs';
-import path from 'path';
 import Link from 'next/link';
-import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
-import { getPaginatedBlogs, BlogRecord } from '@/lib/db';
-import { BLOGS_PAGE_SEO, buildBlogsPageMetadata } from '@/lib/seo/blogsPageSeo';
-import { ORG_ID, SITE_ORIGIN, WEBSITE_ID } from '@/lib/site/offices';
-import BlogsClient, { BlogCardItem, TopicIcon } from './BlogsClient';
-import './blogs-preview.css';
+import { BLOGS_PAGE_SEO } from '@/lib/seo/blogsPageSeo';
+import BlogsClient, { TopicIcon } from './BlogsClient';
+import type { BlogsListingModel } from './blogListing';
 
-export const dynamic = 'force-dynamic';
+type Props = {
+  model: BlogsListingModel;
+  interClassName: string;
+};
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-inter',
-});
-
-export const metadata: Metadata = buildBlogsPageMetadata();
-
-function resolveBlogImage(imgName?: string | null): string | null {
-  if (!imgName) return null;
-  const trimmed = imgName.trim();
-  if (!trimmed) return null;
-  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
-    return trimmed;
-  }
-  const webPath = trimmed.startsWith('/') ? trimmed : `/img/blog/${trimmed}`;
-  const diskPath = path.join(process.cwd(), 'public', webPath.replace(/^\/+/, ''));
-  return fs.existsSync(diskPath) ? webPath : null;
-}
-
-function formatDate(dateStr?: string | null): string {
-  if (!dateStr) return 'Recent';
-  const d = new Date(dateStr);
-  if (Number.isNaN(d.getTime())) return 'Recent';
-  return d.toLocaleDateString('en-AU', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
-}
-
-function stripHtml(raw?: string | null): string {
-  if (!raw) return '';
-  return raw
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&amp;/gi, '&')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function inferTopic(blog: BlogRecord): {
-  topicKey: BlogCardItem['topicKey'];
-  topicLabel: string;
-  thumbLabel: string;
-} {
-  const hay = `${blog.parent_category || ''} ${blog.title} ${blog.meta_keywords || ''}`.toLowerCase();
-
-  if (
-    hay.includes('student') ||
-    hay.includes('subclass 500') ||
-    hay.includes('subclass 485') ||
-    hay.includes('study')
-  ) {
-    return {
-      topicKey: 'student',
-      topicLabel: 'Student Visas',
-      thumbLabel: 'Student Visas',
-    };
-  }
-  if (
-    hay.includes('partner') ||
-    hay.includes('spouse') ||
-    hay.includes('family') ||
-    hay.includes('820') ||
-    hay.includes('801') ||
-    hay.includes('309')
-  ) {
-    return {
-      topicKey: 'partner',
-      topicLabel: 'Partner & Family',
-      thumbLabel: 'Partner & Family',
-    };
-  }
-  if (
-    hay.includes('state nomination') ||
-    hay.includes('190') ||
-    hay.includes('491')
-  ) {
-    return {
-      topicKey: 'state',
-      topicLabel: 'State Nomination',
-      thumbLabel: 'State Nomination',
-    };
-  }
-  if (
-    hay.includes('skilled') ||
-    hay.includes('189') ||
-    hay.includes('186') ||
-    hay.includes('482') ||
-    hay.includes('vetassess') ||
-    hay.includes('points') ||
-    hay.includes('pte')
-  ) {
-    return {
-      topicKey: 'skilled',
-      topicLabel: 'Skilled Migration',
-      thumbLabel: 'Skilled Migration',
-    };
-  }
-  if (
-    hay.includes('update') ||
-    hay.includes('change') ||
-    hay.includes('rule') ||
-    hay.includes('policy') ||
-    hay.includes('planning level') ||
-    hay.includes('election') ||
-    hay.includes('fee')
-  ) {
-    return {
-      topicKey: 'regulatory',
-      topicLabel: 'Regulatory Updates',
-      thumbLabel: 'Policy Update',
-    };
-  }
-  return {
-    topicKey: 'other',
-    topicLabel: '',
-    thumbLabel: 'Visa Guide',
-  };
-}
-
-function toBlogCardItem(blog: BlogRecord, index: number): BlogCardItem {
-  const { topicKey, topicLabel, thumbLabel } = inferTopic(blog);
-  const rawExcerpt =
-    stripHtml(blog.short_description) ||
-    stripHtml(blog.meta_description) ||
-    stripHtml(blog.description);
-  const excerpt =
-    rawExcerpt.length > 180 ? `${rawExcerpt.slice(0, 177).trim()}...` : rawExcerpt;
-
-  const variants: Array<'' | 'b2' | 'b3'> = ['', 'b2', 'b3'];
-  const thumbVariant = variants[index % variants.length];
-
-  return {
-    id: blog.id,
-    title: blog.title,
-    slug: blog.slug,
-    excerpt:
-      excerpt ||
-      'Read our latest migration guide and regulatory update prepared by Bansal Immigration.',
-    imageUrl: resolveBlogImage(blog.image),
-    imageAlt: blog.image_alt?.trim() || blog.title,
-    author: blog.author?.trim() || 'Arun Bansal (MARN 2418466)',
-    formattedDate: formatDate(blog.published_at || blog.created_at),
-    topicKey,
-    topicLabel,
-    thumbLabel,
-    thumbVariant,
-  };
-}
-
-export default async function BlogsPage(props: {
-  searchParams: Promise<{
-    page?: string;
-    search?: string;
-    category?: string;
-  }>;
-}) {
-  const searchParams = await props.searchParams;
-  const currentPage = Math.max(1, Number(searchParams.page) || 1);
-  const search = (searchParams.search || '').trim();
-  const category = (searchParams.category || '').trim();
-
-  const { blogs, total, totalPages } = await getPaginatedBlogs({
-    page: currentPage,
-    limit: 12,
+export default function BlogsPageView({ model, interClassName }: Props) {
+  const {
+    currentPage,
     search,
     category,
-  });
-
-  const allTotal =
-    search || category
-      ? (await getPaginatedBlogs({ page: 1, limit: 1 })).total
-      : total;
-
-  const showFeatured = currentPage === 1 && !search && !category && blogs.length > 0;
-  const featuredRecord = showFeatured
-    ? blogs.find((b) => Boolean(b.featured)) ?? blogs[0]
-    : null;
-  const featuredItem = featuredRecord ? toBlogCardItem(featuredRecord, 0) : null;
-
-  const gridRecords = featuredRecord
-    ? blogs.filter((b) => b.id !== featuredRecord.id)
-    : blogs;
-  const gridItems = gridRecords.map((b, idx) => toBlogCardItem(b, idx));
-
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'CollectionPage',
-        '@id': `${BLOGS_PAGE_SEO.canonical}#webpage`,
-        url: BLOGS_PAGE_SEO.canonical,
-        name: 'Australian Immigration News and Guides',
-        description: BLOGS_PAGE_SEO.description,
-        inLanguage: 'en-AU',
-        isPartOf: { '@id': WEBSITE_ID },
-        about: { '@id': ORG_ID },
-        primaryImageOfPage: {
-          '@type': 'ImageObject',
-          url: `${SITE_ORIGIN}${BLOGS_PAGE_SEO.openGraphImage}`,
-          width: BLOGS_PAGE_SEO.openGraphImageWidth,
-          height: BLOGS_PAGE_SEO.openGraphImageHeight,
-        },
-        mainEntity: { '@id': `${BLOGS_PAGE_SEO.canonical}#list` },
-        breadcrumb: { '@id': `${BLOGS_PAGE_SEO.canonical}#breadcrumb` },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${BLOGS_PAGE_SEO.canonical}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: SITE_ORIGIN,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Blogs & Guides',
-            item: BLOGS_PAGE_SEO.canonical,
-          },
-        ],
-      },
-      {
-        '@type': 'ItemList',
-        '@id': `${BLOGS_PAGE_SEO.canonical}#list`,
-        itemListElement: blogs.map((b, idx) => ({
-          '@type': 'ListItem',
-          position: idx + 1,
-          url: `${BLOGS_PAGE_SEO.canonical}/${b.slug}`,
-          name: b.title,
-        })),
-      },
-    ],
-  };
+    total,
+    totalPages,
+    allTotal,
+    featuredItem,
+    gridItems,
+    jsonLd,
+  } = model;
 
   return (
-    <div className={`bl-preview ${inter.variable}`}>
+    <div className={`bl-preview ${interClassName}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Breadcrumbs */}
       <nav className="crumbs" aria-label="Breadcrumb">
         <div className="wrap">
           <ol>
@@ -272,7 +41,6 @@ export default async function BlogsPage(props: {
         </div>
       </nav>
 
-      {/* Hero */}
       <section className="hero solo">
         <div className="wrap">
           <div>
@@ -313,7 +81,6 @@ export default async function BlogsPage(props: {
         </div>
       </section>
 
-      {/* Proof Bar */}
       <div className="proofbar">
         <div className="wrap">
           <ul className="proof">
@@ -363,7 +130,6 @@ export default async function BlogsPage(props: {
         </div>
       </div>
 
-      {/* Main Articles Section */}
       <section className="sec">
         <div className="wrap">
           <div className="shd">
@@ -424,7 +190,6 @@ export default async function BlogsPage(props: {
         </div>
       </section>
 
-      {/* Tailored Assessment & Editorial Standard */}
       <section className="sec alt">
         <div className="wrap">
           <div className="x-prep">
@@ -482,22 +247,21 @@ export default async function BlogsPage(props: {
                 }}
               >
                 All articles published by Bansal Immigration are reviewed by Registered Migration
-                Agents (OMARA) to ensure alignment with the Migration Act 1958 and current
-                Department of Home Affairs directives. Content is educational and does not
-                constitute formal legal counsel. For individual advice, schedule an appointment.
+                Agents (OMARA) to ensure alignment with the Migration Act 1958 and current Department
+                of Home Affairs directives. Content is educational and does not constitute formal
+                legal counsel. For individual advice, schedule an appointment.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Final Dark CTA */}
       <section className="sec dark final">
         <div className="wrap">
           <h2>Ready to talk about your visa?</h2>
           <p className="lead">
-            Tell us where you are now and where you want to be. We will explain your options in
-            plain English.
+            Tell us where you are now and where you want to be. We will explain your options in plain
+            English.
           </p>
           <div className="btnrow">
             <Link className="btn btn-gold" href="/book-an-appointment">

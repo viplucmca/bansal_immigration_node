@@ -16,7 +16,9 @@ import ContactFaqAccordion from '@/components/contact/ContactFaqAccordion';
 import ContactJsonLd from '@/components/contact/ContactJsonLd';
 import { CONTACT } from '@/lib/nav';
 import { CONTACT_PAGE_SEO, buildContactPageMetadata } from '@/lib/seo/contactPageSeo';
+import OfficeMapReveal from '@/components/home/OfficeMapReveal';
 import { OFFICES } from '@/lib/site/offices';
+import '../contact-preview.css';
 
 export const metadata: Metadata = buildContactPageMetadata();
 
@@ -167,12 +169,11 @@ export default function ContactPage() {
                 <p className="cp-off-reg">
                   {o.region} {o.postalCode}
                 </p>
-                <iframe
-                  title={`Map of the ${OFFICE_HEADINGS[o.id]}`}
-                  className="hp-off-map"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  src={`https://www.google.com/maps?q=${encodeURIComponent(o.mapQuery)}&output=embed`}
+                <OfficeMapReveal
+                  name={OFFICE_HEADINGS[o.id]}
+                  query={o.mapQuery}
+                  mapClassName="hp-off-map"
+                  placeholderClassName="hp-off-map hp-off-map--placeholder flex items-center justify-center"
                 />
                 <ul>
                   <li>

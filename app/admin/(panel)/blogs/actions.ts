@@ -5,6 +5,10 @@ import { requireAdmin } from '@/lib/admin/auth';
 import { slugify } from '@/lib/admin/format';
 import { savePublicImage, savePublicPdf } from '@/lib/admin/uploads';
 import { getDb } from '@/lib/db';
+import {
+  revalidateAfterBlogChange,
+  revalidateAfterBlogDelete,
+} from '@/lib/cache/publicPages';
 
 function isRedirect(error: unknown) {
   return (
@@ -66,6 +70,12 @@ export async function saveBlog(formData: FormData) {
     };
 
     if (id) {
+      const [existingRows] = await db.query<any[]>(
+        'SELECT slug FROM blogs WHERE id = ? LIMIT 1',
+        [id]
+      );
+      const previousSlug = existingRows[0]?.slug ?? null;
+
       await db.query(
         `UPDATE blogs SET title=?, slug=?, short_description=?, description=?, image=COALESCE(?, image), image_alt=?,
          pdf_doc=COALESCE(?, pdf_doc), youtube_url=?, meta_title=?, meta_description=?, meta_keywords=?, author=?,
@@ -90,6 +100,7 @@ export async function saveBlog(formData: FormData) {
           id,
         ]
       );
+      revalidateAfterBlogChange(values.slug, previousSlug);
       redirect(`/admin/blogs/${id}?saved=Post%20saved`);
     }
 
@@ -115,6 +126,7 @@ export async function saveBlog(formData: FormData) {
         values.status,
       ]
     );
+    revalidateAfterBlogChange(values.slug);
     redirect(`/admin/blogs/${result.insertId}?saved=Post%20created`);
   } catch (error) {
     if (isRedirect(error)) throw error;
@@ -130,6 +142,9 @@ export async function deleteBlog(formData: FormData) {
     redirect(`/admin/blogs/${id || ''}?error=Tick%20confirm%20before%20deleting.`);
   }
   const db = getDb();
+  const [rows] = await db.query<any[]>('SELECT slug FROM blogs WHERE id = ? LIMIT 1', [id]);
+  const slug = rows[0]?.slug;
   await db.query('DELETE FROM blogs WHERE id = ?', [id]);
+  if (slug) revalidateAfterBlogDelete(slug);
   redirect('/admin/blogs?saved=Post%20deleted');
 }

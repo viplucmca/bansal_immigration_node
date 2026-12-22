@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import LegalDocument from '@/components/legal/LegalDocument';
 
 export const metadata: Metadata = {
-  title: 'Disclaimer - Bansal Immigration Consultants',
+  title: 'Disclaimer',
   description: 'Read our disclaimer to understand the limitations and scope of our immigration consulting services.',
   alternates: { canonical: 'https://www.bansalimmigration.com.au/disclaimer' },
 };

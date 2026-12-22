@@ -119,6 +119,20 @@ export interface BlogRecord {
   updated_at?: string;
 }
 
+/** Some older rows have a stray hyphen at the start or end of the slug. Public URLs never do. */
+function cleanSlug(slug: string): string {
+  return slug.trim().replace(/^-+|-+$/g, '');
+}
+
+function slugVariants(slug: string): [string, string, string] {
+  const clean = cleanSlug(slug);
+  return [clean, `${clean}-`, `-${clean}`];
+}
+
+function withCleanSlugs(rows: BlogRecord[] | null | undefined): BlogRecord[] {
+  return (rows || []).map((row) => ({ ...row, slug: cleanSlug(row.slug || '') }));
+}
+
 export interface PaginatedBlogsResult {
   blogs: BlogRecord[];
   total: number;
@@ -175,7 +189,7 @@ export async function getPaginatedBlogs(options: {
   );
 
   return {
-    blogs: (rows as BlogRecord[]) || [],
+    blogs: withCleanSlugs(rows as BlogRecord[]),
     total,
     totalPages,
     currentPage: page,
@@ -201,30 +215,39 @@ export async function getBlogs(featuredOnly = false, search = ''): Promise<BlogR
   sql += ' ORDER BY COALESCE(published_at, created_at) DESC';
 
   const [rows] = await db.query<any[]>(sql, params);
-  return (rows as BlogRecord[]) || [];
+  return withCleanSlugs(rows as BlogRecord[]);
 }
 
 export async function getBlog(slug: string): Promise<BlogRecord | null> {
   if (HIDDEN_BLOG_SLUGS.has(slug)) return null;
   const db = getDb();
   const [rows] = await db.query<any[]>(
-    'SELECT * FROM blogs WHERE slug = ? AND status = 1 LIMIT 1',
-    [slug]
+    'SELECT * FROM blogs WHERE slug IN (?, ?, ?) AND status = 1 LIMIT 1',
+    slugVariants(slug)
   );
-  return rows && rows.length > 0 ? (rows[0] as BlogRecord) : null;
+  return withCleanSlugs(rows as BlogRecord[])[0] ?? null;
 }
 
-export async function getRelatedBlogs(excludeId: number, limit = 3): Promise<BlogRecord[]> {
+export async function getPublishedBlogSlugs(): Promise<string[]> {
   const db = getDb();
   const [rows] = await db.query<any[]>(
-    'SELECT * FROM blogs WHERE status = 1 AND slug <> ? AND id != ? ORDER BY COALESCE(published_at, created_at) DESC LIMIT ?',
-    ['test-title', excludeId, limit]
+    'SELECT slug FROM blogs WHERE status = 1 ORDER BY id ASC'
   );
-  return (rows as BlogRecord[]) || [];
+  return (rows || [])
+    .map((row) => cleanSlug(row.slug || ''))
+    .filter((slug) => slug && !HIDDEN_BLOG_SLUGS.has(slug));
 }
 
 import { fallbackSuccessStories } from '@/lib/data/fallbackSuccessStories';
+import { publicFileExists } from '@/lib/site/publicFile';
 import { presentSuccessStory } from '@/lib/successStories/present';
+
+/** Public view of a story: clean slug, and no image when the uploaded file is missing. */
+function publicStory(row: SuccessStoryRecord): SuccessStoryRecord {
+  const story = presentSuccessStory(row);
+  const missing = Boolean(story.image?.startsWith('/')) && !publicFileExists(story.image as string);
+  return { ...story, slug: cleanSlug(story.slug), image: missing ? null : story.image };
+}
 
 export interface SuccessStoryRecord {
   id: number;
@@ -263,24 +286,21 @@ export async function getSuccessStories(): Promise<SuccessStoryRecord[]> {
       'SELECT * FROM success_stories WHERE status = 1 ORDER BY `order` ASC, id DESC'
     );
     if (rows && rows.length > 0) {
-      return rows.map((row) => presentSuccessStory(row as SuccessStoryRecord));
+      return rows.map((row) => publicStory(row as SuccessStoryRecord));
     }
   } catch (error) {
     console.warn('Could not query success_stories table, using fallback:', error);
   }
   return fallbackSuccessStories.map((story) =>
-    presentSuccessStory(story as unknown as SuccessStoryRecord)
+    publicStory(story as unknown as SuccessStoryRecord)
   );
 }
 
 export async function getSuccessStory(slug: string): Promise<SuccessStoryRecord | null> {
   try {
     const db = getDb();
-    const slugCandidates = [
-      slug,
-      slug.replace(/^-+/, ''),
-      slug.startsWith('-') ? slug : `-${slug}`,
-    ].filter((s, i, arr) => s && arr.indexOf(s) === i);
+    const clean = cleanSlug(slug);
+    const slugCandidates = [...slugVariants(slug), `-${clean}-`];
 
     for (const candidate of slugCandidates) {
       const [rows] = await db.query<any[]>(
@@ -288,18 +308,33 @@ export async function getSuccessStory(slug: string): Promise<SuccessStoryRecord 
         [candidate]
       );
       if (rows && rows.length > 0) {
-        return presentSuccessStory(rows[0] as SuccessStoryRecord);
+        return publicStory(rows[0] as SuccessStoryRecord);
       }
     }
   } catch (error) {
     console.warn('Could not query success_story, using fallback:', error);
   }
-  const norm = slug.trim().replace(/^-+/, '');
+  const norm = cleanSlug(slug);
   const match = fallbackSuccessStories.find((s) => {
-    const sNorm = s.slug.trim().replace(/^-+/, '');
+    const sNorm = cleanSlug(s.slug);
     return s.slug === slug || sNorm === norm;
   });
-  return match ? presentSuccessStory(match as unknown as SuccessStoryRecord) : null;
+  return match ? publicStory(match as unknown as SuccessStoryRecord) : null;
+}
+
+export async function getPublishedSuccessStorySlugs(): Promise<string[]> {
+  try {
+    const db = getDb();
+    const [rows] = await db.query<any[]>(
+      'SELECT slug FROM success_stories WHERE status = 1 ORDER BY id ASC'
+    );
+    if (rows?.length) {
+      return rows.map((row) => cleanSlug(row.slug || '')).filter(Boolean);
+    }
+  } catch (error) {
+    console.warn('Could not list success story slugs:', error);
+  }
+  return fallbackSuccessStories.map((story) => cleanSlug(story.slug)).filter(Boolean);
 }
 
 export interface AnzscoOccupationRecord {

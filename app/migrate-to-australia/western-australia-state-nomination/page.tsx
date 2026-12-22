@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/migrate-to-australia/western-australia-state-nomination';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'Western Australia State Nomination | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'Western Australia State Nomination' };
 }
 
 export default function WesternAustraliaStateNominationPage() {

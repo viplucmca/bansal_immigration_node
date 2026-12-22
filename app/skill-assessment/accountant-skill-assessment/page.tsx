@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/skill-assessment/accountant-skill-assessment';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'Accountant Skill Assessment | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'Accountant Skill Assessment' };
 }
 
 export default function AccountantSkillAssessmentPage() {

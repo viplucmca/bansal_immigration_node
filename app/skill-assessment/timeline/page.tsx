@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/skill-assessment/timeline';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'Assessment Timeline | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'Assessment Timeline' };
 }
 
 export default function SkillAssessmentTimelinePage() {

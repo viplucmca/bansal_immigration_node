@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google';
 import './migrate-v3.css';
 import RichText from '@/components/content/RichText';
 import { plainText, type Block, type ContentPageData, type ContentSection } from '@/lib/content';
+import { SERVICE_GUIDES } from '@/lib/blogs/serviceGuides';
 import { splitFact } from '@/lib/servicePage/splitFact';
 import { MigrateV3Tracker } from './MigrateV3Tracker';
 import { MigrateCallbackForm } from './MigrateCallbackForm';
@@ -227,6 +228,7 @@ export function MigrateV3ContentPage({
   const contentSections: ContentSection[] = c.sections.filter(
     (s) => s.kind !== 'keyfacts' && s.kind !== 'related' && s.kind !== 'form',
   );
+  const guides = SERVICE_GUIDES[c.path] ?? [];
   const relatedSection = c.sections.find((s) => s.kind === 'related');
 
   const updatedLd = c.updated
@@ -430,6 +432,22 @@ export function MigrateV3ContentPage({
                   </details>
                 ))}
               </div>
+            </section>
+          ) : null}
+
+          {guides.length > 0 ? (
+            <section className="s s-rel" id="related-guides">
+              <h3 className="s-sub">Related guides</h3>
+              <ul className="c-rel">
+                {guides.map((guide) => (
+                  <li key={guide.slug}>
+                    <Link href={`/blogs/${guide.slug}`}>
+                      {guide.title}
+                      <ArrowIcon />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </section>
           ) : null}
 

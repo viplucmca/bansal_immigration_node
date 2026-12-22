@@ -593,14 +593,14 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Mega menu panel */}
+        {openMenu === 'visa' && (
         <div
           id="menu-visa"
           role="region"
           aria-label="Visa services"
           onMouseEnter={keepOpen}
           onMouseLeave={leaveHover}
-          className={`hidden absolute inset-x-0 top-full z-40 ${openMenu === 'visa' ? 'lg:block' : ''}`}
+          className="absolute inset-x-0 top-full z-40 hidden lg:block"
         >
           <div className={menuWrap}>
             <div className="hp-mega-sheet bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-2xl flex overflow-hidden min-w-0">
@@ -676,15 +676,16 @@ export default function Header() {
             </div>
           </div>
         </div>
+        )}
 
-        {/* Tools panel */}
+        {openMenu === 'tools' && (
         <div
           id="menu-tools"
           role="region"
           aria-label="Tools and calculators"
           onMouseEnter={keepOpen}
           onMouseLeave={leaveHover}
-          className={`hidden absolute inset-x-0 top-full z-40 ${openMenu === 'tools' ? 'lg:block' : ''}`}
+          className="absolute inset-x-0 top-full z-40 hidden lg:block"
         >
           <div className={menuWrap}>
             <div className="hp-mega-sheet bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-2xl grid grid-cols-12 overflow-hidden min-w-0">
@@ -735,13 +736,14 @@ export default function Header() {
             </div>
           </div>
         </div>
+        )}
 
-        {/* About panel */}
+        {searchOpen && (
         <div
           id="menu-search"
           role="search"
           aria-label="Search site"
-          className={`hidden absolute inset-x-0 top-full z-40 ${searchOpen ? 'lg:block' : ''}`}
+          className="absolute inset-x-0 top-full z-40 hidden lg:block"
         >
           <div className={menuWrap}>
             <div className="bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-2xl p-4 sm:p-6">
@@ -749,14 +751,16 @@ export default function Header() {
             </div>
           </div>
         </div>
+        )}
 
+        {openMenu === 'about' && (
         <div
           id="menu-about"
           role="region"
           aria-label="About Bansal Immigration"
           onMouseEnter={keepOpen}
           onMouseLeave={leaveHover}
-          className={`hidden absolute inset-x-0 top-full z-40 ${openMenu === 'about' ? 'lg:block' : ''}`}
+          className="absolute inset-x-0 top-full z-40 hidden lg:block"
         >
           <div className={menuWrap}>
             <div className="bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-2xl grid grid-cols-12 overflow-hidden min-w-0">
@@ -796,6 +800,7 @@ export default function Header() {
             </div>
           </div>
         </div>
+        )}
       </header>
       </div>
 

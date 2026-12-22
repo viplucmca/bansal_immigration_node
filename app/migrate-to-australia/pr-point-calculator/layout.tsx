@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
+import JsonLd from '@/components/seo/JsonLd';
+import { buildToolPageSchema } from '@/lib/seo/toolPageSchema';
 
 export const metadata: Metadata = {
-  title: 'PR Points Calculator Australia (189, 190, 491)',
+  title: 'PR Points Calculator (189, 190, 491)',
   description:
-    'Free Australia PR points calculator for visas 189, 190 and 491. See current points and the new points test from 1 July 2027, then speak to a migration agent.',
+    'Free Australia PR points calculator for visas 189, 190 and 491. See your current points and your score under the new test from 1 July 2027.',
   keywords: [
     'Australia PR points',
     'Australia PR points calculator',
@@ -20,5 +22,19 @@ export const metadata: Metadata = {
 };
 
 export default function PrPointCalculatorLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <JsonLd
+        data={buildToolPageSchema({
+          path: '/migrate-to-australia/pr-point-calculator',
+          name: 'Australian PR Points Calculator for Visas 189, 190 and 491',
+          description: String(metadata.description),
+          parent: { name: 'Skilled Migration', path: '/migrate-to-australia' },
+          crumb: 'PR Points Calculator',
+          freeTool: true,
+        })}
+      />
+      {children}
+    </>
+  );
 }

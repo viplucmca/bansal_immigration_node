@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import LegalDocument from '@/components/legal/LegalDocument';
 
 export const metadata: Metadata = {
-  title: 'Terms & Conditions - Bansal Immigration Consultants',
+  title: 'Terms & Conditions',
   description: 'Read our terms and conditions to understand the terms of service for Bansal Immigration Consultants immigration services.',
   alternates: { canonical: 'https://www.bansalimmigration.com.au/terms-conditions' },
 };

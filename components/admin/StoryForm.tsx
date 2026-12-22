@@ -51,6 +51,7 @@ export function StoryForm({ story }: { story?: StoryFormValues }) {
         <label className={labelClass}>
           Slug
           <input name="slug" defaultValue={story?.slug || ''} placeholder="Leave blank to generate" className={fieldClass} />
+          <span className="mt-1 block text-xs text-slate-500">New pages: keep it to 3 to 6 words. Do not shorten the slug of a published page.</span>
         </label>
         <label className={labelClass}>
           Client name
@@ -107,6 +108,7 @@ export function StoryForm({ story }: { story?: StoryFormValues }) {
         <label className={`${labelClass} sm:col-span-2`}>
           Meta description
           <textarea name="meta_description" rows={2} defaultValue={story?.meta_description || ''} className={fieldClass} />
+          <span className="mt-1 block text-xs text-slate-500">Write 120 to 155 characters. Do not paste the opening paragraph.</span>
         </label>
         <label className={`${labelClass} sm:col-span-2`}>
           Meta keywords

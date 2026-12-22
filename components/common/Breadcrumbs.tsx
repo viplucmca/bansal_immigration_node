@@ -72,13 +72,13 @@ export default function Breadcrumbs({ items, className = '' }: BreadcrumbsProps)
       />
       <nav
         aria-label="Breadcrumb"
-        className="flex items-center overflow-x-auto py-3 text-xs sm:text-sm text-slate-500 font-medium no-scrollbar"
+        className="flex items-center overflow-x-auto py-3 text-xs sm:text-sm text-slate-600 font-medium no-scrollbar"
       >
         <ol className="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
           <li className="flex items-center">
             <Link
               href="/"
-              className="flex items-center gap-1.5 text-slate-500 hover:text-brand-800 transition-colors font-medium"
+              className="flex items-center gap-1.5 text-slate-600 hover:text-brand-800 transition-colors font-medium"
             >
               <Home className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 hover:text-brand-800 shrink-0" />
               <span>Home</span>
@@ -93,7 +93,7 @@ export default function Breadcrumbs({ items, className = '' }: BreadcrumbsProps)
                 {item.href && !isLast ? (
                   <Link
                     href={item.href}
-                    className="text-slate-500 hover:text-brand-800 transition-colors whitespace-nowrap font-medium"
+                    className="text-slate-600 hover:text-brand-800 transition-colors whitespace-nowrap font-medium"
                   >
                     {item.label}
                   </Link>

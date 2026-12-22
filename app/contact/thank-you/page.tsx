@@ -3,9 +3,10 @@ import Link from 'next/link';
 import { CheckCircle2 } from 'lucide-react';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 import { homeContainer, btnPrimaryLight, btnGhostLight, focusRing } from '@/components/ui/brand';
+import '../../contact-preview.css';
 
 export const metadata: Metadata = {
-  title: 'Thank you | Bansal Immigration',
+  title: 'Thank you',
   description: 'We received your enquiry. A registered migration agent will contact you.',
   robots: { index: false, follow: false },
 };

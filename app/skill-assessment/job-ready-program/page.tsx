@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/skill-assessment/job-ready-program';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'Job Ready Program (JRP) | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'Job Ready Program (JRP)' };
 }
 
 export default function JobReadyProgramPage() {

@@ -11,7 +11,7 @@ const PATH = '/migrate-to-australia/permanent-residence-skilled-regional-visa-su
 export function generateMetadata(): Metadata {
   return (
     contentMetadata(PATH) ?? {
-      title: 'Permanent Residence Skilled Regional Visa (191) | Bansal Immigration',
+      title: 'Permanent Residence Skilled Regional Visa (191)',
     }
   );
 }

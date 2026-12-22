@@ -97,7 +97,7 @@ export function StepHeader({
           <span className="inline-block text-xs font-bold text-[#0d2a4b] bg-[#e3edf9] border border-[#bfcce0] px-2.5 py-1 rounded-full whitespace-nowrap">
             {chip}
           </span>
-          {chipNote && <span className="block text-[10px] text-slate-400 mt-0.5">{chipNote}</span>}
+          {chipNote && <span className="block text-xs text-slate-600 mt-0.5">{chipNote}</span>}
         </div>
       )}
     </div>

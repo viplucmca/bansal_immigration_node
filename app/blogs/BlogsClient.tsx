@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { blogsListingHref } from '@/lib/blogs/paths';
 
 export interface BlogCardItem {
   id: number;
@@ -89,14 +90,8 @@ export default function BlogsClient({
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [brokenImages, setBrokenImages] = useState<Record<number, boolean>>({});
 
-  const buildPageHref = (page: number, cat = initialCategory, q = initialSearch) => {
-    const params = new URLSearchParams();
-    if (cat) params.set('category', cat);
-    if (q.trim()) params.set('search', q.trim());
-    if (page > 1) params.set('page', String(page));
-    const qs = params.toString();
-    return qs ? `/blogs?${qs}` : '/blogs';
-  };
+  const buildPageHref = (page: number, cat = initialCategory, q = initialSearch) =>
+    blogsListingHref(page, { category: cat, search: q });
 
   const handleCategoryClick = (catQuery: string) => {
     router.push(buildPageHref(1, catQuery, searchQuery), { scroll: false });

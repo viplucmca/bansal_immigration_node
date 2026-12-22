@@ -11,7 +11,7 @@ const PATH = '/skill-assessment/nursing-aphara-registration-and-anmac-skill-asse
 export function generateMetadata(): Metadata {
   return (
     contentMetadata(PATH) ?? {
-      title: 'Nursing (AHPRA and ANMAC) Skill Assessment | Bansal Immigration',
+      title: 'Nursing (AHPRA and ANMAC) Skill Assessment',
     }
   );
 }

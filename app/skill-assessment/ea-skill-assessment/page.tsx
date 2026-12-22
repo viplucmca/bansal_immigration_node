@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/skill-assessment/ea-skill-assessment';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'Engineers Australia Skill Assessment | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'Engineers Australia Skill Assessment' };
 }
 
 export default function EaSkillAssessmentPage() {

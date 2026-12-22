@@ -5,6 +5,10 @@ import { requireAdmin } from '@/lib/admin/auth';
 import { slugify } from '@/lib/admin/format';
 import { savePublicImage, savePublicPdf } from '@/lib/admin/uploads';
 import { getDb } from '@/lib/db';
+import {
+  revalidateAfterSuccessStoryChange,
+  revalidateAfterSuccessStoryListChange,
+} from '@/lib/cache/publicPages';
 
 function isRedirect(error: unknown) {
   return (
@@ -82,12 +86,19 @@ export async function saveStory(formData: FormData) {
     ];
 
     if (id) {
+      const [existingRows] = await db.query<any[]>(
+        'SELECT slug FROM success_stories WHERE id = ? LIMIT 1',
+        [id]
+      );
+      const previousSlug = existingRows[0]?.slug ?? null;
+
       await db.query(
         `UPDATE success_stories SET title=?, slug=?, excerpt=?, content=?, client_name=?, client_country=?, visa_type=?,
          image=COALESCE(?, image), image_alt=?, pdf_doc=COALESCE(?, pdf_doc), youtube_url=?, meta_title=?, meta_description=?,
          meta_keywords=?, status=?, featured=?, \`order\`=?, success_date=?, updated_at=NOW() WHERE id=?`,
         [...shared, id]
       );
+      revalidateAfterSuccessStoryChange(slug, previousSlug);
       redirect(`/admin/success-stories/${id}?saved=Story%20saved`);
     }
 
@@ -97,6 +108,7 @@ export async function saveStory(formData: FormData) {
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
       shared
     );
+    revalidateAfterSuccessStoryChange(slug);
     redirect(`/admin/success-stories/${result.insertId}?saved=Story%20created`);
   } catch (error) {
     if (isRedirect(error)) throw error;
@@ -112,7 +124,14 @@ export async function deleteStory(formData: FormData) {
     redirect(`/admin/success-stories/${id || ''}?error=Tick%20confirm%20before%20deleting.`);
   }
   const db = getDb();
+  const [rows] = await db.query<any[]>(
+    'SELECT slug FROM success_stories WHERE id = ? LIMIT 1',
+    [id]
+  );
+  const slug = rows[0]?.slug;
   await db.query('DELETE FROM success_stories WHERE id = ?', [id]);
+  if (slug) revalidateAfterSuccessStoryChange(slug);
+  else revalidateAfterSuccessStoryListChange();
   redirect('/admin/success-stories?saved=Story%20deleted');
 }
 
@@ -136,5 +155,6 @@ export async function moveStory(formData: FormData) {
     await db.query('UPDATE success_stories SET `order` = ?, updated_at = NOW() WHERE id = ?', [otherOrder, current.id]);
     await db.query('UPDATE success_stories SET `order` = ?, updated_at = NOW() WHERE id = ?', [currentOrder, other.id]);
   }
+  revalidateAfterSuccessStoryListChange();
   redirect('/admin/success-stories?saved=Order%20updated');
 }

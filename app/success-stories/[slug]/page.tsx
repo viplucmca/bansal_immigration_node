@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -18,9 +18,22 @@ import {
   Calculator,
   Search,
 } from 'lucide-react';
-import { getSuccessStory, getSuccessStories } from '@/lib/db';
+import { getPublishedSuccessStorySlugs, getSuccessStory, getSuccessStories } from '@/lib/db';
+import { STORY_OG_IMAGES, isoDate, storySeo } from '@/lib/seo/pageMeta';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 import SuccessStoryVideo from '@/components/success-stories/SuccessStoryVideo';
+
+/** ISR window (seconds). Keep in sync with lib/cache/publicPages.ts */
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  try {
+    const slugs = await getPublishedSuccessStorySlugs();
+    return slugs.map((slug) => ({ slug }));
+  } catch {
+    return [];
+  }
+}
 
 export async function generateMetadata({
   params,
@@ -29,18 +42,22 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const story = await getSuccessStory(slug);
-  if (!story) return { title: 'Success Story | Bansal Immigration' };
+  if (!story) return { title: 'Success Story' };
 
-  const url = `https://www.bansalimmigration.com.au/success-stories/${slug}`;
+  const url = `https://www.bansalimmigration.com.au/success-stories/${story.slug}`;
+  const seo = storySeo(story);
   return {
-    title: `${story.title} - Success Story | Bansal Immigration`,
-    description: story.excerpt || undefined,
+    title: { absolute: seo.title },
+    description: seo.description,
     alternates: { canonical: url },
     openGraph: {
-      title: `${story.title} - Success Story | Bansal Immigration`,
-      description: story.excerpt || undefined,
+      title: seo.title,
+      description: seo.description,
       url,
       type: 'article',
+      publishedTime: isoDate(story.created_at),
+      modifiedTime: isoDate(story.updated_at),
+      images: story.image ? [{ url: story.image, alt: story.image_alt?.trim() || story.title }] : STORY_OG_IMAGES,
     },
   };
 }
@@ -53,6 +70,7 @@ export default async function SuccessStoryDetailPage({
   const { slug } = await params;
   const story = await getSuccessStory(slug);
   if (!story) notFound();
+  if (story.slug !== slug) permanentRedirect(`/success-stories/${story.slug}`);
 
   const allStories = await getSuccessStories();
   const relatedStories = allStories.filter((s) => s.slug !== story.slug).slice(0, 3);
@@ -148,15 +166,15 @@ export default async function SuccessStoryDetailPage({
               {/* Case Highlights Quick Stats */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-white p-6 rounded-2xl border border-slate-200/90 shadow-2xs">
                 <div className="space-y-1">
-                  <p className="text-xs uppercase tracking-wider font-bold text-slate-400">Client</p>
+                  <p className="text-xs uppercase tracking-wider font-bold text-slate-600">Client</p>
                   <p className="text-sm font-bold text-slate-900">{story.client_name}</p>
                 </div>
                 <div className="space-y-1 sm:border-l sm:border-slate-100 sm:pl-4">
-                  <p className="text-xs uppercase tracking-wider font-bold text-slate-400">Pathway</p>
+                  <p className="text-xs uppercase tracking-wider font-bold text-slate-600">Pathway</p>
                   <p className="text-sm font-bold text-brand-800">{story.visa_type || 'Australian Visa'}</p>
                 </div>
                 <div className="space-y-1 sm:border-l sm:border-slate-100 sm:pl-4">
-                  <p className="text-xs uppercase tracking-wider font-bold text-slate-400">Status</p>
+                  <p className="text-xs uppercase tracking-wider font-bold text-slate-600">Status</p>
                   <p className="text-sm font-bold text-emerald-700 flex items-center gap-1">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 inline shrink-0" />
                     {story.outcome || 'Visa Granted'}
@@ -229,7 +247,7 @@ export default async function SuccessStoryDetailPage({
                   <div className="flex items-start gap-3">
                     <User className="w-4 h-4 text-brand-800 shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs uppercase font-bold text-slate-400">Client / Applicant</p>
+                      <p className="text-xs uppercase font-bold text-slate-600">Client / Applicant</p>
                       <p className="font-semibold text-slate-900">{story.client_name}</p>
                     </div>
                   </div>
@@ -237,7 +255,7 @@ export default async function SuccessStoryDetailPage({
                   <div className="flex items-start gap-3">
                     <Briefcase className="w-4 h-4 text-brand-800 shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs uppercase font-bold text-slate-400">Visa Pathway</p>
+                      <p className="text-xs uppercase font-bold text-slate-600">Visa Pathway</p>
                       <p className="font-semibold text-slate-900">{story.visa_type || 'Migration'}</p>
                     </div>
                   </div>
@@ -245,7 +263,7 @@ export default async function SuccessStoryDetailPage({
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs uppercase font-bold text-slate-400">Final Outcome</p>
+                      <p className="text-xs uppercase font-bold text-slate-600">Final Outcome</p>
                       <p className="font-semibold text-emerald-700">{story.outcome || 'Visa Granted'}</p>
                     </div>
                   </div>
@@ -253,7 +271,7 @@ export default async function SuccessStoryDetailPage({
                   <div className="flex items-start gap-3">
                     <Calendar className="w-4 h-4 text-brand-800 shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs uppercase font-bold text-slate-400">Decision Date</p>
+                      <p className="text-xs uppercase font-bold text-slate-600">Decision Date</p>
                       <p className="font-semibold text-slate-900">{story.date || '2025'}</p>
                     </div>
                   </div>
@@ -261,7 +279,7 @@ export default async function SuccessStoryDetailPage({
                   <div className="flex items-start gap-3">
                     <MapPin className="w-4 h-4 text-brand-800 shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs uppercase font-bold text-slate-400">Locations</p>
+                      <p className="text-xs uppercase font-bold text-slate-600">Locations</p>
                       <p className="font-semibold text-slate-900">Melbourne &amp; Adelaide CBD</p>
                     </div>
                   </div>
@@ -269,7 +287,7 @@ export default async function SuccessStoryDetailPage({
                   <div className="flex items-start gap-3">
                     <ShieldCheck className="w-4 h-4 text-brand-800 shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs uppercase font-bold text-slate-400">Regulatory Code</p>
+                      <p className="text-xs uppercase font-bold text-slate-600">Regulatory Code</p>
                       <p className="text-xs text-slate-600">Statutory OMARA Code of Conduct</p>
                     </div>
                   </div>

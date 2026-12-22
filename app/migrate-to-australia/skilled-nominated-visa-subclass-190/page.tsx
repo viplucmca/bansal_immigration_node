@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/migrate-to-australia/skilled-nominated-visa-subclass-190';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'Skilled Nominated Visa (190) | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'Skilled Nominated Visa (190)' };
 }
 
 export default function SkilledNominated190Page() {

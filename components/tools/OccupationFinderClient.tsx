@@ -407,7 +407,7 @@ export default function OccupationFinderClient() {
                                 <span className="sr-only">(opens in a new tab)</span>
                               </a>
                               {opt.permanent_visa && (
-                                <span className="block w-fit bg-brand-50 text-brand-900 border border-brand-100 text-[10px] font-bold px-2 py-0.5 rounded-full tracking-wide uppercase mt-1">
+                                <span className="block w-fit bg-brand-50 text-brand-900 border border-brand-100 text-xs font-bold px-2 py-0.5 rounded-full tracking-wide uppercase mt-1">
                                   Permanent visa
                                 </span>
                               )}

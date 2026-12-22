@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/migrate-to-australia/victoria-state-nomination';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'Victoria State Nomination | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'Victoria State Nomination' };
 }
 
 export default function VictoriaStateNominationPage() {

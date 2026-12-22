@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/skill-assessment/skills-assessment-for-teachers';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'Skills Assessment for Teachers (AITSL) | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'Skills Assessment for Teachers (AITSL)' };
 }
 
 export default function SkillsAssessmentTeachersPage() {

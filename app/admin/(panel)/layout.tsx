@@ -3,7 +3,7 @@ import { AdminNav } from '@/components/admin/AdminNav';
 import { requireAdmin } from '@/lib/admin/auth';
 
 export const metadata: Metadata = {
-  title: 'Admin | Bansal Immigration',
+  title: 'Admin',
   robots: { index: false, follow: false },
 };
 

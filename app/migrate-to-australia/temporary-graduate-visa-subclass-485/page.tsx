@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/migrate-to-australia/temporary-graduate-visa-subclass-485';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'Temporary Graduate Visa (485) | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'Temporary Graduate Visa (485)' };
 }
 
 export default function TemporaryGraduate485Page() {

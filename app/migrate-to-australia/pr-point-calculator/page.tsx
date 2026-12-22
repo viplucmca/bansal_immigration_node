@@ -652,7 +652,7 @@ export default function PRPointCalculatorPage() {
                     <div className="text-4xl font-extrabold text-brand-900 tracking-tight tabular-nums" aria-live="polite">
                       {formatScore(current.total, current.totalMin, current.totalMax)}
                     </div>
-                    <div className="text-[11px] font-bold text-slate-500 mt-1 uppercase tracking-wider">
+                    <div className="text-xs font-bold text-slate-600 mt-1 uppercase tracking-wider">
                       Current points
                     </div>
                   </div>
@@ -660,7 +660,7 @@ export default function PRPointCalculatorPage() {
                     <div className="text-4xl font-extrabold text-brand-900 tracking-tight tabular-nums" aria-live="polite">
                       {formatScore(future.total, future.totalMin, future.totalMax)}
                     </div>
-                    <div className="text-[11px] font-bold text-slate-500 mt-1 uppercase tracking-wider">
+                    <div className="text-xs font-bold text-slate-600 mt-1 uppercase tracking-wider">
                       From 1 July 2027
                     </div>
                   </div>
@@ -697,7 +697,7 @@ export default function PRPointCalculatorPage() {
                 </div>
 
                 <div className="py-3 mt-3">
-                  <div className="grid grid-cols-[1fr_auto_auto] gap-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <div className="grid grid-cols-[1fr_auto_auto] gap-3 pb-2 text-xs font-bold uppercase tracking-wider text-slate-600">
                     <span>Category</span>
                     <span className="text-right min-w-[3.5rem]">Now</span>
                     <span className="text-right min-w-[3.5rem]">2027</span>
@@ -720,7 +720,7 @@ export default function PRPointCalculatorPage() {
                   <div className="font-bold text-slate-900 text-sm flex items-center gap-1.5 mb-2">
                     <MapPin className="w-4 h-4 text-brand-700" aria-hidden="true" /> Subclass Breakdown
                   </div>
-                  <div className="grid grid-cols-[1fr_auto_auto] gap-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <div className="grid grid-cols-[1fr_auto_auto] gap-3 pb-2 text-xs font-bold uppercase tracking-wider text-slate-600">
                     <span>Visa</span>
                     <span className="text-right min-w-[3.5rem]">Now</span>
                     <span className="text-right min-w-[3.5rem]">2027</span>

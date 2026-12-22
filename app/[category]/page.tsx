@@ -16,7 +16,7 @@ export async function generateMetadata({
   params: Promise<{ category: string }>;
 }): Promise<Metadata> {
   const { category } = await params;
-  return contentMetadata(`/${category}`) ?? { title: 'Visa Services | Bansal Immigration' };
+  return contentMetadata(`/${category}`) ?? { title: 'Visa Services' };
 }
 
 export default async function CategoryHubPage({

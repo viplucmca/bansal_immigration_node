@@ -10,7 +10,8 @@ import { ORG_ID, SITE_ORIGIN, WEBSITE_ID } from '@/lib/site/offices';
 import SuccessStoriesClient from './SuccessStoriesClient';
 import './success-stories-preview.css';
 
-export const dynamic = 'force-dynamic';
+/** ISR window (seconds). Keep in sync with lib/cache/publicPages.ts */
+export const revalidate = 3600;
 
 const inter = Inter({
   subsets: ['latin'],

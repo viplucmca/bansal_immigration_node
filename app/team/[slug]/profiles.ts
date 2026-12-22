@@ -38,7 +38,7 @@ export const PROFILES: Record<string, Profile> = {
     h1: 'Arun Bansal, Registered Migration Agent in Melbourne',
     role: 'Director, Bansal Immigration Consultants',
     marn: '2418466',
-    seoTitle: 'Arun Bansal, Migration Agent (MARN 2418466) | Melbourne',
+    seoTitle: 'Arun Bansal, Migration Agent Melbourne',
     seoDescription:
       'Arun Bansal is a registered migration agent (MARN 2418466) in Melbourne with 10+ years in legal and migration work. Free first consultation.',
     keywords: [
@@ -155,7 +155,7 @@ export const PROFILES: Record<string, Profile> = {
     h1: 'Vipul Goyal, Managing Director and Registered Migration Agent',
     role: 'Managing Director and Migration Consultant, Registered Migration Agent',
     marn: '2418571',
-    seoTitle: 'Vipul Goyal, Migration Agent (MARN 2418571) | Melbourne',
+    seoTitle: 'Vipul Goyal, Migration Agent Melbourne',
     seoDescription:
       'Vipul Goyal is a registered migration agent (MARN 2418571). He helps employers and workers with sponsored, regional and SA nomination visas.',
     keywords: [
@@ -265,7 +265,7 @@ export const PROFILES: Record<string, Profile> = {
     h1: 'Mamta Puri, Registered Migration Agent',
     role: 'Registered Migration Agent',
     marn: '2418481',
-    seoTitle: 'Mamta Puri, Migration Agent (MARN 2418481) | Melbourne',
+    seoTitle: 'Mamta Puri, Migration Agent Melbourne',
     seoDescription:
       'Mamta Puri is a registered migration agent (MARN 2418481). She helps couples and families with partner, parent and child visas in Melbourne.',
     keywords: [
@@ -367,7 +367,7 @@ export const PROFILES: Record<string, Profile> = {
     h1: 'Celesty Parmar, Registered Migration Agent',
     role: 'Registered Migration Agent',
     marn: '2619664',
-    seoTitle: 'Celesty Parmar, Registered Migration Agent | Melbourne',
+    seoTitle: 'Celesty Parmar, Migration Agent',
     seoDescription:
       'Celesty Parmar is a registered migration agent in Melbourne. She guides students and graduates on student, graduate and skilled visa pathways.',
     keywords: [
@@ -443,7 +443,7 @@ export const PROFILES: Record<string, Profile> = {
     h1: 'Shubam Kumar, Registered Migration Agent',
     role: 'Registered Migration Agent',
     marn: '2619683',
-    seoTitle: 'Shubam Kumar, Migration Agent (MARN 2619683) | Melbourne',
+    seoTitle: 'Shubam Kumar, Migration Agent Melbourne',
     seoDescription:
       'Shubam Kumar is a registered migration agent (MARN 2619683) at Bansal Immigration in Melbourne.',
     keywords: ['Shubam Kumar migration agent', 'registered migration agent Melbourne', 'MARN 2619683'],

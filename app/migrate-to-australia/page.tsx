@@ -21,12 +21,12 @@ export const dynamic = 'force-static';
 const PATH = '/migrate-to-australia';
 const SITE = 'https://www.bansalimmigration.com.au';
 
-const TITLE = 'Skilled Migration Melbourne: 189, 190, 491 | Bansal Immigration';
+const TITLE = 'Skilled Migration Visas: 189, 190, 491 | Bansal Immigration';
 const DESCRIPTION =
   'Compare skilled visas 189, 190 and 491, check your points and plan your route to PR with registered migration agents in Melbourne and Adelaide.';
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     'skilled migration Melbourne',

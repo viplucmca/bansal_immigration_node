@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import LegalDocument from '@/components/legal/LegalDocument';
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy - Bansal Immigration Consultants',
+  title: 'Cookie Policy',
   description: 'Learn about how Bansal Immigration Consultants uses cookies and similar technologies on our website.',
   alternates: { canonical: 'https://www.bansalimmigration.com.au/cookie-policy' },
 };

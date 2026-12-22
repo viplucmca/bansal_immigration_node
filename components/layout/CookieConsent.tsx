@@ -1,23 +1,22 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { btnPrimaryLight, focusRing } from '@/components/ui/brand';
-
-const KEY = 'bic_cookie_consent';
+import { BIC_COOKIE_CONSENT_KEY } from '@/lib/site/cookieConsent';
 
 export default function CookieConsent() {
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (!localStorage.getItem(KEY)) setShow(true);
-  }, []);
-
-  if (!show) return null;
+  const dismiss = () => {
+    try {
+      localStorage.setItem(BIC_COOKIE_CONSENT_KEY, 'accepted');
+    } catch {
+      /* ignore */
+    }
+    document.documentElement.classList.add('bic-cookie-dismissed');
+  };
 
   return (
     <div
+      id="bic-cookie-consent"
       role="dialog"
       aria-labelledby="cookie-consent-title"
       aria-describedby="cookie-consent-text"
@@ -41,10 +40,7 @@ export default function CookieConsent() {
       <button
         type="button"
         className={`${btnPrimaryLight} mt-4 w-full !min-h-10 text-sm ${focusRing}`}
-        onClick={() => {
-          localStorage.setItem(KEY, 'accepted');
-          setShow(false);
-        }}
+        onClick={dismiss}
       >
         Accept analytics cookies
       </button>

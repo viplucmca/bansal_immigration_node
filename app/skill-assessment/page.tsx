@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/skill-assessment';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'Skill Assessment | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'Skill Assessment' };
 }
 
 export default function SkillAssessmentHubPage() {

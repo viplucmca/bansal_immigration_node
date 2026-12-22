@@ -1,0 +1,1 @@
+export const BIC_COOKIE_CONSENT_KEY = 'bic_cookie_consent';

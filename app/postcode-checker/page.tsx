@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/brand';
 
 export const metadata: Metadata = {
-  title: 'Regional Postcode Checker Australia | Bansal Immigration',
+  title: 'Regional Postcode Checker Australia',
   description:
     'Check if an Australian postcode is a designated regional area for the 491 and 494 visas and regional study points. Free tool.',
   keywords: [

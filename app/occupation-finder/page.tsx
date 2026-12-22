@@ -18,7 +18,7 @@ import {
 } from '@/components/ui/brand';
 
 export const metadata: Metadata = {
-  title: 'Skilled Occupation List Finder | ANZSCO Search',
+  title: 'Skilled Occupation List Finder',
   description:
     'Search ANZSCO occupations, check assessing authorities and see which skilled visas your job may suit. Free finder from migration agents in Melbourne.',
   keywords: [

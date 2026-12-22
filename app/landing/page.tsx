@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import GoogleAdsLandingPage from '@/components/landing/GoogleAdsLandingPage';
 
 export const metadata: Metadata = {
-  title: 'Australia Migration & Visa Experts You Can Trust',
+  title: 'Australia Migration and Visa Experts',
   description:
-    'MARA-registered migration agents with 10+ years expertise. Expert help for student visas, skilled migration, partner visas, and permanent residency in Australia. Free consultation available.',
+    'MARA-registered migration agents with 10+ years expertise. Help with student visas, skilled migration, partner visas and PR in Australia.',
   openGraph: {
     title: 'Australia Migration & Visa Experts You Can Trust | Bansal Immigration',
     description:

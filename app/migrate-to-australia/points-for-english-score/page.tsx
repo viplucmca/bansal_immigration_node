@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/migrate-to-australia/points-for-english-score';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'Points for an English Score | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'Points for an English Score' };
 }
 
 export default function PointsForEnglishScorePage() {

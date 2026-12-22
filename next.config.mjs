@@ -37,6 +37,16 @@ const nextConfig = {
         permanent: true,
         has: [{ type: "host", value: "bansalimmigration.com.au" }],
       },
+      {
+        // Cloudflare reports the visitor's own scheme here, so this cannot loop behind the proxy.
+        source: "/:path*",
+        destination: "https://www.bansalimmigration.com.au/:path*",
+        statusCode: 301,
+        has: [
+          { type: "host", value: "www.bansalimmigration.com.au" },
+          { type: "header", key: "cf-visitor", value: '.*"scheme":"http".*' },
+        ],
+      },
     ];
     const seen = new Set(["/:path*"]);
 
@@ -55,6 +65,14 @@ const nextConfig = {
     }
 
     const customRedirects = [
+      // Old addresses linked from blog posts, and slugs that had a stray hyphen.
+      { source: "/australian-immigration-changes-july-2025", destination: "/blogs/how-australian-immigration-is-changing-from-july-2025", statusCode: 301 },
+      { source: "/australia-immigration-changes-july-2025", destination: "/blogs/how-australian-immigration-is-changing-from-july-2025", statusCode: 301 },
+      { source: "/student-visa-work-hours-increased-australia-july-2026-update", destination: "/blogs/may-be-work-hours-increased-for-students-in-australia-from-july-2026", statusCode: 301 },
+      { source: "/how-to-apply-second-working-holiday-visa-subclass-417-australia-2025", destination: "/blogs/how-to-apply-for-second-working-holiday-visa-subclass-417-australia-2025-step-by-step-guide", statusCode: 301 },
+      { source: "/blogs/major-changes-australian-immigration-", destination: "/blogs/major-changes-australian-immigration", statusCode: 301 },
+      { source: "/success-stories/-another-success-story-kulwinder-singhs-sc491-visa-approved-", destination: "/success-stories/another-success-story-kulwinder-singhs-sc491-visa-approved", statusCode: 301 },
+      { source: "/success-stories/-subclass-887-pr-granted-in-just-3-months-real-client-success-with-bansal-immigration", destination: "/success-stories/subclass-887-pr-granted-in-just-3-months-real-client-success-with-bansal-immigration", statusCode: 301 },
       { source: "/parent-visas", destination: "/family-visa", permanent: true },
       {
         source: "/family-visa/new-zealand-citizen-family-relationship-461",
@@ -111,10 +129,44 @@ const nextConfig = {
     return list;
   },
   async headers() {
-    if (process.env.NEXT_PUBLIC_SITE_ENV === "production") return [];
-
-    return [
+    const list = [
       {
+        source: "/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+        ],
+      },
+    ];
+
+    if (process.env.NEXT_PUBLIC_SITE_ENV === "production") {
+      // Long-lived static assets (pair with Cloudflare: cache HTML for anonymous GET, bypass /admin/* and /api/*).
+      const immutable = "public, max-age=31536000, immutable";
+      list.push(
+        {
+          source: "/img/:path*",
+          headers: [{ key: "Cache-Control", value: immutable }],
+        },
+        {
+          source: "/_next/static/:path*",
+          headers: [{ key: "Cache-Control", value: immutable }],
+        },
+        {
+          source: "/favicon.ico",
+          headers: [{ key: "Cache-Control", value: immutable }],
+        },
+        {
+          source: "/img/logo/favicon.webp",
+          headers: [{ key: "Cache-Control", value: immutable }],
+        },
+        {
+          source: "/img/logo/favicon.png",
+          headers: [{ key: "Cache-Control", value: immutable }],
+        }
+      );
+    } else {
+      list.push({
         source: "/:path*",
         headers: [
           {
@@ -122,8 +174,10 @@ const nextConfig = {
             value: "noindex, nofollow, noarchive, nosnippet, noimageindex",
           },
         ],
-      },
-    ];
+      });
+    }
+
+    return list;
   },
   async rewrites() {
     if (process.env.NODE_ENV === "production") {

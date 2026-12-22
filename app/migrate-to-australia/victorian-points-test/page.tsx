@@ -6,7 +6,7 @@ import { VptContent } from './content';
 import '@/components/tools/tool-page-polish.css';
 
 export const metadata: Metadata = {
-  title: 'Victorian Points Test Calculator | Bansal Immigration',
+  title: 'Victorian Points Test Calculator',
   description:
     'Estimate your Victorian Points Test score for state nomination (190 and 491). Free calculator from registered migration agents in Melbourne.',
   keywords: [

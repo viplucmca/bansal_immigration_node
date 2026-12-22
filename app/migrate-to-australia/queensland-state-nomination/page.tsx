@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/migrate-to-australia/queensland-state-nomination';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'Queensland State Nomination | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'Queensland State Nomination' };
 }
 
 export default function QueenslandStateNominationPage() {

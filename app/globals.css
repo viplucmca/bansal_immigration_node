@@ -1,6 +1,13 @@
 @import "tailwindcss";
 
 /* Live site palette: navy #1e3a8a, button blue #1d4ed8, sky #60a5fa. Gold is star ratings only. */
+/* Links inside blog articles: brand blue and underlined. */
+.blog-body a {
+  color: var(--color-brand-700);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 @theme {
   --color-brand-50: #eff6ff;
   --color-brand-100: #dbeafe;
@@ -19,6 +26,10 @@
   --color-gold-500: #eab308;
   /* Home hero + trust strip wash (staging.bansallawyers.com.au) */
   --color-home-surface: #f0f5fa;
+}
+
+html.bic-cookie-dismissed #bic-cookie-consent {
+  display: none;
 }
 
 :root {
@@ -323,6 +334,10 @@ body {
     justify-content: center;
     width: 100%;
     row-gap: 1.5rem;
+  }
+
+  .accreditation-track .accreditation-segment[aria-hidden='true'] {
+    display: none;
   }
 }
 

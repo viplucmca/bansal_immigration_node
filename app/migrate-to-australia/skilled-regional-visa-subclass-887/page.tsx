@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/migrate-to-australia/skilled-regional-visa-subclass-887';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'Skilled Regional Visa (887) | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'Skilled Regional Visa (887)' };
 }
 
 export default function SkilledRegional887Page() {

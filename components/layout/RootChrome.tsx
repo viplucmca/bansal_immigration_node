@@ -8,9 +8,7 @@ import Footer from '@/components/layout/Footer';
 import AnalyticsListener from '@/components/analytics/AnalyticsListener';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 import CookieConsent from '@/components/layout/CookieConsent';
-import NewPointsPopup from '@/components/layout/NewPointsPopup';
-import StickyMobileBar from '@/components/home/StickyMobileBar';
-import SiteContactDock from '@/components/layout/SiteContactDock';
+import LazyPublicChromeWidgets from '@/components/layout/LazyPublicChromeWidgets';
 import PageTransition from '@/components/layout/PageTransition';
 import { TurnstileSiteKeyProvider } from '@/components/forms/TurnstileSiteKey';
 
@@ -53,14 +51,12 @@ export default function RootChrome({ children, turnstileSiteKey }: Props) {
       <GoogleAnalytics />
       <AnalyticsListener />
       <CookieConsent />
-      <NewPointsPopup />
       <Header />
       <main id="main-content" className="flex-1">
         <PageTransition>{children}</PageTransition>
       </main>
       <Footer />
-      <StickyMobileBar />
-      <SiteContactDock />
+      <LazyPublicChromeWidgets />
     </TurnstileSiteKeyProvider>
   );
 }

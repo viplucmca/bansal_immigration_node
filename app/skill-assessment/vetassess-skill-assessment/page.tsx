@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/skill-assessment/vetassess-skill-assessment';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'VETASSESS Skill Assessment | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'VETASSESS Skill Assessment' };
 }
 
 export default function VetassessSkillAssessmentPage() {

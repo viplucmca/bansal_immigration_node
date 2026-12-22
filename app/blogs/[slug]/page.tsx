@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import {
   Calendar,
@@ -16,12 +16,24 @@ import {
 } from 'lucide-react';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
-import { getBlog, getRelatedBlogs } from '@/lib/db';
+import { inferTopic, pickRelatedBlogs, resolveBlogImage } from '@/app/blogs/blogListing';
+import { TopicIcon } from '@/app/blogs/BlogsClient';
+import { getBlog, getBlogs, getPublishedBlogSlugs } from '@/lib/db';
 import { buildArticleSchema } from '@/lib/seo/articleSchema';
+import { BLOG_OG_IMAGES, blogSeo, isoDate } from '@/lib/seo/pageMeta';
 import { prepareBlogHtml } from '@/lib/site/blogHtml';
 
-/** A post is read from the database on each request so a new article does not wait for a rebuild. */
-export const dynamic = 'force-dynamic';
+/** ISR window (seconds). Keep in sync with lib/cache/publicPages.ts */
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  try {
+    const slugs = await getPublishedBlogSlugs();
+    return slugs.map((slug) => ({ slug }));
+  } catch {
+    return [];
+  }
+}
 
 export async function generateMetadata({
   params,
@@ -30,28 +42,27 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const blog = await getBlog(slug);
-  if (!blog) return { title: 'Blog Not Found | Bansal Immigration' };
+  if (!blog) return { title: 'Blog Not Found' };
 
-  const url = `https://www.bansalimmigration.com.au/blogs/${slug}`;
+  const url = `https://www.bansalimmigration.com.au/blogs/${blog.slug}`;
+  const seo = blogSeo(blog);
+  const featured = resolveBlogImage(blog.image);
   return {
-    title: blog.meta_title || `${blog.title} | Bansal Immigration`,
-    description: blog.meta_description || blog.short_description || undefined,
+    title: { absolute: seo.title },
+    description: seo.description,
     alternates: { canonical: url },
     openGraph: {
-      title: blog.meta_title || blog.title,
-      description: blog.meta_description || blog.short_description || undefined,
+      title: seo.title,
+      description: seo.description,
       url,
       type: 'article',
+      publishedTime: isoDate(blog.published_at || blog.created_at),
+      modifiedTime: isoDate(blog.updated_at),
+      images: featured
+        ? [{ url: featured, alt: blog.image_alt?.trim() || blog.title }]
+        : BLOG_OG_IMAGES,
     },
   };
-}
-
-function resolveBlogImage(imgName?: string | null) {
-  if (!imgName) return null;
-  if (imgName.startsWith('http://') || imgName.startsWith('https://') || imgName.startsWith('/')) {
-    return imgName;
-  }
-  return `/img/blog/${imgName}`;
 }
 
 function formatDate(dateStr?: string | null) {
@@ -74,9 +85,10 @@ export default async function BlogDetailPage({
   const { slug } = await params;
   const blog = await getBlog(slug);
   if (!blog) notFound();
+  if (blog.slug !== slug) permanentRedirect(`/blogs/${blog.slug}`);
 
-  const relatedBlogs = await getRelatedBlogs(blog.id, 3);
-  const bodyHtml = prepareBlogHtml(blog.description || '');
+  const relatedBlogs = pickRelatedBlogs(blog, await getBlogs(), 3);
+  const bodyHtml = prepareBlogHtml(blog.description || '', blog.slug);
   const img = resolveBlogImage(blog.image);
   const wordCount = (blog.description || '').replace(/<[^>]+>/g, '').split(/\s+/).length;
   const readingTime = Math.max(1, Math.round(wordCount / 200));
@@ -171,7 +183,7 @@ export default async function BlogDetailPage({
                 
                 {/* Prose Body Content */}
                 <div
-                  className="prose prose-slate prose-lg max-w-none [&_.flex.space-x-4]:flex-wrap [&_.flex.space-x-4]:gap-2
+                  className="blog-body prose prose-slate prose-lg max-w-none [&_.flex.space-x-4]:flex-wrap [&_.flex.space-x-4]:gap-2
                     text-slate-800 leading-relaxed
                     prose-headings:font-extrabold prose-headings:text-brand-900 prose-headings:tracking-tight
                     prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:mt-10 prose-h2:mb-4 prose-h2:border-b prose-h2:border-slate-100 prose-h2:pb-3
@@ -241,7 +253,7 @@ export default async function BlogDetailPage({
                     <h3 className="text-base sm:text-lg font-bold text-slate-900">
                       Legal Review &amp; Quality Attestation
                     </h3>
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-100 text-emerald-800">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">
                       MARN: 2418466
                     </span>
                   </div>
@@ -410,13 +422,20 @@ export default async function BlogDetailPage({
                     key={rel.id}
                     className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col group"
                   >
-                    {relImg && (
+                    {relImg ? (
                       <div className="aspect-[16/10] overflow-hidden bg-slate-100">
                         <img
                           src={relImg}
                           alt={rel.image_alt || rel.title}
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
+                      </div>
+                    ) : (
+                      <div
+                        className="aspect-[16/10] flex items-center justify-center bg-[#0d2a4b] text-white [&_svg]:h-12 [&_svg]:w-12 [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:stroke-2"
+                        aria-hidden="true"
+                      >
+                        <TopicIcon topicKey={inferTopic(rel).topicKey} />
                       </div>
                     )}
                     <div className="p-6 flex flex-col flex-1 justify-between">

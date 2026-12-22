@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/skill-assessment/acs-skill-assessment';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'ACS Skill Assessment | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'ACS Skill Assessment' };
 }
 
 export default function AcsSkillAssessmentPage() {

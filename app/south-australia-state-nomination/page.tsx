@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Inter } from 'next/font/google';
 import '../migrate-to-australia/migrate-v3.css';
+import JsonLd from '@/components/seo/JsonLd';
+import { buildToolPageSchema } from '@/lib/seo/toolPageSchema';
 import { MigrateV3Tracker } from '../migrate-to-australia/MigrateV3Tracker';
 import { MigrateCallbackForm } from '../migrate-to-australia/MigrateCallbackForm';
 
@@ -12,7 +14,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'South Australia State Nomination (190 and 491)',
+  title: 'South Australia Nomination (190, 491)',
   description:
     'Guide to South Australian state nomination for the 190 and 491 visas: streams, requirements and steps. Advice from migration agents in Adelaide.',
   keywords: [
@@ -204,6 +206,15 @@ function ArrowIcon() {
 export default function SouthAustraliaStateNominationPage() {
   return (
     <div className={`migrate-v3 ${inter.className}`}>
+      <JsonLd
+        data={buildToolPageSchema({
+          path: '/south-australia-state-nomination',
+          name: 'South Australia State Nomination (190 and 491)',
+          description: String(metadata.description),
+          parent: { name: 'Skilled Migration', path: '/migrate-to-australia' },
+          crumb: 'South Australia State Nomination',
+        })}
+      />
       {/* Breadcrumb */}
       <nav className="crumbs" aria-label="Breadcrumb">
         <div className="wrap">

@@ -6,8 +6,9 @@ import type { Metadata } from 'next';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 
 export const metadata: Metadata = {
-  title: 'Thank You - Office Visit Form Submitted | Bansal Immigration',
-  description: 'Your office visit form has been submitted successfully.',
+  title: 'Thank You - Office Visit Form Submitted',
+  description: 
+    'Your office visit form has been submitted. Our consultation team has received your details and will have your file prepared for your visit.',
   robots: {
     index: false,
     follow: false,

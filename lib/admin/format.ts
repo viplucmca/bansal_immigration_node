@@ -31,8 +31,8 @@ export function slugify(value: string) {
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 180);
+    .slice(0, 180)
+    .replace(/^-+|-+$/g, '');
   return slug || 'item';
 }
 

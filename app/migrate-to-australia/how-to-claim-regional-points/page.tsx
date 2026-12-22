@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 const PATH = '/migrate-to-australia/how-to-claim-regional-points';
 
 export function generateMetadata(): Metadata {
-  return contentMetadata(PATH) ?? { title: 'How to Claim Regional Points | Bansal Immigration' };
+  return contentMetadata(PATH) ?? { title: 'How to Claim Regional Points' };
 }
 
 export default function HowToClaimRegionalPointsPage() {

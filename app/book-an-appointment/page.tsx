@@ -7,6 +7,7 @@ import {
 } from '@/lib/seo/bookAppointmentPageSeo';
 import { ORG_ID, SITE_ORIGIN, WEBSITE_ID } from '@/lib/site/offices';
 import { bookingPublicSettingsToApi, loadBookingPublicSettings } from '@/lib/appointment/bookingPublicSettings';
+import OfficeMapReveal from '@/components/home/OfficeMapReveal';
 import './book-preview.css';
 import { BookingFaqClient, BookingWizardClient } from './BookingClient';
 
@@ -418,12 +419,11 @@ export default async function BookAppointmentPage() {
             <article className="card off">
               <h3>Melbourne Head Office</h3>
               <p className="reg">VIC 3000</p>
-              <iframe
-                className="map"
-                title="Melbourne Head Office Map"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                src="https://www.google.com/maps?q=Level%208/278%20Collins%20St,%20Melbourne%20VIC%203000&output=embed"
+              <OfficeMapReveal
+                name="Melbourne Head Office"
+                query="Level 8/278 Collins St, Melbourne VIC 3000"
+                mapClassName="map"
+                placeholderClassName="map flex items-center justify-center bg-slate-100"
               />
               <ul>
                 <li>
@@ -472,12 +472,11 @@ export default async function BookAppointmentPage() {
             <article className="card off">
               <h3>Adelaide Office</h3>
               <p className="reg">SA 5000</p>
-              <iframe
-                className="map"
-                title="Adelaide Office Map"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                src="https://www.google.com/maps?q=Unit%205,%2055%20Gawler%20Pl,%20Adelaide%20SA%205000&output=embed"
+              <OfficeMapReveal
+                name="Adelaide Office"
+                query="Unit 5, 55 Gawler Pl, Adelaide SA 5000"
+                mapClassName="map"
+                placeholderClassName="map flex items-center justify-center bg-slate-100"
               />
               <ul>
                 <li>

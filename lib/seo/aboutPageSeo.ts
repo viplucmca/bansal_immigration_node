@@ -6,7 +6,7 @@ import { SITE_ORIGIN } from '@/lib/site/offices';
  * Schema: AboutPage, Organization, BreadcrumbList, FAQPage via `AboutJsonLd`.
  */
 export const ABOUT_PAGE_SEO = {
-  title: 'About Us | Registered Migration Agents Australia | Bansal',
+  title: 'About Our Registered Migration Agents | Bansal Immigration',
   description:
     'Learn how Bansal Immigration works: OMARA-registered migration agents, honest advice, fees agreed in writing and a team you can check on the register.',
   h1: 'Registered Migration Agents for Australian Visas',
