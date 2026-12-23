@@ -157,7 +157,17 @@ const nextConfig = {
         },
         {
           source: "/img/team/:path*",
-          headers: [{ key: "Cache-Control", value: immutable }],
+          headers: [
+            { key: "Cache-Control", value: immutable },
+            { key: "X-Content-Type-Options", value: "nosniff" },
+          ],
+        },
+        {
+          source: "/storage/success-stories/:path*",
+          headers: [
+            { key: "Cache-Control", value: immutable },
+            { key: "X-Content-Type-Options", value: "nosniff" },
+          ],
         },
         {
           source: "/_next/static/:path*",

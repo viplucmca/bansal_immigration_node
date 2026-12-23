@@ -60,6 +60,15 @@ export default function RootLayout({
       className={`${inter.variable} h-full`}
       suppressHydrationWarning
     >
+      <head>
+        <link
+          rel="preload"
+          href="/img/logo/logo_transparent.avif"
+          as="image"
+          type="image/avif"
+          fetchPriority="high"
+        />
+      </head>
       <body
         className="min-h-full flex flex-col font-sans antialiased text-gray-900 bg-white pb-16 lg:pb-0"
         suppressHydrationWarning

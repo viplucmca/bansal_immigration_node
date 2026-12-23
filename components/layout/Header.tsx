@@ -78,11 +78,13 @@ const focusDark =
 
 const logoImg = (
   <Image
-    src="/img/logo/logo_transparent.png"
+    src="/img/logo/logo_transparent.avif"
     alt="Bansal Immigration Consultants"
-    width={180}
-    height={64}
+    width={196}
+    height={70}
+    sizes="(max-width: 640px) 196px, 220px"
     priority
+    fetchPriority="high"
     className="h-10 sm:h-11 w-auto object-contain"
   />
 );
@@ -468,11 +470,13 @@ export default function Header() {
             <Link href="/" className={`shrink-0 rounded-lg ${focus}`} aria-label="Bansal Immigration Consultants home">
               {shellEnabled ? (
                 <Image
-                  src="/img/logo/logo_transparent.png"
+                  src="/img/logo/logo_transparent.avif"
                   alt="Bansal Immigration Consultants"
                   width={196}
                   height={70}
+                  sizes="(max-width: 640px) 196px, 220px"
                   priority
+                  fetchPriority="high"
                   className="h-12 sm:h-14 w-auto object-contain"
                 />
               ) : (
