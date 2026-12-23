@@ -1,156 +1,466 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Inter } from 'next/font/google';
-import { CheckCircle2, AlertCircle, ArrowRight, Phone, RefreshCw, MapPin } from 'lucide-react';
 import '../migrate-v3.css';
+import './pr-calculator-2027.css';
 import { PrContent } from './content';
-import {
-  StepHeader,
-  ResultHeader,
-  toolCard,
-  toolInput,
-  toolLabel,
-  toolHint,
-  toolPrimaryBtn,
-  toolSecondaryBtn,
-  toolCheckbox,
-} from '@/components/tools/ToolUI';
-import {
-  type AusExp,
-  type EducationLevel,
-  type EnglishLevel,
-  type NominationGroup,
-  type OverseasExp,
-  type PartnerEducation,
-  type PartnerEnglish,
-  type PartnerStatus,
-  type SkillLevel,
-  type VisaStream,
-  formatScore,
-  nominationLabel,
-  scoreCurrent,
-  scoreFuture,
-} from '@/lib/points/gsmPoints';
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
 });
 
-function DualChip({ current, future }: { current: number; future: number }) {
-  return (
-    <>
-      Now {current} · 2027 {future}
-    </>
-  );
+type VisaChoice = '189' | '190' | '491s' | '491f';
+type GroupChoice = '' | '1' | '2' | '3' | '4' | '5';
+type EngChoice = 'competent' | 'proficient' | 'superior';
+type LvlChoice = '1' | '2' | '3';
+type QualChoice = 'none' | 'dip' | 'bach' | 'phd';
+type PartnerChoice = '' | 'single' | 'citpr' | 'incl';
+type PartnerEngChoice = 'none' | 'competent' | 'proficient' | 'superior';
+type PartnerQualChoice = 'below' | 'bach' | 'phd';
+
+const VISA_LABELS: Record<VisaChoice, string> = {
+  '189': 'Subclass 189',
+  '190': 'Subclass 190',
+  '491s': 'Subclass 491 (state)',
+  '491f': 'Subclass 491 (family)',
+};
+
+const ENG_LABELS: Record<EngChoice, string> = {
+  competent: 'Competent',
+  proficient: 'Proficient',
+  superior: 'Superior',
+};
+
+const QUAL_LABELS: Record<QualChoice, string> = {
+  none: 'None of these',
+  dip: 'Diploma or trade',
+  bach: 'Bachelor or Master’s',
+  phd: 'Doctorate',
+};
+
+function curAgePts(ageNum: number | null): number {
+  if (ageNum === null || ageNum < 18 || ageNum >= 45) return 0;
+  if (ageNum <= 24) return 25;
+  if (ageNum <= 32) return 30;
+  if (ageNum <= 39) return 25;
+  return 15;
 }
 
-function DualRow({
-  label,
-  current,
-  future,
-  strong,
-}: {
-  label: React.ReactNode;
-  current: React.ReactNode;
-  future: React.ReactNode;
-  strong?: boolean;
-}) {
-  return (
-    <div
-      className={`grid grid-cols-[1fr_auto_auto] gap-3 py-2 border-b border-slate-100 last:border-0 text-sm ${
-        strong ? 'font-bold text-slate-900' : 'text-slate-600'
-      }`}
-    >
-      <span>{label}</span>
-      <span className="font-bold text-slate-900 tabular-nums text-right min-w-[3.5rem]">{current}</span>
-      <span className="font-bold text-brand-900 tabular-nums text-right min-w-[3.5rem]">{future}</span>
-    </div>
-  );
+function newAgePts(ageNum: number | null): number {
+  if (ageNum === null) return 0;
+  if (ageNum >= 18 && ageNum <= 20) return 35;
+  if (ageNum >= 21 && ageNum <= 29) return 40;
+  if (ageNum >= 30 && ageNum <= 33) return 32;
+  if (ageNum >= 34 && ageNum <= 36) return 24;
+  if (ageNum >= 37 && ageNum <= 39) return 16;
+  if (ageNum >= 40 && ageNum <= 41) return 8;
+  if (ageNum >= 42 && ageNum <= 43) return 4;
+  return 0;
+}
+
+function osCurPts(years: number): number {
+  if (years >= 8) return 15;
+  if (years >= 5) return 10;
+  if (years >= 3) return 5;
+  return 0;
+}
+
+function auCurPts(years: number): number {
+  if (years >= 8) return 20;
+  if (years >= 5) return 15;
+  if (years >= 3) return 10;
+  if (years >= 1) return 5;
+  return 0;
+}
+
+function clamp(val: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, val));
+}
+
+function formatRange(min: number, max: number): string {
+  return min === max ? String(min) : `${min}–${max}`;
 }
 
 export default function PRPointCalculatorPage() {
-  const [age, setAge] = useState<number | ''>(28);
-  const [englishKey, setEnglishKey] = useState<EnglishLevel>('proficient');
-  const [educationKey, setEducationKey] = useState<EducationLevel>('bachelor');
-  const [overseasExpKey, setOverseasExpKey] = useState<OverseasExp>('3-4');
-  const [ausExpKey, setAusExpKey] = useState<AusExp>('1-2');
-  const [skillLevel, setSkillLevel] = useState<SkillLevel>('1');
-  const [has24Months, setHas24Months] = useState(true);
-  const [prioritySkills, setPrioritySkills] = useState(false);
+  const [step, setStep] = useState<number>(1);
+  const [maxSeen, setMaxSeen] = useState<number>(1);
 
-  const [ausStudy, setAusStudy] = useState(true);
-  const [specialistEdu, setSpecialistEdu] = useState(false);
-  const [communityLang, setCommunityLang] = useState(true);
-  const [profYear, setProfYear] = useState(false);
-  const [regionalStudy, setRegionalStudy] = useState(false);
+  // Step 1: Visa
+  const [visa, setVisa] = useState<VisaChoice>('189');
+  const [grp, setGrp] = useState<GroupChoice>('');
 
-  const [partnerStatus, setPartnerStatus] = useState<PartnerStatus>('single');
-  const [partnerUnder45, setPartnerUnder45] = useState(true);
-  const [partnerSkillsAssessment, setPartnerSkillsAssessment] = useState(false);
-  const [partnerEducation, setPartnerEducation] = useState<PartnerEducation>('none');
-  const [partnerEnglish, setPartnerEnglish] = useState<PartnerEnglish>('competent');
+  // Step 2: Age
+  const [ageRaw, setAgeRaw] = useState<string>('');
+  const [ageErr, setAgeErr] = useState<string>('');
 
-  const [visaStream, setVisaStream] = useState<VisaStream>('189');
-  const [nominationGroup, setNominationGroup] = useState<NominationGroup>('unknown');
+  // Step 3: English
+  const [eng, setEng] = useState<EngChoice>('competent');
 
-  const input = {
-    age,
-    english: englishKey,
-    education: educationKey,
-    overseasExp: overseasExpKey,
-    ausExp: ausExpKey,
-    skillLevel,
-    has24Months,
-    prioritySkills,
-    ausStudy,
-    specialistEdu,
-    communityLang,
-    profYear,
-    regionalStudy,
-    partnerStatus,
-    partnerUnder45,
-    partnerSkillsAssessment,
-    partnerEducation,
-    partnerEnglish,
-    visaStream,
-    nominationGroup,
-  };
+  // Step 4: Work
+  const [os, setOs] = useState<number>(0);
+  const [au, setAu] = useState<number>(0);
+  const [lvl, setLvl] = useState<LvlChoice>('1');
 
-  const current = scoreCurrent(input);
-  const future = scoreFuture(input);
-  const future189 = scoreFuture({ ...input, visaStream: '189' });
-  const future190 = scoreFuture({ ...input, visaStream: '190' });
-  const future491 = scoreFuture({ ...input, visaStream: '491' });
-  const currentPass = (current.total ?? current.totalMin) >= 65;
-  const futurePass = future.totalMax >= 65;
-  const futurePassCertain = future.totalMin >= 65;
+  // Step 5: Education
+  const [qual, setQual] = useState<QualChoice>('none');
+  const [prio, setPrio] = useState<boolean>(false);
 
-  const resetCalculator = () => {
-    setAge(28);
-    setEnglishKey('proficient');
-    setEducationKey('bachelor');
-    setOverseasExpKey('none');
-    setAusExpKey('1-2');
-    setSkillLevel('1');
-    setHas24Months(true);
-    setPrioritySkills(false);
-    setAusStudy(true);
-    setSpecialistEdu(false);
-    setCommunityLang(true);
-    setProfYear(false);
-    setRegionalStudy(false);
-    setPartnerStatus('single');
-    setPartnerUnder45(true);
-    setPartnerSkillsAssessment(false);
-    setPartnerEducation('none');
-    setPartnerEnglish('competent');
-    setVisaStream('189');
-    setNominationGroup('unknown');
-  };
+  // Step 6: Extras
+  const [aus, setAus] = useState<boolean>(false);
+  const [reg, setReg] = useState<boolean>(false);
+  const [ccl, setCcl] = useState<boolean>(false);
+  const [py, setPy] = useState<boolean>(false);
+  const [spec, setSpec] = useState<boolean>(false);
+
+  // Step 7: Partner
+  const [partner, setPartner] = useState<PartnerChoice>('');
+  const [partnerErr, setPartnerErr] = useState<boolean>(false);
+  const [pu45, setPu45] = useState<'yes' | 'no'>('yes');
+  const [peng, setPeng] = useState<PartnerEngChoice>('none');
+  const [pqual, setPqual] = useState<PartnerQualChoice>('below');
+  const [pskill, setPskill] = useState<boolean>(false);
+
+  const resultRef = useRef<HTMLDivElement>(null);
+  const ageInputRef = useRef<HTMLInputElement>(null);
+
+  const parsedAge = useMemo(() => {
+    if (ageRaw.trim() === '') return null;
+    const n = Number(ageRaw);
+    return Number.isFinite(n) ? n : null;
+  }, [ageRaw]);
+
+  const scores = useMemo(() => {
+    const cAge = curAgePts(parsedAge);
+    const nAge = newAgePts(parsedAge);
+
+    const cEng = eng === 'superior' ? 20 : eng === 'proficient' ? 10 : 0;
+    const nEng = eng === 'superior' ? 40 : eng === 'proficient' ? 20 : 0;
+
+    const cWork = Math.min(20, osCurPts(os) + auCurPts(au));
+    const nWork = os + au >= 2 ? (lvl === '1' ? 20 : lvl === '2' ? 10 : 0) : 0;
+
+    const cQual = qual === 'phd' ? 20 : qual === 'bach' ? 15 : qual === 'dip' ? 10 : 0;
+    const nQualBase = qual === 'phd' ? 50 : qual === 'bach' ? 20 : qual === 'dip' ? 10 : 0;
+    const nQual = Math.max(nQualBase, prio ? 50 : 0);
+
+    const cAus = aus ? 5 : 0;
+    const nAus = aus ? 5 : 0;
+
+    const cReg = reg ? 5 : 0;
+    const nReg = reg && (visa === '190' || visa === '491s' || visa === '491f') ? 5 : 0;
+
+    const cCcl = ccl ? 5 : 0;
+    const nCcl = ccl ? 5 : 0;
+
+    const cPy = py ? 5 : 0;
+    const nPy = 0;
+
+    const cSpec = spec ? 10 : 0;
+    const nSpec = 0;
+
+    let cPartner = 0;
+    let nPartner = 0;
+    if (partner === 'single' || partner === 'citpr') {
+      cPartner = 10;
+      nPartner = 20;
+    } else if (partner === 'incl') {
+      const engComp = peng === 'competent' || peng === 'proficient' || peng === 'superior';
+      if (pu45 === 'yes' && pskill && engComp) cPartner = 10;
+      else if (engComp) cPartner = 5;
+
+      if (pu45 === 'yes') {
+        const doc = pqual === 'phd';
+        const bach = doc || pqual === 'bach';
+        if (doc && peng === 'superior') nPartner = 20;
+        else if (doc && peng === 'proficient') nPartner = 15;
+        else if (doc) nPartner = 10;
+        else if (bach && peng === 'superior') nPartner = 15;
+        else if (bach && peng === 'proficient') nPartner = 10;
+        else if (bach) nPartner = 5;
+        else if (peng === 'superior') nPartner = 10;
+        else if (peng === 'proficient') nPartner = 5;
+      }
+    }
+
+    const cNom = visa === '190' ? 5 : visa === '491s' || visa === '491f' ? 15 : 0;
+    let nNomMin = 0;
+    let nNomMax = 0;
+    if (visa !== '189') {
+      if (grp === '') {
+        nNomMin = 5;
+        nNomMax = 25;
+      } else {
+        const gPts = Number(grp) * 5;
+        nNomMin = gPts;
+        nNomMax = gPts;
+      }
+    }
+
+    const cTotal = cAge + cEng + cWork + cQual + cAus + cReg + cCcl + cPy + cSpec + cPartner + cNom;
+    const nBase = nAge + nEng + nWork + nQual + nAus + nReg + nCcl + nPy + nSpec + nPartner;
+    const nMin = nBase + nNomMin;
+    const nMax = nBase + nNomMax;
+
+    return {
+      cAge,
+      nAge,
+      cEng,
+      nEng,
+      cWork,
+      nWork,
+      cQual,
+      nQual,
+      cAus,
+      nAus,
+      cReg,
+      nReg,
+      cCcl,
+      nCcl,
+      cPy,
+      nPy,
+      cSpec,
+      nSpec,
+      cPartner,
+      nPartner,
+      cNom,
+      nNomMin,
+      nNomMax,
+      cTotal,
+      nMin,
+      nMax,
+    };
+  }, [parsedAge, eng, os, au, lvl, qual, prio, aus, reg, ccl, py, spec, partner, pu45, peng, pqual, pskill, visa, grp]);
+
+  const summaries = useMemo(() => {
+    const s1 =
+      visa === '189'
+        ? 'Subclass 189'
+        : `${VISA_LABELS[visa]}${grp ? ` · Group ${grp}` : ''}`;
+    const s2 = parsedAge !== null && maxSeen >= 2 ? `${parsedAge} years old` : 'Your age when invited';
+    const s3 = maxSeen >= 3 ? ENG_LABELS[eng] : 'Your English level';
+    const totalWork = os + au;
+    const s4 =
+      maxSeen >= 4
+        ? `${totalWork === 0 ? 'No' : totalWork} ${totalWork === 1 ? 'year' : 'years'} · Level ${lvl}`
+        : 'Years of skilled work';
+    const s5 =
+      maxSeen >= 5
+        ? `${QUAL_LABELS[qual]}${prio ? ' + Priority' : ''}`
+        : 'Highest qualification';
+    const extrasCount = [aus, reg, ccl, py, spec].filter(Boolean).length;
+    const s6 =
+      maxSeen >= 6
+        ? extrasCount === 0
+          ? 'None selected'
+          : `${extrasCount} selected`
+        : 'Study, language and more';
+    const s7 =
+      partner === 'single'
+        ? 'Single'
+        : partner === 'citpr'
+          ? 'Partner is citizen or PR'
+          : partner === 'incl'
+            ? 'Partner applying'
+            : 'Your partner';
+
+    return [s1, s2, s3, s4, s5, s6, s7];
+  }, [visa, grp, parsedAge, maxSeen, eng, os, au, lvl, qual, prio, aus, reg, ccl, py, spec, partner]);
+
+  function validateStep(s: number): boolean {
+    if (s === 2) {
+      if (parsedAge === null) {
+        setAgeErr('Please enter your age.');
+        ageInputRef.current?.focus();
+        return false;
+      }
+      if (parsedAge < 16 || parsedAge > 50) {
+        setAgeErr('Please enter an age between 16 and 50.');
+        ageInputRef.current?.focus();
+        return false;
+      }
+      setAgeErr('');
+    }
+    if (s === 7) {
+      if (!partner) {
+        setPartnerErr(true);
+        return false;
+      }
+      setPartnerErr(false);
+    }
+    return true;
+  }
+
+  function goToStep(nextStep: number) {
+    setStep(nextStep);
+    setMaxSeen((prev) => Math.max(prev, nextStep));
+    if (nextStep === 8) {
+      requestAnimationFrame(() => {
+        resultRef.current?.focus();
+      });
+    }
+  }
+
+  function handleNext() {
+    if (!validateStep(step)) return;
+    goToStep(step + 1);
+  }
+
+  function handleBack() {
+    if (step > 1) {
+      setStep(step - 1);
+    }
+  }
+
+  function handleBoardGo() {
+    if (step === 2 && !validateStep(2)) return;
+    if (step === 7 && !validateStep(7)) return;
+    if (!partner) {
+      setPartner('single');
+    }
+    goToStep(8);
+  }
+
+  function handleRestart() {
+    setVisa('189');
+    setGrp('');
+    setAgeRaw('');
+    setAgeErr('');
+    setEng('competent');
+    setOs(0);
+    setAu(0);
+    setLvl('1');
+    setQual('none');
+    setPrio(false);
+    setAus(false);
+    setReg(false);
+    setCcl(false);
+    setPy(false);
+    setSpec(false);
+    setPartner('');
+    setPartnerErr(false);
+    setPu45('yes');
+    setPeng('none');
+    setPqual('below');
+    setPskill(false);
+    setMaxSeen(1);
+    setStep(1);
+  }
+
+  function stepAge(delta: number) {
+    const base = parsedAge === null ? 28 : parsedAge;
+    const next = clamp(base + delta, 16, 50);
+    setAgeRaw(String(next));
+    setAgeErr('');
+  }
+
+  function stepYears(which: 'os' | 'au', delta: number) {
+    if (which === 'os') {
+      setOs((prev) => clamp(Math.round((prev + delta * 0.5) * 2) / 2, 0, 10));
+    } else {
+      setAu((prev) => clamp(Math.round((prev + delta * 0.5) * 2) / 2, 0, 10));
+    }
+  }
+
+  const diffText = useMemo(() => {
+    const { cTotal, nMin, nMax } = scores;
+    if (nMin === nMax) {
+      const d = nMin - cTotal;
+      if (d > 0) return `+${d} points under the new test`;
+      if (d < 0) return `−${Math.abs(d)} points under the new test`;
+      return 'Same total under both tests';
+    }
+    const dMin = nMin - cTotal;
+    const dMax = nMax - cTotal;
+    const fmt = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : '0');
+    return `${fmt(dMin)} to ${fmt(dMax)} points under the new test (depends on state group)`;
+  }, [scores]);
+
+  const currentStatusText =
+    scores.cTotal >= 65
+      ? '65 or more — meets the pass mark'
+      : `Below 65 — ${65 - scores.cTotal} short of the pass mark`;
+
+  const boardHint = useMemo(() => {
+    if (parsedAge !== null && parsedAge >= 45) {
+      return 'You must currently be under 45 when invited.';
+    }
+    if (visa !== '189' && grp === '') {
+      return 'Includes 5 to 25 points for state or territory nomination. Exact groups haven’t been published yet.';
+    }
+    return '';
+  }, [parsedAge, visa, grp]);
+
+  const stepTitles = ['Visa', 'Age', 'English', 'Work', 'Education', 'Extras', 'Partner'];
+
+  const breakdownRows = useMemo(() => {
+    const rows: { label: string; cur: number | string; nxt: number | string; zero: boolean }[] = [
+      { label: 'Age', cur: scores.cAge, nxt: scores.nAge, zero: scores.cAge === 0 && scores.nAge === 0 },
+      { label: 'English', cur: scores.cEng, nxt: scores.nEng, zero: scores.cEng === 0 && scores.nEng === 0 },
+      {
+        label: 'Work experience',
+        cur: scores.cWork,
+        nxt: scores.nWork,
+        zero: scores.cWork === 0 && scores.nWork === 0,
+      },
+      {
+        label: prio ? 'Qualifications / priority skills' : 'Qualifications',
+        cur: scores.cQual,
+        nxt: scores.nQual,
+        zero: scores.cQual === 0 && scores.nQual === 0,
+      },
+      {
+        label: 'Australian study',
+        cur: scores.cAus,
+        nxt: scores.nAus,
+        zero: scores.cAus === 0 && scores.nAus === 0,
+      },
+      {
+        label: 'Regional study',
+        cur: scores.cReg,
+        nxt: scores.nReg,
+        zero: scores.cReg === 0 && scores.nReg === 0,
+      },
+      {
+        label: 'NAATI community language',
+        cur: scores.cCcl,
+        nxt: scores.nCcl,
+        zero: scores.cCcl === 0 && scores.nCcl === 0,
+      },
+      {
+        label: 'Professional Year',
+        cur: scores.cPy,
+        nxt: scores.nPy,
+        zero: scores.cPy === 0 && scores.nPy === 0,
+      },
+      {
+        label: 'Specialist education',
+        cur: scores.cSpec,
+        nxt: scores.nSpec,
+        zero: scores.cSpec === 0 && scores.nSpec === 0,
+      },
+      {
+        label: 'Partner',
+        cur: scores.cPartner,
+        nxt: scores.nPartner,
+        zero: scores.cPartner === 0 && scores.nPartner === 0,
+      },
+    ];
+
+    if (visa !== '189') {
+      rows.push({
+        label: visa === '491f' ? 'Family sponsorship' : 'State or regional nomination',
+        cur: scores.cNom,
+        nxt: formatRange(scores.nNomMin, scores.nNomMax),
+        zero: false,
+      });
+    }
+
+    return rows;
+  }, [scores, prio, visa]);
 
   return (
     <div className={`migrate-v3 ${inter.className}`}>
@@ -180,7 +490,7 @@ export default function PRPointCalculatorPage() {
             test that starts on 1 July 2027.
           </p>
           <div className="v-btns">
-            <a className="btn btn-gold" href="#calculator">
+            <a className="btn btn-gold" href="#pc">
               Calculate my points
             </a>
             <a className="v-link" href="#how-it-works">
@@ -226,557 +536,877 @@ export default function PRPointCalculatorPage() {
         </div>
       </section>
 
-      <div className="bg-[#fff8eb] border-b border-[#f0d7a2]">
-        <div className="max-w-[1248px] mx-auto px-4 sm:px-6 lg:px-6 py-4">
-          <p className="text-sm text-slate-800 leading-relaxed">
-            <strong>A new points test is coming.</strong> Home Affairs will use the new table for subclass 189,
-            190 and 491 applications lodged on or after 1 July 2027. Applications lodged by 30 June 2027 stay
-            on the current test. SkillSelect opens for new or updated EOIs on 2 April 2027. This calculator
-            shows both scores side by side.
-          </p>
-        </div>
-      </div>
-
-      <main id="calculator" className="bg-[#f4f8fd] border-b border-[#d9e3f0] scroll-mt-4"><div className="max-w-[1248px] mx-auto px-4 sm:px-6 lg:px-6 py-12 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          <div className="lg:col-span-7 space-y-5">
-            <div className={`${toolCard} p-5 sm:p-6`}>
-              <p id="stream-label" className="block text-sm font-bold text-slate-900 mb-3">
-                Select your intended visa stream
-              </p>
-              <div role="group" aria-labelledby="stream-label" className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {[
-                  { id: '189' as const, title: 'Subclass 189', subtitle: 'Skilled Independent', bonus: 'Now +0' },
-                  { id: '190' as const, title: 'Subclass 190', subtitle: 'State Nominated', bonus: 'Now +5' },
-                  { id: '491' as const, title: 'Subclass 491', subtitle: 'Regional Nominated', bonus: 'Now +15' },
-                ].map((stream) => (
-                  <button
-                    key={stream.id}
-                    type="button"
-                    onClick={() => setVisaStream(stream.id)}
-                    aria-pressed={visaStream === stream.id}
-                    className={`p-4 min-h-12 rounded-xl border text-left transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 ${
-                      visaStream === stream.id
-                        ? 'border-brand-900 bg-brand-50 ring-1 ring-brand-900'
-                        : 'border-slate-300 hover:border-brand-300 bg-white'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-slate-900 text-sm">{stream.title}</span>
-                      <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
-                        visaStream === stream.id ? 'bg-brand-900 text-white' : 'bg-slate-100 text-slate-700'
-                      }`}>
-                        {stream.bonus}
-                      </span>
-                    </div>
-                    <span className="text-sm text-slate-600 block mt-1">{stream.subtitle}</span>
-                  </button>
-                ))}
-              </div>
-              {(visaStream === '190' || visaStream === '491') && (
-                <div className="mt-4">
-                  <label htmlFor="group-select" className={toolLabel}>
-                    State or territory group from 1 July 2027
-                  </label>
-                  <select
-                    id="group-select"
-                    value={nominationGroup}
-                    onChange={(e) => setNominationGroup(e.target.value as NominationGroup)}
-                    className={`${toolInput} cursor-pointer`}
-                  >
-                    <option value="unknown">Group not yet published — show 5 to 25 points</option>
-                    <option value="1">Group 1 — 5 points</option>
-                    <option value="2">Group 2 — 10 points</option>
-                    <option value="3">Group 3 — 15 points</option>
-                    <option value="4">Group 4 — 20 points</option>
-                    <option value="5">Group 5 — 25 points</option>
-                  </select>
-                  <p className={toolHint}>
-                    Home Affairs has not yet published which state or territory sits in each group. Until then, the 2027 column shows a range.
-                  </p>
-                </div>
-              )}
-            </div>
-
-            <div className={`${toolCard} p-5 sm:p-6`}>
-              <StepHeader step={1} title="Age at Time of Invitation" chip={<DualChip current={current.age} future={future.age} />} />
-              <label htmlFor="age-input" className={toolLabel}>
-                Age in years
-              </label>
-              <input
-                id="age-input"
-                type="number"
-                min={16}
-                max={60}
-                inputMode="numeric"
-                value={age}
-                onChange={(e) => {
-                  const next = e.target.value;
-                  setAge(next === '' ? '' : Number(next));
-                }}
-                className={toolInput}
-              />
-              <p className={toolHint}>
-                Enter your age on the day you expect to be invited. Current points use broad age bands. From 1 July 2027, each age from 18 to 43 has its own score, and age 44 scores 0.
-              </p>
-            </div>
-
-            <div className={`${toolCard} p-5 sm:p-6`}>
-              <StepHeader step={2} title="English Language Ability" chip={<DualChip current={current.english} future={future.english} />} />
-              <select
-                id="english-select"
-                aria-label="English language ability"
-                value={englishKey}
-                onChange={(e) => setEnglishKey(e.target.value as EnglishLevel)}
-                className={`${toolInput} cursor-pointer`}
-              >
-                <option value="competent">Competent English (IELTS 6 each band, or PTE 47/48/51/54) — now 0, 2027 0</option>
-                <option value="proficient">Proficient English (IELTS 7 each band, or PTE 58/59/69/76) — now 10, 2027 20</option>
-                <option value="superior">Superior English (IELTS 8 each band, or PTE 69/70/85/88) — now 20, 2027 40</option>
-              </select>
-              <p className={toolHint}>
-                PTE scores are listening, reading, writing, then speaking, for a test taken on or after 7 August 2025. Results must be less than 3 years old at invitation.
-              </p>
-            </div>
-
-            <div className={`${toolCard} p-5 sm:p-6`}>
-              <StepHeader step={3} title="Highest Educational Qualification" chip={<DualChip current={current.education} future={future.education} />} />
-              <select
-                id="education-select"
-                aria-label="Highest educational qualification"
-                value={educationKey}
-                onChange={(e) => setEducationKey(e.target.value as EducationLevel)}
-                className={`${toolInput} cursor-pointer`}
-              >
-                <option value="none">No recognized qualification — now 0, 2027 0</option>
-                <option value="diploma">Diploma, trade, or assessing-authority qualification — now 10, 2027 10</option>
-                <option value="bachelor">Bachelor Degree — now 15, 2027 20</option>
-                <option value="master">Master&apos;s Degree — now 15, 2027 20</option>
-                <option value="phd">Doctorate / PhD Degree — now 20, 2027 50</option>
-              </select>
-              <label
-                htmlFor="priority-skills"
-                className={`mt-4 flex items-start gap-3.5 p-4 rounded-xl border transition-colors motion-reduce:transition-none cursor-pointer ${
-                  prioritySkills ? 'bg-brand-50 border-brand-900' : 'bg-white border-slate-300 hover:border-brand-500'
-                }`}
-              >
-                <input
-                  type="checkbox"
-                  id="priority-skills"
-                  checked={prioritySkills}
-                  onChange={(e) => setPrioritySkills(e.target.checked)}
-                  className={toolCheckbox}
-                />
-                <div className="flex-1">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-semibold text-slate-900 text-sm">Priority skills requirement from 1 July 2027</span>
-                    <span className="text-xs font-bold text-brand-900 bg-brand-100 px-2 py-0.5 rounded-full whitespace-nowrap">
-                      2027 up to 50
-                    </span>
-                  </div>
-                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
-                    Tick this only if you expect to meet the published priority skills rule. Home Affairs has said this is aimed at tradespeople in priority housing construction occupations. The occupation list is not published yet. From 2027, education and priority skills sit in one group, so the calculator uses the higher score only.
-                  </p>
-                </div>
-              </label>
-              <p className={toolHint}>
-                Overseas degrees must be assessed as comparable to Australian standards by the designated assessing authority.
-              </p>
-            </div>
-
-            <div className={`${toolCard} p-5 sm:p-6`}>
-              <StepHeader
-                step={4}
-                title="Skilled Work Experience (Past 10 Years)"
-                chip={<DualChip current={current.employment} future={future.employment} />}
-                chipNote="Current score capped at 20"
-              />
-              <div className="space-y-4">
-                <div>
-                  <label htmlFor="overseas-exp-select" className={toolLabel}>
-                    Overseas Skilled Employment:
-                  </label>
-                  <select
-                    id="overseas-exp-select"
-                    value={overseasExpKey}
-                    onChange={(e) => setOverseasExpKey(e.target.value as OverseasExp)}
-                    className={`${toolInput} cursor-pointer`}
-                  >
-                    <option value="none">Less than 3 years (now 0 points)</option>
-                    <option value="3-4">3 to 4 years (now 5 points)</option>
-                    <option value="5-7">5 to 7 years (now 10 points)</option>
-                    <option value="8-plus">8 or more years (now 15 points)</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label htmlFor="aus-exp-select" className={toolLabel}>
-                    Australian Skilled Employment (Onshore):
-                  </label>
-                  <select
-                    id="aus-exp-select"
-                    value={ausExpKey}
-                    onChange={(e) => setAusExpKey(e.target.value as AusExp)}
-                    className={`${toolInput} cursor-pointer`}
-                  >
-                    <option value="none">Less than 1 year (now 0 points)</option>
-                    <option value="1-2">1 to 2 years (now 5 points)</option>
-                    <option value="3-4">3 to 4 years (now 10 points)</option>
-                    <option value="5-7">5 to 7 years (now 15 points)</option>
-                    <option value="8-plus">8 or more years (now 20 points)</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label htmlFor="skill-level-select" className={toolLabel}>
-                    ANZSCO skill level of the nominated occupation
-                  </label>
-                  <select
-                    id="skill-level-select"
-                    value={skillLevel}
-                    onChange={(e) => setSkillLevel(e.target.value as SkillLevel)}
-                    className={`${toolInput} cursor-pointer`}
-                  >
-                    <option value="1">Skill Level 1 — 2027: 20 points with 24 months</option>
-                    <option value="2">Skill Level 2 — 2027: 10 points with 24 months</option>
-                    <option value="other">Other or not sure — 2027: 0 employment points</option>
-                  </select>
-                </div>
-
-                <label
-                  htmlFor="months-24"
-                  className={`flex items-start gap-3.5 p-4 rounded-xl border transition-colors motion-reduce:transition-none cursor-pointer ${
-                    has24Months ? 'bg-brand-50 border-brand-900' : 'bg-white border-slate-300 hover:border-brand-500'
-                  }`}
-                >
-                  <input
-                    type="checkbox"
-                    id="months-24"
-                    checked={has24Months}
-                    onChange={(e) => setHas24Months(e.target.checked)}
-                    className={toolCheckbox}
-                  />
-                  <div className="flex-1">
-                    <span className="font-semibold text-slate-900 text-sm">At least 24 months of skilled employment in the last 10 years</span>
-                    <p className="text-sm text-slate-600 mt-1 leading-relaxed">
-                      From 1 July 2027, Australian and overseas work count the same. Extra years add no further points. Check the skill level in the Occupation Finder.
-                    </p>
-                  </div>
-                </label>
-              </div>
-            </div>
-
-            <div className={`${toolCard} p-5 sm:p-6`}>
-              <StepHeader step={5} title="Australian Study & Special Qualifications" chip={<DualChip current={current.study} future={future.study} />} />
-              <div className="space-y-3">
-                {[
-                  {
-                    id: 'aus-study',
-                    checked: ausStudy,
-                    onChange: setAusStudy,
-                    title: 'Australian Study Requirement',
-                    desc: 'At least 2 academic years (92 weeks CRICOS) study in Australia completed in English.',
-                    pts: 'Now +5 · 2027 +5',
-                  },
-                  {
-                    id: 'specialist-edu',
-                    checked: specialistEdu,
-                    onChange: setSpecialistEdu,
-                    title: 'Specialist Educational Qualification (STEM)',
-                    desc: 'Masters by Research or PhD in Science, Technology, Engineering, or Mathematics in Australia. These 10 points end on 1 July 2027.',
-                    pts: 'Now +10 · 2027 0',
-                  },
-                  {
-                    id: 'community-lang',
-                    checked: communityLang,
-                    onChange: setCommunityLang,
-                    title: 'Credentialed Community Language (NAATI CCL)',
-                    desc: 'Accredited paraprofessional translator/interpreter or certified CCL test pass.',
-                    pts: 'Now +5 · 2027 +5',
-                  },
-                  {
-                    id: 'prof-year',
-                    checked: profYear,
-                    onChange: setProfYear,
-                    title: 'Professional Year Program (PYP)',
-                    desc: 'Completed an approved 44-week Professional Year in Accounting, ICT, or Engineering. These 5 points end on 1 July 2027.',
-                    pts: 'Now +5 · 2027 0',
-                  },
-                  {
-                    id: 'regional-study',
-                    checked: regionalStudy,
-                    onChange: setRegionalStudy,
-                    title: 'Designated Regional Study',
-                    desc: 'Lived and studied in a designated regional area fulfilling the 2-year Australian study rule. From 1 July 2027 this applies to the 190 and 491 only.',
-                    pts: visaStream === '189' ? 'Now +5 · 2027 0 on 189' : 'Now +5 · 2027 +5',
-                  },
-                ].map((item) => (
-                  <label
-                    key={item.id}
-                    htmlFor={item.id}
-                    className={`flex items-start gap-3.5 p-4 rounded-xl border transition-colors motion-reduce:transition-none cursor-pointer ${
-                      item.checked ? 'bg-brand-50 border-brand-900' : 'bg-white border-slate-300 hover:border-brand-500'
-                    }`}
-                  >
-                    <input
-                      type="checkbox"
-                      id={item.id}
-                      checked={item.checked}
-                      onChange={(e) => item.onChange(e.target.checked)}
-                      className={toolCheckbox}
-                    />
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="font-semibold text-slate-900 text-sm">{item.title}</span>
-                        <span className="text-xs font-bold text-brand-900 bg-brand-100 px-2 py-0.5 rounded-full whitespace-nowrap">
-                          {item.pts}
-                        </span>
-                      </div>
-                      <p className="text-sm text-slate-600 mt-1 leading-relaxed">{item.desc}</p>
-                    </div>
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <div className={`${toolCard} p-5 sm:p-6`}>
-              <StepHeader step={6} title="Partner / Spouse Qualifications & Status" chip={<DualChip current={current.partner} future={future.partner} />} />
-              <select
-                id="partner-select"
-                aria-label="Partner or spouse status"
-                value={partnerStatus}
-                onChange={(e) => setPartnerStatus(e.target.value as PartnerStatus)}
-                className={`${toolInput} cursor-pointer`}
-              >
-                <option value="single">Single applicant — now 10, 2027 20</option>
-                <option value="citizen-pr">Partner is an Australian citizen or Permanent Resident — now 10, 2027 20</option>
-                <option value="partner">I have a spouse or de facto partner</option>
-              </select>
-
-              {partnerStatus === 'partner' && (
-                <div className="mt-4 space-y-4">
-                  <label
-                    htmlFor="partner-under-45"
-                    className={`flex items-start gap-3.5 p-4 rounded-xl border cursor-pointer ${
-                      partnerUnder45 ? 'bg-brand-50 border-brand-900' : 'bg-white border-slate-300'
-                    }`}
-                  >
-                    <input
-                      type="checkbox"
-                      id="partner-under-45"
-                      checked={partnerUnder45}
-                      onChange={(e) => setPartnerUnder45(e.target.checked)}
-                      className={toolCheckbox}
-                    />
-                    <span className="text-sm text-slate-800">Partner is under 45 at invitation</span>
-                  </label>
-
-                  <label
-                    htmlFor="partner-skills"
-                    className={`flex items-start gap-3.5 p-4 rounded-xl border cursor-pointer ${
-                      partnerSkillsAssessment ? 'bg-brand-50 border-brand-900' : 'bg-white border-slate-300'
-                    }`}
-                  >
-                    <input
-                      type="checkbox"
-                      id="partner-skills"
-                      checked={partnerSkillsAssessment}
-                      onChange={(e) => setPartnerSkillsAssessment(e.target.checked)}
-                      className={toolCheckbox}
-                    />
-                    <div>
-                      <span className="text-sm font-semibold text-slate-900">Partner has a suitable skills assessment</span>
-                      <p className="text-sm text-slate-600 mt-1">This is needed for the current 10 partner points. From 1 July 2027 a skills assessment is no longer required.</p>
-                    </div>
-                  </label>
-
-                  <div>
-                    <label htmlFor="partner-education" className={toolLabel}>
-                      Partner&apos;s highest qualification
-                    </label>
-                    <select
-                      id="partner-education"
-                      value={partnerEducation}
-                      onChange={(e) => setPartnerEducation(e.target.value as PartnerEducation)}
-                      className={`${toolInput} cursor-pointer`}
-                    >
-                      <option value="none">No bachelor degree or doctorate</option>
-                      <option value="bachelor">Bachelor degree or higher</option>
-                      <option value="doctorate">Doctorate</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label htmlFor="partner-english" className={toolLabel}>
-                      Partner&apos;s English
-                    </label>
-                    <select
-                      id="partner-english"
-                      value={partnerEnglish}
-                      onChange={(e) => setPartnerEnglish(e.target.value as PartnerEnglish)}
-                      className={`${toolInput} cursor-pointer`}
-                    >
-                      <option value="none">Below competent English</option>
-                      <option value="competent">Competent English</option>
-                      <option value="proficient">Proficient English</option>
-                      <option value="superior">Superior English</option>
-                    </select>
-                    <p className={toolHint}>
-                      Current points: competent English only is 5; competent English plus a skills assessment is 10. From 2027, points depend on the partner&apos;s qualification and English.
-                    </p>
-                  </div>
-                </div>
-              )}
-            </div>
+      <section className="pc" id="pc" aria-labelledby="pc-h">
+        <div className="pc-wrap">
+          <div className="pc-intro">
+            <h2 id="pc-h">Calculate your points</h2>
+            <p>Answer seven short questions to see both scores side by side.</p>
           </div>
+          <div className="pc-layout">
+            <div className="pc-card">
+              <aside className="pc-side">
+                <p className="pc-side-t">Your details</p>
+                <ol className="pc-steps" id="pc-steps">
+                  {stepTitles.map((title, idx) => {
+                    const num = idx + 1;
+                    const isNow = step === num;
+                    const isDone = num < step || (num <= maxSeen && num !== step);
+                    return (
+                      <li key={title} className={isNow ? 'now' : isDone ? 'done' : undefined}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (isDone) setStep(num);
+                          }}
+                          disabled={!isDone && !isNow}
+                        >
+                          <span className="n">{num}</span>
+                          <span className="tx">
+                            <b>{title}</b>
+                            <small>{summaries[idx]}</small>
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ol>
+                <div className="pc-live" id="pc-live" aria-live="polite">
+                  <div>
+                    <span>Points now</span>
+                    <strong id="pc-live-c">{scores.cTotal}</strong>
+                  </div>
+                  <div className="is-new">
+                    <span>From July 2027</span>
+                    <strong id="pc-live-n">{formatRange(scores.nMin, scores.nMax)}</strong>
+                  </div>
+                </div>
+                <div className="pc-mbar" aria-hidden="true">
+                  <span id="pc-mbar" style={{ width: `${(Math.min(step, 7) / 7) * 100}%` }} />
+                </div>
+              </aside>
 
-          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
-            <div className={`${toolCard} overflow-hidden`}>
-              <ResultHeader
-                label="Live Points Score"
-                right={
+              <div className="pc-main">
+                <p className="pc-stepno" id="pc-stepno">
+                  {step <= 7 ? `Step ${step} of 7` : 'Your result'}
+                </p>
+                <form id="pc-form" noValidate onSubmit={(e) => e.preventDefault()}>
+                  {/* 1 Visa */}
+                  <fieldset className="pc-step" hidden={step !== 1}>
+                    <legend className="pc-q">Which visa are you applying for?</legend>
+                    <div className="pc-opts c2">
+                      <label className="pc-o">
+                        <input
+                          type="radio"
+                          name="visa"
+                          value="189"
+                          checked={visa === '189'}
+                          onChange={() => setVisa('189')}
+                        />
+                        <span className="pc-box">
+                          <b>Subclass 189</b>
+                          <small>Skilled Independent. No nomination needed.</small>
+                        </span>
+                      </label>
+                      <label className="pc-o">
+                        <input
+                          type="radio"
+                          name="visa"
+                          value="190"
+                          checked={visa === '190'}
+                          onChange={() => setVisa('190')}
+                        />
+                        <span className="pc-box">
+                          <b>Subclass 190</b>
+                          <small>Nominated by a state or territory.</small>
+                        </span>
+                      </label>
+                      <label className="pc-o">
+                        <input
+                          type="radio"
+                          name="visa"
+                          value="491s"
+                          checked={visa === '491s'}
+                          onChange={() => setVisa('491s')}
+                        />
+                        <span className="pc-box">
+                          <b>Subclass 491 (state)</b>
+                          <small>Regional, nominated by a state or territory.</small>
+                        </span>
+                      </label>
+                      <label className="pc-o">
+                        <input
+                          type="radio"
+                          name="visa"
+                          value="491f"
+                          checked={visa === '491f'}
+                          onChange={() => setVisa('491f')}
+                        />
+                        <span className="pc-box">
+                          <b>Subclass 491 (family)</b>
+                          <small>Regional, sponsored by an eligible relative.</small>
+                        </span>
+                      </label>
+                    </div>
+                    <div className="pc-more" id="pc-grp" hidden={visa === '189'}>
+                      <p className="pc-q2">
+                        State or territory group <span>(new test only)</span>
+                      </p>
+                      <p className="pc-help">
+                        From 1 July 2027, nomination or sponsorship is worth 5 to 25 points, depending on which
+                        of five groups the state or territory is in. The groups haven&rsquo;t been published yet.
+                      </p>
+                      <div className="pc-opts c3 sm">
+                        <label className="pc-o">
+                          <input
+                            type="radio"
+                            name="grp"
+                            value=""
+                            checked={grp === ''}
+                            onChange={() => setGrp('')}
+                          />
+                          <span className="pc-box">
+                            <b>Not published yet</b>
+                          </span>
+                        </label>
+                        {(['1', '2', '3', '4', '5'] as const).map((g) => (
+                          <label key={g} className="pc-o">
+                            <input
+                              type="radio"
+                              name="grp"
+                              value={g}
+                              checked={grp === g}
+                              onChange={() => setGrp(g)}
+                            />
+                            <span className="pc-box">
+                              <b>Group {g}</b>
+                              <small>+{Number(g) * 5}</small>
+                            </span>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  {/* 2 Age */}
+                  <fieldset className="pc-step" hidden={step !== 2}>
+                    <legend className="pc-q">How old will you be on the day you&rsquo;re invited to apply?</legend>
+                    <div className={`pc-num${ageErr ? ' is-bad' : ''}`}>
+                      <button
+                        type="button"
+                        className="pc-nb"
+                        aria-label="One year younger"
+                        onClick={() => stepAge(-1)}
+                      >
+                        &minus;
+                      </button>
+                      <input
+                        ref={ageInputRef}
+                        type="number"
+                        id="pc-age"
+                        inputMode="numeric"
+                        min={16}
+                        max={50}
+                        placeholder="–"
+                        aria-label="Your age"
+                        value={ageRaw}
+                        onChange={(e) => {
+                          setAgeRaw(e.target.value);
+                          if (ageErr) setAgeErr('');
+                        }}
+                      />
+                      <button
+                        type="button"
+                        className="pc-nb"
+                        aria-label="One year older"
+                        onClick={() => stepAge(1)}
+                      >
+                        +
+                      </button>
+                      <span className="pc-num-u">years old</span>
+                    </div>
+                    <p className="pc-err" id="pc-age-err" hidden={!ageErr}>
+                      {ageErr}
+                    </p>
+                    <p className="pc-help">
+                      You must currently be under 45 when invited. Under the new table, age 44 scores no points.
+                    </p>
+                  </fieldset>
+
+                  {/* 3 English */}
+                  <fieldset className="pc-step" hidden={step !== 3}>
+                    <legend className="pc-q">What&rsquo;s your English level?</legend>
+                    <p className="pc-help top">
+                      Competent English is the minimum. PTE scores are listening, reading, writing and speaking
+                      for tests taken on or after 7 August 2025.
+                    </p>
+                    <div className="pc-opts">
+                      <label className="pc-o">
+                        <input
+                          type="radio"
+                          name="eng"
+                          value="competent"
+                          checked={eng === 'competent'}
+                          onChange={() => setEng('competent')}
+                        />
+                        <span className="pc-box">
+                          <b>Competent</b>
+                          <small>IELTS 6 in each band, or PTE 47, 48, 51, 54</small>
+                        </span>
+                      </label>
+                      <label className="pc-o">
+                        <input
+                          type="radio"
+                          name="eng"
+                          value="proficient"
+                          checked={eng === 'proficient'}
+                          onChange={() => setEng('proficient')}
+                        />
+                        <span className="pc-box">
+                          <b>Proficient</b>
+                          <small>IELTS 7 in each band, or PTE 58, 59, 69, 76</small>
+                        </span>
+                      </label>
+                      <label className="pc-o">
+                        <input
+                          type="radio"
+                          name="eng"
+                          value="superior"
+                          checked={eng === 'superior'}
+                          onChange={() => setEng('superior')}
+                        />
+                        <span className="pc-box">
+                          <b>Superior</b>
+                          <small>IELTS 8 in each band, or PTE 69, 70, 85, 88</small>
+                        </span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  {/* 4 Work */}
+                  <fieldset className="pc-step" hidden={step !== 4}>
+                    <legend className="pc-q">How many years have you worked in your occupation?</legend>
+                    <p className="pc-help top">
+                      Paid work of at least 20 hours a week in your nominated or a closely related occupation, in
+                      the 10 years before you&rsquo;re invited.
+                    </p>
+                    <div className="pc-pair">
+                      <div>
+                        <p className="pc-q2">Outside Australia</p>
+                        <div className="pc-num">
+                          <button
+                            type="button"
+                            className="pc-nb"
+                            aria-label="Less"
+                            onClick={() => stepYears('os', -1)}
+                          >
+                            &minus;
+                          </button>
+                          <input
+                            type="number"
+                            id="pc-os"
+                            inputMode="decimal"
+                            min={0}
+                            max={10}
+                            step={0.5}
+                            value={os}
+                            aria-label="Years outside Australia"
+                            onChange={(e) => setOs(clamp(Number(e.target.value) || 0, 0, 10))}
+                          />
+                          <button
+                            type="button"
+                            className="pc-nb"
+                            aria-label="More"
+                            onClick={() => stepYears('os', 1)}
+                          >
+                            +
+                          </button>
+                          <span className="pc-num-u">years</span>
+                        </div>
+                      </div>
+                      <div>
+                        <p className="pc-q2">In Australia</p>
+                        <div className="pc-num">
+                          <button
+                            type="button"
+                            className="pc-nb"
+                            aria-label="Less"
+                            onClick={() => stepYears('au', -1)}
+                          >
+                            &minus;
+                          </button>
+                          <input
+                            type="number"
+                            id="pc-au"
+                            inputMode="decimal"
+                            min={0}
+                            max={10}
+                            step={0.5}
+                            value={au}
+                            aria-label="Years in Australia"
+                            onChange={(e) => setAu(clamp(Number(e.target.value) || 0, 0, 10))}
+                          />
+                          <button
+                            type="button"
+                            className="pc-nb"
+                            aria-label="More"
+                            onClick={() => stepYears('au', 1)}
+                          >
+                            +
+                          </button>
+                          <span className="pc-num-u">years</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="pc-more">
+                      <p className="pc-q2">
+                        Skill level of your occupation <span>(new test only)</span>
+                      </p>
+                      <p className="pc-help">
+                        From 1 July 2027, work counts once you have at least 24 months in total, and only for
+                        Skill Level 1 or 2 occupations.{' '}
+                        <Link href="/occupation-finder" target="_blank" rel="noopener">
+                          Check your occupation
+                        </Link>
+                      </p>
+                      <div className="pc-opts">
+                        <label className="pc-o">
+                          <input
+                            type="radio"
+                            name="lvl"
+                            value="1"
+                            checked={lvl === '1'}
+                            onChange={() => setLvl('1')}
+                          />
+                          <span className="pc-box">
+                            <b>Skill Level 1</b>
+                            <small>
+                              Most professionals, such as accountants, engineers, registered nurses and software
+                              engineers
+                            </small>
+                          </span>
+                        </label>
+                        <label className="pc-o">
+                          <input
+                            type="radio"
+                            name="lvl"
+                            value="2"
+                            checked={lvl === '2'}
+                            onChange={() => setLvl('2')}
+                          />
+                          <span className="pc-box">
+                            <b>Skill Level 2</b>
+                            <small>Such as chefs and ICT support technicians</small>
+                          </span>
+                        </label>
+                        <label className="pc-o">
+                          <input
+                            type="radio"
+                            name="lvl"
+                            value="3"
+                            checked={lvl === '3'}
+                            onChange={() => setLvl('3')}
+                          />
+                          <span className="pc-box">
+                            <b>Skill Level 3 to 5</b>
+                            <small>Most trades, such as electricians, carpenters and motor mechanics</small>
+                          </span>
+                        </label>
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  {/* 5 Education */}
+                  <fieldset className="pc-step" hidden={step !== 5}>
+                    <legend className="pc-q">What&rsquo;s your highest qualification?</legend>
+                    <p className="pc-help top">Overseas qualifications must be of a recognised standard.</p>
+                    <div className="pc-opts">
+                      <label className="pc-o">
+                        <input
+                          type="radio"
+                          name="qual"
+                          value="none"
+                          checked={qual === 'none'}
+                          onChange={() => setQual('none')}
+                        />
+                        <span className="pc-box">
+                          <b>None of these</b>
+                          <small>No recognised qualification</small>
+                        </span>
+                      </label>
+                      <label className="pc-o">
+                        <input
+                          type="radio"
+                          name="qual"
+                          value="dip"
+                          checked={qual === 'dip'}
+                          onChange={() => setQual('dip')}
+                        />
+                        <span className="pc-box">
+                          <b>Diploma or trade</b>
+                          <small>
+                            Australian diploma or trade qualification, or one your assessing authority recognises
+                          </small>
+                        </span>
+                      </label>
+                      <label className="pc-o">
+                        <input
+                          type="radio"
+                          name="qual"
+                          value="bach"
+                          checked={qual === 'bach'}
+                          onChange={() => setQual('bach')}
+                        />
+                        <span className="pc-box">
+                          <b>Bachelor or Master&rsquo;s</b>
+                          <small>At least a bachelor degree</small>
+                        </span>
+                      </label>
+                      <label className="pc-o">
+                        <input
+                          type="radio"
+                          name="qual"
+                          value="phd"
+                          checked={qual === 'phd'}
+                          onChange={() => setQual('phd')}
+                        />
+                        <span className="pc-box">
+                          <b>Doctorate</b>
+                          <small>Australian or recognised overseas PhD</small>
+                        </span>
+                      </label>
+                    </div>
+                    <div className="pc-more">
+                      <label className="pc-o pc-chk">
+                        <input
+                          type="checkbox"
+                          name="prio"
+                          checked={prio}
+                          onChange={(e) => setPrio(e.target.checked)}
+                        />
+                        <span className="pc-box">
+                          <b>
+                            My occupation will meet the priority skills requirement <em>(new test only)</em>
+                          </b>
+                          <small>
+                            A new 50-point item for occupations the Minister will specify. The list isn&rsquo;t
+                            out yet. We count the higher of this or your qualification, not both.
+                          </small>
+                        </span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  {/* 6 Extras */}
+                  <fieldset className="pc-step" hidden={step !== 6}>
+                    <legend className="pc-q">Do any of these apply to you?</legend>
+                    <p className="pc-help top">Tick all that apply. If none apply, just continue.</p>
+                    <div className="pc-opts">
+                      <label className="pc-o pc-chk">
+                        <input
+                          type="checkbox"
+                          name="aus"
+                          checked={aus}
+                          onChange={(e) => setAus(e.target.checked)}
+                        />
+                        <span className="pc-box">
+                          <b>Australian study</b>
+                          <small>At least two academic years (92 weeks CRICOS) at an Australian institution</small>
+                        </span>
+                      </label>
+                      <label className="pc-o pc-chk">
+                        <input
+                          type="checkbox"
+                          name="reg"
+                          checked={reg}
+                          onChange={(e) => setReg(e.target.checked)}
+                        />
+                        <span className="pc-box">
+                          <b>Study in regional Australia</b>
+                          <small>
+                            Studied at a regional campus while living in a designated regional area. From July
+                            2027, for 190 and 491 only.
+                          </small>
+                        </span>
+                      </label>
+                      <label className="pc-o pc-chk">
+                        <input
+                          type="checkbox"
+                          name="ccl"
+                          checked={ccl}
+                          onChange={(e) => setCcl(e.target.checked)}
+                        />
+                        <span className="pc-box">
+                          <b>NAATI community language</b>
+                          <small>A Credentialled Community Language (CCL) result</small>
+                        </span>
+                      </label>
+                      <label className="pc-o pc-chk">
+                        <input
+                          type="checkbox"
+                          name="py"
+                          checked={py}
+                          onChange={(e) => setPy(e.target.checked)}
+                        />
+                        <span className="pc-box">
+                          <b>Professional Year</b>
+                          <small>
+                            A 44-week Professional Year in accounting, ICT or engineering. Removed from July 2027.
+                          </small>
+                        </span>
+                      </label>
+                      <label className="pc-o pc-chk">
+                        <input
+                          type="checkbox"
+                          name="spec"
+                          checked={spec}
+                          onChange={(e) => setSpec(e.target.checked)}
+                        />
+                        <span className="pc-box">
+                          <b>Specialist education</b>
+                          <small>
+                            An Australian Master&rsquo;s by research or PhD in a STEM field. Removed from July
+                            2027.
+                          </small>
+                        </span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  {/* 7 Partner */}
+                  <fieldset className="pc-step" hidden={step !== 7}>
+                    <legend className="pc-q">Do you have a spouse or de facto partner?</legend>
+                    <div className="pc-opts">
+                      <label className="pc-o">
+                        <input
+                          type="radio"
+                          name="partner"
+                          value="single"
+                          checked={partner === 'single'}
+                          onChange={() => {
+                            setPartner('single');
+                            setPartnerErr(false);
+                          }}
+                        />
+                        <span className="pc-box">
+                          <b>I&rsquo;m single</b>
+                          <small>No spouse or de facto partner</small>
+                        </span>
+                      </label>
+                      <label className="pc-o">
+                        <input
+                          type="radio"
+                          name="partner"
+                          value="citpr"
+                          checked={partner === 'citpr'}
+                          onChange={() => {
+                            setPartner('citpr');
+                            setPartnerErr(false);
+                          }}
+                        />
+                        <span className="pc-box">
+                          <b>My partner is an Australian citizen or PR</b>
+                          <small>Australian citizen or permanent resident</small>
+                        </span>
+                      </label>
+                      <label className="pc-o">
+                        <input
+                          type="radio"
+                          name="partner"
+                          value="incl"
+                          checked={partner === 'incl'}
+                          onChange={() => {
+                            setPartner('incl');
+                            setPartnerErr(false);
+                          }}
+                        />
+                        <span className="pc-box">
+                          <b>My partner is applying with me</b>
+                          <small>Points depend on their age, English and skills</small>
+                        </span>
+                      </label>
+                    </div>
+                    <p className="pc-err" id="pc-partner-err" hidden={!partnerErr}>
+                      Please choose one option.
+                    </p>
+                    <div className="pc-more" id="pc-psub" hidden={partner !== 'incl'}>
+                      <p className="pc-q2">Will your partner be under 45 when you&rsquo;re invited?</p>
+                      <div className="pc-opts c2 sm">
+                        <label className="pc-o">
+                          <input
+                            type="radio"
+                            name="pu45"
+                            value="yes"
+                            checked={pu45 === 'yes'}
+                            onChange={() => setPu45('yes')}
+                          />
+                          <span className="pc-box">
+                            <b>Yes, under 45</b>
+                          </span>
+                        </label>
+                        <label className="pc-o">
+                          <input
+                            type="radio"
+                            name="pu45"
+                            value="no"
+                            checked={pu45 === 'no'}
+                            onChange={() => setPu45('no')}
+                          />
+                          <span className="pc-box">
+                            <b>No, 45 or over</b>
+                          </span>
+                        </label>
+                      </div>
+                      <p className="pc-q2">Your partner&rsquo;s English</p>
+                      <div className="pc-opts c2 sm">
+                        {(['none', 'competent', 'proficient', 'superior'] as const).map((level) => (
+                          <label key={level} className="pc-o">
+                            <input
+                              type="radio"
+                              name="peng"
+                              value={level}
+                              checked={peng === level}
+                              onChange={() => setPeng(level)}
+                            />
+                            <span className="pc-box">
+                              <b>
+                                {level === 'none'
+                                  ? 'Below competent'
+                                  : level.charAt(0).toUpperCase() + level.slice(1)}
+                              </b>
+                            </span>
+                          </label>
+                        ))}
+                      </div>
+                      <p className="pc-q2">
+                        Your partner&rsquo;s highest qualification <span>(new test only)</span>
+                      </p>
+                      <div className="pc-opts c3 sm">
+                        <label className="pc-o">
+                          <input
+                            type="radio"
+                            name="pqual"
+                            value="below"
+                            checked={pqual === 'below'}
+                            onChange={() => setPqual('below')}
+                          />
+                          <span className="pc-box">
+                            <b>Below bachelor</b>
+                          </span>
+                        </label>
+                        <label className="pc-o">
+                          <input
+                            type="radio"
+                            name="pqual"
+                            value="bach"
+                            checked={pqual === 'bach'}
+                            onChange={() => setPqual('bach')}
+                          />
+                          <span className="pc-box">
+                            <b>Bachelor or Master&rsquo;s</b>
+                          </span>
+                        </label>
+                        <label className="pc-o">
+                          <input
+                            type="radio"
+                            name="pqual"
+                            value="phd"
+                            checked={pqual === 'phd'}
+                            onChange={() => setPqual('phd')}
+                          />
+                          <span className="pc-box">
+                            <b>Doctorate</b>
+                          </span>
+                        </label>
+                      </div>
+                      <label className="pc-o pc-chk">
+                        <input
+                          type="checkbox"
+                          name="pskill"
+                          checked={pskill}
+                          onChange={(e) => setPskill(e.target.checked)}
+                        />
+                        <span className="pc-box">
+                          <b>
+                            My partner has a positive skills assessment <em>(current test only)</em>
+                          </b>
+                          <small>In an occupation on the same list as mine.</small>
+                        </span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  {/* 8 Result */}
+                  <div
+                    className="pc-step pc-result"
+                    hidden={step !== 8}
+                    tabIndex={-1}
+                    id="pc-result"
+                    ref={resultRef}
+                  >
+                    <p className="pc-q">Your estimated points</p>
+                    <p className="pc-help top" id="pc-res-visa">
+                      Calculated for {VISA_LABELS[visa]}
+                      {visa !== '189' && grp ? ` (Group ${grp})` : ''}.
+                    </p>
+                    <div className="pc-scores">
+                      <div className="pc-score">
+                        <p className="pc-score-l">
+                          Current test<small>Applications before 1 July 2027</small>
+                        </p>
+                        <p className="pc-score-n" id="pc-res-c">
+                          {scores.cTotal}
+                        </p>
+                        <p className={`pc-score-s ${scores.cTotal >= 65 ? 'ok' : 'bad'}`} id="pc-res-cs">
+                          {currentStatusText}
+                        </p>
+                      </div>
+                      <div className="pc-score is-new">
+                        <p className="pc-score-l">
+                          New test<small>Applications from 1 July 2027</small>
+                        </p>
+                        <p className="pc-score-n" id="pc-res-n">
+                          {formatRange(scores.nMin, scores.nMax)}
+                        </p>
+                        <p className="pc-score-s">Pass mark not announced yet</p>
+                      </div>
+                    </div>
+                    <p className="pc-diff" id="pc-diff">
+                      {diffText}
+                    </p>
+                    <table className="pc-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Points for</th>
+                          <th scope="col">Now</th>
+                          <th scope="col">From July 2027</th>
+                        </tr>
+                      </thead>
+                      <tbody id="pc-rows">
+                        {breakdownRows.map((row) => (
+                          <tr key={row.label} className={row.zero ? 'zero' : undefined}>
+                            <td>{row.label}</td>
+                            <td>{row.cur}</td>
+                            <td>{row.nxt}</td>
+                          </tr>
+                        ))}
+                        <tr className="total">
+                          <td>Total</td>
+                          <td>{scores.cTotal}</td>
+                          <td>{formatRange(scores.nMin, scores.nMax)}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <div className="pc-res-btns">
+                      <Link className="pc-btn pc-btn-gold" href="/book-an-appointment">
+                        Book a consultation
+                      </Link>
+                      <button
+                        type="button"
+                        className="pc-btn pc-btn-line"
+                        id="pc-edit"
+                        onClick={() => setStep(1)}
+                      >
+                        Change my answers
+                      </button>
+                      <button type="button" className="pc-link" id="pc-restart" onClick={handleRestart}>
+                        Start again
+                      </button>
+                    </div>
+                    <p className="pc-fine">
+                      Indicative only. The new-test score is a preview based on the registered regulations. The
+                      pass mark, state groups and priority skills occupations are still to be set, and reaching a
+                      pass mark doesn&rsquo;t guarantee an invitation.
+                    </p>
+                  </div>
+                </form>
+
+                <div className="pc-foot" id="pc-foot" hidden={step === 8}>
                   <button
                     type="button"
-                    onClick={resetCalculator}
-                    className="text-sm font-semibold text-brand-100 hover:text-white flex items-center gap-1.5 min-h-12 px-2 -my-2 rounded transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300"
+                    className="pc-btn pc-btn-line"
+                    id="pc-back"
+                    hidden={step === 1}
+                    onClick={handleBack}
                   >
-                    <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
-                    Reset
+                    Back
                   </button>
-                }
-              />
-
-              <div className="p-6">
-                <div className="grid grid-cols-2 gap-3 pb-5 border-b border-slate-100">
-                  <div className="text-center rounded-xl bg-slate-50 border border-slate-200 p-3">
-                    <div className="text-4xl font-extrabold text-brand-900 tracking-tight tabular-nums" aria-live="polite">
-                      {formatScore(current.total, current.totalMin, current.totalMax)}
-                    </div>
-                    <div className="text-xs font-bold text-slate-600 mt-1 uppercase tracking-wider">
-                      Current points
-                    </div>
-                  </div>
-                  <div className="text-center rounded-xl bg-brand-50 border border-brand-100 p-3">
-                    <div className="text-4xl font-extrabold text-brand-900 tracking-tight tabular-nums" aria-live="polite">
-                      {formatScore(future.total, future.totalMin, future.totalMax)}
-                    </div>
-                    <div className="text-xs font-bold text-slate-600 mt-1 uppercase tracking-wider">
-                      From 1 July 2027
-                    </div>
-                  </div>
+                  <button type="button" className="pc-btn pc-btn-gold" id="pc-next" onClick={handleNext}>
+                    {step === 7 ? 'See my points' : 'Continue'}
+                  </button>
                 </div>
+              </div>
+            </div>
 
-                <div className="mt-4 space-y-2">
-                  {currentPass ? (
-                    <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 text-xs font-bold px-3 py-1.5 rounded-full border border-emerald-200">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600" aria-hidden="true" />
-                      Current score meets 65
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1.5 bg-rose-50 text-rose-800 text-xs font-bold px-3 py-1.5 rounded-full border border-rose-200">
-                      <AlertCircle className="w-4 h-4 text-rose-600" aria-hidden="true" />
-                      Current score is {65 - (current.total ?? current.totalMin)} below 65
-                    </span>
-                  )}
-                  {futurePassCertain ? (
-                    <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 text-xs font-bold px-3 py-1.5 rounded-full border border-emerald-200">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600" aria-hidden="true" />
-                      2027 score meets 65
-                    </span>
-                  ) : futurePass ? (
-                    <span className="inline-flex items-center gap-1.5 bg-amber-50 text-amber-900 text-xs font-bold px-3 py-1.5 rounded-full border border-amber-200">
-                      <AlertCircle className="w-4 h-4 text-amber-700" aria-hidden="true" />
-                      2027 score may meet 65, depending on the state group
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1.5 bg-rose-50 text-rose-800 text-xs font-bold px-3 py-1.5 rounded-full border border-rose-200">
-                      <AlertCircle className="w-4 h-4 text-rose-600" aria-hidden="true" />
-                      2027 score is below 65
-                    </span>
-                  )}
+            <aside className="pc-board" id="pc-board" aria-label="Your live score" aria-live="polite">
+              <p className="pc-bv">
+                Scoring for <b id="pb-visa">{VISA_LABELS[visa]}</b>
+              </p>
+              <div className="pc-meter is-cur">
+                <div className="pc-mt">
+                  <p>
+                    Current test<small>Applications before 1 July 2027</small>
+                  </p>
+                  <strong id="pb-c">{scores.cTotal}</strong>
                 </div>
-
-                <div className="py-3 mt-3">
-                  <div className="grid grid-cols-[1fr_auto_auto] gap-3 pb-2 text-xs font-bold uppercase tracking-wider text-slate-600">
-                    <span>Category</span>
-                    <span className="text-right min-w-[3.5rem]">Now</span>
-                    <span className="text-right min-w-[3.5rem]">2027</span>
-                  </div>
-                  <DualRow label="Age" current={`${current.age}`} future={`${future.age}`} />
-                  <DualRow label="English" current={`${current.english}`} future={`${future.english}`} />
-                  <DualRow label="Education / priority skills" current={`${current.education}`} future={`${future.education}`} />
-                  <DualRow label="Work experience" current={`${current.employment}`} future={`${future.employment}`} />
-                  <DualRow label="Study and special points" current={`${current.study}`} future={`${future.study}`} />
-                  <DualRow label="Partner" current={`${current.partner}`} future={`${future.partner}`} />
-                  <DualRow
-                    label={`Nomination (${visaStream})`}
-                    current={nominationLabel(current.nomination)}
-                    future={nominationLabel(future.nomination)}
-                    strong
+                <div className="pc-bar">
+                  <span
+                    className="pc-fill"
+                    id="pb-cbar"
+                    style={{ width: `${clamp((scores.cTotal / 200) * 100, 0, 100)}%` }}
                   />
+                  <i className="pc-pass" aria-hidden="true" />
                 </div>
-
-                <div className="bg-slate-50 rounded-lg p-4 border border-slate-200 mb-5">
-                  <div className="font-bold text-slate-900 text-sm flex items-center gap-1.5 mb-2">
-                    <MapPin className="w-4 h-4 text-brand-700" aria-hidden="true" /> Subclass Breakdown
-                  </div>
-                  <div className="grid grid-cols-[1fr_auto_auto] gap-3 pb-2 text-xs font-bold uppercase tracking-wider text-slate-600">
-                    <span>Visa</span>
-                    <span className="text-right min-w-[3.5rem]">Now</span>
-                    <span className="text-right min-w-[3.5rem]">2027</span>
-                  </div>
-                  <DualRow label="189 Independent" current={`${current.base}`} future={`${future189.base}`} />
-                  <DualRow
-                    label="190 State Nominated"
-                    current={`${current.base + 5}`}
-                    future={formatScore(future190.total, future190.totalMin, future190.totalMax)}
-                  />
-                  <DualRow
-                    label="491 Regional"
-                    current={`${current.base + 15}`}
-                    future={formatScore(future491.total, future491.totalMin, future491.totalMax)}
-                  />
-                </div>
-
-                <div className="space-y-3">
-                  <Link href="/book-an-appointment" className={`${toolPrimaryBtn} w-full`}>
-                    Book 1-on-1 Consultation
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </Link>
-
-                  <Link href="/occupation-finder" className={`${toolSecondaryBtn} w-full`}>
-                    Check Your ANZSCO Occupation on SOL
-                  </Link>
-                </div>
-
-                <p className="text-xs text-slate-600 text-center mt-4 leading-normal">
-                  Current points apply to applications lodged by 30 June 2027. The 2027 column uses the new table for applications lodged from 1 July 2027. Home Affairs has not yet published a new pass mark, the priority occupation list, or the state groups. An EOI score does not guarantee an invitation.
+                <p className={`pc-st ${scores.cTotal >= 65 ? 'ok' : 'bad'}`} id="pb-cs">
+                  {currentStatusText}
                 </p>
               </div>
-            </div>
-
-            <div className={`${toolCard} p-5 flex items-center justify-between gap-4`}>
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-brand-50 border border-brand-100 text-brand-700 flex items-center justify-center shrink-0">
-                  <Phone className="w-5 h-5" aria-hidden="true" />
+              <div className="pc-meter is-new">
+                <div className="pc-mt">
+                  <p>
+                    New test<small>Applications from 1 July 2027</small>
+                  </p>
+                  <strong id="pb-n">{formatRange(scores.nMin, scores.nMax)}</strong>
                 </div>
-                <div>
-                  <div className="text-sm font-semibold text-slate-600">Need help claiming points?</div>
-                  <a href="tel:+61396021330" className="text-base font-bold text-slate-900 hover:text-brand-700">
-                    +61 3 9602 1330
-                  </a>
+                <div className="pc-bar">
+                  <span
+                    className="pc-fill"
+                    id="pb-nbar"
+                    style={{ width: `${clamp((scores.nMin / 200) * 100, 0, 100)}%` }}
+                  />
+                  <span
+                    className="pc-range"
+                    id="pb-nrange"
+                    style={{ width: `${clamp(((scores.nMax - scores.nMin) / 200) * 100, 0, 100)}%` }}
+                  />
+                  <i className="pc-pass" aria-hidden="true" />
                 </div>
+                <p className="pc-st info" id="pb-ns">
+                  Pass mark not announced yet
+                </p>
               </div>
-              <Link
-                href="/contact"
-                className="px-5 min-h-12 inline-flex items-center rounded-xl bg-brand-50 text-brand-900 font-bold text-sm hover:bg-brand-100 transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
-              >
-                Enquire
-              </Link>
-            </div>
+              <div className="pc-scale" aria-hidden="true">
+                <span style={{ left: '0%' }}>0</span>
+                <span className="is-pass" style={{ left: '32.5%' }}>
+                  65 pass mark
+                </span>
+                <span style={{ left: '50%' }}>100</span>
+                <span style={{ left: '75%' }}>150</span>
+                <span style={{ left: '100%' }}>200</span>
+              </div>
+              <p className="pc-bdiff" id="pb-diff">
+                {diffText}
+              </p>
+              <p className="pc-bhint" id="pb-hint">
+                {boardHint}
+              </p>
+              <button type="button" className="pc-bbtn" id="pb-go" onClick={handleBoardGo}>
+                See full breakdown
+              </button>
+            </aside>
           </div>
         </div>
-      </div></main>
+      </section>
+
       <PrContent />
     </div>
   );
