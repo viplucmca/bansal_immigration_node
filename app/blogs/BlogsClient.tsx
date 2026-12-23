@@ -207,7 +207,6 @@ export default function BlogsClient({
                       <TopicIcon topicKey={blog.topicKey} />
                     </span>
                   )}
-                  <span className="lbl">{blog.thumbLabel}</span>
                 </div>
 
                 <div className="body">

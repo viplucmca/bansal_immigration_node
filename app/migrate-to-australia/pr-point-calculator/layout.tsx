@@ -3,9 +3,9 @@ import JsonLd from '@/components/seo/JsonLd';
 import { buildToolPageSchema } from '@/lib/seo/toolPageSchema';
 
 export const metadata: Metadata = {
-  title: 'PR Points Calculator 2027: Current vs New Points Test (189, 190, 491)',
+  title: { absolute: 'PR Points Calculator 2027 | Bansal Immigration' },
   description:
-    'Free Australian PR points calculator. See your score under the current points test and preview your score under the new points test for subclass 189, 190 and 491 visa applications made on or after 1 July 2027.',
+    'Free PR points calculator for visas 189, 190 and 491. Compare your score on the current test and preview your score under the new test from 1 July 2027.',
   keywords: [
     'Australia PR points',
     'Australia PR points calculator',

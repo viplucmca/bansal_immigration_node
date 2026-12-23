@@ -228,6 +228,29 @@ export async function getBlog(slug: string): Promise<BlogRecord | null> {
   return withCleanSlugs(rows as BlogRecord[])[0] ?? null;
 }
 
+export async function getBlogById(id: number): Promise<BlogRecord | null> {
+  if (!Number.isInteger(id) || id <= 0) return null;
+  const db = getDb();
+  const [rows] = await db.query<any[]>(
+    'SELECT * FROM blogs WHERE id = ? LIMIT 1',
+    [id]
+  );
+  const blog = withCleanSlugs(rows as BlogRecord[])[0] ?? null;
+  if (blog && HIDDEN_BLOG_SLUGS.has(blog.slug)) return null;
+  return blog;
+}
+
+/** Any publish state (for signed admin preview). */
+export async function getBlogAnyStatus(slug: string): Promise<BlogRecord | null> {
+  if (HIDDEN_BLOG_SLUGS.has(slug)) return null;
+  const db = getDb();
+  const [rows] = await db.query<any[]>(
+    'SELECT * FROM blogs WHERE slug IN (?, ?, ?) LIMIT 1',
+    slugVariants(slug)
+  );
+  return withCleanSlugs(rows as BlogRecord[])[0] ?? null;
+}
+
 export async function getPublishedBlogSlugs(): Promise<string[]> {
   const db = getDb();
   const [rows] = await db.query<any[]>(

@@ -29,6 +29,13 @@ const VISA_LABELS: Record<VisaChoice, string> = {
   '491f': 'Subclass 491 (family)',
 };
 
+const VISA_LONG: Record<VisaChoice, string> = {
+  '189': 'Subclass 189',
+  '190': 'Subclass 190',
+  '491s': 'Subclass 491, state nominated',
+  '491f': 'Subclass 491, family sponsored',
+};
+
 const ENG_LABELS: Record<EngChoice, string> = {
   competent: 'Competent',
   proficient: 'Proficient',
@@ -41,6 +48,16 @@ const QUAL_LABELS: Record<QualChoice, string> = {
   bach: 'Bachelor or Master’s',
   phd: 'Doctorate',
 };
+
+const DEFAULT_SUMMARIES = [
+  'Which visa you want',
+  'Your age when invited',
+  'Your English level',
+  'Years of skilled work',
+  'Highest qualification',
+  'Study, language and more',
+  'Your partner',
+];
 
 function curAgePts(ageNum: number | null): number {
   if (ageNum === null || ageNum < 18 || ageNum >= 45) return 0;
@@ -82,7 +99,7 @@ function clamp(val: number, min: number, max: number): number {
 }
 
 function formatRange(min: number, max: number): string {
-  return min === max ? String(min) : `${min}–${max}`;
+  return max > min ? `${min}–${max}` : String(min);
 }
 
 export default function PRPointCalculatorPage() {
@@ -151,16 +168,13 @@ export default function PRPointCalculatorPage() {
     const nAus = aus ? 5 : 0;
 
     const cReg = reg ? 5 : 0;
-    const nReg = reg && (visa === '190' || visa === '491s' || visa === '491f') ? 5 : 0;
+    const nReg = reg && visa !== '189' ? 5 : 0;
 
     const cCcl = ccl ? 5 : 0;
     const nCcl = ccl ? 5 : 0;
 
     const cPy = py ? 5 : 0;
-    const nPy = 0;
-
     const cSpec = spec ? 10 : 0;
-    const nSpec = 0;
 
     let cPartner = 0;
     let nPartner = 0;
@@ -201,7 +215,7 @@ export default function PRPointCalculatorPage() {
     }
 
     const cTotal = cAge + cEng + cWork + cQual + cAus + cReg + cCcl + cPy + cSpec + cPartner + cNom;
-    const nBase = nAge + nEng + nWork + nQual + nAus + nReg + nCcl + nPy + nSpec + nPartner;
+    const nBase = nAge + nEng + nWork + nQual + nAus + nReg + nCcl + nPartner;
     const nMin = nBase + nNomMin;
     const nMax = nBase + nNomMax;
 
@@ -221,9 +235,7 @@ export default function PRPointCalculatorPage() {
       cCcl,
       nCcl,
       cPy,
-      nPy,
       cSpec,
-      nSpec,
       cPartner,
       nPartner,
       cNom,
@@ -236,39 +248,33 @@ export default function PRPointCalculatorPage() {
   }, [parsedAge, eng, os, au, lvl, qual, prio, aus, reg, ccl, py, spec, partner, pu45, peng, pqual, pskill, visa, grp]);
 
   const summaries = useMemo(() => {
-    const s1 =
-      visa === '189'
-        ? 'Subclass 189'
-        : `${VISA_LABELS[visa]}${grp ? ` · Group ${grp}` : ''}`;
-    const s2 = parsedAge !== null && maxSeen >= 2 ? `${parsedAge} years old` : 'Your age when invited';
-    const s3 = maxSeen >= 3 ? ENG_LABELS[eng] : 'Your English level';
+    const s1 = 1 < step ? VISA_LABELS[visa] : DEFAULT_SUMMARIES[0];
+    const s2 = 2 < step && parsedAge !== null ? `${parsedAge} years old` : DEFAULT_SUMMARIES[1];
+    const s3 = 3 < step ? ENG_LABELS[eng] : DEFAULT_SUMMARIES[2];
     const totalWork = os + au;
     const s4 =
-      maxSeen >= 4
-        ? `${totalWork === 0 ? 'No' : totalWork} ${totalWork === 1 ? 'year' : 'years'} · Level ${lvl}`
-        : 'Years of skilled work';
-    const s5 =
-      maxSeen >= 5
-        ? `${QUAL_LABELS[qual]}${prio ? ' + Priority' : ''}`
-        : 'Highest qualification';
+      4 < step
+        ? totalWork
+          ? `${totalWork} ${totalWork === 1 ? 'year' : 'years'} in total`
+          : 'No skilled work'
+        : DEFAULT_SUMMARIES[3];
+    const s5 = 5 < step ? QUAL_LABELS[qual] : DEFAULT_SUMMARIES[4];
     const extrasCount = [aus, reg, ccl, py, spec].filter(Boolean).length;
     const s6 =
-      maxSeen >= 6
-        ? extrasCount === 0
-          ? 'None selected'
-          : `${extrasCount} selected`
-        : 'Study, language and more';
+      6 < step ? (extrasCount ? `${extrasCount} selected` : 'None selected') : DEFAULT_SUMMARIES[5];
     const s7 =
-      partner === 'single'
-        ? 'Single'
-        : partner === 'citpr'
-          ? 'Partner is citizen or PR'
-          : partner === 'incl'
-            ? 'Partner applying'
-            : 'Your partner';
+      7 < step
+        ? partner === 'single'
+          ? 'Single'
+          : partner === 'citpr'
+            ? 'Partner is citizen or PR'
+            : partner === 'incl'
+              ? 'Partner applying with me'
+              : DEFAULT_SUMMARIES[6]
+        : DEFAULT_SUMMARIES[6];
 
     return [s1, s2, s3, s4, s5, s6, s7];
-  }, [visa, grp, parsedAge, maxSeen, eng, os, au, lvl, qual, prio, aus, reg, ccl, py, spec, partner]);
+  }, [step, visa, parsedAge, eng, os, au, qual, aus, reg, ccl, py, spec, partner]);
 
   function validateStep(s: number): boolean {
     if (s === 2) {
@@ -316,10 +322,16 @@ export default function PRPointCalculatorPage() {
   }
 
   function handleBoardGo() {
-    if (step === 2 && !validateStep(2)) return;
-    if (step === 7 && !validateStep(7)) return;
+    if (parsedAge === null) {
+      goToStep(2);
+      setAgeErr('Please enter your age.');
+      requestAnimationFrame(() => ageInputRef.current?.focus());
+      return;
+    }
     if (!partner) {
-      setPartner('single');
+      goToStep(7);
+      setPartnerErr(true);
+      return;
     }
     goToStep(8);
   }
@@ -351,8 +363,7 @@ export default function PRPointCalculatorPage() {
   }
 
   function stepAge(delta: number) {
-    const base = parsedAge === null ? 28 : parsedAge;
-    const next = clamp(base + delta, 16, 50);
+    const next = parsedAge === null ? 30 : clamp(parsedAge + delta, 16, 50);
     setAgeRaw(String(next));
     setAgeErr('');
   }
@@ -365,102 +376,110 @@ export default function PRPointCalculatorPage() {
     }
   }
 
-  const diffText = useMemo(() => {
-    const { cTotal, nMin, nMax } = scores;
-    if (nMin === nMax) {
-      const d = nMin - cTotal;
-      if (d > 0) return `+${d} points under the new test`;
-      if (d < 0) return `−${Math.abs(d)} points under the new test`;
-      return 'Same total under both tests';
+  const boardDiffText = useMemo(() => {
+    const d = scores.nMin - scores.cTotal;
+    if (d > 0) {
+      return `You gain ${d} points under the new test${scores.nMax > scores.nMin ? ', at the lowest state group.' : '.'}`;
     }
-    const dMin = nMin - cTotal;
-    const dMax = nMax - cTotal;
-    const fmt = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : '0');
-    return `${fmt(dMin)} to ${fmt(dMax)} points under the new test (depends on state group)`;
+    if (d < 0) return `You lose ${-d} points under the new test.`;
+    return 'Your score is the same under both tests';
   }, [scores]);
 
-  const currentStatusText =
-    scores.cTotal >= 65
-      ? '65 or more — meets the pass mark'
-      : `Below 65 — ${65 - scores.cTotal} short of the pass mark`;
+  const resultDiffText = useMemo(() => {
+    const d = scores.nMin - scores.cTotal;
+    if (d > 0) {
+      return `You score ${d} more points under the new test${scores.nMax > scores.nMin ? ', at the lowest state group.' : '.'}`;
+    }
+    if (d < 0) return `You score ${-d} fewer points under the new test.`;
+    return 'Your score is the same under both tests.';
+  }, [scores]);
 
   const boardHint = useMemo(() => {
+    const h: string[] = [];
+    if (parsedAge === null) h.push('Set your age in step 2 for a complete score.');
+    if (!partner) h.push('Answer step 7 to include partner points.');
+    return h.join(' ');
+  }, [parsedAge, partner]);
+
+  const resultStatus = useMemo(() => {
     if (parsedAge !== null && parsedAge >= 45) {
-      return 'You must currently be under 45 when invited.';
+      return { text: 'You must be under 45 when invited', cls: 'bad' as const };
     }
-    if (visa !== '189' && grp === '') {
-      return 'Includes 5 to 25 points for state or territory nomination. Exact groups haven’t been published yet.';
+    if (scores.cTotal >= 65) {
+      return { text: 'Meets the 65-point pass mark', cls: 'ok' as const };
     }
-    return '';
-  }, [parsedAge, visa, grp]);
+    return { text: `${65 - scores.cTotal} points short of the 65 pass mark`, cls: 'bad' as const };
+  }, [parsedAge, scores.cTotal]);
 
   const stepTitles = ['Visa', 'Age', 'English', 'Work', 'Education', 'Extras', 'Partner'];
 
   const breakdownRows = useMemo(() => {
-    const rows: { label: string; cur: number | string; nxt: number | string; zero: boolean }[] = [
-      { label: 'Age', cur: scores.cAge, nxt: scores.nAge, zero: scores.cAge === 0 && scores.nAge === 0 },
-      { label: 'English', cur: scores.cEng, nxt: scores.nEng, zero: scores.cEng === 0 && scores.nEng === 0 },
+    const rows: { label: string; cur: number; nxt: number | string; zero: boolean }[] = [
+      { label: 'Age', cur: scores.cAge, nxt: scores.nAge, zero: !scores.cAge && !scores.nAge },
+      { label: 'English', cur: scores.cEng, nxt: scores.nEng, zero: !scores.cEng && !scores.nEng },
       {
         label: 'Work experience',
         cur: scores.cWork,
         nxt: scores.nWork,
-        zero: scores.cWork === 0 && scores.nWork === 0,
+        zero: !scores.cWork && !scores.nWork,
       },
       {
-        label: prio ? 'Qualifications / priority skills' : 'Qualifications',
+        label: 'Qualifications or priority skills',
         cur: scores.cQual,
         nxt: scores.nQual,
-        zero: scores.cQual === 0 && scores.nQual === 0,
+        zero: !scores.cQual && !scores.nQual,
+      },
+      {
+        label: 'Specialist education',
+        cur: scores.cSpec,
+        nxt: 'Removed',
+        zero: !scores.cSpec,
       },
       {
         label: 'Australian study',
         cur: scores.cAus,
         nxt: scores.nAus,
-        zero: scores.cAus === 0 && scores.nAus === 0,
+        zero: !scores.cAus && !scores.nAus,
       },
       {
         label: 'Regional study',
         cur: scores.cReg,
         nxt: scores.nReg,
-        zero: scores.cReg === 0 && scores.nReg === 0,
+        zero: !scores.cReg && !scores.nReg,
       },
       {
-        label: 'NAATI community language',
+        label: 'Community language',
         cur: scores.cCcl,
         nxt: scores.nCcl,
-        zero: scores.cCcl === 0 && scores.nCcl === 0,
+        zero: !scores.cCcl && !scores.nCcl,
       },
       {
         label: 'Professional Year',
         cur: scores.cPy,
-        nxt: scores.nPy,
-        zero: scores.cPy === 0 && scores.nPy === 0,
-      },
-      {
-        label: 'Specialist education',
-        cur: scores.cSpec,
-        nxt: scores.nSpec,
-        zero: scores.cSpec === 0 && scores.nSpec === 0,
+        nxt: 'Removed',
+        zero: !scores.cPy,
       },
       {
         label: 'Partner',
         cur: scores.cPartner,
         nxt: scores.nPartner,
-        zero: scores.cPartner === 0 && scores.nPartner === 0,
+        zero: !scores.cPartner && !scores.nPartner,
       },
     ];
 
     if (visa !== '189') {
       rows.push({
-        label: visa === '491f' ? 'Family sponsorship' : 'State or regional nomination',
+        label: 'Nomination or sponsorship',
         cur: scores.cNom,
         nxt: formatRange(scores.nNomMin, scores.nNomMax),
-        zero: false,
+        zero: !scores.cNom && !scores.nNomMin,
       });
     }
 
     return rows;
-  }, [scores, prio, visa]);
+  }, [scores, visa]);
+
+  const mobileBarWidth = `${Math.min(100, ((step - 1) / 7) * 100 + (step > 7 ? 0 : 100 / 7 / 2))}%`;
 
   return (
     <div className={`migrate-v3 ${inter.className}`}>
@@ -471,7 +490,7 @@ export default function PRPointCalculatorPage() {
               <Link href="/">Home</Link>
             </li>
             <li>
-              <Link href="/migrate-to-australia">Skilled Migration</Link>
+              <Link href="/migrate-to-australia">Migrate to Australia</Link>
             </li>
             <li>
               <span aria-current="page">PR Points Calculator</span>
@@ -482,19 +501,18 @@ export default function PRPointCalculatorPage() {
 
       <section className="v-hero">
         <div className="v-wrap">
-          <p className="v-eyebrow">Free tool · General Skilled Migration points test</p>
-          <h1>Australian PR Points Calculator for Visas 189, 190 and 491</h1>
+          <p className="v-eyebrow">Free tool · Skilled visas 189, 190 and 491</p>
+          <h1>Your PR points today, and from 1&nbsp;July&nbsp;2027</h1>
           <p className="v-lead">
-            Estimate your points for the Skilled Independent (189), Skilled Nominated (190) and Skilled Work
-            Regional (491) visas. The calculator shows your current score and your score under the new points
-            test that starts on 1 July 2027.
+            Answer seven questions. Watch your score build under the current points test and the new one, side by
+            side, for subclass 189, 190 and 491 visas.
           </p>
           <div className="v-btns">
             <a className="btn btn-gold" href="#pc">
-              Calculate my points
+              Start the calculator
             </a>
-            <a className="v-link" href="#how-it-works">
-              How the points test works
+            <a className="v-link" href="#bpc-chg-h">
+              What changes in 2027{' '}
               <span className="i" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
                   <path d="M5 12h14" />
@@ -505,48 +523,48 @@ export default function PRPointCalculatorPage() {
           </div>
           <dl className="v-facts" aria-label="Quick facts">
             <div>
-              <dt>Pass mark</dt>
+              <dt>Current pass mark</dt>
               <dd>
                 <b>65 points</b>
-                <small>Current minimum to lodge an EOI</small>
+                <small>Applications before 1 July 2027</small>
               </dd>
             </div>
             <div>
-              <dt>New test</dt>
+              <dt>New points test</dt>
               <dd>
                 <b>1 July 2027</b>
-                <small>Applications lodged from this date</small>
+                <small>Applications on or after</small>
               </dd>
             </div>
             <div>
-              <dt>Subclass 190</dt>
+              <dt>New pass mark</dt>
               <dd>
-                <b>+5 now</b>
-                <small>From 2027: +5 to +25 by state group</small>
+                <b>Not announced</b>
+                <small>Still to be set</small>
               </dd>
             </div>
             <div>
-              <dt>Subclass 491</dt>
+              <dt>Visas covered</dt>
               <dd>
-                <b>+15 now</b>
-                <small>From 2027: +5 to +25 by state group</small>
+                <b>189 · 190 · 491</b>
+                <small>Skilled migration</small>
               </dd>
             </div>
           </dl>
         </div>
       </section>
 
-      <section className="pc" id="pc" aria-labelledby="pc-h">
+      <section className="pc" id="pc" aria-label="PR points calculator">
         <div className="pc-wrap">
           <div className="pc-intro">
-            <h2 id="pc-h">Calculate your points</h2>
-            <p>Answer seven short questions to see both scores side by side.</p>
+            <h2>Check your PR points</h2>
+            <p>Seven short questions. Your score under both points tests updates as you answer.</p>
           </div>
           <div className="pc-layout">
-            <div className="pc-card">
-              <aside className="pc-side">
-                <p className="pc-side-t">Your details</p>
-                <ol className="pc-steps" id="pc-steps">
+            <div className="pc-card" id="pc-card">
+              <aside className="pc-side" aria-label="Your progress">
+                <p className="pc-side-t">Your points check</p>
+                <ol className="pc-steps" id="pc-dots">
                   {stepTitles.map((title, idx) => {
                     const num = idx + 1;
                     const isNow = step === num;
@@ -581,7 +599,7 @@ export default function PRPointCalculatorPage() {
                   </div>
                 </div>
                 <div className="pc-mbar" aria-hidden="true">
-                  <span id="pc-mbar" style={{ width: `${(Math.min(step, 7) / 7) * 100}%` }} />
+                  <span id="pc-mbar" style={{ width: mobileBarWidth }} />
                 </div>
               </aside>
 
@@ -1245,8 +1263,7 @@ export default function PRPointCalculatorPage() {
                   >
                     <p className="pc-q">Your estimated points</p>
                     <p className="pc-help top" id="pc-res-visa">
-                      Calculated for {VISA_LABELS[visa]}
-                      {visa !== '189' && grp ? ` (Group ${grp})` : ''}.
+                      For {VISA_LONG[visa]}, aged {parsedAge}.
                     </p>
                     <div className="pc-scores">
                       <div className="pc-score">
@@ -1256,8 +1273,8 @@ export default function PRPointCalculatorPage() {
                         <p className="pc-score-n" id="pc-res-c">
                           {scores.cTotal}
                         </p>
-                        <p className={`pc-score-s ${scores.cTotal >= 65 ? 'ok' : 'bad'}`} id="pc-res-cs">
-                          {currentStatusText}
+                        <p className={`pc-score-s ${resultStatus.cls}`} id="pc-res-cs">
+                          {resultStatus.text}
                         </p>
                       </div>
                       <div className="pc-score is-new">
@@ -1271,7 +1288,7 @@ export default function PRPointCalculatorPage() {
                       </div>
                     </div>
                     <p className="pc-diff" id="pc-diff">
-                      {diffText}
+                      {resultDiffText}
                     </p>
                     <table className="pc-table">
                       <thead>
@@ -1331,7 +1348,7 @@ export default function PRPointCalculatorPage() {
                     Back
                   </button>
                   <button type="button" className="pc-btn pc-btn-gold" id="pc-next" onClick={handleNext}>
-                    {step === 7 ? 'See my points' : 'Continue'}
+                    {step === 7 ? 'See my result' : 'Continue'}
                   </button>
                 </div>
               </div>
@@ -1357,7 +1374,7 @@ export default function PRPointCalculatorPage() {
                   <i className="pc-pass" aria-hidden="true" />
                 </div>
                 <p className={`pc-st ${scores.cTotal >= 65 ? 'ok' : 'bad'}`} id="pb-cs">
-                  {currentStatusText}
+                  {scores.cTotal >= 65 ? 'Meets the 65-point pass mark' : `${65 - scores.cTotal} points short of 65`}
                 </p>
               </div>
               <div className="pc-meter is-new">
@@ -1365,7 +1382,16 @@ export default function PRPointCalculatorPage() {
                   <p>
                     New test<small>Applications from 1 July 2027</small>
                   </p>
-                  <strong id="pb-n">{formatRange(scores.nMin, scores.nMax)}</strong>
+                  <strong id="pb-n">
+                    {scores.nMax > scores.nMin ? (
+                      <>
+                        {scores.nMin}
+                        <small>&ndash;{scores.nMax}</small>
+                      </>
+                    ) : (
+                      scores.nMin
+                    )}
+                  </strong>
                 </div>
                 <div className="pc-bar">
                   <span
@@ -1380,8 +1406,10 @@ export default function PRPointCalculatorPage() {
                   />
                   <i className="pc-pass" aria-hidden="true" />
                 </div>
-                <p className="pc-st info" id="pb-ns">
-                  Pass mark not announced yet
+                <p className={`pc-st ${scores.nMin >= 65 ? 'info' : 'bad'}`} id="pb-ns">
+                  {scores.nMin >= 65
+                    ? 'Above 65. The new pass mark isn’t set yet.'
+                    : `${65 - scores.nMin} below 65. The new pass mark isn’t set yet.`}
                 </p>
               </div>
               <div className="pc-scale" aria-hidden="true">
@@ -1394,7 +1422,7 @@ export default function PRPointCalculatorPage() {
                 <span style={{ left: '100%' }}>200</span>
               </div>
               <p className="pc-bdiff" id="pb-diff">
-                {diffText}
+                {boardDiffText}
               </p>
               <p className="pc-bhint" id="pb-hint">
                 {boardHint}

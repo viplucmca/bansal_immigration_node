@@ -28,6 +28,7 @@ const nextConfig = {
     serverActions: {
       bodySizeLimit: "8mb",
     },
+    optimizePackageImports: ["lucide-react"],
   },
   async redirects() {
     const list = [
@@ -143,14 +144,36 @@ const nextConfig = {
     if (process.env.NEXT_PUBLIC_SITE_ENV === "production") {
       // Long-lived static assets (pair with Cloudflare: cache HTML for anonymous GET, bypass /admin/* and /api/*).
       const immutable = "public, max-age=31536000, immutable";
+      const cdnHtml =
+        "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400";
       list.push(
         {
           source: "/img/:path*",
           headers: [{ key: "Cache-Control", value: immutable }],
         },
         {
-          source: "/_next/static/:path*",
+          source: "/img/logo/:path*",
           headers: [{ key: "Cache-Control", value: immutable }],
+        },
+        {
+          source: "/img/team/:path*",
+          headers: [{ key: "Cache-Control", value: immutable }],
+        },
+        {
+          source: "/_next/static/:path*",
+          headers: [
+            { key: "Cache-Control", value: immutable },
+            { key: "X-Content-Type-Options", value: "nosniff" },
+          ],
+        },
+        {
+          source: "/_next/image",
+          headers: [
+            {
+              key: "Cache-Control",
+              value: "public, max-age=31536000, stale-while-revalidate=86400",
+            },
+          ],
         },
         {
           source: "/favicon.ico",
@@ -163,6 +186,22 @@ const nextConfig = {
         {
           source: "/img/logo/favicon.png",
           headers: [{ key: "Cache-Control", value: immutable }],
+        },
+        {
+          source: "/blogs/:path*",
+          headers: [{ key: "Cache-Control", value: cdnHtml }],
+        },
+        {
+          source: "/success-stories/:path*",
+          headers: [{ key: "Cache-Control", value: cdnHtml }],
+        },
+        {
+          source: "/team/:path*",
+          headers: [{ key: "Cache-Control", value: cdnHtml }],
+        },
+        {
+          source: "/",
+          headers: [{ key: "Cache-Control", value: cdnHtml }],
         }
       );
     } else {

@@ -1,14 +1,50 @@
 import Link from 'next/link';
 import { BLOGS_PAGE_SEO } from '@/lib/seo/blogsPageSeo';
-import BlogsClient, { TopicIcon } from './BlogsClient';
+import BlogsClient, { TopicIcon, type BlogCardItem } from './BlogsClient';
 import type { BlogsListingModel } from './blogListing';
 
 type Props = {
   model: BlogsListingModel;
   interClassName: string;
+  previewCardItem?: BlogCardItem | null;
+  showPreviewBanner?: boolean;
 };
 
-export default function BlogsPageView({ model, interClassName }: Props) {
+function PreviewCard({ blog }: { blog: BlogCardItem }) {
+  const hasImage = Boolean(blog.imageUrl);
+  const thClass = ['x-th', blog.thumbVariant, hasImage ? 'has-img' : ''].filter(Boolean).join(' ');
+  return (
+    <article className="card x-blog" style={{ maxWidth: 380, margin: '0 auto' }}>
+      <div className={thClass}>
+        {hasImage ? (
+          <img className="x-th-img" src={blog.imageUrl!} alt={blog.imageAlt} />
+        ) : (
+          <span className="i" aria-hidden="true">
+            <TopicIcon topicKey={blog.topicKey} />
+          </span>
+        )}
+      </div>
+      <div className="body">
+        <div className="x-meta">
+          <span className="ntag">Preview</span>
+          {blog.topicLabel && <span className="ntag">{blog.topicLabel}</span>}
+          <time>{blog.formattedDate}</time>
+          <span className="dot" />
+          <span>{blog.author}</span>
+        </div>
+        <h3>{blog.title}</h3>
+        <p>{blog.excerpt}</p>
+      </div>
+    </article>
+  );
+}
+
+export default function BlogsPageView({
+  model,
+  interClassName,
+  previewCardItem,
+  showPreviewBanner,
+}: Props) {
   const {
     currentPage,
     search,
@@ -23,10 +59,25 @@ export default function BlogsPageView({ model, interClassName }: Props) {
 
   return (
     <div className={`bl-preview ${interClassName}`}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      {showPreviewBanner ? (
+        <div className="bg-amber-100 border-b border-amber-300 px-4 py-2 text-center text-sm font-semibold text-amber-950">
+          Card preview — draft post. This view is not indexed.
+        </div>
+      ) : null}
+      {showPreviewBanner && previewCardItem ? (
+        <div className="wrap" style={{ paddingTop: 24, paddingBottom: 8 }}>
+          <p className="text-sm font-semibold text-slate-700" style={{ marginBottom: 12 }}>
+            How this post would look on the blogs page:
+          </p>
+          <PreviewCard blog={previewCardItem} />
+        </div>
+      ) : null}
+      {!showPreviewBanner ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      ) : null}
 
       <nav className="crumbs" aria-label="Breadcrumb">
         <div className="wrap">
@@ -151,10 +202,10 @@ export default function BlogsPageView({ model, interClassName }: Props) {
                     <TopicIcon topicKey={featuredItem.topicKey} />
                   </span>
                 )}
-                <span className="lbl">Featured</span>
               </div>
               <div className="body">
                 <div className="x-meta">
+                  <span className="ntag">Featured</span>
                   {featuredItem.topicLabel && (
                     <span className="ntag">{featuredItem.topicLabel}</span>
                   )}

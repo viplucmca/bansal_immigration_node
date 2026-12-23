@@ -9,6 +9,8 @@ import {
   revalidateAfterBlogChange,
   revalidateAfterBlogDelete,
 } from '@/lib/cache/publicPages';
+import { createBlogPreviewToken } from '@/lib/admin/blogPreview';
+import { getBlogById } from '@/lib/db';
 
 function isRedirect(error: unknown) {
   return (
@@ -133,6 +135,20 @@ export async function saveBlog(formData: FormData) {
     const message = error instanceof Error ? error.message : 'Could not save the post.';
     redirect(`${back}?error=${encodeURIComponent(message)}`);
   }
+}
+
+export async function createBlogPreviewLinks(blogId: number) {
+  await requireAdmin();
+  if (!Number.isInteger(blogId) || blogId <= 0) return null;
+  const blog = await getBlogById(blogId);
+  if (!blog) return null;
+  const token = createBlogPreviewToken(blogId);
+  if (!token) return null;
+  const q = `bic_preview=${encodeURIComponent(token)}`;
+  return {
+    article: `/blogs/${blog.slug}?${q}`,
+    card: `/blogs?preview_card=${blogId}&${q}`,
+  };
 }
 
 export async function deleteBlog(formData: FormData) {

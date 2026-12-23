@@ -1,5 +1,10 @@
+'use client';
+
+import { useMemo, useState } from 'react';
 import { buttonClass, fieldClass, labelClass, secondaryButtonClass } from '@/components/admin/ui';
-import { deleteBlog, saveBlog } from '@/app/admin/(panel)/blogs/actions';
+import { deleteBlog, saveBlog, createBlogPreviewLinks } from '@/app/admin/(panel)/blogs/actions';
+import { BlogBodyEditor } from '@/components/admin/BlogBodyEditor';
+import { BRAND, MAX_TITLE, MIN_DESCRIPTION } from '@/lib/seo/pageMeta';
 
 export type BlogFormValues = {
   id?: number;
@@ -23,7 +28,52 @@ function on(value: unknown) {
   return value === true || value === 1 || value === '1';
 }
 
+const BRAND_SUFFIX = ` | ${BRAND}`;
+
+function metaTitleLength(input: string): number {
+  const core = input.trim();
+  if (!core) return 0;
+  return `${core}${BRAND_SUFFIX}`.length;
+}
+
+function counterClass(ok: boolean) {
+  return ok ? 'text-slate-500' : 'text-red-600 font-semibold';
+}
+
 export function BlogForm({ blog }: { blog?: BlogFormValues }) {
+  const [metaTitle, setMetaTitle] = useState(blog?.meta_title || '');
+  const [metaDescription, setMetaDescription] = useState(blog?.meta_description || '');
+  const [previewBusy, setPreviewBusy] = useState(false);
+
+  const titleLen = useMemo(() => metaTitleLength(metaTitle), [metaTitle]);
+  const titleOk = titleLen === 0 || titleLen <= MAX_TITLE;
+  const descLen = metaDescription.trim().length;
+  const META_DESC_MAX = 160;
+  const descOk = descLen === 0 || (descLen >= MIN_DESCRIPTION && descLen <= META_DESC_MAX);
+
+  async function openPreview(kind: 'article' | 'card' | 'both') {
+    if (!blog?.id) {
+      window.alert('Save the post once (you can leave it unpublished), then use Preview.');
+      return;
+    }
+    setPreviewBusy(true);
+    try {
+      const links = await createBlogPreviewLinks(blog.id);
+      if (!links) {
+        window.alert('Preview is not available. Check ADMIN_SESSION_SECRET is set.');
+        return;
+      }
+      if (kind === 'article' || kind === 'both') {
+        window.open(links.article, '_blank', 'noopener,noreferrer');
+      }
+      if (kind === 'card' || kind === 'both') {
+        window.open(links.card, '_blank', 'noopener,noreferrer');
+      }
+    } finally {
+      setPreviewBusy(false);
+    }
+  }
+
   return (
     <form action={saveBlog} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
       {blog?.id ? <input type="hidden" name="id" value={blog.id} /> : null}
@@ -35,7 +85,9 @@ export function BlogForm({ blog }: { blog?: BlogFormValues }) {
         <label className={labelClass}>
           Slug
           <input name="slug" defaultValue={blog?.slug || ''} placeholder="Leave blank to generate" className={fieldClass} />
-          <span className="mt-1 block text-xs text-slate-500">New pages: keep it to 3 to 6 words. Do not shorten the slug of a published page.</span>
+          <span className="mt-1 block text-xs text-slate-500">
+            New pages: keep it to 3 to 6 words. Do not shorten the slug of a published page.
+          </span>
         </label>
       </div>
       <label className={labelClass}>
@@ -43,8 +95,10 @@ export function BlogForm({ blog }: { blog?: BlogFormValues }) {
         <textarea name="short_description" required rows={3} defaultValue={blog?.short_description || ''} className={fieldClass} />
       </label>
       <label className={labelClass}>
-        Body HTML
-        <textarea name="description" required rows={16} defaultValue={blog?.description || ''} className={fieldClass} />
+        Body
+        <span className="mt-1 block">
+          <BlogBodyEditor name="description" defaultValue={blog?.description} required />
+        </span>
       </label>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className={labelClass}>
@@ -71,12 +125,32 @@ export function BlogForm({ blog }: { blog?: BlogFormValues }) {
         </label>
         <label className={labelClass}>
           Meta title
-          <input name="meta_title" defaultValue={blog?.meta_title || ''} className={fieldClass} />
+          <input
+            name="meta_title"
+            value={metaTitle}
+            onChange={(e) => setMetaTitle(e.target.value)}
+            className={fieldClass}
+          />
+          <span className={`mt-1 block text-xs ${counterClass(titleOk)}`}>
+            {titleLen > 0
+              ? `${titleLen} characters with “${BRAND_SUFFIX}” (aim for ≤ ${MAX_TITLE})`
+              : `Counts “${BRAND_SUFFIX}” when saved (aim for ≤ ${MAX_TITLE})`}
+          </span>
         </label>
         <label className={`${labelClass} sm:col-span-2`}>
           Meta description
-          <textarea name="meta_description" rows={2} defaultValue={blog?.meta_description || ''} className={fieldClass} />
-          <span className="mt-1 block text-xs text-slate-500">Write 120 to 155 characters. Do not paste the opening paragraph.</span>
+          <textarea
+            name="meta_description"
+            rows={2}
+            value={metaDescription}
+            onChange={(e) => setMetaDescription(e.target.value)}
+            className={fieldClass}
+          />
+          <span className={`mt-1 block text-xs ${counterClass(descOk)}`}>
+            {descLen > 0
+              ? `${descLen} characters (aim for ${MIN_DESCRIPTION}–${META_DESC_MAX})`
+              : `Aim for ${MIN_DESCRIPTION}–${META_DESC_MAX} characters`}
+          </span>
         </label>
         <label className={`${labelClass} sm:col-span-2`}>
           Meta keywords
@@ -93,9 +167,38 @@ export function BlogForm({ blog }: { blog?: BlogFormValues }) {
           Featured
         </label>
       </div>
-      <button className={buttonClass} type="submit">
-        Save post
-      </button>
+      <div className="flex flex-wrap gap-3">
+        <button className={buttonClass} type="submit">
+          Save post
+        </button>
+        <button
+          type="button"
+          className={secondaryButtonClass}
+          disabled={previewBusy}
+          onClick={() => openPreview('article')}
+        >
+          Preview article
+        </button>
+        <button
+          type="button"
+          className={secondaryButtonClass}
+          disabled={previewBusy}
+          onClick={() => openPreview('card')}
+        >
+          Preview card
+        </button>
+        <button
+          type="button"
+          className={secondaryButtonClass}
+          disabled={previewBusy}
+          onClick={() => openPreview('both')}
+        >
+          Preview both
+        </button>
+      </div>
+      {!blog?.id ? (
+        <p className="text-xs text-slate-500">Save once to enable preview (published or draft).</p>
+      ) : null}
     </form>
   );
 }

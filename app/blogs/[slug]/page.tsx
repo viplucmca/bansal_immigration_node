@@ -18,7 +18,8 @@ import Breadcrumbs from '@/components/common/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
 import { inferTopic, pickRelatedBlogs, resolveBlogImage } from '@/app/blogs/blogListing';
 import { TopicIcon } from '@/app/blogs/BlogsClient';
-import { getBlog, getBlogs, getPublishedBlogSlugs } from '@/lib/db';
+import { getBlog, getBlogAnyStatus, getBlogs, getPublishedBlogSlugs } from '@/lib/db';
+import { verifyBlogPreviewToken } from '@/lib/admin/blogPreview';
 import { buildArticleSchema } from '@/lib/seo/articleSchema';
 import { BLOG_OG_IMAGES, blogSeo, isoDate } from '@/lib/seo/pageMeta';
 import { prepareBlogHtml } from '@/lib/site/blogHtml';
@@ -35,33 +36,53 @@ export async function generateStaticParams() {
   }
 }
 
+async function loadBlogForView(
+  slug: string,
+  previewToken?: string | null
+): Promise<{ blog: Awaited<ReturnType<typeof getBlog>>; isPreview: boolean } | null> {
+  const published = await getBlog(slug);
+  if (published) return { blog: published, isPreview: false };
+  if (!previewToken) return null;
+  const draft = await getBlogAnyStatus(slug);
+  if (!draft || Number(draft.status) === 1) return null;
+  if (!verifyBlogPreviewToken(draft.id, previewToken)) return null;
+  return { blog: draft, isPreview: true };
+}
+
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ bic_preview?: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const blog = await getBlog(slug);
-  if (!blog) return { title: 'Blog Not Found' };
+  const { bic_preview: previewToken } = await searchParams;
+  const loaded = await loadBlogForView(slug, previewToken);
+  if (!loaded?.blog) return { title: 'Blog Not Found' };
 
+  const { blog, isPreview } = loaded;
   const url = `https://www.bansalimmigration.com.au/blogs/${blog.slug}`;
   const seo = blogSeo(blog);
   const featured = resolveBlogImage(blog.image);
   return {
-    title: { absolute: seo.title },
+    title: { absolute: isPreview ? `Preview: ${seo.title}` : seo.title },
     description: seo.description,
-    alternates: { canonical: url },
-    openGraph: {
-      title: seo.title,
-      description: seo.description,
-      url,
-      type: 'article',
-      publishedTime: isoDate(blog.published_at || blog.created_at),
-      modifiedTime: isoDate(blog.updated_at),
-      images: featured
-        ? [{ url: featured, alt: blog.image_alt?.trim() || blog.title }]
-        : BLOG_OG_IMAGES,
-    },
+    alternates: isPreview ? undefined : { canonical: url },
+    robots: isPreview ? { index: false, follow: false } : undefined,
+    openGraph: isPreview
+      ? undefined
+      : {
+          title: seo.title,
+          description: seo.description,
+          url,
+          type: 'article',
+          publishedTime: isoDate(blog.published_at || blog.created_at),
+          modifiedTime: isoDate(blog.updated_at),
+          images: featured
+            ? [{ url: featured, alt: blog.image_alt?.trim() || blog.title }]
+            : BLOG_OG_IMAGES,
+        },
   };
 }
 
@@ -79,13 +100,17 @@ function formatFullDate(dateStr?: string | null) {
 
 export default async function BlogDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ bic_preview?: string }>;
 }) {
   const { slug } = await params;
-  const blog = await getBlog(slug);
-  if (!blog) notFound();
-  if (blog.slug !== slug) permanentRedirect(`/blogs/${blog.slug}`);
+  const { bic_preview: previewToken } = await searchParams;
+  const loaded = await loadBlogForView(slug, previewToken);
+  if (!loaded?.blog) notFound();
+  const { blog, isPreview } = loaded;
+  if (!isPreview && blog.slug !== slug) permanentRedirect(`/blogs/${blog.slug}`);
 
   const relatedBlogs = pickRelatedBlogs(blog, await getBlogs(), 3);
   const bodyHtml = prepareBlogHtml(blog.description || '', blog.slug);
@@ -111,7 +136,12 @@ export default async function BlogDetailPage({
 
   return (
     <div className="bg-slate-50/60 min-h-screen">
-      <JsonLd data={articleLd} />
+      {isPreview ? (
+        <div className="bg-amber-100 border-b border-amber-300 px-4 py-2 text-center text-sm font-semibold text-amber-950">
+          Draft preview — not published. This URL is not indexed.
+        </div>
+      ) : null}
+      {isPreview ? null : <JsonLd data={articleLd} />}
       {/* Breadcrumb Navigation */}
       <div className="border-b border-slate-200/80 bg-white">
         <Breadcrumbs
@@ -183,20 +213,7 @@ export default async function BlogDetailPage({
                 
                 {/* Prose Body Content */}
                 <div
-                  className="blog-body prose prose-slate prose-lg max-w-none [&_.flex.space-x-4]:flex-wrap [&_.flex.space-x-4]:gap-2
-                    text-slate-800 leading-relaxed
-                    prose-headings:font-extrabold prose-headings:text-brand-900 prose-headings:tracking-tight
-                    prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:mt-10 prose-h2:mb-4 prose-h2:border-b prose-h2:border-slate-100 prose-h2:pb-3
-                    prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-3
-                    prose-p:text-slate-700 prose-p:leading-relaxed prose-p:text-base sm:prose-p:text-lg prose-p:mb-5
-                    prose-ul:my-5 prose-ul:space-y-2 prose-li:text-slate-700 prose-li:text-base sm:prose-li:text-lg
-                    prose-ol:my-5 prose-ol:space-y-2 prose-ol:text-slate-700
-                    prose-table:w-full prose-table:my-6 prose-table:border prose-table:border-slate-200 prose-table:text-sm sm:prose-table:text-base
-                    prose-th:bg-slate-100/80 prose-th:p-3 prose-th:text-slate-900 prose-th:font-bold
-                    prose-td:p-3 prose-td:border-b prose-td:border-slate-100 prose-td:text-slate-700
-                    prose-a:text-brand-800 prose-a:font-semibold prose-a:underline hover:prose-a:text-brand-900
-                    prose-blockquote:border-l-4 prose-blockquote:border-brand-700 prose-blockquote:bg-brand-50/40 prose-blockquote:p-4 prose-blockquote:rounded-r-xl prose-blockquote:italic prose-blockquote:text-slate-700
-                    prose-strong:text-slate-900 prose-strong:font-bold"
+                  className="blog-body cms-content max-w-none [&_.flex.space-x-4]:flex-wrap [&_.flex.space-x-4]:gap-2"
                   dangerouslySetInnerHTML={{ __html: bodyHtml }}
                 />
 

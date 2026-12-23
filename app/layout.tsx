@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import "./site-layout.css";
 import "./home-preview.css";
+import CookieConsentBanner from "@/components/layout/CookieConsentBanner";
 import RootChrome from "@/components/layout/RootChrome";
 import { BRAND, DEFAULT_OG_IMAGES } from "@/lib/seo/pageMeta";
 import { BIC_COOKIE_CONSENT_KEY } from "@/lib/site/cookieConsent";
@@ -63,10 +64,11 @@ export default function RootLayout({
         className="min-h-full flex flex-col font-sans antialiased text-gray-900 bg-white pb-16 lg:pb-0"
         suppressHydrationWarning
       >
-        <Script id="bic-cookie-consent-init" strategy="beforeInteractive">{`try{if(localStorage.getItem(${JSON.stringify(BIC_COOKIE_CONSENT_KEY)}))document.documentElement.classList.add('bic-cookie-dismissed')}catch(e){}`}</Script>
+        <Script id="bic-cookie-consent-migrate" strategy="afterInteractive">{`try{var k=${JSON.stringify(BIC_COOKIE_CONSENT_KEY)};if(localStorage.getItem(k)==='accepted'){document.cookie=k+'=accepted;path=/;max-age=31536000;samesite=lax';localStorage.removeItem(k)}}catch(e){}`}</Script>
         <RootChrome turnstileSiteKey={getTurnstileSiteKey()}>
           {children}
         </RootChrome>
+        <CookieConsentBanner />
       </body>
     </html>
   );

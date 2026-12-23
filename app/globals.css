@@ -28,8 +28,19 @@
   --color-home-surface: #f0f5fa;
 }
 
-html.bic-cookie-dismissed #bic-cookie-consent {
-  display: none;
+/* Keep the consent banner out of the LCP race: small, bottom-fixed, low paint priority. */
+.bic-cookie-banner {
+  contain: layout style paint;
+  content-visibility: auto;
+}
+
+@media (max-width: 639px) {
+  .bic-cookie-copy {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
 }
 
 :root {
@@ -300,6 +311,25 @@ body {
 
 .cms-content tr:nth-child(even) td {
   background-color: #fafbfc;
+}
+
+.cms-content em {
+  font-style: italic;
+}
+
+.cms-content u {
+  text-decoration: underline;
+}
+
+.cms-content .cms-table-scroll {
+  width: 100%;
+  margin: 1.75rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cms-content .cms-table-scroll table {
+  margin: 0;
 }
 
 @keyframes accreditation-ticker {

@@ -129,7 +129,18 @@ function fixPaleTextColours(html: string): string {
   );
 }
 
+function wrapTablesForMobile(html: string): string {
+  if (!html || !/<table\b/i.test(html)) return html;
+  return html.replace(
+    /<table\b[\s\S]*?<\/table>/gi,
+    (table) => `<div class="cms-table-scroll">${table}</div>`
+  );
+}
+
 export function prepareBlogHtml(html: string, slug?: string): string {
   const linked = fixArticleLinks(rewriteBrokenInternalLinks(demoteDuplicateArticleH1(html)), slug);
-  return fixPaleTextColours(stripLegacyImagePreloads(fixArticleImages(fixContactLine(linked, slug))));
+  const cleaned = fixPaleTextColours(
+    stripLegacyImagePreloads(fixArticleImages(fixContactLine(linked, slug)))
+  );
+  return wrapTablesForMobile(cleaned);
 }

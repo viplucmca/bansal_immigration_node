@@ -1,5 +1,7 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
+import { resolveBlogImage } from '@/app/blogs/blogListing';
 import { getPaginatedBlogs, type BlogRecord } from '@/lib/db';
 import { homeContainer, SectionHeader } from '@/components/ui/brand';
 import HomePodcastSpotlight from '@/components/home/HomePodcastSpotlight';
@@ -50,6 +52,7 @@ export default async function HomeLatestNews({ blogs: initialBlogs }: { blogs?: 
         <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {blogs.map((post) => {
             const formattedDate = formatBlogDate(post.published_at || post.created_at);
+            const imageUrl = resolveBlogImage(post.image);
             return (
               <li key={post.slug} className="h-full">
                 <Link
@@ -58,6 +61,20 @@ export default async function HomeLatestNews({ blogs: initialBlogs }: { blogs?: 
                   data-analytics-event="news_click"
                   data-analytics-title={post.title}
                 >
+                  <div className="hp-news-media">
+                    {imageUrl ? (
+                      <Image
+                        src={imageUrl}
+                        alt={post.image_alt?.trim() || post.title}
+                        width={640}
+                        height={400}
+                        className="hp-news-img"
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                      />
+                    ) : (
+                      <div className="hp-news-img-fallback" aria-hidden="true" />
+                    )}
+                  </div>
                   <div className="hp-news-top">
                     <span className="hp-ntag">{formatCategoryLabel(post.parent_category)}</span>
                     {formattedDate && <time dateTime={post.published_at || post.created_at}>{formattedDate}</time>}

@@ -19,7 +19,7 @@ import HomeOfficesSection from "@/components/home/HomeOfficesSection";
 import ServicePathwayCard from "@/components/home/ServicePathwayCard";
 import HomeLatestNews from "@/components/home/HomeLatestNews";
 import HomeHeroLeadForm from "@/components/home/HomeHeroLeadForm";
-import HomeFaqSection from "@/components/home/HomeFaqSection";
+import { HomeFaqLazy, HomeReviewsAndVideos } from "@/components/home/HomeLazyBelowFold";
 import HomeJsonLd from "@/components/home/HomeJsonLd";
 import TeamAgentCard from "@/components/home/TeamAgentCard";
 import HomeFinalCta from "@/components/home/HomeFinalCta";
@@ -28,8 +28,6 @@ import PartnerLogosMarquee from "@/components/home/PartnerLogosMarquee";
 import UrgentVisaPanel from "@/components/home/UrgentVisaPanel";
 import WhyChooseSection from "@/components/home/WhyChooseSection";
 import ClearFeesSection from "@/components/home/ClearFeesSection";
-import ClickToLoadVideo from "@/components/home/ClickToLoadVideo";
-import HearFromClientsSection from "@/components/home/HearFromClientsSection";
 import DeferUntilVisible from "@/components/common/DeferUntilVisible";
 import { homeContainer, SectionHeader } from "@/components/ui/brand";
 import { HOME_PATHWAYS } from "@/lib/data/homePathways";
@@ -275,37 +273,7 @@ export default async function HomePage() {
 
       <WhyChooseSection />
 
-      {/* 5. GOOGLE REVIEWS and VIDEO STORIES */}
-      <section className="hp-sec">
-        <HearFromClientsSection />
-        {videoStories.length > 0 && (
-          <div className={homeContainer}>
-            <h3 className="hp-sub3">Watch client stories</h3>
-            <ul className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-              {videoStories.map((v) => (
-                <li key={v.slug} className="h-full">
-                  <article className="hp-card hp-vid">
-                    <ClickToLoadVideo youtubeId={v.id} title={v.title} />
-                    <div className="hp-vb">
-                      <Link href={`/success-stories/${v.slug}`}>{v.title}</Link>
-                      <p className="d">{v.blurb}</p>
-                    </div>
-                  </article>
-                </li>
-              ))}
-            </ul>
-            <div className="hp-after">
-              <Link href="/success-stories" className="hp-btn-outline">
-                View all client stories
-                <ArrowRight className="hp-go h-5 w-5" aria-hidden="true" />
-              </Link>
-            </div>
-            <p className="hp-fineprint">
-              Every case is different. Past results do not guarantee future outcomes.
-            </p>
-          </div>
-        )}
-      </section>
+      <HomeReviewsAndVideos videoStories={videoStories} />
 
       {/* 6. TOOLS */}
       <section className="hp-sec hp-sec-alt">
@@ -370,9 +338,7 @@ export default async function HomePage() {
 
       <HomeOfficesSection altBg={!hasNews} />
 
-      <Suspense fallback={null}>
-        <HomeFaqSection altBg={hasNews} />
-      </Suspense>
+      <HomeFaqLazy altBg={hasNews} />
 
       <HomeFinalCta />
       </DeferUntilVisible>

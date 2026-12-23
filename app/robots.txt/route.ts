@@ -35,5 +35,11 @@ Disallow: /
 
 export function GET() {
   const body = process.env.NEXT_PUBLIC_SITE_ENV === 'production' ? PRODUCTION : NON_PRODUCTION;
-  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  return new Response(body, {
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      // Short TTL so Cloudflare does not keep an old robots.txt for years (audit item 8).
+      'Cache-Control': 'public, max-age=86400, s-maxage=86400',
+    },
+  });
 }
