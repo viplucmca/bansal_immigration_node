@@ -75,7 +75,7 @@ export function BlogForm({ blog }: { blog?: BlogFormValues }) {
   }
 
   return (
-    <form action={saveBlog} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
+    <form action={saveBlog} encType="multipart/form-data" className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
       {blog?.id ? <input type="hidden" name="id" value={blog.id} /> : null}
       <div className="grid gap-4 sm:grid-cols-2">
         <label className={labelClass}>

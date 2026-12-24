@@ -13,10 +13,18 @@ export function policeStorageRoot() {
   return process.env.POLICE_CHECK_STORAGE || 'C:\\xampp\\htdocs\\bansal-immigration\\storage\\app';
 }
 
+function imageExtFromName(name: string): string | null {
+  const match = name.toLowerCase().match(/\.(jpe?g|png|webp|gif|avif)$/);
+  if (!match) return null;
+  const ext = match[1];
+  if (ext === 'jpeg' || ext === 'jpg') return 'jpg';
+  return ext;
+}
+
 export async function savePublicImage(file: File, folder: 'blog' | 'success-stories') {
   if (!file || file.size === 0) return null;
   if (file.size > 5 * 1024 * 1024) throw new Error('Image must be 5 MB or smaller.');
-  const ext = IMAGE_TYPES[file.type];
+  const ext = IMAGE_TYPES[file.type] || imageExtFromName(file.name);
   if (!ext) throw new Error('Use a JPG, PNG, WEBP, GIF, or AVIF image.');
   const name = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
   const dir = path.join(process.cwd(), 'public', 'img', folder);

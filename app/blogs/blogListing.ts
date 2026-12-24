@@ -1,5 +1,6 @@
 import { getPaginatedBlogs, type BlogRecord } from '@/lib/db';
-import { publicFileExists } from '@/lib/site/publicFile';
+import { legacyBlogWebPath } from '@/lib/blogs/legacyBlogStorage';
+import { resolvePublicWebPath } from '@/lib/site/publicFile';
 import { BLOGS_PAGE_SEO } from '@/lib/seo/blogsPageSeo';
 import { ORG_ID, SITE_ORIGIN, WEBSITE_ID } from '@/lib/site/offices';
 import type { BlogCardItem } from './BlogsClient';
@@ -11,8 +12,28 @@ export function resolveBlogImage(imgName?: string | null): string | null {
   if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
     return trimmed;
   }
-  const webPath = trimmed.startsWith('/') ? trimmed : `/img/blog/${trimmed}`;
-  return publicFileExists(webPath) ? webPath : null;
+
+  const candidates: string[] = [];
+  if (trimmed.startsWith('/')) {
+    candidates.push(trimmed);
+  } else if (trimmed.toLowerCase().startsWith('blogs/')) {
+    const file = trimmed.replace(/^blogs\//i, '');
+    candidates.push(`/storage/blogs/${file}`);
+    candidates.push(`/img/blog/${file}`);
+  } else {
+    candidates.push(`/img/blog/${trimmed}`);
+  }
+
+  for (const candidate of candidates) {
+    const fromPublic = resolvePublicWebPath(candidate);
+    if (fromPublic) return fromPublic;
+    if (candidate.startsWith('/storage/blogs/')) {
+      const file = candidate.slice('/storage/blogs/'.length);
+      const legacy = legacyBlogWebPath(file);
+      if (legacy) return legacy;
+    }
+  }
+  return null;
 }
 
 function formatDate(dateStr?: string | null): string {

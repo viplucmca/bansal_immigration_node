@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { ServiceV3ContentPage } from '@/components/service/ServiceV3ContentPage';
 import { getContent, plainText, type ContentPageData } from '@/lib/content';
 import { brandTitle } from '@/lib/seo/pageMeta';
-import { publicFileExists } from '@/lib/site/publicFile';
+import { resolvePublicWebPath } from '@/lib/site/publicFile';
 import { migrateV3PropsForPage } from '@/lib/servicePage/migrateV3Props';
 
 const SITE = 'https://www.bansalimmigration.com.au';
@@ -23,7 +23,8 @@ export function contentMetadata(path: string): Metadata | null {
       url: `${SITE}${path}`,
       type: 'website',
       images: [
-        c.openGraphImage && publicFileExists(c.openGraphImage) ? c.openGraphImage : '/img/team/team-bansal-1200x630.jpg',
+        (c.openGraphImage && resolvePublicWebPath(c.openGraphImage)) ||
+          '/img/team/team-bansal-1200x630.jpg',
       ],
     },
   };
