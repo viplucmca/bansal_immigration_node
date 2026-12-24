@@ -432,52 +432,23 @@ export default function Header() {
         Skip to main content
       </a>
       <div className={`sticky top-0 z-50 ${shellEnabled || goldHeaderCta ? 'hp-shell' : ''}`}>
-        {shellEnabled ? (
-          <div className="hp-util">
-            <div className="hp-wrap flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2 text-center">
-              <span>Visa refused or deadline approaching?</span>
-              <span className="hp-dot hidden sm:inline-block" aria-hidden="true" />
-              <a
-                href={CONTACT.phoneHref}
-                data-analytics-event="phone_click"
-                data-analytics-location="urgent_bar"
-              >
-                <Phone aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--hp-gold)]" />
-                Call {CONTACT.phone}
-              </a>
-            </div>
-          </div>
-        ) : (
-          <p className="bg-brand-950 px-4 py-2 text-center text-sm font-semibold text-white">
-            Visa refused or deadline approaching?{' '}
-            <a
-              href={CONTACT.phoneHref}
-              className={`inline-flex items-center gap-1.5 font-bold text-gold-400 underline underline-offset-2 decoration-gold-500/70 hover:text-gold-300 rounded ${focusDark}`}
-              data-analytics-event="phone_click"
-              data-analytics-location="urgent_bar"
-            >
-              <Phone aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-              Call {CONTACT.phone}
-            </a>
-          </p>
-        )}
         <header
           ref={headerRef}
           className={shellEnabled ? 'hp-hdr relative z-10' : 'border-b border-slate-200 bg-white shadow-xs'}
         >
         <div className={shellEnabled ? 'hp-wrap' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'}>
-          <div className={`flex min-w-0 items-center justify-between gap-2 sm:gap-3 ${shellEnabled ? 'min-h-[72px] lg:min-h-[80px]' : 'h-[64px]'}`}>
+          <div className={`flex min-w-0 items-center justify-between gap-2 sm:gap-6 ${shellEnabled ? 'py-3' : 'h-[64px]'}`}>
             <Link href="/" className={`shrink-0 rounded-lg ${focus}`} aria-label="Bansal Immigration Consultants home">
               {shellEnabled ? (
                 <Image
                   src="/img/logo/logo_transparent.avif"
                   alt="Bansal Immigration Consultants"
-                  width={196}
-                  height={70}
-                  sizes="(max-width: 640px) 196px, 220px"
+                  width={205}
+                  height={73}
+                  sizes="(max-width: 800px) 145px, 205px"
                   priority
                   fetchPriority="high"
-                  className="h-12 sm:h-14 w-auto object-contain"
+                  className="w-[145px] sm:w-[205px] h-auto object-contain"
                 />
               ) : (
                 logoImg
@@ -485,7 +456,7 @@ export default function Header() {
             </Link>
 
             <nav
-              className={`hidden lg:flex items-center flex-1 justify-center min-w-0 ${shellEnabled ? 'gap-6' : 'gap-1'}`}
+              className={`hidden lg:flex items-center flex-1 justify-center min-w-0 ${shellEnabled ? 'gap-[26px]' : 'gap-1'}`}
               aria-label="Primary"
             >
               <Link
@@ -506,10 +477,15 @@ export default function Header() {
                   data-open={shellEnabled && openMenu === 'visa' ? 'true' : undefined}
                   onClick={() => onMenuTriggerClick('visa')}
                   onKeyDown={(e) => onMenuTriggerKeyDown(e, 'visa')}
-                  className={triggerCls(visaActive, openMenu === 'visa')}
+                  className={`${triggerCls(visaActive, openMenu === 'visa')} !text-[#27344b]`}
                 >
-                  Visa services
-                  <ChevronDown aria-hidden="true" className={`w-4 h-4 transition-transform motion-reduce:transition-none ${openMenu === 'visa' ? 'rotate-180' : ''}`} />
+                  <span
+                    aria-hidden="true"
+                    className={`inline-block text-[10px] leading-none transition-transform motion-reduce:transition-none ${openMenu === 'visa' ? 'rotate-90' : ''}`}
+                  >
+                    &#9654;
+                  </span>
+                  Visa Services
                 </button>
               </div>
 
@@ -523,10 +499,15 @@ export default function Header() {
                   data-open={shellEnabled && openMenu === 'tools' ? 'true' : undefined}
                   onClick={() => onMenuTriggerClick('tools')}
                   onKeyDown={(e) => onMenuTriggerKeyDown(e, 'tools')}
-                  className={triggerCls(toolsActive, openMenu === 'tools')}
+                  className={`${triggerCls(toolsActive, openMenu === 'tools')} !text-[#27344b]`}
                 >
+                  <span
+                    aria-hidden="true"
+                    className={`inline-block text-[10px] leading-none transition-transform motion-reduce:transition-none ${openMenu === 'tools' ? 'rotate-90' : ''}`}
+                  >
+                    &#9654;
+                  </span>
                   Tools
-                  <ChevronDown aria-hidden="true" className={`w-4 h-4 transition-transform motion-reduce:transition-none ${openMenu === 'tools' ? 'rotate-180' : ''}`} />
                 </button>
               </div>
 
@@ -543,7 +524,6 @@ export default function Header() {
                   className={triggerCls(aboutActive, openMenu === 'about')}
                 >
                   About
-                  <ChevronDown aria-hidden="true" className={`w-4 h-4 transition-transform motion-reduce:transition-none ${openMenu === 'about' ? 'rotate-180' : ''}`} />
                 </button>
               </div>
 
@@ -559,23 +539,6 @@ export default function Header() {
 
             {/* Right side */}
             <div className="flex items-center gap-1.5 sm:gap-3 shrink-0 min-w-0">
-              <button
-                type="button"
-                aria-label="Search site"
-                aria-expanded={searchOpen}
-                aria-controls="menu-search"
-                onClick={() => {
-                  if (timer.current) clearTimeout(timer.current);
-                  setOpenMenu(null);
-                  setActiveGroup(0);
-                  setSearchOpen((o) => !o);
-                }}
-                className={`hidden lg:inline-flex items-center justify-center w-12 h-12 rounded-lg ${
-                  shellEnabled ? 'text-[var(--hp-navy)] hover:bg-[var(--hp-off)]' : 'text-brand-900 hover:bg-slate-50'
-                } ${searchOpen ? (shellEnabled ? 'bg-[var(--hp-off)]' : 'bg-brand-50') : ''} ${focus}`}
-              >
-                <Search aria-hidden="true" className="w-5 h-5" />
-              </button>
               <Link href="/book-an-appointment" className={headerCtaCls}>
                 Book a Consultation
                 {goldHeaderCta ? <ArrowRight aria-hidden="true" className="hp-go w-4 h-4" /> : null}

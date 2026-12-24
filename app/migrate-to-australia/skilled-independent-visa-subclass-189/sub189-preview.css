@@ -201,22 +201,13 @@
 }
 
 .sub189-preview .checks {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  list-style: disc;
+  padding-left: 22px;
+  margin: 10px 0 15px;
 }
 
 .sub189-preview .checks li {
-  padding: 7px 0 7px 27px;
-  position: relative;
-}
-
-.sub189-preview .checks li::before {
-  content: '✓';
-  position: absolute;
-  left: 0;
-  color: #27775f;
-  font-weight: bold;
+  padding: 4px 0;
 }
 
 .sub189-preview .steps {
