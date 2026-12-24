@@ -209,32 +209,21 @@ export default function Header() {
   const [activeGroup, setActiveGroup] = useState(0);
   const [mobileSection, setMobileSection] = useState<string | null>(null);
   const [mobileSearching, setMobileSearching] = useState(false);
-  const [finePointerHover, setFinePointerHover] = useState(false);
 
   const headerRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const railRefs = useRef<(HTMLAnchorElement | null)[]>([]);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const railRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const closeAll = useCallback(() => {
-    if (timer.current) clearTimeout(timer.current);
     setOpenMenu(null);
     setSearchOpen(false);
     setMobileOpen(false);
     setActiveGroup(0);
     setMobileSection(null);
     setMobileSearching(false);
-  }, []);
-
-  useEffect(() => {
-    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const update = () => setFinePointerHover(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
   }, []);
 
   // Close everything on route change.
@@ -310,41 +299,8 @@ export default function Header() {
     return () => mq.removeEventListener('change', h);
   }, []);
 
-  const openHover = (id: MenuId) => {
-    if (!finePointerHover) return;
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
-      setSearchOpen(false);
-      setOpenMenu((prev) => {
-        if (prev !== id) setActiveGroup(0);
-        return id;
-      });
-    }, 80);
-  };
-  const leaveHover = () => {
-    if (!finePointerHover) return;
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
-      setOpenMenu(null);
-      setActiveGroup(0);
-    }, 180);
-  };
-  const keepOpen = () => {
-    if (timer.current) clearTimeout(timer.current);
-  };
-  /** M1: hover devices pin open on click; touch toggles closed. */
   const onMenuTriggerClick = (id: MenuId) => {
-    if (timer.current) clearTimeout(timer.current);
     setSearchOpen(false);
-    if (finePointerHover) {
-      setOpenMenu((prev) => {
-        if (prev === null) setActiveGroup(0);
-        if (prev === id) return id;
-        setActiveGroup(0);
-        return id;
-      });
-      return;
-    }
     setOpenMenu((m) => {
       if (m === id) {
         setActiveGroup(0);
@@ -401,7 +357,6 @@ export default function Header() {
   const onMenuTriggerKeyDown = (e: React.KeyboardEvent, id: MenuId) => {
     if (e.key !== 'ArrowDown') return;
     e.preventDefault();
-    if (timer.current) clearTimeout(timer.current);
     setSearchOpen(false);
     if (openMenu !== id) {
       setActiveGroup(0);
@@ -467,7 +422,7 @@ export default function Header() {
               >
                 Home
               </Link>
-              <div onMouseEnter={() => openHover('visa')} onMouseLeave={leaveHover}>
+              <div>
                 <button
                   type="button"
                   aria-expanded={openMenu === 'visa'}
@@ -489,7 +444,7 @@ export default function Header() {
                 </button>
               </div>
 
-              <div onMouseEnter={() => openHover('tools')} onMouseLeave={leaveHover}>
+              <div>
                 <button
                   type="button"
                   aria-expanded={openMenu === 'tools'}
@@ -511,7 +466,7 @@ export default function Header() {
                 </button>
               </div>
 
-              <div onMouseEnter={() => openHover('about')} onMouseLeave={leaveHover}>
+              <div>
                 <button
                   type="button"
                   aria-expanded={openMenu === 'about'}
@@ -565,8 +520,6 @@ export default function Header() {
           id="menu-visa"
           role="region"
           aria-label="Visa services"
-          onMouseEnter={keepOpen}
-          onMouseLeave={leaveHover}
           className="absolute inset-x-0 top-full z-40 hidden lg:block"
         >
           <div className={menuWrap}>
@@ -577,20 +530,16 @@ export default function Header() {
               >
                 {VISA_GROUPS.map((g, i) => (
                   <li key={g.id}>
-                    <Link
-                      href={g.hub.href}
+                    <button
+                      type="button"
                       ref={(el) => {
                         railRefs.current[i] = el;
                       }}
-                      onMouseEnter={() => {
-                        keepOpen();
-                        setActiveGroup(i);
-                      }}
                       onFocus={() => setActiveGroup(i)}
                       onKeyDown={(e) => onRailKey(e, i)}
-                      onClick={closeAll}
+                      onClick={() => setActiveGroup(i)}
                       aria-current={i === activeGroup ? 'true' : undefined}
-                      className={`block w-full text-left px-3 py-1.5 rounded-lg min-h-[44px] ${focus} ${
+                      className={`block w-full text-left px-3 py-1.5 rounded-lg min-h-[44px] cursor-pointer ${focus} ${
                         i === activeGroup ? 'bg-white shadow-sm ring-1 ring-slate-200' : 'hover:bg-white/70'
                       }`}
                     >
@@ -599,7 +548,7 @@ export default function Header() {
                         <ArrowRight aria-hidden="true" className={`w-4 h-4 text-brand-600 ${i === activeGroup ? 'opacity-100' : 'opacity-0'}`} />
                       </span>
                       <span className="block text-[11px] text-slate-600 leading-tight mt-0.5">{g.blurb}</span>
-                    </Link>
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -650,8 +599,6 @@ export default function Header() {
           id="menu-tools"
           role="region"
           aria-label="Tools and calculators"
-          onMouseEnter={keepOpen}
-          onMouseLeave={leaveHover}
           className="absolute inset-x-0 top-full z-40 hidden lg:block"
         >
           <div className={menuWrap}>
@@ -725,8 +672,6 @@ export default function Header() {
           id="menu-about"
           role="region"
           aria-label="About Bansal Immigration"
-          onMouseEnter={keepOpen}
-          onMouseLeave={leaveHover}
           className="absolute inset-x-0 top-full z-40 hidden lg:block"
         >
           <div className={menuWrap}>
