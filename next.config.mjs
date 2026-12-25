@@ -142,6 +142,10 @@ const nextConfig = {
     ];
 
     if (process.env.NEXT_PUBLIC_SITE_ENV === "production") {
+      list[0].headers.push({
+        key: "Strict-Transport-Security",
+        value: "max-age=31536000; includeSubDomains; preload",
+      });
       // Long-lived static assets (pair with Cloudflare: cache HTML for anonymous GET, bypass /admin/* and /api/*).
       const immutable = "public, max-age=31536000, immutable";
       const cdnHtml =
@@ -161,6 +165,14 @@ const nextConfig = {
             { key: "Cache-Control", value: immutable },
             { key: "X-Content-Type-Options", value: "nosniff" },
           ],
+        },
+        {
+          source: "/img/flags/:path*",
+          headers: [{ key: "Cache-Control", value: immutable }],
+        },
+        {
+          source: "/img/registered_partner_logos/:path*",
+          headers: [{ key: "Cache-Control", value: immutable }],
         },
         {
           source: "/storage/success-stories/:path*",
@@ -234,7 +246,7 @@ const nextConfig = {
         {
           // Visa, skill assessment, about, tools, and other marketing HTML (not /api, /admin, or forms).
           source:
-            "/:path((?!api|admin|_next|office-visit-form|book-an-appointment|robots\\.txt).*)",
+            "/:path((?!api|admin|_next|office-visit-form|book-an-appointment|robots\\.txt|img|media|storage|favicon\\.ico).*)",
           headers: [{ key: "Cache-Control", value: cdnHtml }],
         }
       );
