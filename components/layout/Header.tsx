@@ -5,19 +5,27 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import {
+  ArrowLeft,
   ArrowRight,
   Award,
   BookOpen,
+  Briefcase,
   Calculator,
   ChevronDown,
+  ChevronRight,
+  ClipboardCheck,
   FileText,
   GraduationCap,
+  Heart,
+  LayoutGrid,
   Mail,
   MapPin,
   Menu,
   MessageSquareQuote,
   Phone,
+  Plane,
   PlayCircle,
+  Scale,
   Search,
   ShieldCheck,
   Users,
@@ -32,6 +40,19 @@ import MobileActionBar from '@/components/layout/MobileActionBar';
 import type { NavLink } from '@/lib/nav';
 
 type MenuId = 'visa' | 'tools' | 'about';
+
+const VISA_ICONS: Record<string, React.ElementType> = {
+  skilled: Briefcase,
+  assessment: ClipboardCheck,
+  employer: Building2,
+  family: Heart,
+  study: GraduationCap,
+  visitor: Plane,
+  appeals: Scale,
+  other: LayoutGrid,
+};
+
+const VISA_GRID_ORDER = [0, 3, 1, 5, 2, 6, 4, 7];
 
 const ABOUT_LINKS: NavLink[] = COMPANY.filter((l) => l.href !== '/contact');
 
@@ -204,9 +225,9 @@ function SearchBox({
 export default function Header() {
   const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
+  const [activeGroup, setActiveGroup] = useState<number | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeGroup, setActiveGroup] = useState(0);
   const [mobileSection, setMobileSection] = useState<string | null>(null);
   const [mobileSearching, setMobileSearching] = useState(false);
 
@@ -214,14 +235,12 @@ export default function Header() {
   const drawerRef = useRef<HTMLDivElement>(null);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const railRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const closeAll = useCallback(() => {
     setOpenMenu(null);
+    setActiveGroup(null);
     setSearchOpen(false);
     setMobileOpen(false);
-    setActiveGroup(0);
     setMobileSection(null);
     setMobileSearching(false);
   }, []);
@@ -237,7 +256,7 @@ export default function Header() {
       if (e.key !== 'Escape') return;
       const hadMenu = openMenu !== null || searchOpen;
       setOpenMenu(null);
-      setActiveGroup(0);
+      setActiveGroup(null);
       setSearchOpen(false);
       setMobileOpen(false);
       if (hadMenu) {
@@ -248,7 +267,7 @@ export default function Header() {
     const onDown = (e: MouseEvent) => {
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
         setOpenMenu(null);
-        setActiveGroup(0);
+        setActiveGroup(null);
         setSearchOpen(false);
       }
     };
@@ -301,14 +320,8 @@ export default function Header() {
 
   const onMenuTriggerClick = (id: MenuId) => {
     setSearchOpen(false);
-    setOpenMenu((m) => {
-      if (m === id) {
-        setActiveGroup(0);
-        return null;
-      }
-      setActiveGroup(0);
-      return id;
-    });
+    setActiveGroup(null);
+    setOpenMenu((m) => (m === id ? null : id));
   };
 
   const visaActive = VISA_GROUPS.some(
@@ -330,28 +343,9 @@ export default function Header() {
           active || open ? 'text-brand-900 bg-brand-50' : 'text-slate-800 hover:text-brand-900 hover:bg-slate-50'
         }`;
 
-  const group = VISA_GROUPS[activeGroup];
-  const groupColumns = useMemo(
-    () => columnsWithoutHubDuplicates(VISA_GROUPS[activeGroup]),
-    [activeGroup],
-  );
-
   const headerCtaCls = goldHeaderCta
     ? 'hp-header-book-cta hp-btn-primary'
     : `hp-header-book-cta hidden lg:inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm whitespace-nowrap shadow-sm transition-colors motion-reduce:transition-none ${focus}`;
-
-  const onRailKey = (e: React.KeyboardEvent, i: number) => {
-    const n = VISA_GROUPS.length;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      e.preventDefault();
-      const next = (i + (e.key === 'ArrowDown' ? 1 : -1) + n) % n;
-      setActiveGroup(next);
-      railRefs.current[next]?.focus();
-    } else if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      panelRef.current?.querySelector<HTMLElement>('a[href]')?.focus();
-    }
-  };
 
   /** M6: ArrowDown from a top-level menu button opens it and moves focus into the panel. */
   const onMenuTriggerKeyDown = (e: React.KeyboardEvent, id: MenuId) => {
@@ -359,21 +353,12 @@ export default function Header() {
     e.preventDefault();
     setSearchOpen(false);
     if (openMenu !== id) {
-      setActiveGroup(0);
       setOpenMenu(id);
     }
     requestAnimationFrame(() => {
       const panel = document.getElementById(`menu-${id}`);
       panel?.querySelector<HTMLElement>('a[href], button:not([disabled])')?.focus();
     });
-  };
-
-  /** M6: ArrowLeft inside the visa panel returns focus to the active category in the rail. */
-  const onPanelKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      railRefs.current[activeGroup]?.focus();
-    }
   };
 
   if (pathname.startsWith('/admin')) return null;
@@ -432,19 +417,17 @@ export default function Header() {
                   data-open={shellEnabled && openMenu === 'visa' ? 'true' : undefined}
                   onClick={() => onMenuTriggerClick('visa')}
                   onKeyDown={(e) => onMenuTriggerKeyDown(e, 'visa')}
-                  className={`${triggerCls(visaActive, openMenu === 'visa')} !text-[#27344b]`}
+                  className={triggerCls(visaActive, openMenu === 'visa')}
                 >
-                  <span
-                    aria-hidden="true"
-                    className={`inline-block text-[10px] leading-none transition-transform motion-reduce:transition-none ${openMenu === 'visa' ? 'rotate-90' : ''}`}
-                  >
-                    &#9654;
-                  </span>
                   Visa Services
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`w-4 h-4 transition-transform motion-reduce:transition-none ${openMenu === 'visa' ? 'rotate-180' : ''}`}
+                  />
                 </button>
               </div>
 
-              <div>
+              <div className="relative">
                 <button
                   type="button"
                   aria-expanded={openMenu === 'tools'}
@@ -454,19 +437,52 @@ export default function Header() {
                   data-open={shellEnabled && openMenu === 'tools' ? 'true' : undefined}
                   onClick={() => onMenuTriggerClick('tools')}
                   onKeyDown={(e) => onMenuTriggerKeyDown(e, 'tools')}
-                  className={`${triggerCls(toolsActive, openMenu === 'tools')} !text-[#27344b]`}
+                  className={triggerCls(toolsActive, openMenu === 'tools')}
                 >
-                  <span
-                    aria-hidden="true"
-                    className={`inline-block text-[10px] leading-none transition-transform motion-reduce:transition-none ${openMenu === 'tools' ? 'rotate-90' : ''}`}
-                  >
-                    &#9654;
-                  </span>
                   Tools
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`w-4 h-4 transition-transform motion-reduce:transition-none ${openMenu === 'tools' ? 'rotate-180' : ''}`}
+                  />
                 </button>
+                {openMenu === 'tools' && (
+                  <div
+                    id="menu-tools"
+                    role="region"
+                    aria-label="Tools and calculators"
+                    className="absolute left-0 top-full mt-2.5 w-[290px] bg-white rounded-xl border border-[#D9E3F0] p-2 shadow-[0_20px_48px_-16px_rgba(13,42,75,0.24)] z-50"
+                  >
+                    {TOOLS.map((l) => {
+                      const Icon = TOOL_ICONS[l.href] ?? FileText;
+                      return (
+                        <Link
+                          key={l.href}
+                          href={l.href}
+                          onClick={closeAll}
+                          aria-current={isActive(pathname, l.href) ? 'page' : undefined}
+                          className={`group flex items-center gap-2.5 px-3 py-2 rounded-lg text-[14px] font-semibold transition-colors ${focus} ${
+                            isActive(pathname, l.href)
+                              ? 'bg-[#E3EDF9] text-[#0D2A4B]'
+                              : 'text-[#33445C] hover:bg-[#F4F8FD] hover:text-[#1D5FA6]'
+                          }`}
+                        >
+                          <Icon
+                            aria-hidden="true"
+                            className={`w-4 h-4 shrink-0 ${
+                              isActive(pathname, l.href)
+                                ? 'text-[#1D5FA6]'
+                                : 'text-[#5B6B80] group-hover:text-[#1D5FA6]'
+                            }`}
+                          />
+                          <span>{l.label}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
 
-              <div>
+              <div className="relative">
                 <button
                   type="button"
                   aria-expanded={openMenu === 'about'}
@@ -479,7 +495,46 @@ export default function Header() {
                   className={triggerCls(aboutActive, openMenu === 'about')}
                 >
                   About
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`w-4 h-4 transition-transform motion-reduce:transition-none ${openMenu === 'about' ? 'rotate-180' : ''}`}
+                  />
                 </button>
+                {openMenu === 'about' && (
+                  <div
+                    id="menu-about"
+                    role="region"
+                    aria-label="About Bansal Immigration"
+                    className="absolute left-0 top-full mt-2.5 w-[235px] bg-white rounded-xl border border-[#D9E3F0] p-2 shadow-[0_20px_48px_-16px_rgba(13,42,75,0.24)] z-50"
+                  >
+                    {ABOUT_LINKS.map((l) => {
+                      const Icon = ABOUT_CARDS.find((c) => c.href === l.href)?.icon ?? Building2;
+                      return (
+                        <Link
+                          key={l.href}
+                          href={l.href}
+                          onClick={closeAll}
+                          aria-current={isActive(pathname, l.href) ? 'page' : undefined}
+                          className={`group flex items-center gap-2.5 px-3 py-2 rounded-lg text-[14px] font-semibold transition-colors ${focus} ${
+                            isActive(pathname, l.href)
+                              ? 'bg-[#E3EDF9] text-[#0D2A4B]'
+                              : 'text-[#33445C] hover:bg-[#F4F8FD] hover:text-[#1D5FA6]'
+                          }`}
+                        >
+                          <Icon
+                            aria-hidden="true"
+                            className={`w-4 h-4 shrink-0 ${
+                              isActive(pathname, l.href)
+                                ? 'text-[#1D5FA6]'
+                                : 'text-[#5B6B80] group-hover:text-[#1D5FA6]'
+                            }`}
+                          />
+                          <span>{l.label}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
 
               <Link
@@ -516,140 +571,111 @@ export default function Header() {
         </div>
 
         {openMenu === 'visa' && (
-        <div
-          id="menu-visa"
-          role="region"
-          aria-label="Visa services"
-          className="absolute inset-x-0 top-full z-40 hidden lg:block"
-        >
-          <div className={menuWrap}>
-            <div className="hp-mega-sheet bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-2xl flex overflow-hidden min-w-0">
-              <ul
-                className="hp-mega-rail w-72 shrink-0 bg-slate-50 border-r border-slate-200 p-2.5 space-y-0.5"
-                aria-label="Visa categories"
-              >
-                {VISA_GROUPS.map((g, i) => (
-                  <li key={g.id}>
-                    <button
-                      type="button"
-                      ref={(el) => {
-                        railRefs.current[i] = el;
-                      }}
-                      onFocus={() => setActiveGroup(i)}
-                      onKeyDown={(e) => onRailKey(e, i)}
-                      onClick={() => setActiveGroup(i)}
-                      aria-current={i === activeGroup ? 'true' : undefined}
-                      className={`block w-full text-left px-3 py-1.5 rounded-lg min-h-[44px] cursor-pointer ${focus} ${
-                        i === activeGroup ? 'bg-white shadow-sm ring-1 ring-slate-200' : 'hover:bg-white/70'
-                      }`}
-                    >
-                      <span className="flex items-center justify-between gap-2 text-sm font-bold text-brand-900">
-                        {g.label}
-                        <ArrowRight aria-hidden="true" className={`w-4 h-4 text-brand-600 ${i === activeGroup ? 'opacity-100' : 'opacity-0'}`} />
-                      </span>
-                      <span className="block text-[11px] text-slate-600 leading-tight mt-0.5">{g.blurb}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <div ref={panelRef} onKeyDown={onPanelKeyDown} className="hp-mega-links flex-1 min-w-0 min-h-0 p-6 lg:p-8">
-                <div className="flex items-center justify-between gap-4 mb-5 pb-4 border-b border-slate-200">
-                  <Link
-                    href={group.hub.href}
-                    onClick={closeAll}
-                    className={`inline-flex items-center gap-2 text-lg font-bold text-brand-950 hover:text-brand-800 underline-offset-4 hover:underline rounded ${focus}`}
-                  >
-                    {group.label}
-                    <ArrowRight aria-hidden="true" className="w-4 h-4 text-brand-700" />
-                  </Link>
-                </div>
-                <div
-                  className="grid gap-x-8 gap-y-6"
-                  style={{ gridTemplateColumns: `repeat(${groupColumns.length}, minmax(0, 1fr))` }}
-                >
-                  {groupColumns.map((c) => (
-                    <div key={c.heading}>
-                      <p className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">{c.heading}</p>
-                      <ul>
-                        {c.links.map((l) => (
-                          <li key={l.href}>
-                            <Link
-                              href={l.href}
-                              onClick={closeAll}
-                              aria-current={pathname === l.href ? 'page' : undefined}
-                              className={`block px-2 -mx-2 py-1.5 rounded-lg hover:bg-brand-50 ${focus} ${pathname === l.href ? 'bg-brand-50' : ''}`}
-                            >
-                              <span className="block text-sm font-semibold text-slate-900 leading-snug">{l.label}</span>
-                              {l.desc && <span className="block text-xs text-slate-600">{l.desc}</span>}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        )}
-
-        {openMenu === 'tools' && (
-        <div
-          id="menu-tools"
-          role="region"
-          aria-label="Tools and calculators"
-          className="absolute inset-x-0 top-full z-40 hidden lg:block"
-        >
-          <div className={menuWrap}>
-            <div className="hp-mega-sheet bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-2xl grid grid-cols-12 overflow-hidden min-w-0">
-              <div className="col-span-3 bg-brand-950 text-white p-8 flex flex-col">
-                <p className="mt-3 text-xl font-extrabold leading-snug">Check where you stand before you book</p>
-                <p className="mt-3 text-sm text-slate-300 leading-relaxed">
-                  Calculators and finders give you a quick estimate. A registered agent can confirm your result.
-                </p>
-                <Link
-                  href="/migrate-to-australia/pr-point-calculator"
-                  onClick={closeAll}
-                  className={`mt-auto pt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-200 hover:text-white ${focusDark} rounded`}
-                >
-                  PR points calculator
-                  <ArrowRight aria-hidden="true" className="w-4 h-4" />
-                </Link>
-              </div>
-              <div className="col-span-9 p-8 grid grid-cols-2 gap-x-10 gap-y-4">
-                {[
-                  { heading: 'Calculators and finders', items: TOOLS_CALC },
-                  { heading: 'Guides, police checks and forms', items: TOOLS_FORMS },
-                ].map((col) => (
-                  <div key={col.heading}>
-                    <p className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">{col.heading}</p>
-                    <ul className="space-y-1">
-                      {col.items.map((l) => (
-                        <li key={l.href}>
-                          <Link
-                            href={l.href}
-                            onClick={closeAll}
-                            aria-current={isActive(pathname, l.href) ? 'page' : undefined}
-                            className={`group flex items-start gap-3 p-2.5 -mx-2.5 rounded-xl hover:bg-brand-50 ${focus} ${isActive(pathname, l.href) ? 'bg-brand-50' : ''}`}
+          <div
+            id="menu-visa"
+            role="region"
+            aria-label="Visa services"
+            className="absolute inset-x-0 top-full z-40 hidden lg:block"
+          >
+            <div className={`mx-auto px-6 ${activeGroup === null ? 'max-w-[600px]' : 'max-w-[980px]'}`}>
+              <div className="bg-white rounded-b-2xl border border-t-0 border-[#D9E3F0] shadow-[0_20px_48px_-16px_rgba(13,42,75,0.22)] p-4 lg:p-5 max-h-[75vh] overflow-y-auto">
+                {activeGroup === null ? (
+                  <>
+                    <div className="grid grid-cols-2 gap-x-4 gap-y-0.5">
+                      {VISA_GRID_ORDER.map((idx) => {
+                        const g = VISA_GROUPS[idx];
+                        if (!g) return null;
+                        const Icon = VISA_ICONS[g.id] ?? LayoutGrid;
+                        return (
+                          <button
+                            key={g.id}
+                            type="button"
+                            onClick={() => setActiveGroup(idx)}
+                            className={`group flex items-center justify-between gap-4 px-3.5 py-3 rounded-xl text-left cursor-pointer transition-colors hover:bg-[#F4F8FD] ${focus}`}
                           >
-                            <span className="mt-0.5 w-10 h-10 shrink-0 rounded-lg bg-brand-50 group-hover:bg-white border border-brand-100 text-brand-900 flex items-center justify-center">
-                              <l.icon aria-hidden="true" className="w-5 h-5" />
+                            <span className="flex items-center gap-3 min-w-0">
+                              <Icon aria-hidden="true" className="w-[18px] h-[18px] shrink-0 text-[#33445C] group-hover:text-[#1D5FA6]" />
+                              <span className="text-[15px] font-semibold text-[#0D2A4B] group-hover:text-[#1D5FA6] truncate">
+                                {g.label}
+                              </span>
                             </span>
-                            <span>
-                              <span className="block text-sm font-bold text-slate-900 leading-snug">{l.label}</span>
-                              {l.desc && <span className="block text-xs text-slate-600 leading-snug mt-0.5">{l.desc}</span>}
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+                            <ChevronRight aria-hidden="true" className="w-4 h-4 shrink-0 text-[#5B6B80] group-hover:text-[#1D5FA6]" />
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div className="mt-5 pt-4 border-t border-[#D9E3F0] text-center">
+                      <Link
+                        href="/migrate-to-australia"
+                        onClick={closeAll}
+                        className={`inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-[#0D2A4B] hover:text-[#1D5FA6] ${focus} rounded px-2 py-1`}
+                      >
+                        Explore All Visa Services
+                        <ArrowRight aria-hidden="true" className="w-4 h-4" />
+                      </Link>
+                    </div>
+                  </>
+                ) : (() => {
+                  const group = VISA_GROUPS[activeGroup] ?? VISA_GROUPS[0];
+                  const groupCols = columnsWithoutHubDuplicates(group);
+                  return (
+                    <div>
+                      <div className="flex items-center justify-between gap-4 pb-3.5 mb-5 border-b border-[#D9E3F0]">
+                        <button
+                          type="button"
+                          onClick={() => setActiveGroup(null)}
+                          className={`inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#5B6B80] hover:text-[#0D2A4B] cursor-pointer rounded px-2 py-1 -ml-2 ${focus}`}
+                        >
+                          <ArrowLeft aria-hidden="true" className="w-4 h-4" />
+                          All Visa Services
+                        </button>
+                        <Link
+                          href={group.hub.href}
+                          onClick={closeAll}
+                          className={`inline-flex items-center gap-1.5 text-[15px] font-bold text-[#0D2A4B] hover:text-[#1D5FA6] rounded ${focus}`}
+                        >
+                          {group.label}
+                          <ArrowRight aria-hidden="true" className="w-4 h-4 text-[#1D5FA6]" />
+                        </Link>
+                      </div>
+                      <div
+                        className="grid gap-x-8 gap-y-5"
+                        style={{
+                          gridTemplateColumns: `repeat(${Math.min(groupCols.length, 4)}, minmax(0, 1fr))`,
+                        }}
+                      >
+                        {groupCols.map((col) => (
+                          <div key={col.heading}>
+                            <p className="text-[11px] font-bold uppercase tracking-wider text-[#5B6B80] mb-2">
+                              {col.heading}
+                            </p>
+                            <ul className="space-y-0.5">
+                              {col.links.map((l) => (
+                                <li key={l.href}>
+                                  <Link
+                                    href={l.href}
+                                    onClick={closeAll}
+                                    aria-current={pathname === l.href ? 'page' : undefined}
+                                    className={`block px-2 -mx-2 py-1.5 rounded-lg text-[13.5px] font-semibold leading-snug transition-colors ${focus} ${
+                                      pathname === l.href
+                                        ? 'bg-[#E3EDF9] text-[#0D2A4B]'
+                                        : 'text-[#33445C] hover:bg-[#F4F8FD] hover:text-[#1D5FA6]'
+                                    }`}
+                                  >
+                                    {l.label}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
             </div>
           </div>
-        </div>
         )}
 
         {searchOpen && (
@@ -662,53 +688,6 @@ export default function Header() {
           <div className={menuWrap}>
             <div className="bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-2xl p-4 sm:p-6">
               <SearchBox autoFocus onNavigate={closeAll} />
-            </div>
-          </div>
-        </div>
-        )}
-
-        {openMenu === 'about' && (
-        <div
-          id="menu-about"
-          role="region"
-          aria-label="About Bansal Immigration"
-          className="absolute inset-x-0 top-full z-40 hidden lg:block"
-        >
-          <div className={menuWrap}>
-            <div className="bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-2xl grid grid-cols-12 overflow-hidden min-w-0">
-              <div className="col-span-3 bg-brand-950 text-white p-8 flex flex-col">
-                <p className="mt-3 text-xl font-extrabold leading-snug">Registered migration agents in Melbourne and Adelaide</p>
-                <p className="mt-3 text-sm text-slate-300 leading-relaxed">
-                  Know who is advising you, read what clients say, and see how we work.
-                </p>
-                <a
-                  href={CONTACT.phoneHref}
-                  className={`mt-auto pt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-200 hover:text-white ${focusDark} rounded`}
-                >
-                  <Phone aria-hidden="true" className="w-4 h-4" />
-                  {CONTACT.phone}
-                </a>
-              </div>
-              <ul className="col-span-9 p-8 grid grid-cols-3 gap-4">
-                {ABOUT_CARDS.map((l) => (
-                  <li key={l.href} className="flex">
-                    <Link
-                      href={l.href}
-                      onClick={closeAll}
-                      aria-current={isActive(pathname, l.href) ? 'page' : undefined}
-                      className={`group flex items-start gap-3 w-full p-4 rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50 transition-colors motion-reduce:transition-none ${focus} ${isActive(pathname, l.href) ? 'bg-brand-50 border-brand-300' : ''}`}
-                    >
-                      <span className="w-11 h-11 shrink-0 rounded-lg bg-brand-50 group-hover:bg-white border border-brand-100 text-brand-900 flex items-center justify-center">
-                        <l.icon aria-hidden="true" className="w-5 h-5" />
-                      </span>
-                      <span>
-                        <span className="block text-sm font-bold text-slate-900 leading-snug">{l.label}</span>
-                        <span className="block text-xs text-slate-600 leading-snug mt-0.5">{l.desc}</span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </div>

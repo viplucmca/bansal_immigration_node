@@ -2317,7 +2317,8 @@
 
 .hp-shell .hp-hdr {
   background: #ffffff;
-  box-shadow: 0 2px 10px rgba(24, 41, 74, 0.05);
+  border-bottom: 1px solid #D9E3F0;
+  box-shadow: 0 4px 20px -10px rgba(13, 42, 75, 0.12);
 }
 
 .hp-shell .hp-hdr .hp-wrap {
@@ -2337,18 +2338,19 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 8px 4px;
-  font-size: 16px;
+  gap: 5px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 15px;
   font-weight: 600;
-  color: #263f77;
+  color: #33445C;
   background: transparent;
   border: 0;
   cursor: pointer;
   white-space: nowrap;
   text-decoration: none;
-  transition: color var(--hp-t-fast);
+  transition: color var(--hp-t-fast), background-color var(--hp-t-fast);
 }
 
 .hp-shell .hp-nav-link::after {
@@ -2357,13 +2359,14 @@
 
 .hp-shell .hp-nav-link:hover,
 .hp-shell .hp-nav-link[data-open="true"] {
-  color: #263f77;
-  text-decoration: underline;
+  color: #0D2A4B;
+  background: #F4F8FD;
+  text-decoration: none;
 }
 
 .hp-shell .hp-nav-link[data-active="true"] {
-  color: #263f77;
-  font-weight: 600;
+  color: #0D2A4B;
+  font-weight: 700;
 }
 
 .hp-shell .hp-nav-link:focus-visible {
