@@ -46,12 +46,13 @@ jobs:
 
             # rsync does not delete files, and these clash with the routes that replaced them.
             rm -f app/robots.ts app/blogs/page.tsx
-            # A leftover public/robots.txt (e.g. "temp") is served before app/robots.txt/route.ts.
-            rm -f public/robots.txt
-
             npm11 install
             # Do not restart the live app on a failed build.
             next24 build || exit 1
+            if ! grep -q GPTBot public/robots.txt 2>/dev/null; then
+              echo "ERROR: public/robots.txt missing or invalid (origin serves this file, not only Next)" >&2
+              exit 1
+            fi
             npm11 install pm2
             pm224 restart prod-app --update-env
           EOF
