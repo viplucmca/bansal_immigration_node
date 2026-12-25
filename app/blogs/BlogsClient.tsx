@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { blogsListingHref } from '@/lib/blogs/paths';
+import { BlogOptimizedImage } from '@/components/blogs/BlogOptimizedImage';
 
 export interface BlogCardItem {
   id: number;
@@ -193,11 +194,11 @@ export default function BlogsClient({
               <article key={blog.id} className="card x-blog">
                 <div className={thClass}>
                   {hasImage ? (
-                    <img
+                    <BlogOptimizedImage
                       className="x-th-img"
                       src={blog.imageUrl!}
                       alt={blog.imageAlt}
-                      loading="lazy"
+                      variant="card"
                       onError={() =>
                         setBrokenImages((prev) => ({ ...prev, [blog.id]: true }))
                       }

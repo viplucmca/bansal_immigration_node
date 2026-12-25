@@ -198,6 +198,15 @@ const nextConfig = {
           headers: [{ key: "Cache-Control", value: immutable }],
         },
         {
+          source: "/media/blog/:file*",
+          headers: [
+            {
+              key: "Cache-Control",
+              value: "public, max-age=86400, stale-while-revalidate=604800",
+            },
+          ],
+        },
+        {
           source: "/blogs/:path*",
           headers: [{ key: "Cache-Control", value: cdnHtml }],
         },
@@ -211,6 +220,21 @@ const nextConfig = {
         },
         {
           source: "/",
+          headers: [{ key: "Cache-Control", value: cdnHtml }],
+        },
+        {
+          source: "/robots.txt",
+          headers: [
+            {
+              key: "Cache-Control",
+              value: "public, max-age=86400, s-maxage=86400",
+            },
+          ],
+        },
+        {
+          // Visa, skill assessment, about, tools, and other marketing HTML (not /api, /admin, or forms).
+          source:
+            "/:path((?!api|admin|_next|office-visit-form|book-an-appointment|robots\\.txt).*)",
           headers: [{ key: "Cache-Control", value: cdnHtml }],
         }
       );
@@ -235,7 +259,8 @@ const nextConfig = {
     return {
       fallback: [
         {
-          source: "/:path*",
+          // Do not proxy blog uploads or app-served media to Laravel.
+          source: "/:path((?!_next|api|admin|media|storage|img/blog|docs|favicon\\.ico|robots\\.txt).*)",
           destination: "http://127.0.0.1:8000/:path*",
         },
       ],

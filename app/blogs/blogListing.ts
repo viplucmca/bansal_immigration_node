@@ -1,9 +1,18 @@
 import { getPaginatedBlogs, type BlogRecord } from '@/lib/db';
+import {
+  blogImageMediaUrl,
+  findBlogImageOnDisk,
+} from '@/lib/blogs/blogImageFiles';
 import { legacyBlogWebPath } from '@/lib/blogs/legacyBlogStorage';
 import { resolvePublicWebPath } from '@/lib/site/publicFile';
 import { BLOGS_PAGE_SEO } from '@/lib/seo/blogsPageSeo';
 import { ORG_ID, SITE_ORIGIN, WEBSITE_ID } from '@/lib/site/offices';
 import type { BlogCardItem } from './BlogsClient';
+
+export function absoluteBlogImageUrl(webPath: string): string {
+  if (webPath.startsWith('http://') || webPath.startsWith('https://')) return webPath;
+  return `${SITE_ORIGIN}${webPath.startsWith('/') ? webPath : `/${webPath}`}`;
+}
 
 export function resolveBlogImage(imgName?: string | null): string | null {
   if (!imgName) return null;
@@ -25,12 +34,21 @@ export function resolveBlogImage(imgName?: string | null): string | null {
   }
 
   for (const candidate of candidates) {
-    const fromPublic = resolvePublicWebPath(candidate);
-    if (fromPublic) return fromPublic;
     if (candidate.startsWith('/storage/blogs/')) {
       const file = candidate.slice('/storage/blogs/'.length);
       const legacy = legacyBlogWebPath(file);
       if (legacy) return legacy;
+      const fromPublic = resolvePublicWebPath(candidate);
+      if (fromPublic) return fromPublic;
+      continue;
+    }
+
+    const baseName = candidate.includes('/')
+      ? candidate.slice(candidate.lastIndexOf('/') + 1)
+      : candidate;
+    const onDisk = findBlogImageOnDisk(baseName);
+    if (onDisk) {
+      return blogImageMediaUrl(onDisk.fileName);
     }
   }
   return null;

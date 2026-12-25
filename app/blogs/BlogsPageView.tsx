@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { BLOGS_PAGE_SEO } from '@/lib/seo/blogsPageSeo';
+import { BlogOptimizedImage } from '@/components/blogs/BlogOptimizedImage';
 import BlogsClient, { TopicIcon, type BlogCardItem } from './BlogsClient';
 import type { BlogsListingModel } from './blogListing';
 
@@ -17,7 +18,12 @@ function PreviewCard({ blog }: { blog: BlogCardItem }) {
     <article className="card x-blog" style={{ maxWidth: 380, margin: '0 auto' }}>
       <div className={thClass}>
         {hasImage ? (
-          <img className="x-th-img" src={blog.imageUrl!} alt={blog.imageAlt} />
+          <BlogOptimizedImage
+            className="x-th-img"
+            src={blog.imageUrl!}
+            alt={blog.imageAlt}
+            variant="card"
+          />
         ) : (
           <span className="i" aria-hidden="true">
             <TopicIcon topicKey={blog.topicKey} />
@@ -192,10 +198,11 @@ export default function BlogsPageView({
             <article className="card x-feat">
               <div className={`x-th${featuredItem.imageUrl ? ' has-img' : ''}`}>
                 {featuredItem.imageUrl ? (
-                  <img
+                  <BlogOptimizedImage
                     className="x-th-img"
                     src={featuredItem.imageUrl}
                     alt={featuredItem.imageAlt}
+                    variant="featured"
                   />
                 ) : (
                   <span className="i" aria-hidden="true">

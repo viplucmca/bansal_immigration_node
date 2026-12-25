@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { contentMetadata } from '@/components/content/ContentPage';
+import { VisaPreviewJsonLd } from '@/components/seo/VisaPreviewJsonLd';
+import { getContent } from '@/lib/content';
+import { VISA_PREVIEW_FAQS } from '@/lib/seo/visaPreviewFaqs';
 import './sub191-preview.css';
 
 export const dynamic = 'force-static';
@@ -18,8 +21,20 @@ export function generateMetadata(): Metadata {
 }
 
 export default function PermanentResidence191Page() {
+  const c = getContent(PATH);
+  const faqs = VISA_PREVIEW_FAQS[PATH] ?? [];
+
   return (
     <div className="sub191-preview">
+      {c ? (
+        <VisaPreviewJsonLd
+          path={PATH}
+          pageName={c.name}
+          h1="Permanent Residence (Skilled Regional) Visa Subclass 191"
+          updated={c.updated}
+          faqs={faqs}
+        />
+      ) : null}
       <div className="hero">
         <div className="inner">
           <div className="crumb">Home / Skilled Migration / Subclass 191</div>

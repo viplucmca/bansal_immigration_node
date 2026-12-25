@@ -16,13 +16,19 @@ import {
 } from 'lucide-react';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
-import { inferTopic, pickRelatedBlogs, resolveBlogImage } from '@/app/blogs/blogListing';
+import {
+  absoluteBlogImageUrl,
+  inferTopic,
+  pickRelatedBlogs,
+  resolveBlogImage,
+} from '@/app/blogs/blogListing';
 import { TopicIcon } from '@/app/blogs/BlogsClient';
 import { getBlog, getBlogAnyStatus, getBlogs, getPublishedBlogSlugs } from '@/lib/db';
 import { verifyBlogPreviewToken } from '@/lib/admin/blogPreview';
 import { buildArticleSchema } from '@/lib/seo/articleSchema';
 import { BLOG_OG_IMAGES, blogSeo, isoDate } from '@/lib/seo/pageMeta';
 import { prepareBlogHtml } from '@/lib/site/blogHtml';
+import { BlogOptimizedImage } from '@/components/blogs/BlogOptimizedImage';
 
 /** ISR window (seconds). Keep in sync with lib/cache/publicPages.ts */
 export const revalidate = 3600;
@@ -69,7 +75,7 @@ export async function generateMetadata({
     title: { absolute: isPreview ? `Preview: ${seo.title}` : seo.title },
     description: seo.description,
     alternates: isPreview ? undefined : { canonical: url },
-    robots: isPreview ? { index: false, follow: false } : undefined,
+    robots: isPreview ? { index: false, follow: false } : { index: true, follow: true },
     openGraph: isPreview
       ? undefined
       : {
@@ -80,7 +86,12 @@ export async function generateMetadata({
           publishedTime: isoDate(blog.published_at || blog.created_at),
           modifiedTime: isoDate(blog.updated_at),
           images: featured
-            ? [{ url: featured, alt: blog.image_alt?.trim() || blog.title }]
+            ? [
+                {
+                  url: absoluteBlogImageUrl(featured),
+                  alt: blog.image_alt?.trim() || blog.title,
+                },
+              ]
             : BLOG_OG_IMAGES,
         },
   };
@@ -200,9 +211,11 @@ export default async function BlogDetailPage({
               {/* Featured Image */}
               {img && (
                 <div className="rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-md">
-                  <img
+                  <BlogOptimizedImage
                     src={img}
                     alt={blog.image_alt || blog.title}
+                    variant="featured"
+                    priority
                     className="w-full h-auto max-h-[520px] object-cover"
                   />
                 </div>
@@ -441,9 +454,10 @@ export default async function BlogDetailPage({
                   >
                     {relImg ? (
                       <div className="aspect-[16/10] overflow-hidden bg-slate-100">
-                        <img
+                        <BlogOptimizedImage
                           src={relImg}
                           alt={rel.image_alt || rel.title}
+                          variant="related"
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       </div>

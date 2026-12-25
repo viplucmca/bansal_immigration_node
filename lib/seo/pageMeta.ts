@@ -12,7 +12,9 @@ const TRAILING_BRAND = /\s*[|\-–—]\s*Bansal Immigration(?:\s+Consultants?)?(
 export function brandTitle(raw: string): string {
   let core = raw.replace(/\s+/g, ' ').trim();
   while (TRAILING_BRAND.test(core)) core = core.replace(TRAILING_BRAND, '').trim();
-  return core ? `${core} | ${BRAND}` : BRAND;
+  if (!core) return BRAND;
+  const withBrand = `${core} | ${BRAND}`;
+  return withBrand.length <= MAX_TITLE ? withBrand : core;
 }
 
 function decode(text: string): string {
@@ -32,6 +34,12 @@ function clip(text: string): string {
   return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.–-]+$/, '')}...`;
 }
 
+function stripBrandSuffix(text: string): string {
+  let core = text.replace(/\s+/g, ' ').trim();
+  while (TRAILING_BRAND.test(core)) core = core.replace(TRAILING_BRAND, '').trim();
+  return core;
+}
+
 function resolveSeo(
   copy: SeoCopy | undefined,
   cmsTitle: string,
@@ -39,8 +47,11 @@ function resolveSeo(
   summary: string | null | undefined
 ): { title: string; description?: string } {
   // A title or description of the right length typed in the CMS always wins.
-  const fromCms = brandTitle(decode(cmsTitle));
-  const title = fromCms.length > MAX_TITLE && copy?.title ? brandTitle(copy.title) : fromCms;
+  const core = stripBrandSuffix(decode(cmsTitle));
+  const brandSuffix = ` | ${BRAND}`;
+  const tooLongWithBrand = core.length + brandSuffix.length > MAX_TITLE;
+  const fromCms = brandTitle(cmsTitle);
+  const title = tooLongWithBrand && copy?.title ? brandTitle(copy.title) : fromCms;
 
   const typed = decode(cmsDescription || '');
   const typedFits = typed.length >= MIN_DESCRIPTION && typed.length <= MAX_DESCRIPTION;

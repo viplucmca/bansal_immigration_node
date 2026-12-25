@@ -26,6 +26,14 @@ const BROKEN_INTERNAL_HREFS: Array<[RegExp, string]> = [
     /(["'])\/public\/core-sol\.pdf\/?\1/gi,
     '$1https://immi.homeaffairs.gov.au/Documents/core-sol.pdf$1',
   ],
+  [
+    /https?:\/\/(?:www\.)?bansalimmigration\.com\.au\/skilled-migration\/skilled-nominated-visa-subclass-190\/?(?=["'#?\s>])/gi,
+    '/migrate-to-australia/skilled-nominated-visa-subclass-190',
+  ],
+  [
+    /https?:\/\/(?:www\.)?bansalimmigration\.com\.au\/skilled-migration\/skilled-work-regional-provisional-491\/?(?=["'#?\s>])/gi,
+    '/migrate-to-australia/skilled-work-regional-provisional-visa-subclass-491',
+  ],
 ];
 
 /** Point leftover WordPress and root-level blog URLs at the current pages. */
@@ -60,6 +68,10 @@ const MOVED_PATHS: Record<string, string> = {
   '/how-to-get-australian-pr-from-home-country': '/migrate-to-australia/skilled-independent-visa-subclass-189',
   '/skilled-independent-visa-subclass-189': '/migrate-to-australia/skilled-independent-visa-subclass-189',
   '/skilled-nominated-visa-subclass-190': '/migrate-to-australia/skilled-nominated-visa-subclass-190',
+  '/skilled-migration/skilled-nominated-visa-subclass-190':
+    '/migrate-to-australia/skilled-nominated-visa-subclass-190',
+  '/skilled-migration/skilled-work-regional-provisional-491':
+    '/migrate-to-australia/skilled-work-regional-provisional-visa-subclass-491',
   '/sponsored-family-stream': '/visitor-visa/sponsored-family',
   '/sponsored-parent-temporary-visa-subclass-870': '/family-visa/sponsored-parent-temporary-visa-subclass-870',
   '/temporary-skill-shortage-visa-subclass-482': '/employer-sponsored/sid-visa-482',
