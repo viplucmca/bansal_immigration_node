@@ -12,6 +12,7 @@
   ],
   "scripts": {
     "dev": "next dev -p 3001",
+    "prebuild": "node scripts/write-public-robots.cjs",
     "build": "next build",
     "start": "next start -p 3001",
     "lint": "eslint"
