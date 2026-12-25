@@ -14,10 +14,10 @@ export default function LazyPublicChromeWidgets() {
   useEffect(() => {
     const mount = () => setReady(true);
     if (typeof window.requestIdleCallback === 'function') {
-      const id = window.requestIdleCallback(mount, { timeout: 5000 });
+      const id = window.requestIdleCallback(mount, { timeout: 2800 });
       return () => window.cancelIdleCallback(id);
     }
-    const t = window.setTimeout(mount, 2500);
+    const t = window.setTimeout(mount, 900);
     return () => window.clearTimeout(t);
   }, []);
 

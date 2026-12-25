@@ -80,7 +80,7 @@ export default function AboutPage() {
             </div>
             <div className="ap-heroimg">
               <Image
-                src="/img/team/team-bansal-960.avif"
+                src="/img/team/team-bansal-960.jpg"
                 alt="The Bansal Immigration team of registered migration agents"
                 width={960}
                 height={720}

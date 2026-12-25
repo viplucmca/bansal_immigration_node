@@ -44,13 +44,10 @@ jobs:
             # Without this the build is treated as staging and every page is noindex.
             export NEXT_PUBLIC_SITE_ENV=production
 
-            # rsync does not delete files, and these two clash with the routes that replaced them.
+            # rsync does not delete files, and these clash with the routes that replaced them.
             rm -f app/robots.ts app/blogs/page.tsx
-            # A stale public/robots.txt (e.g. placeholder "temp") is served before Next on some hosts.
-            if [ ! -f public/robots.txt ] || ! grep -q GPTBot public/robots.txt 2>/dev/null; then
-              echo "ERROR: public/robots.txt missing or invalid after deploy" >&2
-              exit 1
-            fi
+            # A leftover public/robots.txt (e.g. "temp") is served before app/robots.txt/route.ts.
+            rm -f public/robots.txt
 
             npm11 install
             # Do not restart the live app on a failed build.
