@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { contentMetadata } from '@/components/content/ContentPage';
 import { VisaPreviewJsonLd } from '@/components/seo/VisaPreviewJsonLd';
-import { getContent } from '@/lib/content';
 import { VISA_PREVIEW_FAQS } from '@/lib/seo/visaPreviewFaqs';
 import './sub190-preview.css';
 
@@ -15,20 +14,18 @@ export function generateMetadata(): Metadata {
 }
 
 export default function SkilledNominated190Page() {
-  const c = getContent(PATH);
   const faqs = VISA_PREVIEW_FAQS[PATH] ?? [];
 
   return (
     <div className="sub190-preview">
-      {c ? (
-        <VisaPreviewJsonLd
-          path={PATH}
-          pageName={c.name}
-          h1="Skilled Nominated Visa Subclass 190"
-          updated={c.updated}
-          faqs={faqs}
-        />
-      ) : null}
+      <VisaPreviewJsonLd
+        path={PATH}
+        pageName="Skilled Nominated Visa (Subclass 190)"
+        h1="Skilled Nominated Visa Subclass 190"
+        description="Allows nominated skilled workers to live, work, and study permanently anywhere in Australia."
+        updated="2026-12-24"
+        faqs={faqs}
+      />
       <div className="hero">
         <div className="inner">
           <div className="crumb">Home / Skilled Migration / Subclass 190</div>

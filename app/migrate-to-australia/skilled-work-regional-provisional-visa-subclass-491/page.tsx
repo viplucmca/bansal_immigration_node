@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { contentMetadata } from '@/components/content/ContentPage';
 import { VisaPreviewJsonLd } from '@/components/seo/VisaPreviewJsonLd';
-import { getContent } from '@/lib/content';
 import { VISA_PREVIEW_FAQS } from '@/lib/seo/visaPreviewFaqs';
 import './sub491-preview.css';
 
@@ -15,20 +14,18 @@ export function generateMetadata(): Metadata {
 }
 
 export default function SkilledWorkRegional491Page() {
-  const c = getContent(PATH);
   const faqs = VISA_PREVIEW_FAQS[PATH] ?? [];
 
   return (
     <div className="sub491-preview">
-      {c ? (
-        <VisaPreviewJsonLd
-          path={PATH}
-          pageName={c.name}
-          h1="Skilled Work Regional (Provisional) Visa Subclass 491"
-          updated={c.updated}
-          faqs={faqs}
-        />
-      ) : null}
+      <VisaPreviewJsonLd
+        path={PATH}
+        pageName="Skilled Work Regional (Provisional) Visa (Subclass 491)"
+        h1="Skilled Work Regional (Provisional) Visa Subclass 491"
+        description="Allows skilled workers and their families to live, work, and study in regional Australia for up to five years, offering a pathway to permanent residency."
+        updated="2026-12-24"
+        faqs={faqs}
+      />
       <div className="hero">
         <div className="inner">
           <div className="crumb">Home / Skilled Migration / Subclass 491</div>

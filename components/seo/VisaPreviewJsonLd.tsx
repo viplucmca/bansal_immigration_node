@@ -7,17 +7,18 @@ export function VisaPreviewJsonLd({
   path,
   pageName,
   h1,
+  description,
   updated,
   faqs,
 }: {
   path: string;
   pageName: string;
   h1: string;
+  description?: string;
   updated?: string;
   faqs: VisaPreviewFaq[];
 }) {
   const breadcrumbLd = {
-    '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
@@ -32,9 +33,9 @@ export function VisaPreviewJsonLd({
   };
 
   const webPageLd = {
-    '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: h1,
+    ...(description ? { description } : {}),
     url: `${SITE}${path}`,
     ...(updated ? { dateModified: updated } : {}),
   };
@@ -42,7 +43,6 @@ export function VisaPreviewJsonLd({
   const faqLd =
     faqs.length > 0
       ? {
-          '@context': 'https://schema.org',
           '@type': 'FAQPage',
           mainEntity: faqs.map((f) => ({
             '@type': 'Question',
@@ -52,6 +52,9 @@ export function VisaPreviewJsonLd({
         }
       : null;
 
-  const blocks = [breadcrumbLd, webPageLd, ...(faqLd ? [faqLd] : [])];
-  return <JsonLd data={blocks} />;
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [breadcrumbLd, webPageLd, ...(faqLd ? [faqLd] : [])],
+  };
+  return <JsonLd data={graph} />;
 }

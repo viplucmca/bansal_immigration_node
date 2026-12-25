@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { contentMetadata } from '@/components/content/ContentPage';
 import { VisaPreviewJsonLd } from '@/components/seo/VisaPreviewJsonLd';
-import { getContent } from '@/lib/content';
 import { VISA_PREVIEW_FAQS } from '@/lib/seo/visaPreviewFaqs';
 import './sub191-preview.css';
 
@@ -21,20 +20,18 @@ export function generateMetadata(): Metadata {
 }
 
 export default function PermanentResidence191Page() {
-  const c = getContent(PATH);
   const faqs = VISA_PREVIEW_FAQS[PATH] ?? [];
 
   return (
     <div className="sub191-preview">
-      {c ? (
-        <VisaPreviewJsonLd
-          path={PATH}
-          pageName={c.name}
-          h1="Permanent Residence (Skilled Regional) Visa Subclass 191"
-          updated={c.updated}
-          faqs={faqs}
-        />
-      ) : null}
+      <VisaPreviewJsonLd
+        path={PATH}
+        pageName="Permanent Residence (Skilled Regional) Visa (Subclass 191)"
+        h1="Permanent Residence (Skilled Regional) Visa Subclass 191"
+        description="Allows eligible holders of Subclass 491 or 494 visas who have lived and worked in regional Australia for at least 3 years to obtain permanent residency."
+        updated="2026-12-24"
+        faqs={faqs}
+      />
       <div className="hero">
         <div className="inner">
           <div className="crumb">Home / Skilled Migration / Subclass 191</div>
