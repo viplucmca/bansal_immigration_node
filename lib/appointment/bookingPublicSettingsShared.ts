@@ -1,4 +1,9 @@
-import { BOOKING_OFFICE_PHONE, TEMP_CHRISTMAS_PAUSE_ALL_DATES } from '@/lib/appointment/bookingPause';
+import {
+  BOOKING_OFFICE_PHONE,
+  CHRISTMAS_LEAVE_NOTICE,
+  TEMP_CHRISTMAS_PAUSE_ALL_DATES,
+  isChristmasLeaveNoticeActive,
+} from '@/lib/appointment/bookingPause';
 
 export type BookingPublicSettings = {
   disablePaidOnline: boolean;
@@ -19,6 +24,7 @@ export const DEFAULT_DATE_SELECTION_MESSAGE =
 export type BookingPublicRules = {
   paidBookingDisabled: boolean;
   onlineBookingPaused: boolean;
+  christmasLeaveNoticeActive: boolean;
   pauseAppliesToToday: boolean;
   pauseAppliesToDate: (ymd: string) => boolean;
   publicNotice: string;
@@ -104,9 +110,12 @@ export function evaluateBookingPublicRules(
   settings: BookingPublicSettings,
   today: string = melbourneTodayYmd()
 ): BookingPublicRules {
+  const christmasLeaveNoticeActive = isChristmasLeaveNoticeActive(today);
   const publicNotice = TEMP_CHRISTMAS_PAUSE_ALL_DATES
     ? DEFAULT_PUBLIC_NOTICE
-    : settings.publicNotice || DEFAULT_PUBLIC_NOTICE;
+    : christmasLeaveNoticeActive
+      ? CHRISTMAS_LEAVE_NOTICE
+      : settings.publicNotice || DEFAULT_PUBLIC_NOTICE;
   const dateSelectionMessage = TEMP_CHRISTMAS_PAUSE_ALL_DATES
     ? DEFAULT_DATE_SELECTION_MESSAGE
     : settings.dateSelectionMessage || DEFAULT_DATE_SELECTION_MESSAGE;
@@ -127,6 +136,7 @@ export function evaluateBookingPublicRules(
     paidBookingDisabled:
       TEMP_CHRISTMAS_PAUSE_ALL_DATES || settings.disablePaidOnline,
     onlineBookingPaused,
+    christmasLeaveNoticeActive,
     pauseAppliesToToday: pauseAppliesToDate(today),
     pauseAppliesToDate,
     publicNotice,

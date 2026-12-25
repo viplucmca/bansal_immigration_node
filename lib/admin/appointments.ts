@@ -12,8 +12,8 @@ export const ENQUIRY_FILTERS = ['tr', 'tourist', 'education', 'ajay', 'arun'] as
 
 export const BLOCK_ENQUIRY_TYPES = ['tr', 'tourist', 'education', 'ajay', 'arun'] as const;
 
-/** Older blocked times may still target these calendars. Keep them valid on edit so existing blocks stay intact. */
-export const LEGACY_BLOCK_ENQUIRY_TYPES = ['kunal', 'pr_complex'] as const;
+/** Older blocked times may still target Employer Sponsored. Keep it valid on edit so existing blocks stay intact. */
+export const LEGACY_BLOCK_ENQUIRY_TYPES = ['pr_complex'] as const;
 
 export const ALLOWED_BLOCK_ENQUIRY_TYPES = [...BLOCK_ENQUIRY_TYPES, ...LEGACY_BLOCK_ENQUIRY_TYPES] as const;
 

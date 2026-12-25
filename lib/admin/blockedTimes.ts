@@ -75,7 +75,7 @@ export function officesLabel(value: unknown) {
 }
 
 export function calendarsLabel(value: unknown) {
-  const calendars = jsonList(value);
+  const calendars = jsonList(value).filter((item) => item !== 'kunal');
   if (!calendars.length) return 'Every calendar';
   return calendars.map(enquiryLabel).join(', ');
 }
@@ -93,7 +93,9 @@ export function selectedOffices(value: unknown) {
 }
 
 export function selectedCalendars(value: unknown) {
-  return jsonList(value).filter((item) =>
-    ALLOWED_BLOCK_ENQUIRY_TYPES.includes(item as (typeof ALLOWED_BLOCK_ENQUIRY_TYPES)[number])
+  return jsonList(value).filter(
+    (item) =>
+      item !== 'kunal' &&
+      ALLOWED_BLOCK_ENQUIRY_TYPES.includes(item as (typeof ALLOWED_BLOCK_ENQUIRY_TYPES)[number])
   );
 }

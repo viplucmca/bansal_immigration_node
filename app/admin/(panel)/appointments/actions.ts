@@ -9,6 +9,7 @@ import {
   saveBookingPublicSettings,
 } from '@/lib/appointment/bookingPublicSettings';
 import { getDb } from '@/lib/db';
+import { pushAppointmentToCrmAfterResponse } from '@/lib/crm/pushAppointment';
 
 function optionalDate(value: FormDataEntryValue | null): string | null {
   const text = String(value || '').trim();
@@ -48,6 +49,8 @@ export async function updateAppointmentStatus(formData: FormData) {
   } else {
     await db.query('UPDATE enhanced_appointments SET status = ?, updated_at = NOW() WHERE id = ?', [status, id]);
   }
+  const event = status === 'cancelled' ? 'cancelled' : 'confirmed';
+  pushAppointmentToCrmAfterResponse(id, event);
   redirect(`${back}?saved=Status%20updated`);
 }
 
@@ -69,7 +72,14 @@ function blockedFormValues(formData: FormData) {
   const end = String(formData.get('end_time') || '');
   const blockType = String(formData.get('block_type') || 'unavailable');
   const locations = [...new Set(formData.getAll('location').map((value) => String(value || '').trim()).filter(Boolean))];
-  const enquiries = [...new Set(formData.getAll('enquiry_type').map((value) => String(value || '').trim()).filter(Boolean))];
+  const enquiries = [
+    ...new Set(
+      formData
+        .getAll('enquiry_type')
+        .map((value) => String(value || '').trim())
+        .filter((value) => value && value !== 'kunal')
+    ),
+  ];
   const recurrenceType = String(formData.get('recurrence_type') || 'none');
   const recurrenceEnd = String(formData.get('recurrence_end_date') || '').trim();
   return { title, date, allDay, start, end, blockType, locations, enquiries, recurrenceType, recurrenceEnd };

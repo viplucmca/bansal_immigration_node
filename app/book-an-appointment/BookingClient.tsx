@@ -8,7 +8,11 @@ import {
   evaluateBookingPublicRules,
   type BookingPublicSettings,
 } from '@/lib/appointment/bookingPublicSettingsShared';
-import { getEffectiveEnquiryTypeForBooking } from '@/lib/appointment/enquiryType';
+import {
+  getEffectiveEnquiryTypeForBooking,
+  hideOverseasPackage,
+  serviceRequiresPaidPackage,
+} from '@/lib/appointment/enquiryType';
 import { mapAvailableSlotsFromApi } from '@/lib/appointment/mapAvailableSlots';
 import { normalizeAppointmentTime } from '@/lib/appointment/timeFormat';
 import PhoneField from '@/components/forms/PhoneField';
@@ -43,32 +47,56 @@ const TOPIC_OPTIONS: Array<{
   apiServiceType: string;
 }> = [
   {
-    value: 'Skilled migration (189, 190, 491)',
-    title: 'Skilled migration',
-    sub: '189, 190, 491',
+    value: 'GSM Visas: 491, 190, 189, 191',
+    title: 'GSM Visas: 491, 190, 189, 191',
     apiServiceType: 'permanent-residency',
   },
   {
-    value: 'Employer-sponsored visas (482, 186)',
-    title: 'Employer-sponsored',
-    sub: '482, 186',
+    value: 'EOI/ROI',
+    title: 'EOI/ROI',
+    apiServiceType: 'eoi-roi',
+  },
+  {
+    value: 'TR: 485 visa',
+    title: 'TR: 485 visa',
+    apiServiceType: 'temporary-residency',
+  },
+  {
+    value: 'Employer Sponsored Visas: 494, 482, 186, DAMA',
+    title: 'Employer Sponsored Visas: 494, 482, 186, DAMA',
     apiServiceType: 'employer-sponsored-visas',
   },
   {
-    value: 'Student visas (500) and Temporary Graduate (485)',
-    title: 'Student & Graduate',
-    sub: '500, 485',
+    value: 'JRP/Skill Assessment',
+    title: 'JRP/Skill Assessment',
+    apiServiceType: 'jrp-skill-assessment',
+  },
+  {
+    value: 'Tourist Visa',
+    title: 'Tourist Visa',
+    apiServiceType: 'tourist-visa',
+  },
+  {
+    value:
+      'Education/Course Change/Student Visa/Student Dependent Visa (for education selection for Australian onshore clients only)',
+    title: 'Education/Course Change/Student Visa/Student Dependent Visa',
+    sub: 'For Australian onshore clients only',
     apiServiceType: 'education-visa',
   },
   {
-    value: 'Partner and family visas',
-    title: 'Partner & family visas',
-    apiServiceType: 'family-visas',
+    value: 'Complex matters: ART, Protection visa',
+    title: 'Complex matters: ART, Protection visa',
+    apiServiceType: 'complex-matters',
   },
   {
-    value: 'Visa refusal, cancellation or review (ART)',
-    title: 'Refusal, cancellation or ART',
-    apiServiceType: 'complex-matters',
+    value: 'Visa Cancellation/ NOICC/ Visa refusals',
+    title: 'Visa Cancellation/ NOICC/ Visa refusals',
+    apiServiceType: 'visa-cancellation',
+  },
+  {
+    value: 'Family Visas (Parent Visa, Partner Visa, Child Visa)',
+    title: 'Family Visas (Parent Visa, Partner Visa, Child Visa)',
+    apiServiceType: 'family-visas',
   },
   {
     value: 'Citizenship',
@@ -76,11 +104,19 @@ const TOPIC_OPTIONS: Array<{
     apiServiceType: 'citizenship',
   },
   {
-    value: 'Something else',
-    title: 'Something else',
-    apiServiceType: 'permanent-residency',
+    value: 'Anyone who is outside Australia',
+    title: 'Anyone who is outside Australia',
+    apiServiceType: 'international-migration',
   },
 ];
+
+function getTopicOption(topic: string) {
+  return TOPIC_OPTIONS.find((t) => t.value === topic) || TOPIC_OPTIONS[0];
+}
+
+function getTopicServiceType(topic: string): string {
+  return getTopicOption(topic).apiServiceType;
+}
 
 const SERVICE_META: Record<
   ServiceKey,
@@ -277,6 +313,7 @@ export function BookingWizardClient({
   const [email, setEmail] = useState('');
   const [countryCode, setCountryCode] = useState('+61');
   const [phone, setPhone] = useState('');
+  const [enquiryDetails, setEnquiryDetails] = useState('');
   const [whereNow, setWhereNow] = useState<'In Australia' | 'Outside Australia'>('In Australia');
   const [date, setDate] = useState('');
   const [time, setTime] = useState(DEFAULT_TIME_SLOTS[0].label);
@@ -334,18 +371,39 @@ export function BookingWizardClient({
   const activeService = SERVICE_META[svc];
   const isVideo = meet === 'Video call';
   const isOutsideAu = whereNow === 'Outside Australia';
-  const isFreeDisabled = isVideo || isOutsideAu;
+  const topicServiceType = getTopicServiceType(topic);
+  const topicRequiresPaid = serviceRequiresPaidPackage(topicServiceType, getMeetingApiValue(meet));
+  const isFreeDisabled = isVideo || isOutsideAu || topicRequiresPaid;
+  const isOverseasDisabled = hideOverseasPackage(topicServiceType);
   const paidBookingDisabled = bookingRules.paidBookingDisabled;
-  const showPublicNotice = paidBookingDisabled || bookingRules.onlineBookingPaused;
+  const showPublicNotice =
+    paidBookingDisabled ||
+    bookingRules.onlineBookingPaused ||
+    bookingRules.christmasLeaveNoticeActive;
   const selectedDatePaused = Boolean(date && bookingRules.pauseAppliesToDate(date));
 
-  const syncServiceForConstraints = (nextMeet: MeetingOption, nextWhere: 'In Australia' | 'Outside Australia') => {
-    const nextVideo = nextMeet === 'Video call';
-    const nextOut = nextWhere === 'Outside Australia';
+  const syncServiceForConstraints = (
+    nextMeet: MeetingOption,
+    nextWhere: 'In Australia' | 'Outside Australia',
+    nextTopic: string,
+    currentSvc: ServiceKey
+  ) => {
     if (paidBookingDisabled) return;
-    if ((nextVideo || nextOut) && svc === 'free') {
-      setSvc(nextOut ? 'overseas' : 'advice');
+    const nextSlug = getTopicServiceType(nextTopic);
+    const hideFree =
+      nextMeet === 'Video call' ||
+      nextWhere === 'Outside Australia' ||
+      serviceRequiresPaidPackage(nextSlug, getMeetingApiValue(nextMeet));
+    const hideOverseas = hideOverseasPackage(nextSlug);
+    let nextSvc = currentSvc;
+    if (hideOverseas && nextSvc === 'overseas') nextSvc = 'advice';
+    if (hideFree && nextSvc === 'free') {
+      nextSvc =
+        !hideOverseas && (nextWhere === 'Outside Australia' || nextSlug === 'international-migration')
+          ? 'overseas'
+          : 'advice';
     }
+    if (nextSvc !== currentSvc) setSvc(nextSvc);
   };
 
   useEffect(() => {
@@ -360,23 +418,24 @@ export function BookingWizardClient({
 
   const handleMeetingChange = (nextMeet: MeetingOption) => {
     setMeet(nextMeet);
-    syncServiceForConstraints(nextMeet, whereNow);
+    syncServiceForConstraints(nextMeet, whereNow, topic, svc);
   };
 
   const handleWhereChange = (nextWhere: 'In Australia' | 'Outside Australia') => {
     setWhereNow(nextWhere);
-    syncServiceForConstraints(meet, nextWhere);
+    syncServiceForConstraints(meet, nextWhere, topic, svc);
+  };
+
+  const handleTopicChange = (nextTopic: string) => {
+    setTopic(nextTopic);
+    syncServiceForConstraints(meet, whereNow, nextTopic, svc);
   };
 
   // Fetch blocked dates for the currently displayed calendar month
   useEffect(() => {
     let cancelled = false;
     const officeApi = getOfficeApiValue(office);
-    const topicObj = TOPIC_OPTIONS.find((t) => t.value === topic) || TOPIC_OPTIONS[0];
-    const effectiveServiceType =
-      svc === 'overseas' && topic === 'Something else'
-        ? 'international-migration'
-        : topicObj.apiServiceType;
+    const effectiveServiceType = getTopicServiceType(topic);
 
     const monthStart = `${viewYear}-${pad2(viewMonth + 1)}-01`;
     const lastDay = new Date(viewYear, viewMonth + 1, 0).getDate();
@@ -425,11 +484,7 @@ export function BookingWizardClient({
 
     let cancelled = false;
     const officeApi = getOfficeApiValue(office);
-    const topicObj = TOPIC_OPTIONS.find((t) => t.value === topic) || TOPIC_OPTIONS[0];
-    const effectiveServiceType =
-      svc === 'overseas' && topic === 'Something else'
-        ? 'international-migration'
-        : topicObj.apiServiceType;
+    const effectiveServiceType = getTopicServiceType(topic);
 
     const params = new URLSearchParams({
       location: officeApi,
@@ -516,6 +571,11 @@ export function BookingWizardClient({
       errors.phone = true;
       firstInvalidEl = firstInvalidEl || document.getElementById('f-phone');
     }
+    const enquiryText = enquiryDetails.trim();
+    if (enquiryText.length < 10 || enquiryText.length > 1000) {
+      errors.enquiry = true;
+      firstInvalidEl = firstInvalidEl || document.getElementById('f-enquiry');
+    }
     if (!date || Boolean(blockedDateError) || blockedDates.includes(date)) {
       errors.date = true;
       firstInvalidEl = firstInvalidEl || document.getElementById('f-cal');
@@ -564,22 +624,29 @@ export function BookingWizardClient({
       return;
     }
 
+    const enquiryText = enquiryDetails.trim();
+    if (enquiryText.length < 10 || enquiryText.length > 1000) {
+      setSubmitError('Please describe your enquiry in 10 to 1000 characters.');
+      setStep(3);
+      scrollToForm();
+      return;
+    }
+
     setSubmitting(true);
     setSubmitError('');
 
     const officeApi = getOfficeApiValue(office);
-    const topicObj = TOPIC_OPTIONS.find((t) => t.value === topic) || TOPIC_OPTIONS[0];
-    const effectiveServiceType =
-      svc === 'overseas' && topic === 'Something else'
-        ? 'international-migration'
-        : topicObj.apiServiceType;
+    const effectiveServiceType = getTopicServiceType(topic);
 
     const appointmentTimeVal = slotForSubmit.value;
 
     const detailParts: string[] = [
+      enquiryText,
       `Location now: ${whereNow}`,
       `Topic: ${topic}`,
     ];
+    const enquiryPayload =
+      detailParts.join(' | ').length <= 1000 ? detailParts.join(' | ') : enquiryText;
 
     try {
       const res = await fetch('/api/appointments/book', {
@@ -597,7 +664,7 @@ export function BookingWizardClient({
           preferred_language: getLanguageApiValue(lang),
           service_type: effectiveServiceType,
           specific_service: activeService.specificService,
-          enquiry_details: detailParts.join(' | '),
+          enquiry_details: enquiryPayload,
           enquiry_type: getEffectiveEnquiryTypeForBooking(
             officeApi,
             effectiveServiceType,
@@ -651,6 +718,23 @@ export function BookingWizardClient({
 
   const goToStep = (target: number) => {
     setSubmitError('');
+    if (target > step && step === 2) {
+      if (paidBookingDisabled && isFreeDisabled) {
+        setSubmitError(bookingRules.publicNotice);
+        scrollToForm();
+        return;
+      }
+      if (isFreeDisabled && svc === 'free') {
+        setSubmitError('This appointment is available as a paid consultation only.');
+        scrollToForm();
+        return;
+      }
+      if (isOverseasDisabled && svc === 'overseas') {
+        setSubmitError('Please choose Migration Advice for this service.');
+        scrollToForm();
+        return;
+      }
+    }
     if (target > step && step === 3 && !validateStep3()) {
       return;
     }
@@ -758,6 +842,11 @@ export function BookingWizardClient({
             <h3>Location and meeting</h3>
             <p>Choose your office, how you want to meet and your language.</p>
           </div>
+          {showPublicNotice ? (
+            <p className="nb2-help warn" role="status">
+              {bookingRules.publicNotice}
+            </p>
+          ) : null}
 
           <fieldset className="rg">
             <legend>
@@ -867,6 +956,7 @@ export function BookingWizardClient({
                 const meta = SERVICE_META[key];
                 const disabled =
                   (key === 'free' && isFreeDisabled) ||
+                  (key === 'overseas' && isOverseasDisabled) ||
                   (paidBookingDisabled && key !== 'free');
                 return (
                   <label
@@ -905,9 +995,11 @@ export function BookingWizardClient({
                 ? bookingRules.publicNotice
                 : isVideo
                   ? 'Video calls are paid appointments, so the free consultation is not available.'
-                  : isOutsideAu
+                  : isOutsideAu || topicServiceType === 'international-migration'
                     ? 'The free consultation is only for clients currently in Australia.'
-                    : ''}
+                    : topicRequiresPaid
+                      ? 'This visa matter is a paid appointment, so the free consultation is not available.'
+                      : ''}
             </p>
           </fieldset>
 
@@ -915,7 +1007,7 @@ export function BookingWizardClient({
             <legend>
               What do you need help with? <span className="req">*</span>
             </legend>
-            <div className="rg-opts cl c2">
+            <div className="rg-opts cl c2 topic-list">
               {TOPIC_OPTIONS.map((t) => (
                 <label key={t.value} className="ro">
                   <input
@@ -923,7 +1015,7 @@ export function BookingWizardClient({
                     name="topic"
                     value={t.value}
                     checked={topic === t.value}
-                    onChange={() => setTopic(t.value)}
+                    onChange={() => handleTopicChange(t.value)}
                   />
                   <span className="dot" />
                   <span className="t">
@@ -1003,6 +1095,26 @@ export function BookingWizardClient({
                 />
               </div>
               <p className="nb2-err">Please enter a phone number we can reach you on.</p>
+            </div>
+
+            <div className={`nb2-f full${fieldErrors.enquiry ? ' is-bad' : ''}`}>
+              <label htmlFor="f-enquiry">
+                Details of Enquiry <span className="req">*</span>
+              </label>
+              <textarea
+                id="f-enquiry"
+                name="enquiry_details"
+                required
+                rows={5}
+                maxLength={1000}
+                placeholder="Please provide detailed information about your enquiry..."
+                value={enquiryDetails}
+                onChange={(e) => {
+                  setEnquiryDetails(e.target.value);
+                  if (fieldErrors.enquiry) setFieldErrors((p) => ({ ...p, enquiry: false }));
+                }}
+              />
+              <p className="nb2-err">Please provide details about your enquiry.</p>
             </div>
           </div>
 
@@ -1313,6 +1425,13 @@ export function BookingWizardClient({
             <div>
               <dt>Phone</dt>
               <dd>{phone.trim() ? `${countryCode} ${phone.trim()}` : '—'}</dd>
+              <button type="button" onClick={() => goToStep(3)}>
+                Change
+              </button>
+            </div>
+            <div>
+              <dt>Details of Enquiry</dt>
+              <dd>{enquiryDetails.trim() || '—'}</dd>
               <button type="button" onClick={() => goToStep(3)}>
                 Change
               </button>

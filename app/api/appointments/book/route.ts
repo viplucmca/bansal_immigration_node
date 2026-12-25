@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { clientIp, verifyTurnstile } from '@/lib/turnstile';
 import { melbourneToday, resolveSlotAvailability } from '@/lib/appointment/availability';
 import { normalizeAppointmentTime } from '@/lib/appointment/timeFormat';
-import { forwardToLaravel } from '@/lib/appointment/laravelApi';
 import { buildPaymentRedirectUrl } from '@/lib/appointment/paymentRedirect';
+import { pushAppointmentToCrmAfterResponse } from '@/lib/crm/pushAppointment';
+import { sendBookingConfirmationEmail } from '@/lib/appointment/confirmationEmail';
 import { formatBookingReference, insertEnhancedAppointment } from '@/lib/appointment/storeBooking';
 import {
   evaluateBookingPublicRules,
@@ -214,45 +215,20 @@ export async function POST(req: NextRequest) {
     }
 
     const bookingReference = formatBookingReference(appointmentId);
+    let confirmationEmailed = false;
+    if (!paid) {
+      confirmationEmailed = await sendBookingConfirmationEmail(appointmentId).catch((error) => {
+        console.error('free booking confirmation email', error);
+        return false;
+      });
+    }
     const successMessage = paid
       ? 'Appointment created! Please complete payment to confirm your booking.'
-      : 'Thank you. An adviser will email you to confirm your time, usually within one business day.';
+      : confirmationEmailed
+        ? 'Thank you. A confirmation email has been sent to your email address. An adviser will confirm your time, usually within one business day.'
+        : 'Thank you. An adviser will email you to confirm your time, usually within one business day.';
 
-    if (process.env.APPOINTMENT_CRM_FORWARD === '1') {
-      const forwarded = await forwardToLaravel('/api/crm/appointments/add-appointment', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-          'X-Requested-With': 'XMLHttpRequest',
-        },
-        body: JSON.stringify({
-          full_name: fullName,
-          email,
-          phone,
-          location,
-          meeting_type: meetingType,
-          preferred_language: language,
-          enquiry_type: enquiryType,
-          service_type: serviceType,
-          specific_service: specificService,
-          enquiry_details: details,
-          appointment_date: date,
-          appointment_time: time,
-          duration_minutes: slot.duration,
-          is_paid: paid,
-        }),
-      });
-
-      if (forwarded && !forwarded.ok) {
-        const data = await forwarded.json().catch(() => ({}));
-        console.warn(
-          'Laravel CRM appointment sync failed',
-          forwarded.status,
-          typeof data?.message === 'string' ? data.message : ''
-        );
-      }
-    }
+    pushAppointmentToCrmAfterResponse(appointmentId, 'booked');
 
     const response: Record<string, unknown> = {
       success: true,

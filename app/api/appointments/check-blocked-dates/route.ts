@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { blockedDatesInRange } from '@/lib/appointment/availability';
+import { blockedDatesInRange, datesClosedByAdminBlocks } from '@/lib/appointment/availability';
 import {
   blockedOnlineDatesInWindow,
   loadBookingPublicSettings,
@@ -34,7 +34,15 @@ export async function GET(req: NextRequest) {
         const body = (forwarded.data ?? {}) as { blocked_dates?: string[]; success?: boolean };
         const settings = await loadBookingPublicSettings();
         const extra = blockedOnlineDatesInWindow(settings, startDate, endDate);
-        const merged = [...new Set([...(body.blocked_dates ?? []), ...extra])].sort();
+        const adminClosed = await datesClosedByAdminBlocks({
+          startDate,
+          endDate,
+          location,
+          serviceType,
+          specificService,
+          isPaid,
+        });
+        const merged = [...new Set([...(body.blocked_dates ?? []), ...extra, ...adminClosed])].sort();
         return NextResponse.json(
           { ...body, success: body.success ?? true, blocked_dates: merged },
           { status: forwarded.response.status }

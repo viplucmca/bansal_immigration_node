@@ -194,7 +194,9 @@ function appliesToSlot(row: BlockRow, location: string, enquiryType: string): bo
   const types = parseJsonList(row.blocked_enquiry_types);
   if (location === 'adelaide') {
     if (!types || types.length === 0) return true;
-    return types.includes(enquiryType);
+    if (types.includes(enquiryType)) return true;
+    // Adelaide GSM still books on the retired Kunal lane. JRP blocks that include Adelaide should keep covering it.
+    return enquiryType === 'kunal' && types.includes('tr');
   }
   if (!types || types.length === 0) return true;
   return affectsEnquiry(types, enquiryType);
@@ -311,6 +313,117 @@ export async function blockedDatesInRange(input: {
   }
 
   return blocked;
+}
+
+function slotClosedByBlocks(
+  date: string,
+  time: string,
+  duration: number,
+  enquiryType: string,
+  location: string,
+  blocks: BlockRow[]
+): boolean {
+  const start = minutes(time);
+  const end = start + duration;
+  for (const block of blocks) {
+    if (!matchesDate(block, date) || !appliesToSlot(block, location, enquiryType)) continue;
+    if (block.is_all_day) return true;
+    const blockStart = toHi(block.start_time);
+    const blockEnd = toHi(block.end_time);
+    if (!blockStart || !blockEnd) continue;
+    if (overlaps(start, end, minutes(blockStart), minutes(blockEnd))) return true;
+  }
+  return false;
+}
+
+/** Dates fully closed by admin blocked times, ignoring existing appointments. */
+export async function datesClosedByAdminBlocks(input: {
+  startDate: string;
+  endDate: string;
+  location: string;
+  serviceType?: string | null;
+  specificService?: string | null;
+  isPaid?: boolean;
+}): Promise<string[]> {
+  const { enquiryType, hours } = await resolveSchedule(
+    input.location,
+    input.serviceType,
+    input.specificService,
+    input.isPaid
+  );
+  const duration = hours.interval > 0 ? hours.interval : 30;
+  const blocks = await blocksTouching(input.startDate, input.endDate);
+  const blocked: string[] = [];
+  let cursor = dateFromYmd(input.startDate);
+  const end = dateFromYmd(input.endDate);
+
+  while (cursor <= end) {
+    const ymd = formatDate(cursor);
+    const dayAllowed = !hours.daysOfWeek || hours.daysOfWeek.includes(weekdayIso(ymd));
+    let open = false;
+    if (dayAllowed) {
+      let minute = minutes(hours.start);
+      const finish = minutes(hours.end);
+      while (minute + duration <= finish) {
+        if (!slotClosedByBlocks(ymd, hiFromMinutes(minute), duration, enquiryType, input.location, blocks)) {
+          open = true;
+          break;
+        }
+        minute += hours.interval || duration;
+      }
+    }
+    if (dayAllowed && !open) blocked.push(ymd);
+    cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() + 1);
+  }
+
+  return blocked;
+}
+
+export async function slotClosedByAdminBlocks(input: {
+  date: string;
+  time: string;
+  location: string;
+  serviceType?: string | null;
+  specificService?: string | null;
+  duration?: number;
+}): Promise<boolean> {
+  const normalized = normalizeAppointmentTime(input.time);
+  if (!normalized) return true;
+  const schedule = await resolveSchedule(input.location, input.serviceType, input.specificService);
+  const duration = input.duration && input.duration > 0 ? input.duration : schedule.hours.interval || 30;
+  const blocks = await blocksTouching(input.date, input.date);
+  return slotClosedByBlocks(input.date, normalized, duration, schedule.enquiryType, input.location, blocks);
+}
+
+export async function filterSlotsClosedByAdminBlocks<T>(
+  input: {
+    date: string;
+    location: string;
+    serviceType?: string | null;
+    specificService?: string | null;
+    duration?: number;
+  },
+  slots: T[]
+): Promise<T[]> {
+  const schedule = await resolveSchedule(input.location, input.serviceType, input.specificService);
+  const duration = input.duration && input.duration > 0 ? input.duration : schedule.hours.interval || 30;
+  const blocks = await blocksTouching(input.date, input.date);
+  return slots.filter((slot) => {
+    const raw =
+      typeof slot === 'string'
+        ? slot
+        : slot && typeof slot === 'object'
+          ? String(
+              (slot as { time?: unknown; value?: unknown; display?: unknown }).time ||
+                (slot as { value?: unknown }).value ||
+                (slot as { display?: unknown }).display ||
+                ''
+            )
+          : '';
+    const normalized = normalizeAppointmentTime(raw);
+    if (!normalized) return false;
+    return !slotClosedByBlocks(input.date, normalized, duration, schedule.enquiryType, input.location, blocks);
+  });
 }
 
 function slotOpen(
@@ -455,9 +568,17 @@ export async function resolveSlotAvailability(input: {
       working_hours?: { interval?: number };
     };
     const slots = Array.isArray(data.available_slots) ? data.available_slots : [];
-    const ok = slots.some((entry) => laravelSlotMatches(entry, normalized));
     const interval =
       Number(data.working_hours?.interval) || schedule.hours.interval || 30;
+    const adminClosed = await slotClosedByAdminBlocks({
+      date: input.date,
+      time: normalized,
+      location: input.location,
+      serviceType: input.serviceType,
+      specificService: input.specificService,
+      duration: interval > 0 ? interval : 30,
+    });
+    const ok = !adminClosed && slots.some((entry) => laravelSlotMatches(entry, normalized));
     return {
       ok,
       enquiryType: schedule.enquiryType,

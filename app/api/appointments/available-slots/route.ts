@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { slotsForDate } from '@/lib/appointment/availability';
+import { filterSlotsClosedByAdminBlocks, slotsForDate } from '@/lib/appointment/availability';
 import {
   fetchLaravelCalendarJson,
   shouldFallbackToLocalCalendar,
@@ -35,7 +35,25 @@ export async function GET(req: NextRequest) {
         `/api/appointments/available-slots?${searchParams.toString()}`
       );
       if (forwarded && !shouldFallbackToLocalCalendar(forwarded.response, forwarded.data)) {
-        return NextResponse.json(forwarded.data, { status: forwarded.response.status });
+        const body = (forwarded.data ?? {}) as {
+          available_slots?: unknown[];
+          working_hours?: { interval?: number };
+        };
+        const slots = Array.isArray(body.available_slots) ? body.available_slots : [];
+        const openSlots = await filterSlotsClosedByAdminBlocks(
+          {
+            date,
+            location,
+            serviceType,
+            specificService,
+            duration: Number(body.working_hours?.interval) || undefined,
+          },
+          slots
+        );
+        return NextResponse.json(
+          { ...body, available_slots: openSlots },
+          { status: forwarded.response.status }
+        );
       }
     }
 

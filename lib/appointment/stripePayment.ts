@@ -2,6 +2,8 @@ import Stripe from 'stripe';
 import type { RowDataPacket } from 'mysql2';
 import { getDb } from '@/lib/db';
 import type { PaymentAppointment } from '@/lib/appointment/appointmentPayment';
+import { sendBookingConfirmationEmail } from '@/lib/appointment/confirmationEmail';
+import { pushAppointmentToCrmAfterResponse } from '@/lib/crm/pushAppointment';
 
 let stripeClient: Stripe | null = null;
 
@@ -114,6 +116,8 @@ export async function completeAppointmentPaymentIntent(
       return { success: false, error: 'Payment record not found.' };
     }
 
+    const alreadyPaid = appointment.status === 'paid';
+
     await db.execute(
       `UPDATE payments SET status = 'succeeded', payment_method = 'card', paid_at = NOW(), updated_at = NOW()
        WHERE id = ?`,
@@ -130,6 +134,13 @@ export async function completeAppointmentPaymentIntent(
         appointment.id,
       ]
     );
+
+    if (!alreadyPaid) {
+      await sendBookingConfirmationEmail(appointment.id).catch((error) => {
+        console.error('paid booking confirmation email', error);
+      });
+      pushAppointmentToCrmAfterResponse(appointment.id, 'confirmed');
+    }
 
     return { success: true };
   } catch (err) {

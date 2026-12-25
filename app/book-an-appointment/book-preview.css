@@ -2047,6 +2047,8 @@
 .bk-preview .nb5 .cl{display:grid;gap:10px}
 .bk-preview .nb5 .cl.c1{grid-template-columns:1fr}
 .bk-preview .nb5 .cl.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bk-preview .nb5 .topic-list .ro{align-items:flex-start}
+.bk-preview .nb5 .topic-list .t{overflow-wrap:break-word}
 .bk-preview .nb5 .cl.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 
 /* one option = radio circle + label */
@@ -2106,11 +2108,14 @@
 /* text fields: clear boxes */
 .bk-preview .nb5 .nb2-f label{font-size:15px;line-height:22px;font-weight:700}
 .bk-preview .nb5 .nb2-f input,.bk-preview .nb5 .nb2-f select{height:50px;border:1px solid var(--line-strong);border-radius:var(--r-btn);font-size:16px}
-.bk-preview .nb5 .nb2-f input:hover,.bk-preview .nb5 .nb2-f select:hover{border-color:var(--blue)}
-.bk-preview .nb5 .nb2-f input:focus,.bk-preview .nb5 .nb2-f select:focus{border:2px solid var(--blue);padding:0 13px;box-shadow:none}
+.bk-preview .nb5 .nb2-f textarea{min-height:120px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--r-btn);font-size:16px;line-height:24px;resize:vertical}
+.bk-preview .nb5 .nb2-f input:hover,.bk-preview .nb5 .nb2-f select:hover,.bk-preview .nb5 .nb2-f textarea:hover{border-color:var(--blue)}
+.bk-preview .nb5 .nb2-f input:focus,.bk-preview .nb5 .nb2-f select:focus,.bk-preview .nb5 .nb2-f textarea:focus{border:2px solid var(--blue);padding:0 13px;box-shadow:none}
+.bk-preview .nb5 .nb2-f textarea:focus{padding:11px 13px}
 .bk-preview .nb5 .nb2-phone .nb2-phone-btn{background-color:#fff}
-.bk-preview .nb5 .nb2-f input::placeholder{color:#8a97a8}
-.bk-preview .nb5 .is-bad input{border:2px solid var(--error);padding:0 13px}
+.bk-preview .nb5 .nb2-f input::placeholder,.bk-preview .nb5 .nb2-f textarea::placeholder{color:#8a97a8}
+.bk-preview .nb5 .is-bad input,.bk-preview .nb5 .is-bad textarea{border:2px solid var(--error);padding:0 13px}
+.bk-preview .nb5 .is-bad textarea{padding:11px 13px}
 .bk-preview .nb5 .nb2-grid.c2{gap:22px 18px}
 .bk-preview .nb5 .nb2-f.full{grid-column:1/-1}
 .bk-preview .nb5 .nb2-f.full .nb2-phone{max-width:calc(50% - 9px + 0px)}
