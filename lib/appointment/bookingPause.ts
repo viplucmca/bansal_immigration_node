@@ -2,6 +2,7 @@
 export const BOOKING_OFFICE_PHONE = '+61 3 9602 1330';
 export const BOOKING_OFFICE_PHONE_LOCAL = '03 9602 1330';
 export const BOOKING_OFFICE_PHONE_HREF = 'tel:+61396021330';
+export const BOOKING_ADELAIDE_PHONE = '+61 8 8317 1340';
 
 /**
  * Temporary Christmas pause for every calendar date.
@@ -13,7 +14,7 @@ export const TEMP_CHRISTMAS_PAUSE_ALL_DATES = false;
 export const CHRISTMAS_LEAVE_NOTICE_FROM = '2026-12-22';
 export const CHRISTMAS_LEAVE_NOTICE_UNTIL = '2027-01-03';
 export const CHRISTMAS_LEAVE_NOTICE =
-  `Christmas break: we are on leave until 3 Jan 2027. Please call ${BOOKING_OFFICE_PHONE}. You can book an appointment online from 4 Jan 2027.`;
+  `Christmas break: we are on leave until 3 Jan 2027. Please call ${BOOKING_OFFICE_PHONE} (Melbourne) or ${BOOKING_ADELAIDE_PHONE} (Adelaide). You can book an appointment online from 4 Jan 2027.`;
 
 export function isChristmasLeaveNoticeActive(today: string): boolean {
   return today >= CHRISTMAS_LEAVE_NOTICE_FROM && today <= CHRISTMAS_LEAVE_NOTICE_UNTIL;
