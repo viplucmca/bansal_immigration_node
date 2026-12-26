@@ -64,6 +64,7 @@ const MOVED_PATHS: Record<string, string> = {
   '/post-study-work-visa-subclass-485': '/migrate-to-australia/temporary-graduate-visa-subclass-485',
   '/temporary-graduate-visa-subclass-485': '/migrate-to-australia/temporary-graduate-visa-subclass-485',
   '/contact-us': '/contact',
+  '/partner-visas': '/family-visa/partner-visa',
   '/registered-migration-agents-australia-peter-dutton-migration-plan': '/migrate-to-australia',
   '/how-to-get-australian-pr-from-home-country': '/migrate-to-australia/skilled-independent-visa-subclass-189',
   '/skilled-independent-visa-subclass-189': '/migrate-to-australia/skilled-independent-visa-subclass-189',

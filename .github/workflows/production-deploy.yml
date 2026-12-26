@@ -77,4 +77,4 @@ jobs:
           curl -sfS -X POST "https://api.cloudflare.com/client/v4/zones/${CF_ZONE}/purge_cache" \
             -H "Authorization: Bearer ${CF_TOKEN}" \
             -H "Content-Type: application/json" \
-            --data '{"files":["https://www.bansalimmigration.com.au/robots.txt","https://bansalimmigration.com.au/robots.txt"]}'
+            --data '{"files":["https://www.bansalimmigration.com.au/robots.txt","https://bansalimmigration.com.au/robots.txt","https://www.bansalimmigration.com.au/sitemap.xml","https://bansalimmigration.com.au/sitemap.xml"]}'
