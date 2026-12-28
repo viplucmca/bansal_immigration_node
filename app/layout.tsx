@@ -9,14 +9,13 @@ import RootChrome from "@/components/layout/RootChrome";
 import { BRAND, DEFAULT_OG_IMAGES } from "@/lib/seo/pageMeta";
 import { BIC_COOKIE_CONSENT_KEY } from "@/lib/site/cookieConsent";
 import { getTurnstileSiteKey } from "@/lib/turnstile";
+import { isProductionSite } from "@/lib/site/productionSite";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
 });
-
-const isProduction = process.env.NEXT_PUBLIC_SITE_ENV === "production";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bansalimmigration.com.au"),
@@ -37,7 +36,7 @@ export const metadata: Metadata = {
     type: "website",
     images: DEFAULT_OG_IMAGES,
   },
-  robots: isProduction
+  robots: isProductionSite
     ? { index: true, follow: true }
     : {
         index: false,
