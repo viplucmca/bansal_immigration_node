@@ -623,7 +623,7 @@ export default function Header() {
             aria-label="Visa services"
             className="absolute inset-x-0 top-full z-40 hidden lg:block pointer-events-none"
           >
-            <div className={`mx-auto px-6 ${activeGroup === null ? 'max-w-[600px]' : 'max-w-[980px]'}`}>
+            <div className={`mx-auto px-6 ${activeGroup === null ? 'max-w-[600px]' : 'max-w-[1100px]'}`}>
               <div
                 onMouseEnter={() => openHoverMenu('visa')}
                 onMouseLeave={scheduleCloseMenu}
@@ -641,6 +641,7 @@ export default function Header() {
                             key={g.id}
                             type="button"
                             onClick={() => setActiveGroup(idx)}
+                            onMouseEnter={() => setActiveGroup(idx)}
                             className={`group flex items-center justify-between gap-4 px-3.5 py-3 rounded-xl text-left cursor-pointer transition-colors hover:bg-[#F4F8FD] ${focus}`}
                           >
                             <span className="flex items-center gap-3 min-w-0">
@@ -669,31 +670,79 @@ export default function Header() {
                   const group = VISA_GROUPS[activeGroup] ?? VISA_GROUPS[0];
                   const groupCols = columnsWithoutHubDuplicates(group);
                   return (
-                    <div>
-                      <div className="flex items-center justify-between gap-4 pb-3.5 mb-5 border-b border-[#D9E3F0]">
-                        <button
-                          type="button"
-                          onClick={() => setActiveGroup(null)}
-                          className={`inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#5B6B80] hover:text-[#0D2A4B] cursor-pointer rounded px-2 py-1 -ml-2 ${focus}`}
-                        >
-                          <ArrowLeft aria-hidden="true" className="w-4 h-4" />
-                          All Visa Services
-                        </button>
-                        <Link
-                          href={group.hub.href}
-                          onClick={closeAll}
-                          className={`inline-flex items-center gap-1.5 text-[15px] font-bold text-[#0D2A4B] hover:text-[#1D5FA6] rounded ${focus}`}
-                        >
-                          {group.label}
-                          <ArrowRight aria-hidden="true" className="w-4 h-4 text-[#1D5FA6]" />
-                        </Link>
+                    <div className="flex gap-5">
+                      <div className="w-[230px] shrink-0 border-r border-[#D9E3F0] pr-4 flex flex-col justify-between">
+                        <div className="space-y-0.5">
+                          {VISA_GROUPS.map((g, idx) => {
+                            const Icon = VISA_ICONS[g.id] ?? LayoutGrid;
+                            const isCurrent = idx === activeGroup;
+                            return (
+                              <button
+                                key={g.id}
+                                type="button"
+                                onClick={() => setActiveGroup(idx)}
+                                onMouseEnter={() => setActiveGroup(idx)}
+                                className={`group w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-left cursor-pointer transition-colors ${focus} ${
+                                  isCurrent
+                                    ? 'bg-[#E3EDF9] text-[#0D2A4B]'
+                                    : 'text-[#33445C] hover:bg-[#F4F8FD] hover:text-[#1D5FA6]'
+                                }`}
+                              >
+                                <span className="flex items-center gap-2.5 min-w-0">
+                                  <Icon
+                                    aria-hidden="true"
+                                    className={`w-4 h-4 shrink-0 ${
+                                      isCurrent ? 'text-[#1D5FA6]' : 'text-[#5B6B80] group-hover:text-[#1D5FA6]'
+                                    }`}
+                                  />
+                                  <span className="text-[13.5px] font-semibold truncate">{g.label}</span>
+                                </span>
+                                <ChevronRight
+                                  aria-hidden="true"
+                                  className={`w-3.5 h-3.5 shrink-0 ${
+                                    isCurrent ? 'text-[#1D5FA6]' : 'text-[#5B6B80] group-hover:text-[#1D5FA6]'
+                                  }`}
+                                />
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <div className="mt-3 pt-3 border-t border-[#D9E3F0]">
+                          <Link
+                            href="/migrate-to-australia"
+                            onClick={closeAll}
+                            className={`inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0D2A4B] hover:text-[#1D5FA6] ${focus} rounded px-2 py-1`}
+                          >
+                            Explore All Visa Services
+                            <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+                          </Link>
+                        </div>
                       </div>
-                      <div
-                        className="grid gap-x-8 gap-y-5"
-                        style={{
-                          gridTemplateColumns: `repeat(${Math.min(groupCols.length, 4)}, minmax(0, 1fr))`,
-                        }}
-                      >
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between gap-4 pb-3.5 mb-5 border-b border-[#D9E3F0]">
+                          <button
+                            type="button"
+                            onClick={() => setActiveGroup(null)}
+                            className={`inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#5B6B80] hover:text-[#0D2A4B] cursor-pointer rounded px-2 py-1 -ml-2 ${focus}`}
+                          >
+                            <ArrowLeft aria-hidden="true" className="w-4 h-4" />
+                            All Visa Services
+                          </button>
+                          <Link
+                            href={group.hub.href}
+                            onClick={closeAll}
+                            className={`inline-flex items-center gap-1.5 text-[15px] font-bold text-[#0D2A4B] hover:text-[#1D5FA6] rounded ${focus}`}
+                          >
+                            {group.label}
+                            <ArrowRight aria-hidden="true" className="w-4 h-4 text-[#1D5FA6]" />
+                          </Link>
+                        </div>
+                        <div
+                          className="grid gap-x-8 gap-y-5"
+                          style={{
+                            gridTemplateColumns: `repeat(${Math.min(groupCols.length, 4)}, minmax(0, 1fr))`,
+                          }}
+                        >
                         {groupCols.map((col) => (
                           <div key={col.heading}>
                             <p className="text-[11px] font-bold uppercase tracking-wider text-[#5B6B80] mb-2">
@@ -719,6 +768,7 @@ export default function Header() {
                             </ul>
                           </div>
                         ))}
+                        </div>
                       </div>
                     </div>
                   );
