@@ -16,7 +16,7 @@ import ContactFaqAccordion from '@/components/contact/ContactFaqAccordion';
 import ContactJsonLd from '@/components/contact/ContactJsonLd';
 import { CONTACT } from '@/lib/nav';
 import { CONTACT_PAGE_SEO, buildContactPageMetadata } from '@/lib/seo/contactPageSeo';
-import OfficeMapReveal from '@/components/home/OfficeMapReveal';
+import OfficeMapEmbed from '@/components/home/OfficeMapEmbed';
 import { OFFICES } from '@/lib/site/offices';
 import '../contact-preview.css';
 
@@ -169,11 +169,10 @@ export default function ContactPage() {
                 <p className="cp-off-reg">
                   {o.region} {o.postalCode}
                 </p>
-                <OfficeMapReveal
+                <OfficeMapEmbed
                   name={OFFICE_HEADINGS[o.id]}
                   query={o.mapQuery}
-                  mapClassName="hp-off-map"
-                  placeholderClassName="hp-off-map hp-off-map--placeholder flex items-center justify-center"
+                  className="hp-off-map"
                 />
                 <ul>
                   <li>
