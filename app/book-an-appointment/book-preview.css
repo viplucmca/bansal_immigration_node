@@ -2202,13 +2202,15 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: 275px 1fr;
-  background: #ffffff;
-  border: 1px solid #e0e5eb;
+  background: var(--white);
+  border: 1px solid var(--line);
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 14px 35px rgba(23, 47, 78, 0.08);
-  color: #172f4e;
-  font: 15px/1.5 Arial, sans-serif;
+  box-shadow: var(--shadow-2);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
 }
 .bk-preview .bkap-wizard * {
   box-sizing: border-box;
@@ -2223,8 +2225,8 @@
   cursor: pointer;
 }
 .bk-preview .bkap-aside {
-  background: linear-gradient(145deg, #142945, #1d385f);
-  color: #ffffff;
+  background: linear-gradient(145deg, var(--navy), var(--navy-700));
+  color: var(--white);
   padding: 32px 25px;
   display: flex;
   flex-direction: column;
@@ -2232,7 +2234,7 @@
 .bk-preview .bkap-aside h3 {
   font-size: 13px;
   letter-spacing: 1.8px;
-  color: #f3ae36;
+  color: var(--gold);
   margin: 0 0 30px;
   font-weight: 700;
 }
@@ -2243,7 +2245,7 @@
   display: flex;
   gap: 12px;
   margin-bottom: 26px;
-  color: #a9bbd2;
+  color: var(--on-dark);
   background: transparent;
   border: 0;
   padding: 0;
@@ -2271,20 +2273,20 @@
   font-weight: 700;
 }
 .bk-preview .bkap-step.active {
-  color: #ffffff;
+  color: var(--white);
 }
 .bk-preview .bkap-step.active .bkap-num {
-  background: #efac34;
-  color: #162d4d;
+  background: var(--gold);
+  color: var(--pri-text);
   border: 0;
 }
 .bk-preview .bkap-step.done {
-  color: #ffffff;
+  color: var(--white);
 }
 .bk-preview .bkap-step.done .bkap-num {
-  background: #ffffff;
-  color: #172f4e;
-  border-color: #ffffff;
+  background: var(--white);
+  color: var(--navy);
+  border-color: var(--white);
 }
 .bk-preview .bkap-sidefee {
   margin-top: auto;
@@ -2302,7 +2304,7 @@
   min-width: 0;
 }
 .bk-preview .bkap-eyebrow {
-  color: #42628c;
+  color: var(--blue);
   font-size: 13px;
   font-weight: 700;
 }
@@ -2310,16 +2312,16 @@
   font-size: 29px;
   line-height: 1.2;
   margin: 5px 0 8px;
-  color: #172f4e;
+  color: var(--navy);
   font-weight: 700;
 }
 .bk-preview .bkap-lead {
   margin: 0 0 20px;
-  color: #647184;
+  color: var(--muted);
 }
 .bk-preview .bkap-notice {
-  background: #fff4d9;
-  color: #71501b;
+  background: var(--gold-tint);
+  color: var(--pri-text);
   border-radius: 8px;
   padding: 10px 14px;
   font-size: 12px;
@@ -2331,7 +2333,7 @@
 .bk-preview .bkap-h2 {
   font-size: 16px;
   margin: 0 0 10px;
-  color: #172f4e;
+  color: var(--navy);
   font-weight: 700;
 }
 .bk-preview .bkap-grid {
@@ -2343,8 +2345,8 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .bk-preview .bkap-option {
-  background: #ffffff;
-  border: 1px solid #d6dce4;
+  background: var(--white);
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 16px;
   text-align: left;
@@ -2361,18 +2363,18 @@
   cursor: not-allowed;
 }
 .bk-preview .bkap-option:hover:not(:disabled) {
-  border-color: #5275a0;
+  border-color: var(--blue);
 }
 .bk-preview .bkap-option.selected {
-  background: #f1f5fc;
-  border: 2px solid #365e91;
+  background: var(--blue-wash);
+  border: 2px solid var(--blue);
   padding: 15px;
 }
 .bk-preview .bkap-option.special {
-  border-color: #e4ac43;
+  border-color: var(--gold);
 }
 .bk-preview .bkap-dot {
-  border: 1.5px solid #9ba7b7;
+  border: 1.5px solid var(--line-strong);
   width: 19px;
   height: 19px;
   border-radius: 50%;
@@ -2380,17 +2382,17 @@
   margin-top: 2px;
 }
 .bk-preview .bkap-option.selected .bkap-dot {
-  border: 2px solid #365e91;
-  box-shadow: inset 0 0 0 3px #ffffff;
-  background: #365e91;
+  border: 2px solid var(--blue);
+  box-shadow: inset 0 0 0 3px var(--white);
+  background: var(--blue);
 }
 .bk-preview .bkap-option b {
   font-weight: 700;
-  color: #172f4e;
+  color: var(--navy);
 }
 .bk-preview .bkap-option small {
   display: block;
-  color: #647184;
+  color: var(--muted);
   margin-top: 4px;
   font-size: 12px;
   line-height: 1.4;
@@ -2402,14 +2404,14 @@
   margin-left: auto;
   font-weight: 700;
   white-space: nowrap;
-  color: #172f4e;
+  color: var(--navy);
 }
 .bk-preview .bkap-tag {
   font-size: 10px;
-  background: #f9e8bd;
+  background: var(--gold-tint);
   padding: 3px 7px;
   border-radius: 5px;
-  color: #785018;
+  color: var(--pri-text);
   margin-left: 6px;
   font-weight: 700;
 }
@@ -2417,29 +2419,32 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px solid #e3e7ed;
+  border-top: 1px solid var(--line);
   margin-top: 28px;
   padding-top: 22px;
 }
 .bk-preview .bkap-primary,
 .bk-preview .bkap-secondary {
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--r-btn);
   padding: 13px 22px;
   font-weight: 700;
 }
 .bk-preview .bkap-primary {
-  background: #efad36;
-  color: #142945;
+  background: var(--pri);
+  color: var(--pri-text);
+}
+.bk-preview .bkap-primary:hover:not(:disabled) {
+  background: var(--pri-hover);
 }
 .bk-preview .bkap-primary:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 .bk-preview .bkap-secondary {
-  background: #ffffff;
-  border: 1px solid #d5dce5;
-  color: #172f4e;
+  background: var(--white);
+  border: 1px solid var(--line-strong);
+  color: var(--navy);
 }
 .bk-preview .bkap-field {
   margin-bottom: 16px;
@@ -2449,24 +2454,24 @@
   font-size: 13px;
   font-weight: 700;
   margin-bottom: 6px;
-  color: #172f4e;
+  color: var(--navy);
 }
 .bk-preview .bkap-wizard input:not([type='checkbox']),
 .bk-preview .bkap-wizard select,
 .bk-preview .bkap-wizard textarea {
   width: 100%;
-  border: 1px solid #ccd4df;
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   padding: 11px;
-  color: #172f4e;
-  background: #ffffff;
+  color: var(--navy);
+  background: var(--white);
 }
 .bk-preview .bkap-wizard textarea {
   min-height: 100px;
   resize: vertical;
 }
 .bk-preview .bkap-calendar {
-  border: 1px solid #d6dce4;
+  border: 1px solid var(--line);
   padding: 15px;
   border-radius: 12px;
 }
@@ -2477,11 +2482,11 @@
   margin-bottom: 12px;
 }
 .bk-preview .bkap-calhead button {
-  border: 1px solid #d6dce4;
-  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
   border-radius: 6px;
   padding: 3px 10px;
-  color: #172f4e;
+  color: var(--navy);
 }
 .bk-preview .bkap-calhead button:disabled {
   opacity: 0.45;
@@ -2495,30 +2500,30 @@
 .bk-preview .bkap-days span {
   text-align: center;
   font-size: 11px;
-  color: #647184;
+  color: var(--muted);
   padding: 4px 0;
 }
 .bk-preview .bkap-days button,
 .bk-preview .bkap-times button {
-  border: 1px solid #d6dce4;
-  background: #ffffff;
-  color: #172f4e;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  color: var(--navy);
   border-radius: 6px;
   padding: 8px 3px;
 }
 .bk-preview .bkap-days button:disabled {
-  background: #eef0f3;
+  background: #eef1f5;
   color: #a8b0bc;
   cursor: default;
 }
 .bk-preview .bkap-days button.chosen,
 .bk-preview .bkap-times button.chosen {
-  background: #172f4e;
-  color: #ffffff;
-  border-color: #172f4e;
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
 }
 .bk-preview .bkap-times {
-  background: #f1f5fc;
+  background: var(--blue-wash);
   border-radius: 8px;
   padding: 12px;
   margin-top: 12px;
@@ -2531,7 +2536,7 @@
   border-radius: 20px;
 }
 .bk-preview .bkap-summary {
-  background: #f4f6fa;
+  background: var(--blue-wash);
   border-radius: 10px;
   padding: 16px;
 }
@@ -2540,18 +2545,18 @@
   justify-content: space-between;
   gap: 12px;
   padding: 9px 0;
-  border-bottom: 1px solid #e0e5eb;
+  border-bottom: 1px solid var(--line);
 }
 .bk-preview .bkap-summary div:last-child {
   border: 0;
 }
 .bk-preview .bkap-muted {
   font-size: 12px;
-  color: #647184;
+  color: var(--muted);
   margin: 0 0 12px;
 }
 .bk-preview .bkap-error {
-  color: #a62424;
+  color: var(--error);
   font-size: 13px;
   margin-top: 10px;
   font-weight: 600;
@@ -2563,14 +2568,14 @@
   font-weight: normal;
   margin: 18px 0;
   font-size: 14px;
-  color: #172f4e;
+  color: var(--text);
 }
 .bk-preview .bkap-consent input {
   margin-top: 4px;
   flex-shrink: 0;
 }
 .bk-preview .bkap-consent a {
-  color: #1d5fa6;
+  color: var(--blue);
   text-decoration: underline;
 }
 @media (max-width: 760px) {
