@@ -7,7 +7,7 @@ import {
 } from '@/lib/seo/bookAppointmentPageSeo';
 import { ORG_ID, SITE_ORIGIN, WEBSITE_ID } from '@/lib/site/offices';
 import { bookingPublicSettingsToApi, loadBookingPublicSettings } from '@/lib/appointment/bookingPublicSettings';
-import OfficeMapReveal from '@/components/home/OfficeMapReveal';
+import OfficeMapEmbed from '@/components/home/OfficeMapEmbed';
 import './book-preview.css';
 import { BookingFaqClient, BookingWizardClient } from './BookingClient';
 
@@ -419,11 +419,9 @@ export default async function BookAppointmentPage() {
             <article className="card off">
               <h3>Melbourne Head Office</h3>
               <p className="reg">VIC 3000</p>
-              <OfficeMapReveal
+              <OfficeMapEmbed
                 name="Melbourne Head Office"
-                query="Level 8/278 Collins St, Melbourne VIC 3000"
-                mapClassName="map"
-                placeholderClassName="map flex items-center justify-center bg-slate-100"
+                query="Level 8, 278 Collins Street, Melbourne VIC 3000"
               />
               <ul>
                 <li>
@@ -472,11 +470,9 @@ export default async function BookAppointmentPage() {
             <article className="card off">
               <h3>Adelaide Office</h3>
               <p className="reg">SA 5000</p>
-              <OfficeMapReveal
+              <OfficeMapEmbed
                 name="Adelaide Office"
                 query="Unit 5, 55 Gawler Pl, Adelaide SA 5000"
-                mapClassName="map"
-                placeholderClassName="map flex items-center justify-center bg-slate-100"
               />
               <ul>
                 <li>
