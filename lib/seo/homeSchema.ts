@@ -22,9 +22,8 @@ function openingHours() {
   ];
 }
 
-function officeSchema(office: (typeof OFFICES)[number]) {
+function officeNode(office: (typeof OFFICES)[number]) {
   return {
-    '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     '@id': office.schemaId,
     name: office.id === 'melbourne' ? 'Bansal Immigration Melbourne' : 'Bansal Immigration Adelaide',
@@ -54,9 +53,8 @@ function officeSchema(office: (typeof OFFICES)[number]) {
   };
 }
 
-function videoObjects(videos: HomeVideoSchema[]) {
+function videoNodes(videos: HomeVideoSchema[]) {
   return videos.map((v) => ({
-    '@context': 'https://schema.org',
     '@type': 'VideoObject',
     name: v.title,
     description: v.description || v.title,
@@ -67,52 +65,49 @@ function videoObjects(videos: HomeVideoSchema[]) {
   }));
 }
 
-/** JSON-LD blocks: Organization, WebSite, two ProfessionalService offices, FAQPage, VideoObject (preview SEO panel). */
-export function buildHomeSchema(faqs: HomeFaq[], videos: HomeVideoSchema[] = []) {
-  const organization = {
+/** Single @graph JSON-LD block (smaller HTML than many separate script tags). */
+export function buildHomeSchema(
+  faqs: HomeFaq[],
+  videos: HomeVideoSchema[] = []
+): Record<string, unknown> {
+  return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': ORG_ID,
-    name: 'Bansal Immigration',
-    alternateName: 'Bansal Immigration Consultants',
-    url: SITE_ORIGIN,
-    logo: `${SITE_ORIGIN}/img/logo/logo.webp`,
-    sameAs: [...ORG_SOCIAL_URLS],
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: '+61-3-9602-1330',
-      contactType: 'customer service',
-      areaServed: 'AU',
-      availableLanguage: ['English', 'Hindi', 'Punjabi'],
-    },
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': ORG_ID,
+        name: 'Bansal Immigration',
+        alternateName: 'Bansal Immigration Consultants',
+        url: SITE_ORIGIN,
+        logo: `${SITE_ORIGIN}/img/logo/logo.webp`,
+        sameAs: [...ORG_SOCIAL_URLS],
+        contactPoint: {
+          '@type': 'ContactPoint',
+          telephone: '+61-3-9602-1330',
+          contactType: 'customer service',
+          areaServed: 'AU',
+          availableLanguage: ['English', 'Hindi', 'Punjabi'],
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': WEBSITE_ID,
+        url: SITE_ORIGIN,
+        name: 'Bansal Immigration',
+        inLanguage: 'en-AU',
+        publisher: { '@id': ORG_ID },
+      },
+      officeNode(OFFICES[0]),
+      officeNode(OFFICES[1]),
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
+      },
+      ...videoNodes(videos),
+    ],
   };
-
-  const website = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': WEBSITE_ID,
-    url: SITE_ORIGIN,
-    name: 'Bansal Immigration',
-    inLanguage: 'en-AU',
-    publisher: { '@id': ORG_ID },
-  };
-
-  const faqPage = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: { '@type': 'Answer', text: f.answer },
-    })),
-  };
-
-  return [
-    organization,
-    website,
-    officeSchema(OFFICES[0]),
-    officeSchema(OFFICES[1]),
-    faqPage,
-    ...videoObjects(videos),
-  ];
 }

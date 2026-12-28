@@ -130,14 +130,23 @@ const nextConfig = {
     return list;
   },
   async headers() {
+    const globalHeaders = [
+      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+    ];
+    // One HSTS policy from origin; turn off Cloudflare SSL/TLS → HSTS to avoid duplicate headers.
+    if (process.env.NEXT_PUBLIC_SITE_ENV === "production") {
+      globalHeaders.push({
+        key: "Strict-Transport-Security",
+        value: "max-age=31536000; includeSubDomains; preload",
+      });
+    }
+
     const list = [
       {
         source: "/:path*",
-        headers: [
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
-          { key: "X-Content-Type-Options", value: "nosniff" },
-        ],
+        headers: globalHeaders,
       },
     ];
 
@@ -146,6 +155,13 @@ const nextConfig = {
       const immutable = "public, max-age=31536000, immutable";
       const cdnHtml =
         "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400";
+      const cdnHtmlHeaders = [
+        { key: "Cache-Control", value: cdnHtml },
+        {
+          key: "CDN-Cache-Control",
+          value: "public, max-age=3600, stale-while-revalidate=86400",
+        },
+      ];
       list.push(
         {
           source: "/img/:path*",
@@ -208,19 +224,19 @@ const nextConfig = {
         },
         {
           source: "/blogs/:path*",
-          headers: [{ key: "Cache-Control", value: cdnHtml }],
+          headers: cdnHtmlHeaders,
         },
         {
           source: "/success-stories/:path*",
-          headers: [{ key: "Cache-Control", value: cdnHtml }],
+          headers: cdnHtmlHeaders,
         },
         {
           source: "/team/:path*",
-          headers: [{ key: "Cache-Control", value: cdnHtml }],
+          headers: cdnHtmlHeaders,
         },
         {
           source: "/",
-          headers: [{ key: "Cache-Control", value: cdnHtml }],
+          headers: cdnHtmlHeaders,
         },
         {
           source: "/robots.txt",
@@ -235,7 +251,7 @@ const nextConfig = {
           // Marketing HTML only — must not override /img, /media, /storage, or /favicon.ico (last match wins).
           source:
             "/:path((?!api|admin|_next|office-visit-form|book-an-appointment|robots\\.txt|img|media|storage|favicon\\.ico).*)",
-          headers: [{ key: "Cache-Control", value: cdnHtml }],
+          headers: cdnHtmlHeaders,
         }
       );
     } else {

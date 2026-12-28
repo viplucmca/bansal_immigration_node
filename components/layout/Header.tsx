@@ -235,15 +235,48 @@ export default function Header() {
   const drawerRef = useRef<HTMLDivElement>(null);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearCloseTimer = useCallback(() => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, []);
 
   const closeAll = useCallback(() => {
+    clearCloseTimer();
     setOpenMenu(null);
     setActiveGroup(null);
     setSearchOpen(false);
     setMobileOpen(false);
     setMobileSection(null);
     setMobileSearching(false);
-  }, []);
+  }, [clearCloseTimer]);
+
+  const openHoverMenu = useCallback(
+    (id: MenuId) => {
+      clearCloseTimer();
+      setSearchOpen(false);
+      setOpenMenu((prev) => {
+        if (prev !== id) {
+          setActiveGroup(null);
+        }
+        return id;
+      });
+    },
+    [clearCloseTimer],
+  );
+
+  const scheduleCloseMenu = useCallback(() => {
+    clearCloseTimer();
+    closeTimerRef.current = setTimeout(() => {
+      setOpenMenu(null);
+      setActiveGroup(null);
+    }, 150);
+  }, [clearCloseTimer]);
+
+  useEffect(() => () => clearCloseTimer(), [clearCloseTimer]);
 
   // Close everything on route change.
   useEffect(() => {
@@ -407,7 +440,10 @@ export default function Header() {
               >
                 Home
               </Link>
-              <div>
+              <div
+                onMouseEnter={() => openHoverMenu('visa')}
+                onMouseLeave={scheduleCloseMenu}
+              >
                 <button
                   type="button"
                   aria-expanded={openMenu === 'visa'}
@@ -427,7 +463,11 @@ export default function Header() {
                 </button>
               </div>
 
-              <div className="relative">
+              <div
+                className="relative"
+                onMouseEnter={() => openHoverMenu('tools')}
+                onMouseLeave={scheduleCloseMenu}
+              >
                 <button
                   type="button"
                   aria-expanded={openMenu === 'tools'}
@@ -450,6 +490,7 @@ export default function Header() {
                     id="menu-tools"
                     role="region"
                     aria-label="Tools and calculators"
+                    onMouseEnter={() => openHoverMenu('tools')}
                     className="absolute left-0 top-full mt-2.5 w-[290px] bg-white rounded-xl border border-[#D9E3F0] p-2 shadow-[0_20px_48px_-16px_rgba(13,42,75,0.24)] z-50"
                   >
                     {TOOLS.map((l) => {
@@ -482,7 +523,11 @@ export default function Header() {
                 )}
               </div>
 
-              <div className="relative">
+              <div
+                className="relative"
+                onMouseEnter={() => openHoverMenu('about')}
+                onMouseLeave={scheduleCloseMenu}
+              >
                 <button
                   type="button"
                   aria-expanded={openMenu === 'about'}
@@ -505,6 +550,7 @@ export default function Header() {
                     id="menu-about"
                     role="region"
                     aria-label="About Bansal Immigration"
+                    onMouseEnter={() => openHoverMenu('about')}
                     className="absolute left-0 top-full mt-2.5 w-[235px] bg-white rounded-xl border border-[#D9E3F0] p-2 shadow-[0_20px_48px_-16px_rgba(13,42,75,0.24)] z-50"
                   >
                     {ABOUT_LINKS.map((l) => {
@@ -575,10 +621,14 @@ export default function Header() {
             id="menu-visa"
             role="region"
             aria-label="Visa services"
-            className="absolute inset-x-0 top-full z-40 hidden lg:block"
+            className="absolute inset-x-0 top-full z-40 hidden lg:block pointer-events-none"
           >
             <div className={`mx-auto px-6 ${activeGroup === null ? 'max-w-[600px]' : 'max-w-[980px]'}`}>
-              <div className="bg-white rounded-b-2xl border border-t-0 border-[#D9E3F0] shadow-[0_20px_48px_-16px_rgba(13,42,75,0.22)] p-4 lg:p-5 max-h-[75vh] overflow-y-auto">
+              <div
+                onMouseEnter={() => openHoverMenu('visa')}
+                onMouseLeave={scheduleCloseMenu}
+                className="pointer-events-auto bg-white rounded-b-2xl border border-t-0 border-[#D9E3F0] shadow-[0_20px_48px_-16px_rgba(13,42,75,0.22)] p-4 lg:p-5 max-h-[75vh] overflow-y-auto"
+              >
                 {activeGroup === null ? (
                   <>
                     <div className="grid grid-cols-2 gap-x-4 gap-y-0.5">
