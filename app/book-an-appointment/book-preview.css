@@ -2370,9 +2370,6 @@
   border: 2px solid var(--blue);
   padding: 15px;
 }
-.bk-preview .bkap-option.special {
-  border-color: var(--gold);
-}
 .bk-preview .bkap-dot {
   border: 1.5px solid var(--line-strong);
   width: 19px;
