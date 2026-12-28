@@ -9,6 +9,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import AboutFaqAccordion from '@/components/about/AboutFaqAccordion';
+import TeamHeroPhoto from '@/components/team/TeamHeroPhoto';
 import AboutJsonLd from '@/components/about/AboutJsonLd';
 import AboutOfficesSection from '@/components/about/AboutOfficesSection';
 import ServicePathwayCard from '@/components/home/ServicePathwayCard';
@@ -79,16 +80,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="ap-heroimg">
-              <Image
-                src="/img/team/team-bansal-960.jpg"
-                alt="The Bansal Immigration team of registered migration agents"
-                width={960}
-                height={720}
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="h-full w-full object-cover"
-                priority
-                fetchPriority="high"
-              />
+              <TeamHeroPhoto className="h-full w-full object-cover" />
             </div>
           </div>
         </div>

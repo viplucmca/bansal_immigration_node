@@ -214,13 +214,7 @@ const nextConfig = {
       { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
       { key: "X-Content-Type-Options", value: "nosniff" },
     ];
-    // One HSTS policy from origin; turn off Cloudflare SSL/TLS → HSTS to avoid duplicate headers.
-    if (process.env.NEXT_PUBLIC_SITE_ENV === "production") {
-      globalHeaders.push({
-        key: "Strict-Transport-Security",
-        value: "max-age=31536000; includeSubDomains; preload",
-      });
-    }
+    // HSTS is set only in Cloudflare (see production-deploy.yml); do not add here or headers duplicate.
 
     const list = [
       {
