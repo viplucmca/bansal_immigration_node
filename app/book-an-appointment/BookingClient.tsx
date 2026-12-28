@@ -2,7 +2,6 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { BOOKING_OFFICE_PHONE_HREF } from '@/lib/appointment/bookingPause';
 import {
   bookingPublicSettingsFromApi,
   evaluateBookingPublicRules,
@@ -10,18 +9,16 @@ import {
 } from '@/lib/appointment/bookingPublicSettingsShared';
 import {
   getEffectiveEnquiryTypeForBooking,
-  hideOverseasPackage,
-  serviceRequiresPaidPackage,
 } from '@/lib/appointment/enquiryType';
 import { mapAvailableSlotsFromApi } from '@/lib/appointment/mapAvailableSlots';
 import { normalizeAppointmentTime } from '@/lib/appointment/timeFormat';
-import PhoneField from '@/components/forms/PhoneField';
 import { TurnstileField, useTurnstileSiteKey } from '@/components/forms/TurnstileField';
 
-type OfficeOption = 'Melbourne Head Office' | 'Adelaide Office';
+type OfficeOption = 'Melbourne Head Office' | 'Adelaide Office' | 'Sydney Office';
 type MeetingOption = 'Phone call' | 'In person' | 'Video call';
 type LanguageOption = 'English' | 'Hindi' | 'Punjabi';
-type ServiceKey = 'free' | 'advice' | 'overseas';
+type WhereOption = '' | 'In Australia' | 'Outside Australia';
+type AppointmentType = '' | 'paid' | 'free';
 
 interface SlotOption {
   value: string;
@@ -29,147 +26,92 @@ interface SlotOption {
 }
 
 const DEFAULT_TIME_SLOTS: SlotOption[] = [
-  { value: '09:30', label: '9:30 am' },
-  { value: '10:30', label: '10:30 am' },
-  { value: '11:30', label: '11:30 am' },
-  { value: '12:30', label: '12:30 pm' },
-  { value: '13:30', label: '1:30 pm' },
-  { value: '14:30', label: '2:30 pm' },
-  { value: '15:30', label: '3:30 pm' },
-  { value: '16:30', label: '4:30 pm' },
-  { value: '17:30', label: '5:30 pm' },
+  { value: '10:00', label: '10:00 AM' },
+  { value: '10:30', label: '10:30 AM' },
+  { value: '11:00', label: '11:00 AM' },
+  { value: '11:30', label: '11:30 AM' },
+  { value: '12:00', label: '12:00 PM' },
+  { value: '13:00', label: '1:00 PM' },
+  { value: '13:30', label: '1:30 PM' },
 ];
 
-const TOPIC_OPTIONS: Array<{
-  value: string;
-  title: string;
-  sub?: string;
-  apiServiceType: string;
-}> = [
+const SERVICES = [
   {
-    value: 'GSM Visas: 491, 190, 189, 191',
-    title: 'GSM Visas: 491, 190, 189, 191',
+    title: 'Skilled Migration & EOI/ROI',
+    desc: '189, 190, 491, 191 · EOI and ROI',
     apiServiceType: 'permanent-residency',
+    special: false,
   },
   {
-    value: 'EOI/ROI',
-    title: 'EOI/ROI',
-    apiServiceType: 'eoi-roi',
-  },
-  {
-    value: 'TR: 485 visa',
-    title: 'TR: 485 visa',
-    apiServiceType: 'temporary-residency',
-  },
-  {
-    value: 'Employer Sponsored Visas: 494, 482, 186, DAMA',
-    title: 'Employer Sponsored Visas: 494, 482, 186, DAMA',
-    apiServiceType: 'employer-sponsored-visas',
-  },
-  {
-    value: 'JRP/Skill Assessment',
-    title: 'JRP/Skill Assessment',
-    apiServiceType: 'jrp-skill-assessment',
-  },
-  {
-    value: 'Tourist Visa',
-    title: 'Tourist Visa',
-    apiServiceType: 'tourist-visa',
-  },
-  {
-    value:
-      'Education/Course Change/Student Visa/Student Dependent Visa (for education selection for Australian onshore clients only)',
-    title: 'Education/Course Change/Student Visa/Student Dependent Visa',
-    sub: 'For Australian onshore clients only',
-    apiServiceType: 'education-visa',
-  },
-  {
-    value: 'Complex matters: ART, Protection visa',
-    title: 'Complex matters: ART, Protection visa',
+    title: 'Complex Migration Matters',
+    desc: 'ART, protection visas, refusals, cancellations and NOICC',
     apiServiceType: 'complex-matters',
+    special: true,
   },
   {
-    value: 'Visa Cancellation/ NOICC/ Visa refusals',
-    title: 'Visa Cancellation/ NOICC/ Visa refusals',
-    apiServiceType: 'visa-cancellation',
+    title: 'Employer Sponsored Visas',
+    desc: '482, 186, 494 and DAMA',
+    apiServiceType: 'employer-sponsored-visas',
+    special: false,
   },
   {
-    value: 'Family Visas (Parent Visa, Partner Visa, Child Visa)',
-    title: 'Family Visas (Parent Visa, Partner Visa, Child Visa)',
+    title: 'Temporary Graduate Visa',
+    desc: 'Subclass 485',
+    apiServiceType: 'temporary-residency',
+    special: false,
+  },
+  {
+    title: 'JRP & Skills Assessment',
+    desc: 'Job Ready Program and skills assessments',
+    apiServiceType: 'jrp-skill-assessment',
+    special: false,
+  },
+  {
+    title: 'Education & Student Visas',
+    desc: 'Course change, student and student dependent visas',
+    apiServiceType: 'education-visa',
+    special: false,
+  },
+  {
+    title: 'Family Visas & Citizenship',
+    desc: 'Partner, parent, child visas and citizenship',
     apiServiceType: 'family-visas',
+    special: false,
   },
   {
-    value: 'Citizenship',
-    title: 'Citizenship',
-    apiServiceType: 'citizenship',
+    title: 'Visitor & Tourist Visas',
+    desc: 'Visitor visa applications',
+    apiServiceType: 'tourist-visa',
+    special: false,
   },
-  {
-    value: 'Anyone who is outside Australia',
-    title: 'Anyone who is outside Australia',
-    apiServiceType: 'international-migration',
-  },
+] as const;
+
+const COUNTRY_CODES = [
+  '+61',
+  '+91',
+  '+64',
+  '+44',
+  '+1',
+  '+92',
+  '+977',
+  '+63',
+  '+971',
+  '+86',
+  '+94',
+  '+880',
+  'Other',
 ];
 
-function getTopicOption(topic: string) {
-  return TOPIC_OPTIONS.find((t) => t.value === topic) || TOPIC_OPTIONS[0];
-}
-
-function getTopicServiceType(topic: string): string {
-  return getTopicOption(topic).apiServiceType;
-}
-
-const SERVICE_META: Record<
-  ServiceKey,
-  {
-    name: string;
-    shortName: string;
-    duration: string;
-    fee: string;
-    isPaid: boolean;
-    specificService: string;
-    description: string;
-  }
-> = {
-  free: {
-    name: 'Migration Consultation – 10 min',
-    shortName: 'Migration Consultation',
-    duration: '10 min',
-    fee: 'Free',
-    isPaid: false,
-    specificService: 'consultation',
-    description:
-      'By phone or in person. Only for clients currently in Australia. One free consultation per client.',
-  },
-  advice: {
-    name: 'Migration Advice – 30 min',
-    shortName: 'Migration Advice',
-    duration: '30 min',
-    fee: '$150 incl GST',
-    isPaid: true,
-    specificService: 'paid-consultation',
-    description:
-      'A full appointment for most visa matters, including ART, visa cancellation and protection visas.',
-  },
-  overseas: {
-    name: 'Overseas Applicant Enquiry – 30 min',
-    shortName: 'Overseas Applicant Enquiry',
-    duration: '30 min',
-    fee: '$150 incl GST',
-    isPaid: true,
-    specificService: 'paid-consultation',
-    description:
-      'For applicants outside Australia. Send your resume and questions beforehand.',
-  },
-};
+const STEP_META = [
+  { name: 'Service', sub: 'Select your migration service' },
+  { name: 'Location & consultation', sub: 'Meeting and appointment type' },
+  { name: 'Your details', sub: 'Contact details and time' },
+  { name: 'Confirm', sub: 'Review your request' },
+] as const;
 
 const HOLIDAY_MMDD = ['12-25', '12-26', '01-01', '01-26'];
-
-const STEP_LABELS: Record<number, string> = {
-  1: 'Continue',
-  2: 'Continue',
-  3: 'Review my request',
-  4: 'Confirm appointment request',
-};
+const DEFAULT_NOTICE =
+  'Christmas break: Our office reopens on 4 January 2027. Melbourne +61 3 9602 1330 · Adelaide +61 8 8317 1340.';
 
 function pad2(n: number): string {
   return String(n).padStart(2, '0');
@@ -179,72 +121,14 @@ function isoOf(d: Date): string {
   return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 }
 
-function fmtDateTimesHeading(v: string): string {
-  if (!v) return '';
-  const dt = new Date(`${v}T00:00:00`);
-  if (Number.isNaN(dt.getTime())) return v;
-  return dt.toLocaleDateString('en-AU', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-  });
-}
-
-function isMorningSlotValue(value: string): boolean {
-  const normalized = normalizeAppointmentTime(value);
-  if (!normalized) return true;
-  const hour = parseInt(normalized.split(':')[0], 10);
-  return hour < 12;
-}
-
-type CalCell = { dayNum: number; dt: Date; iso: string };
-
-function buildCalendarWeeks(
-  viewYear: number,
-  viewMonth: number,
-  leadBlanks: number,
-  daysInMonth: number
-): Array<Array<CalCell | null>> {
-  const weeks: Array<Array<CalCell | null>> = [];
-  let row: Array<CalCell | null> = [];
-  for (let i = 0; i < leadBlanks; i += 1) row.push(null);
-  for (let dayNum = 1; dayNum <= daysInMonth; dayNum += 1) {
-    const dt = new Date(viewYear, viewMonth, dayNum);
-    row.push({ dayNum, dt, iso: isoOf(dt) });
-    if (row.length === 7) {
-      weeks.push(row);
-      row = [];
-    }
-  }
-  if (row.length > 0) {
-    while (row.length < 7) row.push(null);
-    weeks.push(row);
-  }
-  return weeks;
-}
-
-function fmtDate(v: string, mode: 'short' | 'mid' | 'long'): string {
-  if (!v) return '';
-  const dt = new Date(`${v}T00:00:00`);
-  if (Number.isNaN(dt.getTime())) return v;
-  if (mode === 'long') {
-    return dt.toLocaleDateString('en-AU', {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    });
-  }
-  if (mode === 'mid') {
-    return dt.toLocaleDateString('en-AU', {
-      weekday: 'short',
-      day: 'numeric',
-      month: 'short',
-    });
-  }
+function fmtDateDisplay(iso: string): string {
+  if (!iso) return '';
+  const dt = new Date(`${iso}T00:00:00`);
+  if (Number.isNaN(dt.getTime())) return iso;
   return dt.toLocaleDateString('en-AU', {
     day: 'numeric',
     month: 'short',
+    year: 'numeric',
   });
 }
 
@@ -264,28 +148,6 @@ function getLanguageApiValue(lang: LanguageOption): 'english' | 'hindi' | 'punja
   return 'english';
 }
 
-function ArrowRightIcon() {
-  return (
-    <span className="i s20 go" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <path d="M5 12h14" />
-        <path d="m12 5 7 7-7 7" />
-      </svg>
-    </span>
-  );
-}
-
-function ArrowLeftIcon() {
-  return (
-    <span className="i s20" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <path d="m12 19-7-7 7-7" />
-        <path d="M19 12H5" />
-      </svg>
-    </span>
-  );
-}
-
 export type InitialPublicBookingSettings = {
   disable_paid_online?: boolean;
   pause_online_booking?: boolean;
@@ -297,26 +159,64 @@ export type InitialPublicBookingSettings = {
   date_selection_message?: string | null;
 };
 
+function OptionCard({
+  title,
+  tag,
+  desc,
+  selected,
+  onClick,
+  extra,
+  special = false,
+  disabled = false,
+}: {
+  title: string;
+  tag?: string;
+  desc?: string;
+  selected: boolean;
+  onClick: () => void;
+  extra?: React.ReactNode;
+  special?: boolean;
+  disabled?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      aria-pressed={selected}
+      onClick={onClick}
+      className={`bkap-option${selected ? ' selected' : ''}${special ? ' special' : ''}`}
+    >
+      <span className="bkap-dot" aria-hidden="true" />
+      <span>
+        <b>{title}</b>
+        {tag ? <span className="bkap-tag">{tag}</span> : null}
+        {desc ? <small>{desc}</small> : null}
+      </span>
+      {extra}
+    </button>
+  );
+}
+
 export function BookingWizardClient({
   initialPublicSettings,
 }: {
   initialPublicSettings?: InitialPublicBookingSettings;
 }) {
   const [step, setStep] = useState<number>(1);
+  const [serviceIdx, setServiceIdx] = useState<number>(-1);
+  const [whereNow, setWhereNow] = useState<WhereOption>('');
+  const [appointmentType, setAppointmentType] = useState<AppointmentType>('');
   const [office, setOffice] = useState<OfficeOption>('Melbourne Head Office');
   const [meet, setMeet] = useState<MeetingOption>('Phone call');
   const [lang, setLang] = useState<LanguageOption>('English');
-  const [svc, setSvc] = useState<ServiceKey>('free');
-  const [topic, setTopic] = useState<string>(TOPIC_OPTIONS[0].value);
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [countryCode, setCountryCode] = useState('+61');
   const [phone, setPhone] = useState('');
   const [enquiryDetails, setEnquiryDetails] = useState('');
-  const [whereNow, setWhereNow] = useState<'In Australia' | 'Outside Australia'>('In Australia');
   const [date, setDate] = useState('');
-  const [time, setTime] = useState(DEFAULT_TIME_SLOTS[0].label);
+  const [time, setTime] = useState('');
   const [consent, setConsent] = useState(false);
 
   const today = useMemo(() => {
@@ -334,13 +234,10 @@ export function BookingWizardClient({
   const [viewYear, setViewYear] = useState(() => today.getFullYear());
   const [viewMonth, setViewMonth] = useState(() => today.getMonth());
   const [blockedDates, setBlockedDates] = useState<string[]>([]);
-
-  const [fieldErrors, setFieldErrors] = useState<Record<string, boolean>>({});
-  const [blockedDateError, setBlockedDateError] = useState('');
   const [timeSlots, setTimeSlots] = useState<SlotOption[]>(DEFAULT_TIME_SLOTS);
   const [slotsLoading, setSlotsLoading] = useState(false);
   const [slotsMessage, setSlotsMessage] = useState('');
-  const [submitError, setSubmitError] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [bookingRef, setBookingRef] = useState('');
   const [bookingSuccessMsg, setBookingSuccessMsg] = useState(
@@ -368,74 +265,69 @@ export function BookingWizardClient({
   }, []);
 
   const bookingRules = useMemo(() => evaluateBookingPublicRules(publicSettings), [publicSettings]);
-  const activeService = SERVICE_META[svc];
-  const isVideo = meet === 'Video call';
-  const isOutsideAu = whereNow === 'Outside Australia';
-  const topicServiceType = getTopicServiceType(topic);
-  const topicRequiresPaid = serviceRequiresPaidPackage(topicServiceType, getMeetingApiValue(meet));
-  const isFreeDisabled = isVideo || isOutsideAu || topicRequiresPaid;
-  const isOverseasDisabled = hideOverseasPackage(topicServiceType);
   const paidBookingDisabled = bookingRules.paidBookingDisabled;
+  const selectedService = serviceIdx >= 0 ? SERVICES[serviceIdx] : SERVICES[0];
+  const paidOnly =
+    !paidBookingDisabled &&
+    (serviceIdx === 1 || whereNow === 'Outside Australia' || meet === 'Video call');
+  const isPaid = appointmentType === 'paid';
+  const specificService = isPaid ? 'paid-consultation' : 'consultation';
+  const feeText =
+    appointmentType === 'paid'
+      ? '$150 incl. GST'
+      : appointmentType === 'free'
+        ? 'Free'
+        : 'Not selected';
+
   const showPublicNotice =
     paidBookingDisabled ||
     bookingRules.onlineBookingPaused ||
     bookingRules.christmasLeaveNoticeActive;
-  const selectedDatePaused = Boolean(date && bookingRules.pauseAppliesToDate(date));
 
-  const syncServiceForConstraints = (
-    nextMeet: MeetingOption,
-    nextWhere: 'In Australia' | 'Outside Australia',
-    nextTopic: string,
-    currentSvc: ServiceKey
-  ) => {
-    if (paidBookingDisabled) return;
-    const nextSlug = getTopicServiceType(nextTopic);
-    const hideFree =
-      nextMeet === 'Video call' ||
-      nextWhere === 'Outside Australia' ||
-      serviceRequiresPaidPackage(nextSlug, getMeetingApiValue(nextMeet));
-    const hideOverseas = hideOverseasPackage(nextSlug);
-    let nextSvc = currentSvc;
-    if (hideOverseas && nextSvc === 'overseas') nextSvc = 'advice';
-    if (hideFree && nextSvc === 'free') {
-      nextSvc =
-        !hideOverseas && (nextWhere === 'Outside Australia' || nextSlug === 'international-migration')
-          ? 'overseas'
-          : 'advice';
-    }
-    if (nextSvc !== currentSvc) setSvc(nextSvc);
-  };
-
-  useEffect(() => {
-    if (!paidBookingDisabled) return;
-    if ((svc === 'advice' || svc === 'overseas') && !isFreeDisabled) {
-      setSvc('free');
-    }
-    if (meet === 'Video call') {
-      setMeet('Phone call');
-    }
-  }, [paidBookingDisabled, svc, isFreeDisabled, meet]);
-
-  const handleMeetingChange = (nextMeet: MeetingOption) => {
-    setMeet(nextMeet);
-    syncServiceForConstraints(nextMeet, whereNow, topic, svc);
-  };
-
-  const handleWhereChange = (nextWhere: 'In Australia' | 'Outside Australia') => {
+  const handleSelectWhere = (nextWhere: 'In Australia' | 'Outside Australia') => {
     setWhereNow(nextWhere);
-    syncServiceForConstraints(meet, nextWhere, topic, svc);
+    const mustBePaid =
+      !paidBookingDisabled &&
+      (serviceIdx === 1 || nextWhere === 'Outside Australia' || meet === 'Video call');
+    setAppointmentType(mustBePaid ? 'paid' : paidBookingDisabled ? 'free' : '');
+    setTime('');
+    setErrorMsg('');
   };
 
-  const handleTopicChange = (nextTopic: string) => {
-    setTopic(nextTopic);
-    syncServiceForConstraints(meet, whereNow, nextTopic, svc);
+  const handleSelectService = (idx: number) => {
+    setServiceIdx(idx);
+    const nextMeet: MeetingOption = 'Phone call';
+    setMeet(nextMeet);
+    const mustBePaid =
+      !paidBookingDisabled && (idx === 1 || whereNow === 'Outside Australia');
+    setAppointmentType(mustBePaid ? 'paid' : paidBookingDisabled ? 'free' : '');
+    setTime('');
+    setErrorMsg('');
   };
 
-  // Fetch blocked dates for the currently displayed calendar month
+  const handleSelectOffice = (nextOffice: OfficeOption) => {
+    setOffice(nextOffice);
+    setTime('');
+    setErrorMsg('');
+  };
+
+  const handleSelectMeet = (nextMeet: MeetingOption) => {
+    setMeet(nextMeet);
+    const mustBePaid =
+      !paidBookingDisabled &&
+      (serviceIdx === 1 || whereNow === 'Outside Australia' || nextMeet === 'Video call');
+    if (mustBePaid) {
+      setAppointmentType('paid');
+    }
+    setTime('');
+    setErrorMsg('');
+  };
+
+  // Fetch blocked dates for the displayed calendar month
   useEffect(() => {
     let cancelled = false;
     const officeApi = getOfficeApiValue(office);
-    const effectiveServiceType = getTopicServiceType(topic);
+    const serviceSlug = selectedService.apiServiceType;
 
     const monthStart = `${viewYear}-${pad2(viewMonth + 1)}-01`;
     const lastDay = new Date(viewYear, viewMonth + 1, 0).getDate();
@@ -443,14 +335,10 @@ export function BookingWizardClient({
 
     const params = new URLSearchParams({
       location: officeApi,
-      service_type: effectiveServiceType,
-      specific_service: activeService.specificService,
-      is_paid: activeService.isPaid ? '1' : '0',
-      enquiry_type: getEffectiveEnquiryTypeForBooking(
-        officeApi,
-        effectiveServiceType,
-        activeService.isPaid
-      ),
+      service_type: serviceSlug,
+      specific_service: specificService,
+      is_paid: isPaid ? '1' : '0',
+      enquiry_type: getEffectiveEnquiryTypeForBooking(officeApi, serviceSlug, isPaid),
       start_date: monthStart,
       end_date: monthEnd,
     });
@@ -469,38 +357,30 @@ export function BookingWizardClient({
     return () => {
       cancelled = true;
     };
-  }, [viewYear, viewMonth, office, topic, svc, activeService.isPaid, activeService.specificService]);
+  }, [viewYear, viewMonth, office, selectedService.apiServiceType, specificService, isPaid]);
 
   // Fetch available time slots when a date is chosen
   useEffect(() => {
-    if (!date) return;
-    if (bookingRules.pauseAppliesToDate(date)) {
-      setTimeSlots([]);
-      setTime('');
-      setSlotsLoading(false);
-      setSlotsMessage(bookingRules.dateSelectionMessage);
-      return;
-    }
+    if (!date || bookingRules.pauseAppliesToDate(date)) return;
 
     let cancelled = false;
     const officeApi = getOfficeApiValue(office);
-    const effectiveServiceType = getTopicServiceType(topic);
+    const serviceSlug = selectedService.apiServiceType;
 
     const params = new URLSearchParams({
       location: officeApi,
-      service_type: effectiveServiceType,
-      specific_service: activeService.specificService,
-      is_paid: activeService.isPaid ? '1' : '0',
-      enquiry_type: getEffectiveEnquiryTypeForBooking(
-        officeApi,
-        effectiveServiceType,
-        activeService.isPaid
-      ),
+      service_type: serviceSlug,
+      specific_service: specificService,
+      is_paid: isPaid ? '1' : '0',
+      enquiry_type: getEffectiveEnquiryTypeForBooking(officeApi, serviceSlug, isPaid),
       date,
     });
 
-    setSlotsLoading(true);
-    setSlotsMessage('');
+    Promise.resolve().then(() => {
+      if (cancelled) return;
+      setSlotsLoading(true);
+      setSlotsMessage('');
+    });
 
     fetch(`/api/appointments/available-slots?${params.toString()}`)
       .then((r) => r.json())
@@ -537,113 +417,58 @@ export function BookingWizardClient({
     return () => {
       cancelled = true;
     };
-  }, [date, office, topic, svc, activeService.isPaid, activeService.specificService, bookingRules, publicSettings.pauseOnlineBooking]);
+  }, [date, office, selectedService.apiServiceType, specificService, isPaid, bookingRules]);
 
-  const scrollToForm = () => {
+  const scrollToWizard = () => {
     if (typeof window !== 'undefined') {
       const formEl = document.getElementById('nb4-form');
       if (formEl) {
-        const top = formEl.getBoundingClientRect().top + window.scrollY - 140;
+        const top = formEl.getBoundingClientRect().top + window.scrollY - 120;
         window.scrollTo({ top, behavior: 'smooth' });
       }
     }
   };
 
-  const validateStep3 = (): boolean => {
-    if (date && bookingRules.pauseAppliesToDate(date)) {
-      setSubmitError(bookingRules.submitBlockedMessage);
-      scrollToForm();
-      return false;
-    }
-
-    const errors: Record<string, boolean> = {};
-    let firstInvalidEl: HTMLElement | null = null;
-
-    if (fullName.trim().length < 2) {
-      errors.name = true;
-      firstInvalidEl = firstInvalidEl || document.getElementById('f-name');
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      errors.email = true;
-      firstInvalidEl = firstInvalidEl || document.getElementById('f-email');
-    }
-    if (phone.replace(/\D/g, '').length < 6) {
-      errors.phone = true;
-      firstInvalidEl = firstInvalidEl || document.getElementById('f-phone');
-    }
-    const enquiryText = enquiryDetails.trim();
-    if (enquiryText.length < 10 || enquiryText.length > 1000) {
-      errors.enquiry = true;
-      firstInvalidEl = firstInvalidEl || document.getElementById('f-enquiry');
-    }
-    if (!date || Boolean(blockedDateError) || blockedDates.includes(date)) {
-      errors.date = true;
-      firstInvalidEl = firstInvalidEl || document.getElementById('f-cal');
-    }
-    const slotOk = timeSlots.some((s) => s.label === time || s.value === time);
-    if (!slotOk) {
-      errors.time = true;
-      firstInvalidEl = firstInvalidEl || document.getElementById('f-time-panel') || document.getElementById('f-cal');
-    }
-    if (!consent) {
-      errors.consent = true;
-      firstInvalidEl = firstInvalidEl || document.getElementById('f-consent');
-    }
-
-    setFieldErrors(errors);
-
-    if (firstInvalidEl) {
-      firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      if (typeof firstInvalidEl.focus === 'function') {
-        setTimeout(() => firstInvalidEl?.focus({ preventScroll: true }), 300);
-      }
-    }
-
-    return Object.keys(errors).length === 0;
-  };
-
   const handleConfirmSubmit = async () => {
     if (date && bookingRules.pauseAppliesToDate(date)) {
-      setSubmitError(bookingRules.submitBlockedMessage);
+      setErrorMsg(bookingRules.submitBlockedMessage);
       return;
     }
-    if (paidBookingDisabled && activeService.isPaid) {
-      setSubmitError(bookingRules.publicNotice);
+    if (paidBookingDisabled && isPaid) {
+      setErrorMsg(bookingRules.publicNotice);
       return;
     }
     if (turnstileSiteKey && !turnstileToken) {
-      setSubmitError('Please complete the security check before confirming.');
+      setErrorMsg('Please complete the security check before confirming.');
       return;
     }
 
     const slotForSubmit = timeSlots.find((s) => s.label === time || s.value === time);
     if (!date || !slotForSubmit || !normalizeAppointmentTime(slotForSubmit.value)) {
-      setSubmitError('Please choose an available appointment time for your selected date.');
+      setErrorMsg('Please choose an available appointment time for your selected date.');
       setStep(3);
-      scrollToForm();
+      scrollToWizard();
       return;
     }
 
     const enquiryText = enquiryDetails.trim();
     if (enquiryText.length < 10 || enquiryText.length > 1000) {
-      setSubmitError('Please describe your enquiry in 10 to 1000 characters.');
+      setErrorMsg('Please provide at least 10 characters in your enquiry details.');
       setStep(3);
-      scrollToForm();
+      scrollToWizard();
       return;
     }
 
     setSubmitting(true);
-    setSubmitError('');
+    setErrorMsg('');
 
     const officeApi = getOfficeApiValue(office);
-    const effectiveServiceType = getTopicServiceType(topic);
-
-    const appointmentTimeVal = slotForSubmit.value;
-
-    const detailParts: string[] = [
+    const serviceSlug = selectedService.apiServiceType;
+    const detailParts = [
       enquiryText,
       `Location now: ${whereNow}`,
-      `Topic: ${topic}`,
+      `Office: ${office}`,
+      `Service: ${selectedService.title}`,
     ];
     const enquiryPayload =
       detailParts.join(' | ').length <= 1000 ? detailParts.join(' | ') : enquiryText;
@@ -662,17 +487,13 @@ export function BookingWizardClient({
           location: officeApi,
           meeting_type: getMeetingApiValue(meet),
           preferred_language: getLanguageApiValue(lang),
-          service_type: effectiveServiceType,
-          specific_service: activeService.specificService,
+          service_type: serviceSlug,
+          specific_service: specificService,
           enquiry_details: enquiryPayload,
-          enquiry_type: getEffectiveEnquiryTypeForBooking(
-            officeApi,
-            effectiveServiceType,
-            activeService.isPaid
-          ),
+          enquiry_type: getEffectiveEnquiryTypeForBooking(officeApi, serviceSlug, isPaid),
           appointment_date: date,
-          appointment_time: appointmentTimeVal,
-          is_paid: activeService.isPaid,
+          appointment_time: slotForSubmit.value,
+          is_paid: isPaid,
           website_honeypot: honeypot,
           bic_hp_field: honeypot,
           cf_turnstile_response: turnstileToken,
@@ -696,11 +517,11 @@ export function BookingWizardClient({
           setBookingSuccessMsg(data.message);
         }
         setStep(5);
-        scrollToForm();
+        scrollToWizard();
       } else {
         setTurnstileToken('');
         setTurnstileKey((k) => k + 1);
-        setSubmitError(
+        setErrorMsg(
           data.message ||
             'There was an issue processing your booking. Please call our office directly on +61 3 9602 1330.'
         );
@@ -708,81 +529,135 @@ export function BookingWizardClient({
     } catch {
       setTurnstileToken('');
       setTurnstileKey((k) => k + 1);
-      setSubmitError(
-        'Unable to connect to the server. Please call us directly on +61 3 9602 1330.'
+      setErrorMsg(
+        'A network error occurred while submitting your request. Please try again or call +61 3 9602 1330.'
       );
     } finally {
       setSubmitting(false);
     }
   };
 
-  const goToStep = (target: number) => {
-    setSubmitError('');
-    if (target > step && step === 2) {
-      if (paidBookingDisabled && isFreeDisabled) {
-        setSubmitError(bookingRules.publicNotice);
-        scrollToForm();
-        return;
-      }
-      if (isFreeDisabled && svc === 'free') {
-        setSubmitError('This appointment is available as a paid consultation only.');
-        scrollToForm();
-        return;
-      }
-      if (isOverseasDisabled && svc === 'overseas') {
-        setSubmitError('Please choose Migration Advice for this service.');
-        scrollToForm();
-        return;
-      }
-    }
-    if (target > step && step === 3 && !validateStep3()) {
-      return;
-    }
-    if (target === 5) {
-      void handleConfirmSubmit();
-      return;
-    }
-    setStep(target);
-    scrollToForm();
+  const handleBack = () => {
+    setErrorMsg('');
+    setStep((s) => Math.max(1, s - 1));
+    scrollToWizard();
   };
 
-  // Calendar grid generation
-  const viewDate = new Date(viewYear, viewMonth, 1);
-  const calTitle = viewDate.toLocaleDateString('en-AU', { month: 'long', year: 'numeric' });
-  const leadBlanks = (viewDate.getDay() + 6) % 7;
-  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-  const isPrevDisabled = viewYear < today.getFullYear() || (viewYear === today.getFullYear() && viewMonth <= today.getMonth());
-  const isNextDisabled = viewYear > maxDate.getFullYear() || (viewYear === maxDate.getFullYear() && viewMonth >= maxDate.getMonth());
+  const handleNext = () => {
+    setErrorMsg('');
+    if (step === 1) {
+      if (!whereNow || serviceIdx < 0) {
+        setErrorMsg('Please select your current location and service.');
+        return;
+      }
+      setStep(2);
+      scrollToWizard();
+      return;
+    }
+    if (step === 2) {
+      if (!appointmentType) {
+        setErrorMsg('Please choose an appointment type.');
+        return;
+      }
+      setStep(3);
+      scrollToWizard();
+      return;
+    }
+    if (step === 3) {
+      if (
+        !fullName.trim() ||
+        !/^\S+@\S+\.\S+$/.test(email.trim()) ||
+        !phone.trim() ||
+        enquiryDetails.trim().length < 10
+      ) {
+        setErrorMsg('Please complete your contact and enquiry details (at least 10 characters for enquiry).');
+        return;
+      }
+      if (!date || !time) {
+        setErrorMsg('Please choose a date and time.');
+        return;
+      }
+      if (!consent) {
+        setErrorMsg('Please confirm consent.');
+        return;
+      }
+      setStep(4);
+      scrollToWizard();
+      return;
+    }
+    if (step === 4) {
+      void handleConfirmSubmit();
+    }
+  };
 
-  const isDaySelectable = (dt: Date, iso: string): boolean => {
+  const handleReset = () => {
+    setStep(1);
+    setServiceIdx(-1);
+    setWhereNow('');
+    setAppointmentType('');
+    setOffice('Melbourne Head Office');
+    setMeet('Phone call');
+    setLang('English');
+    setFullName('');
+    setEmail('');
+    setCountryCode('+61');
+    setPhone('');
+    setEnquiryDetails('');
+    setDate('');
+    setTime('');
+    setConsent(false);
+    setErrorMsg('');
+    setBookingRef('');
+    scrollToWizard();
+  };
+
+  // Calendar calculation
+  const firstOfMonth = new Date(viewYear, viewMonth, 1);
+  const startOffset = (firstOfMonth.getDay() + 6) % 7;
+  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+  const isPrevDisabled =
+    viewYear < today.getFullYear() ||
+    (viewYear === today.getFullYear() && viewMonth <= today.getMonth());
+  const isNextDisabled =
+    viewYear > maxDate.getFullYear() ||
+    (viewYear === maxDate.getFullYear() && viewMonth >= maxDate.getMonth());
+
+  const changeMonth = (delta: number) => {
+    const next = new Date(viewYear, viewMonth + delta, 1);
+    setViewYear(next.getFullYear());
+    setViewMonth(next.getMonth());
+    setDate('');
+    setTime('');
+  };
+
+  const isDayDisabled = (dt: Date, iso: string) => {
     const wd = dt.getDay();
     const mmdd = `${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
-    if (dt <= today || dt > maxDate) return false;
-    if (wd === 0 || wd === 6) return false;
-    if (HOLIDAY_MMDD.includes(mmdd)) return false;
-    if (blockedDates.includes(iso)) return false;
-    return true;
+    if (dt <= today || dt > maxDate) return true;
+    if (wd === 0 || wd === 6) return true;
+    if (HOLIDAY_MMDD.includes(mmdd)) return true;
+    if (blockedDates.includes(iso)) return true;
+    if (bookingRules.pauseAppliesToDate(iso)) return true;
+    return false;
   };
 
-  const calendarWeeks = buildCalendarWeeks(viewYear, viewMonth, leadBlanks, daysInMonth);
-  const morningSlots = timeSlots.filter((s) => isMorningSlotValue(s.value));
-  const afternoonSlots = timeSlots.filter((s) => !isMorningSlotValue(s.value));
-
-  const step1Summary = `${office.replace(' Head Office', '').replace(' Office', '')} · ${meet} · ${lang}`;
-  const step2Summary = `${activeService.shortName} · ${topic.split(' (')[0]}`;
-  const step3Summary = `${fullName.trim()}${date ? ` · ${fmtDate(date, 'short')}, ${time}` : ''}`;
-
-  const sidebarSteps: Array<{ num: number; title: string; defaultSub: string; liveSub?: string }> = [
-    { num: 1, title: 'Location', defaultSub: 'Office, meeting type, language', liveSub: step1Summary },
-    { num: 2, title: 'Service', defaultSub: 'Appointment type and topic', liveSub: step2Summary },
-    { num: 3, title: 'Details', defaultSub: 'Your contact details and time', liveSub: step3Summary },
-    { num: 4, title: 'Confirm', defaultSub: 'Check and send your request' },
-  ];
+  const officeShort = office.replace(' Head Office', '').replace(' Office', '');
 
   return (
-    <form className="nb4 nb5" id="nb4-form" noValidate onSubmit={(e) => e.preventDefault()}>
+    <form
+      id="nb4-form"
+      className="bkap-wizard"
+      noValidate
+      onSubmit={(e) => e.preventDefault()}
+    >
       <div
-        style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}
+        style={{
+          position: 'absolute',
+          left: '-9999px',
+          width: '1px',
+          height: '1px',
+          overflow: 'hidden',
+        }}
         aria-hidden="true"
       >
         <label htmlFor="nb4_hp">Leave blank</label>
@@ -797,735 +672,482 @@ export function BookingWizardClient({
         />
       </div>
 
-      <aside className="nb4-side" aria-label="Booking progress">
-        <p className="nb4-side-t">Your appointment</p>
-        <ol className="nb4-steps" id="nb4-steps">
-          {sidebarSteps.map((item) => {
-            const isOn = step === item.num;
-            const isDone = item.num < step || step === 5;
-            const cls = isOn ? 'on' : isDone ? 'done' : '';
-            const subText = item.num < step && item.liveSub ? item.liveSub : item.defaultSub;
+      <aside className="bkap-aside" aria-label="Booking progress">
+        <h3>YOUR APPOINTMENT</h3>
+        <div className="bkap-steps">
+          {STEP_META.map((item, idx) => {
+            const num = idx + 1;
+            const isActive = step === num;
+            const isDone = step > num;
+            const sub =
+              isDone && idx === 0 && serviceIdx >= 0
+                ? SERVICES[serviceIdx].title
+                : item.sub;
             return (
-              <li key={item.num} className={cls || undefined} aria-current={isOn ? 'step' : undefined}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (step < 5 && item.num < step) {
-                      goToStep(item.num);
-                    }
-                  }}
-                >
-                  <span className="n">{item.num}</span>
-                  <span className="tx">
-                    <b>{item.title}</b>
-                    <small>{subText}</small>
-                  </span>
-                </button>
-              </li>
+              <button
+                key={item.name}
+                type="button"
+                className={`bkap-step${isActive ? ' active' : ''}${isDone ? ' done' : ''}`}
+                aria-current={isActive ? 'step' : undefined}
+                onClick={() => {
+                  if (step < 5 && isDone) {
+                    setErrorMsg('');
+                    setStep(num);
+                    scrollToWizard();
+                  }
+                }}
+              >
+                <span className="bkap-num">{isDone ? '✓' : num}</span>
+                <span>
+                  <b>{item.name}</b>
+                  <small>{sub}</small>
+                </span>
+              </button>
             );
           })}
-        </ol>
-        <div className="nb4-fee">
-          <span>Consultation fee</span>
-          <strong id="nb4-fee">{svc === 'free' ? 'Free' : '$150 AUD incl GST'}</strong>
         </div>
-        <div className="nb4-mbar" aria-hidden="true">
-          <span id="nb4-mbar" style={{ width: `${step >= 5 ? 100 : step * 25}%` }} />
+        <div className="bkap-sidefee">
+          <span>Consultation fee</span>
+          <b>{step === 1 ? '—' : feeText}</b>
         </div>
       </aside>
 
-      <div className="nb4-main">
-        {/* STEP 1 */}
-        <div className="nb4-pane" data-step="1" hidden={step !== 1}>
-          <div className="nb4-head">
-            <span className="nb4-eyebrow">Step 1 of 4</span>
-            <h3>Location and meeting</h3>
-            <p>Choose your office, how you want to meet and your language.</p>
-          </div>
-          {showPublicNotice ? (
-            <p className="nb2-help warn" role="status">
-              {bookingRules.publicNotice}
+      <section className="bkap-content">
+        {step <= 4 ? <div className="bkap-eyebrow">Step {step} of 4</div> : null}
+
+        {step === 1 && (
+          <>
+            <h2 className="bkap-h1">What can we help you with?</h2>
+            <p className="bkap-lead">
+              Tell us where you are currently located and select the migration service you require.
             </p>
-          ) : null}
-
-          <fieldset className="rg">
-            <legend>
-              Office location <span className="req">*</span>
-            </legend>
-            <div className="rg-opts cl c2">
-              {(['Melbourne Head Office', 'Adelaide Office'] as OfficeOption[]).map((opt) => (
-                <label key={opt} className="ro">
-                  <input
-                    type="radio"
-                    name="office"
-                    value={opt}
-                    checked={office === opt}
-                    onChange={() => setOffice(opt)}
-                  />
-                  <span className="dot" />
-                  <span className="t">{opt}</span>
-                </label>
-              ))}
+            <div className="bkap-notice" role="status">
+              {showPublicNotice ? bookingRules.publicNotice : DEFAULT_NOTICE}
             </div>
-          </fieldset>
 
-          <fieldset className="rg">
-            <legend>
-              Meeting type <span className="req">*</span>
-            </legend>
-            <div className="rg-opts cl c3">
-              <label className="ro">
-                <input
-                  type="radio"
-                  name="meet"
-                  value="Phone call"
-                  checked={meet === 'Phone call'}
-                  onChange={() => handleMeetingChange('Phone call')}
+            <div className="bkap-section">
+              <h3 className="bkap-h2">Where are you currently? *</h3>
+              <div className="bkap-grid">
+                <OptionCard
+                  title="In Australia"
+                  desc="Currently in Australia"
+                  selected={whereNow === 'In Australia'}
+                  onClick={() => handleSelectWhere('In Australia')}
                 />
-                <span className="dot" />
-                <span className="t">
-                  Phone call<small>We call you</small>
-                </span>
-              </label>
-              <label className="ro">
-                <input
-                  type="radio"
-                  name="meet"
-                  value="In person"
-                  checked={meet === 'In person'}
-                  onChange={() => handleMeetingChange('In person')}
-                />
-                <span className="dot" />
-                <span className="t">
-                  In person<small>At our office</small>
-                </span>
-              </label>
-              <label className={`ro${paidBookingDisabled ? ' ro-disabled' : ''}`}>
-                <input
-                  type="radio"
-                  name="meet"
-                  value="Video call"
-                  disabled={paidBookingDisabled}
-                  checked={meet === 'Video call'}
-                  onChange={() => handleMeetingChange('Video call')}
-                />
-                <span className="dot" />
-                <span className="t">
-                  Video call<small>Paid appointment</small>
-                </span>
-              </label>
-            </div>
-          </fieldset>
-
-          <fieldset className="rg">
-            <legend>
-              Preferred language <span className="req">*</span>
-            </legend>
-            <div className="rg-opts cl c3">
-              {(['English', 'Hindi', 'Punjabi'] as LanguageOption[]).map((opt) => (
-                <label key={opt} className="ro">
-                  <input
-                    type="radio"
-                    name="lang"
-                    value={opt}
-                    checked={lang === opt}
-                    onChange={() => setLang(opt)}
-                  />
-                  <span className="dot" />
-                  <span className="t">{opt}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        </div>
-
-        {/* STEP 2 */}
-        <div className="nb4-pane" data-step="2" hidden={step !== 2}>
-          <div className="nb4-head">
-            <span className="nb4-eyebrow">Step 2 of 4</span>
-            <h3>Service</h3>
-            <p>Choose the appointment type and what you need help with.</p>
-          </div>
-
-          <fieldset className="rg">
-            <legend>
-              Appointment type <span className="req">*</span>
-            </legend>
-            <div className="rg-opts cl c1">
-              {(['free', 'advice', 'overseas'] as ServiceKey[]).map((key) => {
-                const meta = SERVICE_META[key];
-                const disabled =
-                  (key === 'free' && isFreeDisabled) ||
-                  (key === 'overseas' && isOverseasDisabled) ||
-                  (paidBookingDisabled && key !== 'free');
-                return (
-                  <label
-                    key={key}
-                    className={`ro ro-lg${disabled ? ' ro-disabled' : ''}`}
-                    data-svc={key}
-                  >
-                    <input
-                      type="radio"
-                      name="svc"
-                      value={key}
-                      disabled={disabled}
-                      checked={svc === key}
-                      onChange={() => setSvc(key)}
-                    />
-                    <span className="dot" />
-                    <span className="t">
-                      <b>
-                        <span>
-                          {meta.shortName} <em>{meta.duration}</em>
-                        </span>
-                        {key === 'advice' ? <span className="svc-rec">Recommended</span> : null}
-                      </b>
-                      <small>{meta.description}</small>
-                    </span>
-                    <span className={`fee${key === 'free' ? ' free' : ''}`}>{meta.fee}</span>
-                  </label>
-                );
-              })}
-            </div>
-            <p
-              className={`nb2-help${showPublicNotice || isVideo || isOutsideAu ? ' warn' : ''}`}
-              id="f-svc-help"
-            >
-              {showPublicNotice
-                ? bookingRules.publicNotice
-                : isVideo
-                  ? 'Video calls are paid appointments, so the free consultation is not available.'
-                  : isOutsideAu || topicServiceType === 'international-migration'
-                    ? 'The free consultation is only for clients currently in Australia.'
-                    : topicRequiresPaid
-                      ? 'This visa matter is a paid appointment, so the free consultation is not available.'
-                      : ''}
-            </p>
-          </fieldset>
-
-          <fieldset className="rg">
-            <legend>
-              What do you need help with? <span className="req">*</span>
-            </legend>
-            <div className="rg-opts cl c2 topic-list">
-              {TOPIC_OPTIONS.map((t) => (
-                <label key={t.value} className="ro">
-                  <input
-                    type="radio"
-                    name="topic"
-                    value={t.value}
-                    checked={topic === t.value}
-                    onChange={() => handleTopicChange(t.value)}
-                  />
-                  <span className="dot" />
-                  <span className="t">
-                    {t.title}
-                    {t.sub ? <i>{t.sub}</i> : null}
-                  </span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        </div>
-
-        {/* STEP 3 */}
-        <div className="nb4-pane" data-step="3" hidden={step !== 3}>
-          <div className="nb4-head">
-            <span className="nb4-eyebrow">Step 3 of 4</span>
-            <h3>Your details</h3>
-            <p>Tell us who you are and when suits you.</p>
-          </div>
-
-          <div className="nb2-grid c2">
-            <div className={`nb2-f${fieldErrors.name ? ' is-bad' : ''}`}>
-              <label htmlFor="f-name">
-                Full name <span className="req">*</span>
-              </label>
-              <input
-                id="f-name"
-                type="text"
-                autoComplete="name"
-                placeholder="As on your passport"
-                value={fullName}
-                onChange={(e) => {
-                  setFullName(e.target.value);
-                  if (fieldErrors.name) setFieldErrors((p) => ({ ...p, name: false }));
-                }}
-              />
-              <p className="nb2-err">Please enter your full name.</p>
-            </div>
-
-            <div className={`nb2-f${fieldErrors.email ? ' is-bad' : ''}`}>
-              <label htmlFor="f-email">
-                Email <span className="req">*</span>
-              </label>
-              <input
-                id="f-email"
-                type="email"
-                autoComplete="email"
-                placeholder="you@example.com"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: false }));
-                }}
-              />
-              <p className="nb2-err">Please enter a valid email address.</p>
-            </div>
-
-            <div className={`nb2-f full${fieldErrors.phone ? ' is-bad' : ''}`}>
-              <label htmlFor="f-phone">
-                Phone <span className="req">*</span>
-              </label>
-              <div className="nb2-phone">
-                <PhoneField
-                  id="f-phone"
-                  required
-                  autoDetect={false}
-                  showIsoCode
-                  dial={countryCode}
-                  onDialChange={setCountryCode}
-                  value={phone}
-                  onValueChange={(v) => {
-                    setPhone(v);
-                    if (fieldErrors.phone) setFieldErrors((p) => ({ ...p, phone: false }));
-                  }}
-                  selectClassName="nb2-phone-btn hp-phone-btn"
-                  inputClassName="w-full min-w-0"
+                <OptionCard
+                  title="Outside Australia"
+                  desc="Currently overseas"
+                  selected={whereNow === 'Outside Australia'}
+                  onClick={() => handleSelectWhere('Outside Australia')}
                 />
               </div>
-              <p className="nb2-err">Please enter a phone number we can reach you on.</p>
             </div>
 
-            <div className={`nb2-f full${fieldErrors.enquiry ? ' is-bad' : ''}`}>
-              <label htmlFor="f-enquiry">
-                Details of Enquiry <span className="req">*</span>
-              </label>
-              <textarea
-                id="f-enquiry"
-                name="enquiry_details"
-                required
-                rows={5}
-                maxLength={1000}
-                placeholder="Please provide detailed information about your enquiry..."
-                value={enquiryDetails}
-                onChange={(e) => {
-                  setEnquiryDetails(e.target.value);
-                  if (fieldErrors.enquiry) setFieldErrors((p) => ({ ...p, enquiry: false }));
-                }}
-              />
-              <p className="nb2-err">Please provide details about your enquiry.</p>
-            </div>
-          </div>
-
-          <fieldset className="rg rg-top">
-            <legend>
-              Where are you now? <span className="req">*</span>
-            </legend>
-            <div className="rg-opts cl c2">
-              {(['In Australia', 'Outside Australia'] as const).map((opt) => (
-                <label key={opt} className="ro">
-                  <input
-                    type="radio"
-                    name="where"
-                    value={opt}
-                    checked={whereNow === opt}
-                    onChange={() => handleWhereChange(opt)}
+            <div className="bkap-section">
+              <h3 className="bkap-h2">What do you need help with? *</h3>
+              <div className="bkap-grid">
+                {SERVICES.map((item, idx) => (
+                  <OptionCard
+                    key={item.title}
+                    title={item.title}
+                    desc={item.desc}
+                    selected={serviceIdx === idx}
+                    special={item.special}
+                    onClick={() => handleSelectService(idx)}
                   />
-                  <span className="dot" />
-                  <span className="t">{opt}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
-          <fieldset className="rg dt-picker">
-            <legend>
-              Choose a date and time <span className="req">*</span>
-            </legend>
-            <p className="dt-hint">
-              {bookingRules.onlineBookingPaused
-                ? 'During our Christmas break, times cannot be selected online. Tap a date for how to book by phone.'
-                : 'Tap a date, then pick a time just below it. Times are Melbourne / Adelaide time.'}
-            </p>
-            {showPublicNotice ? (
-              <p className="nb2-help warn" role="status">
-                {bookingRules.publicNotice}
-              </p>
-            ) : null}
-            <input type="hidden" id="f-date" value={date} />
-            <div className="cal cal-v2" id="f-cal" tabIndex={-1}>
-              <div className="cal-head">
-                <button
-                  type="button"
-                  className="cal-nav"
-                  id="cal-prev"
-                  aria-label="Previous month"
-                  disabled={isPrevDisabled}
-                  onClick={() => {
-                    const prev = new Date(viewYear, viewMonth - 1, 1);
-                    setViewYear(prev.getFullYear());
-                    setViewMonth(prev.getMonth());
-                  }}
-                >
-                  <svg viewBox="0 0 24 24">
-                    <path d="m15 18-6-6 6-6" />
-                  </svg>
-                </button>
-                <strong id="cal-title" aria-live="polite">
-                  {calTitle}
-                </strong>
-                <button
-                  type="button"
-                  className="cal-nav"
-                  id="cal-next"
-                  aria-label="Next month"
-                  disabled={isNextDisabled}
-                  onClick={() => {
-                    const next = new Date(viewYear, viewMonth + 1, 1);
-                    setViewYear(next.getFullYear());
-                    setViewMonth(next.getMonth());
-                  }}
-                >
-                  <svg viewBox="0 0 24 24">
-                    <path d="m9 18 6-6-6-6" />
-                  </svg>
-                </button>
-              </div>
-              <div className="cal-wk cal-wk-v2" aria-hidden="true">
-                {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => (
-                  <span key={d}>{d}</span>
                 ))}
               </div>
-              <div className="cal-body">
-                {calendarWeeks.map((week, weekIdx) => {
-                  const showTimes = Boolean(date && week.some((cell) => cell?.iso === date));
+            </div>
+          </>
+        )}
+
+        {step === 2 && (
+          <>
+            <h2 className="bkap-h1">Location and consultation</h2>
+            <p className="bkap-lead" style={{ marginBottom: 6 }}>
+              {selectedService.title}
+            </p>
+            <p className="bkap-muted">Current location: {whereNow}</p>
+
+            <div className="bkap-section">
+              <h3 className="bkap-h2">Office location</h3>
+              <div className="bkap-grid">
+                {(
+                  ['Melbourne Head Office', 'Adelaide Office', 'Sydney Office'] as OfficeOption[]
+                ).map((opt) => (
+                  <OptionCard
+                    key={opt}
+                    title={opt}
+                    selected={office === opt}
+                    onClick={() => handleSelectOffice(opt)}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div className="bkap-section">
+              <h3 className="bkap-h2">Meeting type</h3>
+              <div className="bkap-grid three">
+                <OptionCard
+                  title="Phone call"
+                  desc="We call you"
+                  selected={meet === 'Phone call'}
+                  onClick={() => handleSelectMeet('Phone call')}
+                />
+                <OptionCard
+                  title="In person"
+                  desc={`Visit our ${officeShort} office`}
+                  selected={meet === 'In person'}
+                  onClick={() => handleSelectMeet('In person')}
+                />
+                <OptionCard
+                  title="Video call"
+                  desc="Paid appointment"
+                  selected={meet === 'Video call'}
+                  disabled={paidBookingDisabled}
+                  onClick={() => handleSelectMeet('Video call')}
+                />
+              </div>
+            </div>
+
+            <div className="bkap-section">
+              <h3 className="bkap-h2">Preferred language</h3>
+              <div className="bkap-grid three">
+                {(['English', 'Hindi', 'Punjabi'] as LanguageOption[]).map((opt) => (
+                  <OptionCard
+                    key={opt}
+                    title={opt}
+                    selected={lang === opt}
+                    onClick={() => {
+                      setLang(opt);
+                      setErrorMsg('');
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div className="bkap-section">
+              <h3 className="bkap-h2">Appointment type</h3>
+              {paidOnly ? (
+                <p className="bkap-muted">
+                  Your selected service, location or meeting type requires paid migration advice.
+                </p>
+              ) : null}
+              <div className="bkap-grid">
+                {!paidBookingDisabled ? (
+                  <div className="bkap-wide">
+                    <OptionCard
+                      title="Detailed Migration Advice"
+                      tag="30 MIN"
+                      desc="Personalised advice and detailed assessment."
+                      selected={appointmentType === 'paid'}
+                      onClick={() => {
+                        setAppointmentType('paid');
+                        setTime('');
+                        setErrorMsg('');
+                      }}
+                      extra={<span className="bkap-price">$150 incl. GST</span>}
+                    />
+                  </div>
+                ) : null}
+                {!paidOnly ? (
+                  <div className="bkap-wide">
+                    <OptionCard
+                      title="Initial Migration Consultation"
+                      tag="10 MIN"
+                      desc="Phone or in person. One free consultation per eligible onshore client."
+                      selected={appointmentType === 'free'}
+                      onClick={() => {
+                        setAppointmentType('free');
+                        setTime('');
+                        setErrorMsg('');
+                      }}
+                      extra={
+                        <span className="bkap-price" style={{ color: '#217248' }}>
+                          Free
+                        </span>
+                      }
+                    />
+                  </div>
+                ) : null}
+              </div>
+            </div>
+          </>
+        )}
+
+        {step === 3 && (
+          <>
+            <h2 className="bkap-h1">Your details</h2>
+            <p className="bkap-lead">Tell us who you are and when suits you.</p>
+
+            <div className="bkap-grid">
+              <div className="bkap-field">
+                <label htmlFor="f-name">Full name *</label>
+                <input
+                  id="f-name"
+                  autoComplete="name"
+                  placeholder="As on your passport"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                />
+              </div>
+              <div className="bkap-field">
+                <label htmlFor="f-email">Email *</label>
+                <input
+                  id="f-email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+            </div>
+
+            <div className="bkap-field">
+              <label htmlFor="f-phone">Phone *</label>
+              <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: '8px' }}>
+                <select
+                  aria-label="Country code"
+                  value={countryCode}
+                  onChange={(e) => setCountryCode(e.target.value)}
+                >
+                  {COUNTRY_CODES.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  id="f-phone"
+                  type="tel"
+                  placeholder="412 345 678"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
+              </div>
+            </div>
+
+            <div className="bkap-field">
+              <label htmlFor="f-enquiry">Details of enquiry *</label>
+              <textarea
+                id="f-enquiry"
+                placeholder="Please provide information about your enquiry…"
+                value={enquiryDetails}
+                onChange={(e) => setEnquiryDetails(e.target.value)}
+              />
+            </div>
+
+            <h3 className="bkap-h2">Choose a date and time *</h3>
+            <p className="bkap-muted">Times shown in {officeShort} local time.</p>
+
+            <div className="bkap-calendar" id="f-cal">
+              <div className="bkap-calhead">
+                <button
+                  type="button"
+                  aria-label="Previous month"
+                  disabled={isPrevDisabled}
+                  onClick={() => changeMonth(-1)}
+                >
+                  ‹
+                </button>
+                <b>
+                  {firstOfMonth.toLocaleDateString('en-AU', {
+                    month: 'long',
+                    year: 'numeric',
+                  })}
+                </b>
+                <button
+                  type="button"
+                  aria-label="Next month"
+                  disabled={isNextDisabled}
+                  onClick={() => changeMonth(1)}
+                >
+                  ›
+                </button>
+              </div>
+              <div className="bkap-days">
+                {['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'].map((d) => (
+                  <span key={d}>{d}</span>
+                ))}
+                {Array.from({ length: startOffset }).map((_, i) => (
+                  <span key={`blank-${i}`} />
+                ))}
+                {Array.from({ length: daysInMonth }).map((_, idx) => {
+                  const dayNum = idx + 1;
+                  const dt = new Date(viewYear, viewMonth, dayNum);
+                  const iso = isoOf(dt);
+                  const disabled = isDayDisabled(dt, iso);
                   return (
-                    <React.Fragment key={`w-${weekIdx}`}>
-                      <div className="cal-week">
-                        {week.map((cell, cellIdx) => {
-                          if (!cell) {
-                            return <span key={`e-${weekIdx}-${cellIdx}`} className="cal-empty" />;
-                          }
-                          const { dayNum, dt, iso } = cell;
-                          const ok = isDaySelectable(dt, iso);
-                          const isSel = date === iso;
-                          const isToday = dt.getTime() === today.getTime();
-                          const isClosed = !ok;
-                          const cls = [
-                            isSel ? 'sel' : '',
-                            isToday ? 'today' : '',
-                            isClosed ? 'closed' : 'open',
-                          ]
-                            .filter(Boolean)
-                            .join(' ');
-                          return (
-                            <button
-                              key={iso}
-                              type="button"
-                              data-d={iso}
-                              disabled={!ok}
-                              className={cls}
-                              aria-pressed={isSel}
-                              aria-label={`${dt.toLocaleDateString('en-AU', {
-                                weekday: 'long',
-                                day: 'numeric',
-                                month: 'long',
-                              })}${ok ? '' : ' (unavailable)'}`}
-                              onClick={() => {
-                                if (!ok) return;
-                                setDate(iso);
-                                setTime('');
-                                setBlockedDateError('');
-                                if (fieldErrors.date) setFieldErrors((p) => ({ ...p, date: false }));
-                                if (fieldErrors.time) setFieldErrors((p) => ({ ...p, time: false }));
-                              }}
-                            >
-                              {dayNum}
-                            </button>
-                          );
-                        })}
-                      </div>
-                      {showTimes ? (
-                        <div className="cal-times" id="f-time-panel" role="group" aria-labelledby="cal-times-label">
-                          <p className="cal-times-h" id="cal-times-label">
-                            {selectedDatePaused
-                              ? `Appointments — ${fmtDateTimesHeading(date)}`
-                              : `Times on ${fmtDateTimesHeading(date)}`}
-                          </p>
-                          {selectedDatePaused ? (
-                            <p className="cal-times-empty cal-times-paused">
-                              {bookingRules.dateSelectionMessage}{' '}
-                              <a href={BOOKING_OFFICE_PHONE_HREF}>+61 3 9602 1330</a>.
-                            </p>
-                          ) : slotsLoading ? (
-                            <p className="cal-times-empty">Loading available times…</p>
-                          ) : timeSlots.length === 0 ? (
-                            <p className="cal-times-empty">
-                              {slotsMessage ||
-                                'No times available on this date. Choose another day.'}
-                            </p>
-                          ) : (
-                            <>
-                              {morningSlots.length > 0 ? (
-                                <div className="cal-times-group">
-                                  <p className="cal-times-k">Morning</p>
-                                  <div className="cal-time-pills">
-                                    {morningSlots.map((slot) => (
-                                      <button
-                                        key={slot.value}
-                                        type="button"
-                                        className={`cal-time-pill${
-                                          time === slot.label || time === slot.value ? ' sel' : ''
-                                        }`}
-                                        aria-pressed={time === slot.label || time === slot.value}
-                                        onClick={() => {
-                                          setTime(slot.label);
-                                          if (fieldErrors.time) setFieldErrors((p) => ({ ...p, time: false }));
-                                        }}
-                                      >
-                                        {slot.label}
-                                      </button>
-                                    ))}
-                                  </div>
-                                </div>
-                              ) : null}
-                              {afternoonSlots.length > 0 ? (
-                                <div className="cal-times-group">
-                                  <p className="cal-times-k">Afternoon</p>
-                                  <div className="cal-time-pills">
-                                    {afternoonSlots.map((slot) => (
-                                      <button
-                                        key={slot.value}
-                                        type="button"
-                                        className={`cal-time-pill${
-                                          time === slot.label || time === slot.value ? ' sel' : ''
-                                        }`}
-                                        aria-pressed={time === slot.label || time === slot.value}
-                                        onClick={() => {
-                                          setTime(slot.label);
-                                          if (fieldErrors.time) setFieldErrors((p) => ({ ...p, time: false }));
-                                        }}
-                                      >
-                                        {slot.label}
-                                      </button>
-                                    ))}
-                                  </div>
-                                </div>
-                              ) : null}
-                            </>
-                          )}
-                        </div>
-                      ) : null}
-                    </React.Fragment>
+                    <button
+                      key={iso}
+                      type="button"
+                      disabled={disabled}
+                      className={date === iso ? 'chosen' : undefined}
+                      onClick={() => {
+                        setDate(iso);
+                        setTime('');
+                        setErrorMsg('');
+                      }}
+                    >
+                      {dayNum}
+                    </button>
                   );
                 })}
               </div>
-              <div className="cal-legend" aria-hidden="true">
-                <span>
-                  <i className="sw open" /> Available
-                </span>
-                <span>
-                  <i className="sw closed" /> Closed (weekends and public holidays)
-                </span>
+
+              {date ? (
+                <div className="bkap-times" id="f-time-panel">
+                  <b style={{ width: '100%' }}>Times on {fmtDateDisplay(date)}</b>
+                  {slotsLoading ? (
+                    <span className="bkap-muted" style={{ margin: 0 }}>
+                      Loading available times…
+                    </span>
+                  ) : timeSlots.length > 0 ? (
+                    timeSlots.map((slot) => (
+                      <button
+                        key={slot.value}
+                        type="button"
+                        className={time === slot.label ? 'chosen' : undefined}
+                        onClick={() => {
+                          setTime(slot.label);
+                          setErrorMsg('');
+                        }}
+                      >
+                        {slot.label}
+                      </button>
+                    ))
+                  ) : (
+                    <span className="bkap-muted" style={{ margin: 0 }}>
+                      {slotsMessage || 'No times available on this date. Please choose another date.'}
+                    </span>
+                  )}
+                </div>
+              ) : null}
+
+              <p className="bkap-muted" style={{ margin: '12px 0 0' }}>
+                Grey dates are unavailable for online booking.
+              </p>
+            </div>
+
+            <label className="bkap-consent" htmlFor="f-consent">
+              <input
+                id="f-consent"
+                type="checkbox"
+                checked={consent}
+                onChange={(e) => setConsent(e.target.checked)}
+              />
+              <span>
+                I agree that Bansal Immigration may contact me about this appointment. I have read
+                the <Link href="/privacy-policy">privacy policy</Link>.
+              </span>
+            </label>
+
+            {turnstileSiteKey ? (
+              <div style={{ marginBottom: '12px' }}>
+                <TurnstileField
+                  resetKey={turnstileKey}
+                  onToken={setTurnstileToken}
+                />
               </div>
-            </div>
-            <p className={`nb2-err${fieldErrors.date || blockedDateError ? ' show' : ''}`} id="f-date-err">
-              {blockedDateError || 'Please choose a date.'}
-            </p>
-            <p className={`nb2-err${fieldErrors.time ? ' show' : ''}`} id="f-time-err">
-              Please choose a time.
-            </p>
-          </fieldset>
+            ) : null}
+          </>
+        )}
 
-          <label className="nb2-consent nb4-consent">
-            <input
-              type="checkbox"
-              id="f-consent"
-              checked={consent}
-              onChange={(e) => {
-                setConsent(e.target.checked);
-                if (fieldErrors.consent) setFieldErrors((p) => ({ ...p, consent: false }));
-              }}
-            />
-            <span>
-              I agree that Bansal Immigration may contact me about this appointment. I have read
-              the <Link href="/privacy-policy">privacy policy</Link>.
-            </span>
-          </label>
-          <p className={`nb2-err${fieldErrors.consent ? ' show' : ''}`} id="f-consent-err">
-            Please tick this box to continue.
-          </p>
+        {step === 4 && (
+          <>
+            <h2 className="bkap-h1">Confirm your appointment</h2>
+            <p className="bkap-lead">Review your details before submitting.</p>
+            <div className="bkap-summary">
+              {[
+                ['Service', selectedService.title],
+                ['Current location', whereNow],
+                ['Office', office],
+                ['Meeting', meet],
+                ['Language', lang],
+                [
+                  'Appointment',
+                  appointmentType === 'paid'
+                    ? 'Detailed advice · 30 min'
+                    : 'Initial consultation · 10 min',
+                ],
+                ['Fee', feeText],
+                ['Date and time', `${fmtDateDisplay(date)} · ${time}`],
+                ['Name', fullName],
+                ['Email', email],
+                ['Phone', `${countryCode} ${phone}`],
+                ['Enquiry', enquiryDetails],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <span className="bkap-muted" style={{ margin: 0 }}>
+                    {k}
+                  </span>
+                  <b style={{ textAlign: 'right', overflowWrap: 'anywhere' }}>{v}</b>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
 
-          {turnstileSiteKey ? (
-            <div style={{ marginTop: '20px' }}>
-              <TurnstileField resetKey={turnstileKey} onToken={setTurnstileToken} eager />
-            </div>
-          ) : null}
-        </div>
+        {step === 5 && (
+          <>
+            <h2 className="bkap-h1">Appointment request received</h2>
+            <p className="bkap-lead">{bookingSuccessMsg}</p>
+            {bookingRef ? (
+              <div className="bkap-notice" role="status">
+                <strong>{bookingRef}</strong>
+              </div>
+            ) : null}
+            <button type="button" className="bkap-primary" onClick={handleReset}>
+              Book another appointment
+            </button>
+          </>
+        )}
 
-        {/* STEP 4 */}
-        <div className="nb4-pane" data-step="4" hidden={step !== 4}>
-          <div className="nb4-head">
-            <span className="nb4-eyebrow">Step 4 of 4</span>
-            <h3>Review and confirm</h3>
-            <p>Check your details. Use Change to edit any line.</p>
-          </div>
-
-          <dl className="nb4-review">
-            <div>
-              <dt>Office</dt>
-              <dd>{office}</dd>
-              <button type="button" onClick={() => goToStep(1)}>
-                Change
+        {step <= 4 ? (
+          <>
+            <div className="bkap-actions">
+              {step > 1 ? (
+                <button
+                  type="button"
+                  className="bkap-secondary"
+                  disabled={submitting}
+                  onClick={handleBack}
+                >
+                  ← Back
+                </button>
+              ) : (
+                <span />
+              )}
+              <button
+                type="button"
+                className="bkap-primary"
+                disabled={submitting || (step === 1 && (serviceIdx < 0 || !whereNow))}
+                onClick={handleNext}
+              >
+                {submitting
+                  ? 'Submitting…'
+                  : step === 4
+                    ? isPaid
+                      ? 'Proceed to payment →'
+                      : 'Confirm appointment →'
+                    : 'Continue →'}
               </button>
             </div>
-            <div>
-              <dt>Meeting type</dt>
-              <dd>{meet}</dd>
-              <button type="button" onClick={() => goToStep(1)}>
-                Change
-              </button>
-            </div>
-            <div>
-              <dt>Language</dt>
-              <dd>{lang}</dd>
-              <button type="button" onClick={() => goToStep(1)}>
-                Change
-              </button>
-            </div>
-            <div>
-              <dt>Appointment</dt>
-              <dd>{activeService.name}</dd>
-              <button type="button" onClick={() => goToStep(2)}>
-                Change
-              </button>
-            </div>
-            <div>
-              <dt>Topic</dt>
-              <dd>{topic}</dd>
-              <button type="button" onClick={() => goToStep(2)}>
-                Change
-              </button>
-            </div>
-            <div>
-              <dt>Name</dt>
-              <dd>{fullName.trim() || '—'}</dd>
-              <button type="button" onClick={() => goToStep(3)}>
-                Change
-              </button>
-            </div>
-            <div>
-              <dt>Email</dt>
-              <dd>{email.trim() || '—'}</dd>
-              <button type="button" onClick={() => goToStep(3)}>
-                Change
-              </button>
-            </div>
-            <div>
-              <dt>Phone</dt>
-              <dd>{phone.trim() ? `${countryCode} ${phone.trim()}` : '—'}</dd>
-              <button type="button" onClick={() => goToStep(3)}>
-                Change
-              </button>
-            </div>
-            <div>
-              <dt>Details of Enquiry</dt>
-              <dd>{enquiryDetails.trim() || '—'}</dd>
-              <button type="button" onClick={() => goToStep(3)}>
-                Change
-              </button>
-            </div>
-            <div>
-              <dt>Location now</dt>
-              <dd>{whereNow}</dd>
-              <button type="button" onClick={() => goToStep(3)}>
-                Change
-              </button>
-            </div>
-            <div>
-              <dt>Preferred time</dt>
-              <dd>{date ? `${fmtDate(date, 'long')}, ${time}` : '—'}</dd>
-              <button type="button" onClick={() => goToStep(3)}>
-                Change
-              </button>
-            </div>
-            <div className="fee">
-              <dt>Fee</dt>
-              <dd>{svc === 'free' ? 'Free' : '$150 AUD incl GST'}</dd>
-            </div>
-          </dl>
-
-          <p className="nb2-small">
-            We email you to confirm your time, usually within one business day. You pay the fee
-            (if any) only after we confirm. Urgent? Call{' '}
-            <a href="tel:+61396021330">+61 3 9602 1330</a>.
-          </p>
-
-          {submitError ? (
-            <div className="x-errbanner" role="alert">
-              {submitError}
-            </div>
-          ) : null}
-        </div>
-
-        {/* DONE */}
-        <div className="nb2-done" id="nb4-done" hidden={step !== 5}>
-          <span className="nb2-done-ic">
-            <span className="i">
-              <svg viewBox="0 0 24 24">
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
-            </span>
-          </span>
-          <h2>Request received</h2>
-          <p>{bookingSuccessMsg}</p>
-          {bookingRef ? (
-            <p className="nb2-small" style={{ fontWeight: 700, color: 'var(--navy)' }}>
-              {bookingRef}
-            </p>
-          ) : null}
-        </div>
-
-        <div className="nb4-foot" id="nb4-foot" hidden={step === 5}>
-          <button
-            type="button"
-            className="btn nb4-back"
-            id="nb4-back"
-            hidden={step === 1}
-            disabled={submitting}
-            onClick={() => {
-              if (step > 1) goToStep(step - 1);
-            }}
-          >
-            <ArrowLeftIcon />
-            Back
-          </button>
-          <button
-            type="button"
-            className="btn btn-primary nb4-next"
-            id="nb4-next"
-            disabled={submitting}
-            onClick={() => goToStep(step + 1)}
-          >
-            <span id="nb4-next-lbl">
-              {submitting && step === 4 ? 'Sending…' : STEP_LABELS[step] || ''}
-            </span>
-            <ArrowRightIcon />
-          </button>
-        </div>
-      </div>
+            {errorMsg ? (
+              <div id="error" className="bkap-error" role="alert">
+                {errorMsg}
+              </div>
+            ) : null}
+          </>
+        ) : null}
+      </section>
     </form>
   );
 }
 
-interface FaqItem {
-  id: string;
-  question: string;
-  answer: React.ReactNode;
-}
-
-const BOOKING_FAQS: FaqItem[] = [
+const BOOKING_FAQS: Array<{ id: string; question: string; answer: React.ReactNode }> = [
   {
     id: 'fa0',
     question: 'Do I have to pay for the first appointment?',
@@ -1543,7 +1165,7 @@ const BOOKING_FAQS: FaqItem[] = [
     question: 'Can I choose my adviser?',
     answer: (
       <>
-        Yes. Pick the agent you prefer in the Details step. Our{' '}
+        Yes. Mention the agent you prefer in the Details step. Our{' '}
         <Link href="/team">team page</Link> lists our registered migration agents.
       </>
     ),
@@ -1551,8 +1173,7 @@ const BOOKING_FAQS: FaqItem[] = [
   {
     id: 'fa3',
     question: 'Can I book if I am outside Australia?',
-    answer:
-      'Yes. Choose a phone or video appointment and tell us where you are in the Details step.',
+    answer: 'Yes. Choose a phone or video appointment and tell us your time zone in the Details step.',
   },
   {
     id: 'fa4',
