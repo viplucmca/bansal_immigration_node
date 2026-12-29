@@ -38,7 +38,6 @@ export default function TeamDirectory() {
                 <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                 MARN {agent.marn}
               </span>
-              {agent.qualificationsLine ? <p className="tp-agent-qline">{agent.qualificationsLine}</p> : null}
               <dl className="tp-agent-dl">
                 <div>
                   <dt>Languages</dt>

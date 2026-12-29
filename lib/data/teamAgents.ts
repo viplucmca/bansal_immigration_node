@@ -2,7 +2,6 @@ export interface TeamAgent {
   id: string;
   name: string;
   roleLabel: string;
-  qualificationsLine: string;
   marn: string;
   marnUrl: string;
   languages: string;
@@ -23,7 +22,6 @@ export const TEAM_AGENTS: TeamAgent[] = [
     id: 'arun-bansal',
     name: 'Arun Bansal',
     roleLabel: 'Registered Migration Agent',
-    qualificationsLine: 'LLM, Graduate Certificate in Australian Migration Law, LLB',
     marn: '2418466',
     marnUrl: OMARA,
     languages: 'English, Hindi, Punjabi',
@@ -43,7 +41,6 @@ export const TEAM_AGENTS: TeamAgent[] = [
     id: 'vipul-goyal',
     name: 'Vipul Goyal',
     roleLabel: 'Registered Migration Agent',
-    qualificationsLine: 'Graduate Certificate in Australian Migration Law, Bachelor of Business',
     marn: '2418571',
     marnUrl: OMARA,
     languages: 'English, Hindi',
@@ -56,7 +53,6 @@ export const TEAM_AGENTS: TeamAgent[] = [
     id: 'mamta-puri',
     name: 'Mamta Puri',
     roleLabel: 'Registered Migration Agent',
-    qualificationsLine: 'Graduate Certificate in Australian Migration Law, Master of Commerce',
     marn: '2418481',
     marnUrl: OMARA,
     languages: 'English, Hindi',
@@ -69,7 +65,6 @@ export const TEAM_AGENTS: TeamAgent[] = [
     id: 'shubam-kumar',
     name: 'Shubam Kumar',
     roleLabel: 'Registered Migration Agent',
-    qualificationsLine: 'Registered migration agent',
     marn: '2619683',
     marnUrl: OMARA,
     languages: 'English, Hindi, Punjabi',
@@ -82,7 +77,6 @@ export const TEAM_AGENTS: TeamAgent[] = [
     id: 'celesty-parmar',
     name: 'Celesty Parmar',
     roleLabel: 'Registered Migration Agent',
-    qualificationsLine: 'Registered with OMARA',
     marn: '2619664',
     marnUrl: OMARA,
     languages: 'English, Hindi, Gujarati',

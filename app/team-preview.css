@@ -246,13 +246,6 @@
   flex: none;
 }
 
-.team-preview .tp-agent-qline {
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--hp-muted);
-  margin: 0;
-}
-
 .team-preview .tp-agent-dl {
   display: grid;
   gap: 8px;
