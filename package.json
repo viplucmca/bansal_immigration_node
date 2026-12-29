@@ -15,7 +15,8 @@
     "prebuild": "node scripts/write-public-robots.cjs && node scripts/verify-production-seo.cjs",
     "build": "next build",
     "start": "next start -p 3001",
-    "lint": "eslint"
+    "lint": "eslint",
+    "crm:generate-token": "node scripts/generate-crm-api-token.mjs"
   },
   "dependencies": {
     "@stripe/react-stripe-js": "^8.0.1",
