@@ -47,6 +47,14 @@ function buildPublicIndexPhpRedirects(pathMap, overrides) {
 
   add({ source: "/public", destination: "/" });
   add({ source: "/index.php", destination: "/" });
+  if (!seen.has("/public/")) {
+    seen.add("/public/");
+    list.push({ source: "/public/", destination: "/", permanent: true });
+  }
+  if (!seen.has("/index.php/")) {
+    seen.add("/index.php/");
+    list.push({ source: "/index.php/", destination: "/", permanent: true });
+  }
   add({ source: "/public/:path*", destination: "/:path*" });
   add({ source: "/index.php/:path*", destination: "/:path*" });
 
@@ -55,6 +63,7 @@ function buildPublicIndexPhpRedirects(pathMap, overrides) {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  skipTrailingSlashRedirect: true,
   images: {
     remotePatterns: [
       {

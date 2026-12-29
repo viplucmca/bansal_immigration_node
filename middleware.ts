@@ -16,6 +16,13 @@ function isExemptPath(pathname: string): boolean {
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (pathname.length > 1 && pathname.endsWith("/")) {
+    const url = new URL(pathname.slice(0, -1) + request.nextUrl.search, request.url);
+    return NextResponse.redirect(url, 308);
+  }
+  if (!pathname.startsWith("/api/") && pathname !== "/contact/submit") {
+    return NextResponse.next();
+  }
   if (isExemptPath(pathname)) {
     return NextResponse.next();
   }
@@ -30,5 +37,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/api/:path*", "/contact/submit"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };

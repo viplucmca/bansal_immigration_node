@@ -5,5 +5,6 @@
   "/index.php/mission-vision": "/about",
   "/public/study-australia/apply-afp-ipc-form": "/afp-national-police-check",
   "/indian-police-check": "/afp-national-police-check",
+  "/public/core-sol.pdf": "https://immi.homeaffairs.gov.au/Documents/core-sol.pdf",
   "/indians-exempt-from-australia-student-visa-changes": "/blogs/indian-international-students-are-exempt-from-changes-to-the-length-of-post-study-work-visa-subclass-485-after-studying-in-australia"
 }
