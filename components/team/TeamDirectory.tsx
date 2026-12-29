@@ -23,8 +23,11 @@ export default function TeamDirectory() {
                   src={agent.image}
                   alt={`${agent.name}, ${agent.roleLabel}`}
                   fill
+                  unoptimized
                   sizes="(max-width: 600px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                  className="object-cover object-top"
+                  className={
+                    agent.photoFit === 'contain' ? 'tp-agent-photo-contain' : 'object-cover object-top'
+                  }
                 />
               )}
             </div>

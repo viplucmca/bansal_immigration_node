@@ -29,7 +29,13 @@ import { PROFILES, PROFILE_SLUGS, omaraUrl } from './profiles';
 const SITE = SITE_ORIGIN;
 
 /** Profiles with a real photo. The others share the default branded image. */
-const TEAM_OG_PHOTOS = new Set(['arun-bansal', 'vipul-goyal', 'mamta-puri', 'celesty-parmar']);
+const TEAM_OG_PHOTOS = new Set([
+  'arun-bansal',
+  'vipul-goyal',
+  'mamta-puri',
+  'shubam-kumar',
+  'celesty-parmar',
+]);
 
 export function generateStaticParams() {
   return PROFILE_SLUGS.map((slug) => ({ slug }));

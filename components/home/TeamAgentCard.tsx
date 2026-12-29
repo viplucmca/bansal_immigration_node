@@ -8,6 +8,7 @@ export type HomeTeamAgent = {
   languages: string;
   profileHref: string;
   image: string;
+  photoFit?: 'cover' | 'contain';
 };
 
 function agentInitials(name: string): string {
@@ -32,7 +33,9 @@ export default function TeamAgentCard({ agent }: { agent: HomeTeamAgent }) {
             alt={`${agent.name}, ${agent.title}`}
             fill
             sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
-            className="object-cover object-top"
+            className={
+              agent.photoFit === 'contain' ? 'hp-agent-photo-contain' : 'object-cover object-top'
+            }
             unoptimized
           />
         )}

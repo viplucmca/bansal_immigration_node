@@ -31,7 +31,7 @@ export const HOME_TEAM_AGENTS: HomeTeamAgent[] = [
     marn: '2619683',
     languages: 'English, Hindi, Punjabi',
     profileHref: '/team/shubam-kumar',
-    image: '/img/team/shubam-kumar.svg',
+    image: '/img/team/shubam-kumar.avif',
   },
   {
     name: 'Celesty Parmar',

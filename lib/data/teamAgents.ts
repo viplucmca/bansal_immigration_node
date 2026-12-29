@@ -10,6 +10,8 @@ export interface TeamAgent {
   focus: string;
   tags: string[];
   image: string;
+  /** Use contain for studio shots that must show the full portrait in 4:3 card wells. */
+  photoFit?: 'cover' | 'contain';
   /** Placeholder initials when photo is not ready (SVG assets). */
   photoPlaceholder?: { initials: string; label: string };
 }
@@ -74,8 +76,7 @@ export const TEAM_AGENTS: TeamAgent[] = [
     office: 'Melbourne',
     focus: 'Shubam is a registered migration agent at Bansal Immigration.',
     tags: ['Australian visa advice'],
-    image: '/img/team/shubam-kumar.svg',
-    photoPlaceholder: { initials: 'SK', label: 'Photo of Shubam Kumar to come' },
+    image: '/img/team/shubam-kumar.avif',
   },
   {
     id: 'celesty-parmar',

@@ -170,6 +170,15 @@
   transform: scale(1.04);
 }
 
+.team-preview .tp-agent .tp-agent-ph img.tp-agent-photo-contain {
+  object-fit: contain;
+  object-position: top center;
+}
+
+.team-preview .tp-agent:hover .tp-agent-ph img.tp-agent-photo-contain {
+  transform: none;
+}
+
 .team-preview .tp-agent-nop {
   width: 100%;
   height: 100%;

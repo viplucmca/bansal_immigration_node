@@ -448,7 +448,7 @@ export const PROFILES: Record<string, Profile> = {
       'Shubam Kumar is a registered migration agent (MARN 2619683) at Bansal Immigration in Melbourne.',
     keywords: ['Shubam Kumar migration agent', 'registered migration agent Melbourne', 'MARN 2619683'],
     line: 'Shubam Kumar is a registered migration agent (MARN 2619683) at Bansal Immigration Consultants in Melbourne.',
-    image: '/img/team/shubam-kumar.svg',
+    image: '/img/team/shubam-kumar.avif',
     facts: [
       { label: 'Role', value: 'Registered Migration Agent' },
       { label: 'Registration', value: 'MARN 2619683, registered with the Office of the Migration Agents Registration Authority (OMARA)' },
