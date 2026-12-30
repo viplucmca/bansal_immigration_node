@@ -1,5 +1,5 @@
 import { ArrowRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
-import OfficeMapReveal from '@/components/home/OfficeMapReveal';
+import OfficeMapEmbed from '@/components/home/OfficeMapEmbed';
 import { OFFICES } from '@/lib/site/offices';
 
 export function officeTitle(id: string): string {
@@ -21,11 +21,10 @@ export default function OfficeLocationCards({ analyticsLocation, gridClassName }
       {OFFICES.map((o) => (
         <article key={o.id} className="hp-card hp-off hp-off--stacked h-full">
           <h3>{officeTitle(o.id)}</h3>
-          <OfficeMapReveal
+          <OfficeMapEmbed
             name={officeTitle(o.id)}
             query={o.mapQuery}
-            mapClassName="hp-off-map"
-            placeholderClassName="hp-off-map hp-off-map--placeholder flex items-center justify-center bg-slate-100"
+            className="hp-off-map"
           />
           <ul>
             <li>

@@ -19,6 +19,7 @@ export default function OfficeMapEmbed({
       className={className}
       loading="lazy"
       referrerPolicy="no-referrer-when-downgrade"
+      allowFullScreen
     />
   );
 }
