@@ -255,7 +255,6 @@ export const BLOG_SEO: Record<string, SeoCopy> = {
   },
   'major-changes-australian-immigration': { title: 'Major Immigration Changes July 2025' },
   'latest-australian-immigration-updates-july-2025': { title: 'Immigration Updates July 2025' },
-  'new-skilled-migration-points-test': { title: 'New Skilled Migration Points Test' },
   'skillselect-moves-to-immiaccount': { title: 'SkillSelect Moves to ImmiAccount' },
 };
 
