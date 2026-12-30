@@ -28,10 +28,9 @@
   --color-home-surface: #f0f5fa;
 }
 
-/* Keep the consent banner out of the LCP race: small, bottom-fixed, low paint priority. */
+/* Fixed consent UI: avoid content-visibility so hit-testing stays reliable over floating chrome. */
 .bic-cookie-banner {
   contain: layout style paint;
-  content-visibility: auto;
 }
 
 @media (max-width: 639px) {

@@ -1,12 +1,12 @@
 'use server';
 
 import { cookies } from 'next/headers';
-import { BIC_COOKIE_CONSENT_KEY } from '@/lib/site/cookieConsent';
+import { BIC_COOKIE_CONSENT_KEY, BIC_COOKIE_CONSENT_MAX_AGE_SEC } from '@/lib/site/cookieConsent';
 
 export async function acceptAnalyticsCookies() {
   const jar = await cookies();
   jar.set(BIC_COOKIE_CONSENT_KEY, 'accepted', {
-    maxAge: 60 * 60 * 24 * 365,
+    maxAge: BIC_COOKIE_CONSENT_MAX_AGE_SEC,
     path: '/',
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',
