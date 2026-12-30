@@ -34,6 +34,7 @@ export function BlogOptimizedImage({
         alt={alt}
         className={className}
         loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : undefined}
         decoding="async"
       />
     );
@@ -49,6 +50,8 @@ export function BlogOptimizedImage({
         sizes={SIZES.featured}
         className={className}
         priority={priority}
+        fetchPriority={priority ? 'high' : undefined}
+        loading={priority ? 'eager' : undefined}
         onError={onError}
       />
     );

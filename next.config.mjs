@@ -154,6 +154,8 @@ const nextConfig = {
       { source: "/migrate-to-australia/global-talent-independent-program-gti", destination: "/migrate-to-australia/national-innovation-visa-858", permanent: true },
       { source: "/distinguished-talent-visa-onshore-subclass-858/", destination: "/migrate-to-australia/national-innovation-visa-858", permanent: true },
       { source: "/aged-dependent-relative-visa-subclass-114/", destination: "/family-visa/aged-dependent-114", permanent: true },
+      { source: "/family-visa/aged-dependent-relative-visa-114", destination: "/family-visa/aged-dependent-114", permanent: true },
+      { source: "/family-visa/aged-dependent-relative-visa-114/", destination: "/family-visa/aged-dependent-114", permanent: true },
       { source: "/admission-in-australia/", destination: "/study-australia/admission-in-australia", permanent: true },
       { source: "/skilled-migration", destination: "/migrate-to-australia", permanent: true },
       { source: "/migrate-to-australia/migration", destination: "/migrate-to-australia", permanent: true },
