@@ -2,6 +2,7 @@ import { getPaginatedBlogs, type BlogRecord } from '@/lib/db';
 import {
   blogImageMediaUrl,
   findBlogImageOnDisk,
+  findBlogWebpSibling,
 } from '@/lib/blogs/blogImageFiles';
 import { legacyBlogWebPath } from '@/lib/blogs/legacyBlogStorage';
 import { resolvePublicWebPath } from '@/lib/site/publicFile';
@@ -14,7 +15,10 @@ export function absoluteBlogImageUrl(webPath: string): string {
   return `${SITE_ORIGIN}${webPath.startsWith('/') ? webPath : `/${webPath}`}`;
 }
 
-export function resolveBlogImage(imgName?: string | null): string | null {
+export function resolveBlogImage(
+  imgName?: string | null,
+  options?: { forShare?: boolean }
+): string | null {
   if (!imgName) return null;
   const trimmed = imgName.trim();
   if (!trimmed) return null;
@@ -48,6 +52,10 @@ export function resolveBlogImage(imgName?: string | null): string | null {
       : candidate;
     const onDisk = findBlogImageOnDisk(baseName);
     if (onDisk) {
+      if (!options?.forShare) {
+        const webp = findBlogWebpSibling(onDisk.fileName);
+        if (webp) return blogImageMediaUrl(webp.fileName);
+      }
       return blogImageMediaUrl(onDisk.fileName);
     }
   }

@@ -113,7 +113,7 @@ export function BlogForm({ blog }: { blog?: BlogFormValues }) {
           Image
           <input name="image" type="file" accept="image/*" className={fieldClass} />
           <span className="mt-1 block text-xs text-slate-500">
-            Uploads are resized to about 1,200 pixels wide and kept under 150 KB.
+            Uploads are resized to about 1,200 pixels wide, kept under 150 KB, and saved with a small WebP copy for visitors.
           </span>
           {blog?.image ? <span className="mt-1 block text-xs text-slate-500">Current: {blog.image}</span> : null}
         </label>

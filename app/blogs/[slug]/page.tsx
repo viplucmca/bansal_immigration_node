@@ -70,7 +70,7 @@ export async function generateMetadata({
   const { blog, isPreview } = loaded;
   const url = `https://www.bansalimmigration.com.au/blogs/${blog.slug}`;
   const seo = blogSeo(blog);
-  const featured = resolveBlogImage(blog.image);
+  const featured = resolveBlogImage(blog.image, { forShare: true });
   return {
     title: { absolute: isPreview ? `Preview: ${seo.title}` : seo.title },
     description: seo.description,
@@ -125,6 +125,7 @@ export default async function BlogDetailPage({
 
   const relatedBlogs = pickRelatedBlogs(blog, await getBlogs(), 3);
   const bodyHtml = prepareBlogHtml(blog.description || '', blog.slug);
+  const shareImg = resolveBlogImage(blog.image, { forShare: true });
   const img = resolveBlogImage(blog.image);
   const wordCount = (blog.description || '').replace(/<[^>]+>/g, '').split(/\s+/).length;
   const readingTime = Math.max(1, Math.round(wordCount / 200));
@@ -138,7 +139,7 @@ export default async function BlogDetailPage({
   const articleLd = buildArticleSchema({
     headline: blog.title,
     slug: blog.slug,
-    image: img,
+    image: shareImg,
     datePublished: blog.published_at || blog.created_at,
     dateModified: blog.updated_at || blog.published_at,
     authorName: displayAuthor.replace(/\s*\(MARN.*\)/, '').trim(),

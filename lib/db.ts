@@ -299,13 +299,18 @@ export async function getPublishedBlogSlugs(): Promise<string[]> {
 import { fallbackSuccessStories } from '@/lib/data/fallbackSuccessStories';
 import { resolvePublicWebPath } from '@/lib/site/publicFile';
 import { presentSuccessStory } from '@/lib/successStories/present';
+import { preferPublicWebp } from '@/lib/images/publicWebp';
 
 /** Public view of a story: clean slug, and no image when the uploaded file is missing. */
 function publicStory(row: SuccessStoryRecord): SuccessStoryRecord {
   const story = presentSuccessStory(row);
   const resolved =
     story.image?.startsWith('/') ? resolvePublicWebPath(story.image as string) : story.image;
-  return { ...story, slug: cleanSlug(story.slug), image: resolved ?? null };
+  return {
+    ...story,
+    slug: cleanSlug(story.slug),
+    image: resolved ? preferPublicWebp(resolved) : null,
+  };
 }
 
 export interface SuccessStoryRecord {

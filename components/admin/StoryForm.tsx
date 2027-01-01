@@ -90,6 +90,9 @@ export function StoryForm({ story }: { story?: StoryFormValues }) {
         <label className={labelClass}>
           Image
           <input name="image" type="file" accept="image/*" className={fieldClass} />
+          <span className="mt-1 block text-xs text-slate-500">
+            Uploads are converted to a small WebP image.
+          </span>
           {story?.image ? <span className="mt-1 block text-xs text-slate-500">Current: {story.image}</span> : null}
         </label>
         <label className={labelClass}>

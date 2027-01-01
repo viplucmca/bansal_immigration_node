@@ -42,6 +42,14 @@ export function findBlogImageOnDisk(
   return null;
 }
 
+export function findBlogWebpSibling(
+  fileName: string
+): { absolutePath: string; fileName: string } | null {
+  const stem = path.basename(fileName.replace(/\\/g, '/')).replace(/\.[^.]+$/, '');
+  if (!stem) return null;
+  return findBlogImageOnDisk(`${stem}.webp`);
+}
+
 /** Always served by the app route (not static Apache/CDN) so post-upload files work. */
 export function blogImageMediaUrl(fileName: string): string {
   return `/media/blog/${encodeURIComponent(fileName)}`;
