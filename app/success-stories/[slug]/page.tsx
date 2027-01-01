@@ -42,7 +42,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const story = await getSuccessStory(slug);
-  if (!story) return { title: 'Success Story' };
+  if (!story) notFound();
 
   const url = `https://www.bansalimmigration.com.au/success-stories/${story.slug}`;
   const seo = storySeo(story);

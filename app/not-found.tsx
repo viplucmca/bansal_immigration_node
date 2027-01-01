@@ -1,5 +1,11 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { btnGhostLight, btnPrimaryLight } from '@/components/ui/brand';
+
+export const metadata: Metadata = {
+  title: 'Page not found',
+  robots: null,
+};
 
 export default function NotFound() {
   return (

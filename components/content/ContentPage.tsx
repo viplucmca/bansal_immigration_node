@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { ServiceV3ContentPage } from '@/components/service/ServiceV3ContentPage';
 import { getContent, plainText, type ContentPageData } from '@/lib/content';
 import { brandTitle } from '@/lib/seo/pageMeta';
@@ -9,7 +10,7 @@ const SITE = 'https://www.bansalimmigration.com.au';
 
 export function contentMetadata(path: string): Metadata | null {
   const c = getContent(path);
-  if (!c) return null;
+  if (!c) notFound();
   const title = brandTitle(c.seo.title || c.hero.h1);
   const description = c.seo.description || plainText(c.hero.intro[0] || '').slice(0, 155);
   return {

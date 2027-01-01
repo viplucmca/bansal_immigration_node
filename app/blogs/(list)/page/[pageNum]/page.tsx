@@ -32,8 +32,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { pageNum } = await params;
   const page = Number(pageNum);
   if (!Number.isInteger(page) || page < 2) {
-    return { title: 'Blogs' };
+    notFound();
   }
+  const { totalPages } = await getPaginatedBlogs({ page: 1, limit: 12 });
+  if (page > totalPages) notFound();
   const title = `Immigration News and Guides | Page ${page} | Bansal Immigration`;
   const url = `${BLOGS_PAGE_SEO.canonical}/page/${page}`;
   return {

@@ -50,7 +50,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const p = PROFILES[slug];
-  if (!p) return { title: 'Team member not found' };
+  if (!p) notFound();
   const url = `${SITE}/team/${p.slug}`;
   return {
     title: p.seoTitle,

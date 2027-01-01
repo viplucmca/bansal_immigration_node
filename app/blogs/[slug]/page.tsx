@@ -65,7 +65,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const { bic_preview: previewToken } = await searchParams;
   const loaded = await loadBlogForView(slug, previewToken);
-  if (!loaded?.blog) return { title: 'Blog Not Found' };
+  if (!loaded?.blog) notFound();
 
   const { blog, isPreview } = loaded;
   const url = `https://www.bansalimmigration.com.au/blogs/${blog.slug}`;
