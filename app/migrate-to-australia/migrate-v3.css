@@ -1061,6 +1061,25 @@
   color: #fff;
 }
 
+.migrate-v3 .v-card h3 a,
+.migrate-v3 .v-card p:not(.v-card-k) a {
+  color: var(--gold);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.migrate-v3 .v-card h3 a:hover,
+.migrate-v3 .v-card p:not(.v-card-k) a:hover {
+  color: #fff;
+}
+
+.migrate-v3 .v-card h3 strong,
+.migrate-v3 .v-card p:not(.v-card-k) strong {
+  color: #fff;
+  font-weight: 700;
+}
+
 .migrate-v3 .v-card p:not(.v-card-k) {
   margin: 0 0 20px;
   font-size: 15px;

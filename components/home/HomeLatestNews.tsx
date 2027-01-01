@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { resolveBlogImage } from '@/app/blogs/blogListing';
-import { getPaginatedBlogs, type BlogRecord } from '@/lib/db';
+import { getLatestBlogCards, type BlogRecord } from '@/lib/db';
 import { homeContainer, SectionHeader } from '@/components/ui/brand';
 import HomePodcastSpotlight from '@/components/home/HomePodcastSpotlight';
 
@@ -30,8 +30,7 @@ export default async function HomeLatestNews({ blogs: initialBlogs }: { blogs?: 
   let blogs = initialBlogs;
   if (!blogs) {
     try {
-      const result = await getPaginatedBlogs({ page: 1, limit: 3 });
-      blogs = result.blogs;
+      blogs = await getLatestBlogCards(3);
     } catch {
       blogs = [];
     }

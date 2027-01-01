@@ -32,7 +32,7 @@ import DeferUntilVisible from "@/components/common/DeferUntilVisible";
 import { homeContainer, SectionHeader } from "@/components/ui/brand";
 import { HOME_PATHWAYS } from "@/lib/data/homePathways";
 import { HOME_TEAM_AGENTS } from "@/lib/data/homeTeam";
-import { getPaginatedBlogs, getSuccessStories, type BlogRecord } from "@/lib/db";
+import { getLatestBlogCards, getSuccessStories, type BlogRecord } from "@/lib/db";
 import { BOOKING_PAUSED_NOTICE, isOnlineBookingPaused } from "@/lib/appointment/bookingPause";
 import { buildHomePageMetadata, HOME_PAGE_SEO } from "@/lib/seo/homePageSeo";
 /** ISR window (seconds). Keep in sync with lib/cache/publicPages.ts */
@@ -124,8 +124,7 @@ function storiesToVideos(stories: Awaited<ReturnType<typeof getSuccessStories>>)
 
 async function safeGetHomeBlogs(): Promise<BlogRecord[]> {
   try {
-    const result = await getPaginatedBlogs({ page: 1, limit: 3 });
-    return result.blogs;
+    return await getLatestBlogCards(3);
   } catch {
     return [];
   }

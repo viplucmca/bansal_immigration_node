@@ -150,10 +150,85 @@ function wrapTablesForMobile(html: string): string {
   );
 }
 
+/** Word/Calibri font declarations that override the article stylesheet and inflate HTML. */
+const DROP_STYLE_PROP =
+  /^(?:font-family|font-size|line-height|font-variant(?:-[\w-]+)?|letter-spacing|word-spacing|mso-[\w-]+)$/i;
+
+function decodeStyleEntities(style: string): string {
+  return style
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&amp;/gi, '&');
+}
+
+function splitStyleDeclarations(style: string): string[] {
+  const decoded = decodeStyleEntities(style);
+  const parts: string[] = [];
+  let current = '';
+  let quote: '"' | "'" | null = null;
+  for (const char of decoded) {
+    if (quote) {
+      current += char;
+      if (char === quote) quote = null;
+      continue;
+    }
+    if (char === '"' || char === "'") {
+      quote = char;
+      current += char;
+      continue;
+    }
+    if (char === ';') {
+      if (current.trim()) parts.push(current.trim());
+      current = '';
+      continue;
+    }
+    current += char;
+  }
+  if (current.trim()) parts.push(current.trim());
+  return parts;
+}
+
+function keepLayoutStyles(style: string): string {
+  return splitStyleDeclarations(style)
+    .filter((decl) => {
+      const prop = decl.split(':')[0]?.trim() || '';
+      return prop.length > 0 && !DROP_STYLE_PROP.test(prop);
+    })
+    .join('; ');
+}
+
+function stripDroppedStyleAttributes(html: string): string {
+  return html.replace(/\sstyle\s*=\s*(["'])([\s\S]*?)\1/gi, (_full, quote: string, style: string) => {
+    const kept = keepLayoutStyles(style);
+    return kept ? ` style=${quote}${kept}${quote}` : '';
+  });
+}
+
+function unwrapBareInlineTags(html: string): string {
+  let next = html;
+  let prev = '';
+  while (next !== prev) {
+    prev = next;
+    next = next
+      .replace(/<span\s*>([\s\S]*?)<\/span>/gi, '$1')
+      .replace(/<font\s*>([\s\S]*?)<\/font>/gi, '$1');
+  }
+  return next;
+}
+
+/**
+ * Remove Word font wrappers from CMS HTML.
+ * Keeps alignment, colours, list markers, table widths, image sizing, links, and emphasis tags.
+ */
+export function stripWordFontMarkup(html: string): string {
+  if (!html) return html;
+  return unwrapBareInlineTags(stripDroppedStyleAttributes(html));
+}
+
 export function prepareBlogHtml(html: string, slug?: string): string {
   const linked = fixArticleLinks(rewriteBrokenInternalLinks(demoteDuplicateArticleH1(html)), slug);
-  const cleaned = fixPaleTextColours(
-    stripLegacyImagePreloads(fixArticleImages(fixContactLine(linked, slug)))
+  const cleaned = stripWordFontMarkup(
+    fixPaleTextColours(stripLegacyImagePreloads(fixArticleImages(fixContactLine(linked, slug))))
   );
   return wrapTablesForMobile(cleaned);
 }

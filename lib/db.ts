@@ -130,8 +130,32 @@ function slugVariants(slug: string): [string, string, string] {
 }
 
 function withCleanSlugs(rows: BlogRecord[] | null | undefined): BlogRecord[] {
-  return (rows || []).map((row) => ({ ...row, slug: cleanSlug(row.slug || '') }));
+  return (rows || []).map((row) => ({
+    ...row,
+    slug: cleanSlug(row.slug || ''),
+    description: row.description ?? '',
+  }));
 }
+
+/** Columns needed for cards, related posts, topic matching, and the sitemap. */
+const BLOG_CARD_COLUMNS = [
+  'id',
+  'title',
+  'slug',
+  'parent_category',
+  'short_description',
+  'image',
+  'image_alt',
+  'author',
+  'status',
+  'featured',
+  'published_at',
+  'meta_title',
+  'meta_description',
+  'meta_keywords',
+  'created_at',
+  'updated_at',
+].join(', ');
 
 export interface PaginatedBlogsResult {
   blogs: BlogRecord[];
@@ -202,7 +226,7 @@ const HIDDEN_BLOG_SLUGS = new Set(['test-title']);
 
 export async function getBlogs(featuredOnly = false, search = ''): Promise<BlogRecord[]> {
   const db = getDb();
-  let sql = 'SELECT * FROM blogs WHERE status = 1 AND slug <> ?';
+  let sql = `SELECT ${BLOG_CARD_COLUMNS} FROM blogs WHERE status = 1 AND slug <> ?`;
   const params: any[] = ['test-title'];
 
   if (featuredOnly) {
@@ -215,6 +239,17 @@ export async function getBlogs(featuredOnly = false, search = ''): Promise<BlogR
   sql += ' ORDER BY COALESCE(published_at, created_at) DESC';
 
   const [rows] = await db.query<any[]>(sql, params);
+  return withCleanSlugs(rows as BlogRecord[]);
+}
+
+/** Latest posts for homepage cards. Article HTML stays on the server unused, so it is not loaded. */
+export async function getLatestBlogCards(limit = 3): Promise<BlogRecord[]> {
+  const db = getDb();
+  const safeLimit = Math.max(1, Number(limit) || 3);
+  const [rows] = await db.query<any[]>(
+    `SELECT ${BLOG_CARD_COLUMNS} FROM blogs WHERE status = 1 AND slug <> ? ORDER BY COALESCE(published_at, created_at) DESC LIMIT ?`,
+    ['test-title', safeLimit]
+  );
   return withCleanSlugs(rows as BlogRecord[]);
 }
 

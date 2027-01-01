@@ -12,7 +12,15 @@ function PartnerMark({ partner, decorative }: { partner: HomePartnerMark; decora
     <li className="flex h-20 w-44 shrink-0 items-center justify-center sm:h-24 sm:w-52 md:h-28 md:w-60">
       {partner.image && svg ? (
         // eslint-disable-next-line @next/next/no-img-element -- local SVG marks from partner orgs
-        <img src={partner.image} alt={alt} width={280} height={112} className={logoClass} />
+        <img
+          src={partner.image}
+          alt={alt}
+          width={280}
+          height={112}
+          loading="lazy"
+          decoding="async"
+          className={logoClass}
+        />
       ) : partner.image ? (
         <Image src={partner.image} alt={alt} width={280} height={112} className={logoClass} />
       ) : (

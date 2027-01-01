@@ -101,6 +101,61 @@ const expectations = [
     want: '/family-visa/child-visa-subclass-101',
     maxHops: 1,
   },
+  {
+    path: '/public/skilled-migration/skilled-work-regional-provisional-visa-subclass-491',
+    want: '/migrate-to-australia/skilled-work-regional-provisional-visa-subclass-491',
+    maxHops: 1,
+  },
+  {
+    path: '/skilled-migration/skilled-work-regional-provisional-visa-subclass-491',
+    want: '/migrate-to-australia/skilled-work-regional-provisional-visa-subclass-491',
+    maxHops: 1,
+  },
+  {
+    path: '/public/business-visas/business-innovation-investment-provisional-188',
+    want: '/business-visa/business-innovation-and-investment-provisional-visa-subclass-188',
+    maxHops: 1,
+  },
+  {
+    path: '/business-visas/business-innovation-investment-provisional-188',
+    want: '/business-visa/business-innovation-and-investment-provisional-visa-subclass-188',
+    maxHops: 1,
+  },
+  {
+    path: '/public/business-visas/business-talent-permanent-132',
+    want: '/business-visa/business-talent-permanent-visa-subclass-132',
+    maxHops: 1,
+  },
+  {
+    path: '/business-visas/business-talent-permanent-132',
+    want: '/business-visa/business-talent-permanent-visa-subclass-132',
+    maxHops: 1,
+  },
+  {
+    path: '/public/migrate-to-australia/national-innovation-visa',
+    want: '/migrate-to-australia/national-innovation-visa-858',
+    maxHops: 1,
+  },
+  {
+    path: '/migrate-to-australia/national-innovation-visa',
+    want: '/migrate-to-australia/national-innovation-visa-858',
+    maxHops: 1,
+  },
+  {
+    path: '/public/family-visa/dependent-child-visa-subclass-445',
+    want: '/family-visa/dependent-child-visa',
+    maxHops: 1,
+  },
+  {
+    path: '/family-visa/dependent-child-visa-subclass-445',
+    want: '/family-visa/dependent-child-visa',
+    maxHops: 1,
+  },
+  {
+    path: '/contributory-aged-parent-visa-subclass-864',
+    want: '/family-visa/contributory-aged-parent-visa-subclass-864',
+    maxHops: 1,
+  },
   { path: '/how-to-claim-regional-points', want: '/migrate-to-australia/how-to-claim-regional-points', maxHops: 1 },
   { path: '/student-extension', want: '/study-australia/student-visa-extension', maxHops: 1 },
   {

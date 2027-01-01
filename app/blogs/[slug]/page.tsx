@@ -22,7 +22,7 @@ import {
   pickRelatedBlogs,
   resolveBlogImage,
 } from '@/app/blogs/blogListing';
-import { TopicIcon } from '@/app/blogs/BlogsClient';
+import { TopicIcon } from '@/app/blogs/TopicIcon';
 import { getBlog, getBlogAnyStatus, getBlogs, getPublishedBlogSlugs } from '@/lib/db';
 import { verifyBlogPreviewToken } from '@/lib/admin/blogPreview';
 import { buildArticleSchema } from '@/lib/seo/articleSchema';

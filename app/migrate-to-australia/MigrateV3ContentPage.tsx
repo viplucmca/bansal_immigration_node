@@ -16,6 +16,14 @@ const inter = Inter({
 
 const SITE = 'https://www.bansalimmigration.com.au';
 
+const CARD_LINK =
+  'font-semibold text-[#F5A623] underline underline-offset-2 decoration-[#F5A623]/80 hover:text-white';
+const CARD_STRONG = 'font-semibold text-white';
+
+function withPhoneLinks(text: string) {
+  return text.replace(/\+61(?:[\s-]\d+)+/g, (num) => `[${num}](tel:${num.replace(/[^\d+]/g, '')})`);
+}
+
 function ArrowIcon() {
   return (
     <span className="i" aria-hidden="true">
@@ -178,7 +186,10 @@ function renderBlock(block: Block, index: number, sectionKind: string) {
               <ul className="c-check c-2">
                 {block.why.map((w, idx) => (
                   <li key={idx}>
-                    <strong>{w.title}</strong> {w.desc}
+                    <strong>
+                      <RichText text={w.title} />
+                    </strong>{' '}
+                    <RichText text={w.desc} />
                   </li>
                 ))}
               </ul>
@@ -190,8 +201,12 @@ function renderBlock(block: Block, index: number, sectionKind: string) {
               <ol className="c-steps">
                 {block.steps.map((s, idx) => (
                   <li key={idx}>
-                    <h3>{s.title}</h3>
-                    <p>{s.desc}</p>
+                    <h3>
+                      <RichText text={s.title} />
+                    </h3>
+                    <p>
+                      <RichText text={s.desc} />
+                    </p>
                   </li>
                 ))}
               </ol>
@@ -481,14 +496,21 @@ export function MigrateV3ContentPage({
                         </li>
                       ))}
                       {(block.items || []).map((item, idx) => {
-                        const match = item.x?.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+                        const match = item.x?.match(/^\[([^\]]+)\]\(([^)]+)\)(?:\s+(.*))?$/);
                         const href = item.href || match?.[2];
                         const label = item.label || match?.[1] || item.x;
-                        if (!href) return null;
+                        const extra = match?.[3]?.trim();
+                        if (!href) {
+                          return item.x ? (
+                            <li key={`i-${idx}`}>
+                              <RichText text={item.x} />
+                            </li>
+                          ) : null;
+                        }
                         return (
                           <li key={`i-${idx}`}>
                             <Link href={href}>
-                              {label}
+                              {extra ? `${label} ${extra}` : label}
                               <ArrowIcon />
                             </Link>
                           </li>
@@ -507,10 +529,22 @@ export function MigrateV3ContentPage({
         <aside className="v-side" aria-label="Book a consultation">
           <div className="v-card">
             <p className="v-card-k">Speak to an expert</p>
-            <h3>{c.cta.title || 'Talk to a registered migration agent'}</h3>
+            <h3>
+              <RichText
+                text={withPhoneLinks(c.cta.title || 'Talk to a registered migration agent')}
+                linkClass={CARD_LINK}
+                strongClass={CARD_STRONG}
+              />
+            </h3>
             <p>
-              {c.cta.text ||
-                'Book a consultation or call +61 3 9602 1330. Adelaide office: +61 8 8317 1340.'}
+              <RichText
+                text={withPhoneLinks(
+                  c.cta.text ||
+                    'Book a consultation or call +61 3 9602 1330. Adelaide office: +61 8 8317 1340.',
+                )}
+                linkClass={CARD_LINK}
+                strongClass={CARD_STRONG}
+              />
             </p>
             <Link className="btn btn-gold" href="/book-an-appointment">
               Book a Consultation

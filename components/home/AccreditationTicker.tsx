@@ -19,6 +19,8 @@ export default function AccreditationTicker() {
                   alt={i < HOME_PARTNER_MARKS.length ? logo.alt : ''}
                   width={280}
                   height={112}
+                  loading="lazy"
+                  decoding="async"
                   className="max-h-16 w-auto max-w-[11rem] object-contain sm:max-h-20 sm:max-w-[13rem]"
                 />
               ) : logo.image ? (
