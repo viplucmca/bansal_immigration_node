@@ -112,6 +112,9 @@ export function BlogForm({ blog }: { blog?: BlogFormValues }) {
         <label className={labelClass}>
           Image
           <input name="image" type="file" accept="image/*" className={fieldClass} />
+          <span className="mt-1 block text-xs text-slate-500">
+            Uploads are resized to about 1,200 pixels wide and kept under 150 KB.
+          </span>
           {blog?.image ? <span className="mt-1 block text-xs text-slate-500">Current: {blog.image}</span> : null}
         </label>
         <label className={labelClass}>

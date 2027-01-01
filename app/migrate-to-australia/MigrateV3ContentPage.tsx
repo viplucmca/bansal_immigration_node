@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { Inter } from 'next/font/google';
 import './migrate-v3.css';
 import RichText from '@/components/content/RichText';
-import { plainText, type Block, type ContentPageData, type ContentSection } from '@/lib/content';
-import { SERVICE_GUIDES } from '@/lib/blogs/serviceGuides';
+import { plainText, type ContentPageData, type ContentSection } from '@/lib/content';
+import { renderMigrateV3ArticleHtml } from '@/lib/content/migrateV3Html';
 import { splitFact } from '@/lib/servicePage/splitFact';
 import { MigrateV3Tracker } from './MigrateV3Tracker';
 import { MigrateCallbackForm } from './MigrateCallbackForm';
@@ -35,190 +35,6 @@ function ArrowIcon() {
   );
 }
 
-function renderBlock(block: Block, index: number, sectionKind: string) {
-  switch (block.t) {
-    case 'h3':
-      return (
-        <h3 key={index} className="s-sub">
-          <RichText text={block.x || ''} />
-        </h3>
-      );
-    case 'p':
-      return (
-        <p key={index}>
-          <RichText text={block.x || ''} />
-        </p>
-      );
-    case 'note':
-      return (
-        <p key={index} className="c-note">
-          <RichText text={block.x || ''} />
-        </p>
-      );
-    case 'quote':
-      return (
-        <p key={index} className="c-info">
-          <RichText text={block.x || ''} />
-        </p>
-      );
-    case 'ul': {
-      const isMistakes = sectionKind === 'mistakes';
-      const cls = isMistakes
-        ? 'c-check c-2 c-x'
-        : block.label === 'ticks-c2'
-          ? 'c-check c-2'
-          : block.label === 'ticks-card' || block.label === 'ticks'
-            ? 'c-check'
-            : 'c-dots';
-      return (
-        <ul key={index} className={cls}>
-          {(block.items || []).map((item, idx) => (
-            <li key={idx}>
-              <RichText text={item.x} />
-            </li>
-          ))}
-        </ul>
-      );
-    }
-    case 'ol':
-      return (
-        <ol key={index} className={block.label === 'road-one' ? 'c-steps' : 'c-road'}>
-          {(block.items || []).map((item, idx) => (
-            <li key={idx}>
-              <p>
-                <RichText text={item.x} />
-              </p>
-            </li>
-          ))}
-        </ol>
-      );
-    case 'table':
-      return (
-        <div key={index} className="c-table">
-          <table>
-            {block.head && block.head.length > 0 ? (
-              <thead>
-                <tr>
-                  {block.head.map((h, i) => (
-                    <th key={i}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-            ) : null}
-            <tbody>
-              {(block.rows || []).map((row, rIdx) => (
-                <tr key={rIdx}>
-                  {row.map((cell, cIdx) => (
-                    <td
-                      key={cIdx}
-                      data-l={cIdx > 0 && block.head?.[cIdx] ? block.head[cIdx] : undefined}
-                    >
-                      {cIdx === 0 ? (
-                        <b>
-                          <RichText text={cell} />
-                        </b>
-                      ) : (
-                        <RichText text={cell} />
-                      )}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      );
-    case 'buttons':
-      return (
-        <div key={index} className="v-btns" style={{ marginTop: '20px' }}>
-          {(block.items || []).map((item, idx) => (
-            <Link
-              key={idx}
-              href={item.href || '/book-an-appointment'}
-              className={idx === 0 ? 'btn btn-primary' : 'btn btn-gold'}
-            >
-              {item.label || item.x}
-            </Link>
-          ))}
-        </div>
-      );
-    case 'cards': {
-      const items = block.cards || block.items || [];
-      if (items.length === 0) return null;
-      return (
-        <div key={index} className="c-rows">
-          {items.map((item, idx) => {
-            const title = 'title' in item ? item.title : item.label || item.x || '';
-            const desc = 'desc' in item ? item.desc : '';
-            const best = 'best' in item ? item.best : '';
-            const href = 'href' in item ? item.href : undefined;
-            const cta = 'cta' in item ? item.cta : '';
-            return (
-              <div key={idx}>
-                <h3>{href ? <Link href={href}>{title}</Link> : <RichText text={title} />}</h3>
-                <p>
-                  {best ? (
-                    <>
-                      <strong>{best}</strong>{' '}
-                    </>
-                  ) : null}
-                  {desc ? <RichText text={desc} /> : null}
-                  {!desc && 'x' in item && item.x ? <RichText text={item.x} /> : null}
-                  {href && cta ? (
-                    <>
-                      {' '}
-                      <Link href={href}>{cta}</Link>
-                    </>
-                  ) : null}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      );
-    }
-    case 'whyprocess':
-      return (
-        <div key={index}>
-          {block.why && block.why.length > 0 ? (
-            <>
-              {block.whyTitle ? <h3 className="s-sub">{block.whyTitle}</h3> : null}
-              <ul className="c-check c-2">
-                {block.why.map((w, idx) => (
-                  <li key={idx}>
-                    <strong>
-                      <RichText text={w.title} />
-                    </strong>{' '}
-                    <RichText text={w.desc} />
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : null}
-          {block.steps && block.steps.length > 0 ? (
-            <>
-              {block.stepsTitle ? <h3 className="s-sub">{block.stepsTitle}</h3> : null}
-              <ol className="c-steps">
-                {block.steps.map((s, idx) => (
-                  <li key={idx}>
-                    <h3>
-                      <RichText text={s.title} />
-                    </h3>
-                    <p>
-                      <RichText text={s.desc} />
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            </>
-          ) : null}
-        </div>
-      );
-    default:
-      return null;
-  }
-}
-
 export function MigrateV3ContentPage({
   c,
   eyebrow = 'Skilled migration · Australia',
@@ -243,8 +59,7 @@ export function MigrateV3ContentPage({
   const contentSections: ContentSection[] = c.sections.filter(
     (s) => s.kind !== 'keyfacts' && s.kind !== 'related' && s.kind !== 'form',
   );
-  const guides = SERVICE_GUIDES[c.path] ?? [];
-  const relatedSection = c.sections.find((s) => s.kind === 'related');
+  const articleHtml = renderMigrateV3ArticleHtml(c);
 
   const updatedLd = c.updated
     ? {
@@ -299,8 +114,6 @@ export function MigrateV3ContentPage({
         ]
       : []),
   ];
-
-  const faqNum = String(contentSections.length + 1).padStart(2, '0');
 
   return (
     <div className={`migrate-v3 ${inter.className}`}>
@@ -416,114 +229,7 @@ export function MigrateV3ContentPage({
           </details>
         </nav>
 
-        <article className="v-art">
-          {contentSections.map((section, idx) => (
-            <section className="s" id={section.id} key={section.id}>
-              <header className="s-h">
-                <span className="s-n">{String(idx + 1).padStart(2, '0')}</span>
-                <h2>{section.h2}</h2>
-              </header>
-              {section.blocks.map((block, bIdx) => renderBlock(block, bIdx, section.kind))}
-            </section>
-          ))}
-
-          {c.faqs.length > 0 ? (
-            <section className="s" id="faqs">
-              <header className="s-h">
-                <span className="s-n">{faqNum}</span>
-                <h2>Frequently Asked Questions</h2>
-              </header>
-              <div className="c-faq">
-                {c.faqs.map((faq, idx) => (
-                  <details key={idx}>
-                    <summary>{plainText(faq.q)}</summary>
-                    <div className="c-faq-body">
-                      {faq.a.split('\n').map((line, i) => (
-                        <p key={i}>
-                          <RichText text={line.startsWith('- ') ? line.slice(2) : line} />
-                        </p>
-                      ))}
-                    </div>
-                  </details>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          {guides.length > 0 ? (
-            <section className="s s-rel" id="related-guides">
-              <h3 className="s-sub">Related guides</h3>
-              <ul className="c-rel">
-                {guides.map((guide) => (
-                  <li key={guide.slug}>
-                    <Link href={`/blogs/${guide.slug}`}>
-                      {guide.title}
-                      <ArrowIcon />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-
-          {relatedSection ? (
-            <section className="s s-rel" id={relatedSection.id}>
-              <h3 className="s-sub">{relatedSection.h2}</h3>
-              {relatedSection.blocks.map((block, bIdx) => {
-                if (block.t === 'p') {
-                  return (
-                    <p key={bIdx}>
-                      <RichText text={block.x || ''} />
-                    </p>
-                  );
-                }
-                if (block.t === 'h3') {
-                  return (
-                    <h3 key={bIdx} className="s-sub">
-                      <RichText text={block.x || ''} />
-                    </h3>
-                  );
-                }
-                if (block.t === 'ul' || block.t === 'cards') {
-                  return (
-                    <ul key={bIdx} className="c-rel">
-                      {(block.cards || []).map((card, idx) => (
-                        <li key={`c-${idx}`}>
-                          <Link href={card.href}>
-                            {card.title}
-                            <ArrowIcon />
-                          </Link>
-                        </li>
-                      ))}
-                      {(block.items || []).map((item, idx) => {
-                        const match = item.x?.match(/^\[([^\]]+)\]\(([^)]+)\)(?:\s+(.*))?$/);
-                        const href = item.href || match?.[2];
-                        const label = item.label || match?.[1] || item.x;
-                        const extra = match?.[3]?.trim();
-                        if (!href) {
-                          return item.x ? (
-                            <li key={`i-${idx}`}>
-                              <RichText text={item.x} />
-                            </li>
-                          ) : null;
-                        }
-                        return (
-                          <li key={`i-${idx}`}>
-                            <Link href={href}>
-                              {extra ? `${label} ${extra}` : label}
-                              <ArrowIcon />
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  );
-                }
-                return null;
-              })}
-            </section>
-          ) : null}
-        </article>
+        <article className="v-art" dangerouslySetInnerHTML={{ __html: articleHtml }} />
 
         {/* Right Sticky Sidebar */}
         <aside className="v-side" aria-label="Book a consultation">

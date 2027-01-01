@@ -1,4 +1,5 @@
 import { blogUploadDirectory } from '@/lib/blogs/blogImageFiles';
+import { optimizeBlogImageBuffer } from '@/lib/blogs/optimizeBlogImage';
 import { mkdir, realpath, rm, stat, writeFile } from 'fs/promises';
 import path from 'path';
 
@@ -27,12 +28,20 @@ export async function savePublicImage(file: File, folder: 'blog' | 'success-stor
   if (file.size > 5 * 1024 * 1024) throw new Error('Image must be 5 MB or smaller.');
   const ext = IMAGE_TYPES[file.type] || imageExtFromName(file.name);
   if (!ext) throw new Error('Use a JPG, PNG, WEBP, GIF, or AVIF image.');
-  const name = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const input = Buffer.from(await file.arrayBuffer());
+  let bytes = input;
+  let savedExt = ext;
+  if (folder === 'blog') {
+    const optimized = await optimizeBlogImageBuffer(input, ext, { allowFormatChange: true });
+    bytes = optimized.buffer;
+    savedExt = optimized.ext;
+  }
+  const name = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${savedExt}`;
   const dir =
     folder === 'blog' ? blogUploadDirectory() : path.join(process.cwd(), 'public', 'img', folder);
   await mkdir(dir, { recursive: true });
   const absolute = path.join(dir, name);
-  await writeFile(absolute, Buffer.from(await file.arrayBuffer()));
+  await writeFile(absolute, bytes);
   const info = await stat(absolute);
   if (!info.isFile() || info.size === 0) {
     throw new Error('The image could not be saved. Try again.');

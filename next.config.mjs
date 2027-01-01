@@ -91,11 +91,24 @@ const nextConfig = {
   },
   async redirects() {
     const list = [
+      // HSTS preload requires HTTP to upgrade on the same host before any www redirect.
       {
         source: "/:path*",
-        destination: "https://www.bansalimmigration.com.au/:path*",
-        permanent: true,
-        has: [{ type: "host", value: "bansalimmigration.com.au" }],
+        destination: "https://bansalimmigration.com.au/:path*",
+        statusCode: 301,
+        has: [
+          { type: "host", value: "bansalimmigration.com.au" },
+          { type: "header", key: "cf-visitor", value: '.*"scheme":"http".*' },
+        ],
+      },
+      {
+        source: "/:path*",
+        destination: "https://bansalimmigration.com.au/:path*",
+        statusCode: 301,
+        has: [
+          { type: "host", value: "bansalimmigration.com.au" },
+          { type: "header", key: "x-forwarded-proto", value: "http" },
+        ],
       },
       {
         // Cloudflare reports the visitor's own scheme here, so this cannot loop behind the proxy.
@@ -106,6 +119,21 @@ const nextConfig = {
           { type: "host", value: "www.bansalimmigration.com.au" },
           { type: "header", key: "cf-visitor", value: '.*"scheme":"http".*' },
         ],
+      },
+      {
+        source: "/:path*",
+        destination: "https://www.bansalimmigration.com.au/:path*",
+        statusCode: 301,
+        has: [
+          { type: "host", value: "www.bansalimmigration.com.au" },
+          { type: "header", key: "x-forwarded-proto", value: "http" },
+        ],
+      },
+      {
+        source: "/:path*",
+        destination: "https://www.bansalimmigration.com.au/:path*",
+        permanent: true,
+        has: [{ type: "host", value: "bansalimmigration.com.au" }],
       },
     ];
     const seen = new Set(["/:path*"]);
