@@ -30,7 +30,7 @@ export async function savePublicImage(file: File, folder: 'blog' | 'success-stor
   const ext = IMAGE_TYPES[file.type] || imageExtFromName(file.name);
   if (!ext) throw new Error('Use a JPG, PNG, WEBP, GIF, or AVIF image.');
   const input = Buffer.from(await file.arrayBuffer());
-  let bytes = input;
+  let bytes: Buffer = input;
   let savedExt = ext;
   if (folder === 'blog') {
     const optimized = await optimizeBlogImageBuffer(input, ext, { allowFormatChange: true });
